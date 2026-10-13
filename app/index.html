@@ -5251,10 +5251,6 @@ function inChairRail(){
      +'<div style="position:relative;z-index:2;font-family:Georgia,serif;font-size:15px;line-height:1.38;color:#fff">Check out <span style="color:#E7B24A;font-weight:600">In the Chair</span>, the Ledger’s flagship conversation with the people who hold the region’s money, central bank governors, finance ministers and the heads of the institutions that set the rules.</div>'
      +'<div style="position:relative;z-index:2;font-family:Georgia,serif;font-size:14px;line-height:1.35;color:#E7B24A;margin-top:10px">Listen or read, wherever you follow the Ledger.</div>'
      +'<div style="flex:1 1 auto;min-height:0"></div>'
-     +'<div style="position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:center;height:58px">'
-        +'<div style="position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);width:230px;height:96px;background:radial-gradient(ellipse at center bottom,rgba(231,178,74,.36),rgba(231,178,74,0) 70%);pointer-events:none"></div>'
-        +'<svg viewBox="0 0 120 140" width="56" height="66" style="position:relative;fill:none;stroke:#E7B24A;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M30 24v50M90 24v50M27 74h66M24 74l-5 44M96 74l5 44M33 94h54M41 118v15M79 118v15"/><path d="M33 34h54" opacity=".55"/></svg>'
-     +'</div>'
      +'<div style="position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.15);margin-top:10px;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px">'
        +'<span style="font-family:Inter,sans-serif;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6)">A Ledger series in this space</span>'
        +'<span onclick="event.stopPropagation();go(&#39;advertise&#39;)" style="font-family:Inter,sans-serif;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#E7B24A;cursor:pointer;white-space:nowrap">Advertise with the Ledger &rarr;</span>'
@@ -5356,7 +5352,7 @@ function bonLeaderboard(){
 function homeView(){
   var CSS = '<style>'
    + '.fthome{max-width:1200px;margin:0 auto;padding:0 30px}'
-   + '.fth-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 270px;gap:0;align-items:stretch;padding-top:22px;border-bottom:1px solid #DDD5C4}'
+   + '.fth-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 270px;gap:0;align-items:stretch;padding-top:22px;border-bottom:1px solid #DDD5C4}'
    + '.fth-hero .fth-col{padding-bottom:22px}'
    + '.fth-col{padding:0 26px;display:flex;flex-direction:column}'
    + '.fth-hero .fth-col:first-child{padding-left:0;border-right:1px solid #DDD5C4}'
@@ -5367,11 +5363,11 @@ function homeView(){
    + '.fth-eb{font-family:Inter,sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block}'
    + '.fth-ts h3{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:16.5px;line-height:1.16;color:var(--ink);margin:4px 0 0}'
    + '.fth-by{font-family:Inter,sans-serif;font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-top:5px}'
-   + '.fth-lead-cov{width:100%;aspect-ratio:16/9;flex:none;overflow:hidden;position:relative;cursor:pointer;background:#e7dfd0}'
+   + '.fth-lead-cov{width:100%;aspect-ratio:4/3;flex:none;overflow:hidden;position:relative;cursor:pointer;background:#e7dfd0}'
    + '.fth-lead-cov>*{position:absolute;inset:0;width:100%;height:100%}'
    + '.fth-lead-cov img{object-fit:cover}'
    + '.fth-lead .fth-eb{margin:15px 0 8px}'
-   + '.fth-bigread{background:#F4E3D3;padding:40px 36px;text-align:center;cursor:pointer;margin:0;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}'
+   + '.fth-bigread{background:#F4E3D3;padding:52px 40px;text-align:center;cursor:pointer;margin:0;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}'
    + '.fth-hero .fth-h{color:#9E1B32;border-bottom:1px solid #DDD5C4;padding-bottom:8px}'
    + '.fth-bigread-d{font-family:"EB Garamond",Georgia,serif;font-size:17px;line-height:1.45;color:#4a463d;margin:14px auto 0;max-width:40ch}'
    + '.fth-bigread-k{display:block;font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9E1B32}'
@@ -5425,7 +5421,7 @@ function homeView(){
   var global = take(byRecency(bySec('Global Lens')),4);
   var topStories = take(rest,8);
   var subPair = take(rest.filter(function(a){return a&&a.sec!=='Global Lens';}),2);
-  var latestPick = take(rest.filter(function(a){return a&&a.sec!=='Global Lens';}),2);
+  var latestPick = take(rest.filter(function(a){return a&&a.sec!=='Global Lens';}),0);
   var mostRead = take(rest,5);
   var markets = take(byRecency(bySec('Markets')),4);
   var economy = take(byRecency(bySec('Economy').concat(bySec('Finance'))),4);
