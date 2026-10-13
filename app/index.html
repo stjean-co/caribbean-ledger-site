@@ -5242,18 +5242,18 @@ var REGION_LEAD="";var FEATURE_LEAD="";  /* empty so these hero slots flow by re
 function inChairRail(){
   return '<div style="margin-top:22px;display:flex;flex-direction:column;flex:1 1 auto">'
    +'<div style="font-family:Inter,sans-serif;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Advertisement</div>'
-   +'<div onclick="tvGoChair()" style="position:relative;overflow:hidden;border-radius:8px;flex:1 1 auto;min-height:450px;display:flex;flex-direction:column;padding:18px 20px;cursor:pointer;background:linear-gradient(165deg,#0c3b3e 0%,#0a2e31 52%,#073f3e 100%);box-shadow:0 14px 34px rgba(8,40,42,.42)">'
+   +'<div onclick="tvGoChair()" style="position:relative;overflow:hidden;border-radius:8px;flex:0 0 auto;min-height:0;display:flex;flex-direction:column;padding:16px 18px;cursor:pointer;background:linear-gradient(165deg,#0c3b3e 0%,#0a2e31 52%,#073f3e 100%);box-shadow:0 14px 34px rgba(8,40,42,.42)">'
      +'<div style="position:absolute;right:-24px;top:150px;font-family:Fraunces,Georgia,serif;font-size:290px;line-height:.6;color:rgba(255,255,255,.05);pointer-events:none">”</div>'
-     +'<div style="position:relative;z-index:2;display:flex;align-items:center;gap:11px;margin-bottom:13px">'
+     +'<div style="position:relative;z-index:2;display:flex;align-items:center;gap:11px;margin-bottom:10px">'
        +'<div style="width:48px;height:48px;background:#E7B24A;display:flex;align-items:center;justify-content:center;font-family:Fraunces,Georgia,serif;font-weight:900;font-size:19px;color:#0a2e31;letter-spacing:.01em">TCL</div>'
        +'<div style="font-family:Fraunces,Georgia,serif;font-weight:800;font-size:15px;line-height:1.04;color:#fff;letter-spacing:.01em">THE CARIBBEAN<br>LEDGER</div>'
      +'</div>'
-     +'<div style="position:relative;z-index:2;font-family:Georgia,serif;font-size:17px;line-height:1.4;color:#fff">Check out <span style="color:#E7B24A;font-weight:600">In the Chair</span>, the Ledger’s flagship conversation with the people who hold the region’s money, central bank governors, finance ministers and the heads of the institutions that set the rules.</div>'
-     +'<div style="position:relative;z-index:2;font-family:Georgia,serif;font-size:15px;line-height:1.35;color:#E7B24A;margin-top:12px">Listen or read, wherever you follow the Ledger.</div>'
+     +'<div style="position:relative;z-index:2;font-family:Georgia,serif;font-size:15px;line-height:1.38;color:#fff">Check out <span style="color:#E7B24A;font-weight:600">In the Chair</span>, the Ledger’s flagship conversation with the people who hold the region’s money, central bank governors, finance ministers and the heads of the institutions that set the rules.</div>'
+     +'<div style="position:relative;z-index:2;font-family:Georgia,serif;font-size:14px;line-height:1.35;color:#E7B24A;margin-top:10px">Listen or read, wherever you follow the Ledger.</div>'
      +'<div style="flex:1 1 auto;min-height:0"></div>'
-     +'<div style="position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:center;height:84px">'
+     +'<div style="position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:center;height:58px">'
         +'<div style="position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);width:230px;height:96px;background:radial-gradient(ellipse at center bottom,rgba(231,178,74,.36),rgba(231,178,74,0) 70%);pointer-events:none"></div>'
-        +'<svg viewBox="0 0 120 140" width="78" height="90" style="position:relative;fill:none;stroke:#E7B24A;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M30 24v50M90 24v50M27 74h66M24 74l-5 44M96 74l5 44M33 94h54M41 118v15M79 118v15"/><path d="M33 34h54" opacity=".55"/></svg>'
+        +'<svg viewBox="0 0 120 140" width="56" height="66" style="position:relative;fill:none;stroke:#E7B24A;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M30 24v50M90 24v50M27 74h66M24 74l-5 44M96 74l5 44M33 94h54M41 118v15M79 118v15"/><path d="M33 34h54" opacity=".55"/></svg>'
      +'</div>'
      +'<div style="position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.15);margin-top:10px;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px">'
        +'<span style="font-family:Inter,sans-serif;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6)">A Ledger series in this space</span>'
@@ -5356,7 +5356,7 @@ function bonLeaderboard(){
 function homeView(){
   var CSS = '<style>'
    + '.fthome{max-width:1200px;margin:0 auto;padding:0 30px}'
-   + '.fth-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 270px;gap:0;align-items:stretch;padding-top:22px;border-bottom:1px solid var(--ink)}'
+   + '.fth-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 270px;gap:0;align-items:stretch;padding-top:22px;border-bottom:1px solid var(--ink)}'
    + '.fth-hero .fth-col{padding-bottom:22px}'
    + '.fth-col{padding:0 26px;display:flex;flex-direction:column}'
    + '.fth-hero .fth-col:first-child{padding-left:0;border-right:1px solid var(--gold)}'
@@ -5367,20 +5367,22 @@ function homeView(){
    + '.fth-eb{font-family:Inter,sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block}'
    + '.fth-ts h3{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:16.5px;line-height:1.16;color:var(--ink);margin:4px 0 0}'
    + '.fth-by{font-family:Inter,sans-serif;font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-top:5px}'
-   + '.fth-lead-cov{width:100%;aspect-ratio:2/3;flex:none;overflow:hidden;position:relative;cursor:pointer;background:#e7dfd0}'
+   + '.fth-lead-cov{width:100%;aspect-ratio:1/1;flex:none;overflow:hidden;position:relative;cursor:pointer;background:#e7dfd0}'
    + '.fth-lead-cov>*{position:absolute;inset:0;width:100%;height:100%}'
    + '.fth-lead-cov img{object-fit:cover}'
    + '.fth-lead .fth-eb{margin:15px 0 8px}'
-   + '.fth-bigread{background:#F4E3D3;padding:34px 28px;text-align:center;cursor:pointer;margin:0 0 18px}'
+   + '.fth-bigread{background:#F4E3D3;padding:40px 36px 44px;text-align:center;cursor:pointer;margin:0 0 22px}'
+   + '.fth-bigread-d{font-family:"EB Garamond",Georgia,serif;font-size:17px;line-height:1.45;color:#4a463d;margin:14px auto 0;max-width:40ch}'
    + '.fth-bigread-k{display:block;font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9E1B32}'
    + '.fth-top{color:#9E1B32!important;font-size:11px}'
    + '.fth-ltext h1{font-family:Fraunces,Georgia,serif!important;font-weight:600!important;font-size:34px!important;line-height:1.1!important;letter-spacing:-.01em}'
    + '.fth-ltext .fth-sf{font-size:16px;line-height:1.5}'
-   + '.fth-bigread h3{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:24px;line-height:1.18;color:var(--ink);margin:8px 0 0}'
+   + '.fth-bigread h3{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:30px;line-height:1.14;color:var(--ink);margin:10px 0 0}'
    + '.fth-lead h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:40px;line-height:1.05;letter-spacing:-.015em;color:var(--ink);margin:0;cursor:pointer}'
    + '.fth-sf{font-family:"EB Garamond",Georgia,serif;font-size:19px;line-height:1.5;color:#33302a;margin-top:12px;max-width:44ch}'
    + '.fth-subpair{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:20px;padding-top:18px;border-top:1px solid var(--ink)}'
    + '.fth-subpair a{padding:0 18px;border-left:1px solid var(--rule)}.fth-subpair a:first-child{padding-left:0;border-left:0}'
+   + '.fth-latest{margin-top:18px;border-top:1px solid var(--ink);padding-top:12px}.fth-latest-h{font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}.fth-latest a{display:block;padding:10px 0;border-top:1px solid var(--rule);cursor:pointer}.fth-latest a:first-of-type{border-top:0}.fth-latest h4{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:17px;line-height:1.2;color:var(--ink);margin:4px 0 0}'
    + '.fth-subpair a{cursor:pointer;display:block}'
    + '.fth-subpair h3{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:18px;line-height:1.14;color:var(--ink);margin:6px 0 0}'
    + '.fth-subpair p{font-family:"EB Garamond",serif;font-size:14px;color:#33302a;margin-top:6px;line-height:1.42}'
@@ -5422,6 +5424,7 @@ function homeView(){
   var global = take(byRecency(bySec('Global Lens')),4);
   var topStories = take(rest,8);
   var subPair = take(rest.filter(function(a){return a&&a.sec!=='Global Lens';}),2);
+  var latestPick = take(rest.filter(function(a){return a&&a.sec!=='Global Lens';}),2);
   var mostRead = take(rest,5);
   var markets = take(byRecency(bySec('Markets')),4);
   var economy = take(byRecency(bySec('Economy').concat(bySec('Finance'))),4);
@@ -5483,8 +5486,10 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
   var mostReadHTML = mostRead.map(mrRow).join('');
   var subPairHTML = subPair.map(function(a){return '<a onclick="open_(\''+a.id+'\')"><span class="fth-eb">'+esc2(a.eyebrow||a.sec)+'</span><h3>'+esc2(a.headline)+'</h3>'+(a.stand?'<p>'+esc2(a.stand)+'</p>':'')+'</a>';}).join('');
 
-  var bigRead = (subPair && subPair[0]) ? subPair[0] : null;
-  var bigReadHTML = bigRead ? ('<div class="fth-bigread" onclick="open_(\''+bigRead.id+'\')"><span class="fth-bigread-k">The Big Read</span><h3>'+esc2(bigRead.headline)+'</h3></div>') : '';
+  var _used = [lead&&lead.id].concat((subPair||[]).map(function(a){return a&&a.id;}));
+  var _brPool = byRecency(ART.filter(function(a){return a&&a.kind==='desk'&&a.headline&&a.stand&&a.sec!=='Global Lens'&&_used.indexOf(a.id)<0;}));
+  var bigRead = _brPool[0] || null;
+  var bigReadHTML = bigRead ? ('<div class="fth-bigread" onclick="open_(\''+bigRead.id+'\')"><span class="fth-bigread-k">The Big Read</span><h3>'+esc2(bigRead.headline)+'</h3><p class="fth-bigread-d">'+esc2(bigRead.stand)+'</p></div>') : '';
   var leadMediaHTML = lead ? ('<div class="fth-lead-cov" onclick="open_(\''+lead.id+'\')">'+coverArt(lead)+'</div>'+bigReadHTML) : '';
   var leadHTML = lead ? (
       '<span class="fth-eb fth-top">'+esc2(lead.eyebrow||lead.sec)+'</span>'
@@ -5492,6 +5497,7 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
     + (lead.stand?'<div class="fth-sf">'+esc2(lead.stand)+'</div>':'')
     + '<div class="fth-by">By '+esc2(lead.byline||'The Caribbean Ledger')+' · '+esc2(lead.filed)+'</div>'
     + (subPairHTML?'<div class="fth-subpair">'+subPairHTML+'</div>':'')
+    + (latestPick.length?'<div class="fth-latest"><div class="fth-latest-h">Latest</div>'+latestPick.map(function(a){return '<a onclick="open_(\''+a.id+'\')"><span class="fth-eb">'+esc2(a.eyebrow||a.sec)+'</span><h4>'+esc2(a.headline)+'</h4></a>';}).join('')+'</div>':'')
   ) : '';
 
   var marketsSub=[['Exchanges','markets'],['Currencies','markets'],['Bonds','markets'],['Commodities','markets'],['Economic Calendar','markets'],['Deals','markets']];
