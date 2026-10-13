@@ -5356,7 +5356,7 @@ function bonLeaderboard(){
 function homeView(){
   var CSS = '<style>'
    + '.fthome{max-width:1200px;margin:0 auto;padding:0 30px}'
-   + '.fth-hero{display:grid;grid-template-columns:250px 1fr 270px;gap:0;padding-top:22px;padding-bottom:22px;border-bottom:1px solid var(--gold)}'
+   + '.fth-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 270px;gap:0;padding-top:22px}'
    + '.fth-col{padding:0 26px;display:flex;flex-direction:column}'
    + '.fth-hero .fth-col:first-child{padding-left:0;border-right:1px solid var(--gold)}'
    + '.fth-hero .fth-col:last-child{padding-right:0;border-left:1px solid var(--gold)}'
@@ -5370,8 +5370,11 @@ function homeView(){
    + '.fth-lead-cov>*{position:absolute;inset:0;width:100%;height:100%}'
    + '.fth-lead-cov img{object-fit:cover}'
    + '.fth-lead .fth-eb{margin:15px 0 8px}'
-   + '.fth-bigread{background:#F3EBDA;border-bottom:1px solid var(--gold);padding:18px 22px;text-align:center;cursor:pointer;margin:0 0 18px}'
-   + '.fth-bigread-k{display:block;font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8a6c2b}'
+   + '.fth-bigread{background:#F4E3D3;padding:22px 24px;text-align:center;cursor:pointer;margin:0 0 18px}'
+   + '.fth-bigread-k{display:block;font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9E1B32}'
+   + '.fth-top{color:#9E1B32!important;font-size:11px}'
+   + '.fth-ltext h1{font-family:Fraunces,Georgia,serif!important;font-weight:600!important;font-size:46px!important;line-height:1.02!important;letter-spacing:-.015em}'
+   + '.fth-ltext .fth-sf{font-size:20px}'
    + '.fth-bigread h3{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:24px;line-height:1.18;color:var(--ink);margin:8px 0 0}'
    + '.fth-lead h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:40px;line-height:1.05;letter-spacing:-.015em;color:var(--ink);margin:0;cursor:pointer}'
    + '.fth-sf{font-family:"EB Garamond",Georgia,serif;font-size:19px;line-height:1.5;color:#33302a;margin-top:12px;max-width:44ch}'
@@ -5480,10 +5483,9 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
 
   var bigRead = (subPair && subPair[0]) ? subPair[0] : null;
   var bigReadHTML = bigRead ? ('<div class="fth-bigread" onclick="open_(\''+bigRead.id+'\')"><span class="fth-bigread-k">The Big Read</span><h3>'+esc2(bigRead.headline)+'</h3></div>') : '';
+  var leadMediaHTML = lead ? ('<div class="fth-lead-cov" onclick="open_(\''+lead.id+'\')">'+coverArt(lead)+'</div>'+bigReadHTML) : '';
   var leadHTML = lead ? (
-      '<div class="fth-lead-cov" onclick="open_(\''+lead.id+'\')">'+coverArt(lead)+'</div>'
-    + bigReadHTML
-    + '<span class="fth-eb">'+esc2(lead.eyebrow||lead.sec)+'</span>'
+      '<span class="fth-eb fth-top">'+esc2(lead.eyebrow||lead.sec)+'</span>'
     + '<h1 onclick="open_(\''+lead.id+'\')">'+esc2(lead.headline)+'</h1>'
     + (lead.stand?'<div class="fth-sf">'+esc2(lead.stand)+'</div>':'')
     + '<div class="fth-by">By '+esc2(lead.byline||'The Caribbean Ledger')+' · '+esc2(lead.filed)+'</div>'
@@ -5540,8 +5542,8 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
    +'</style>';
   return CSS + extraCSS + '<div class="fthome">'
     + '<section class="fth-hero">'
-    +   '<div class="fth-col"><div class="fth-h">Top Stories</div>'+heroLeftHTML+'</div>'
-    +   '<div class="fth-col fth-lead">'+leadHTML+'</div>'
+    +   '<div class="fth-col fth-ltext">'+leadHTML+'</div>'
+    +   '<div class="fth-col fth-lead">'+leadMediaHTML+'</div>'
     +   '<div class="fth-col"><div class="fth-h">Most Read</div>'+mostReadHTML+inChairRail()+'</div>'
     + '</section>'
     + nagicoBillboard()
