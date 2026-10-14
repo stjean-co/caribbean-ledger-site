@@ -5514,7 +5514,7 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
   var _used = [lead&&lead.id].concat((subPair||[]).map(function(a){return a&&a.id;}));
   var _brPool = byRecency(ART.filter(function(a){return a&&a.kind==='desk'&&a.headline&&a.stand&&a.sec!=='Global Lens'&&_used.indexOf(a.id)<0;}));
   var bigRead = GS ? (take(rest.filter(function(a){return a&&a.stand;}),1)[0]||null) : (_brPool[0] || null);
-  var bigReadHTML = bigRead ? ('<div class="fth-bigread" onclick="open_(\''+bigRead.id+'\')"><div class="fth-bigread-img" style="position:relative;height:170px;overflow:hidden;margin:0 -40px 22px">'+coverArt(bigRead)+'</div><span class="fth-bigread-k">The Big Read</span><h3>'+esc2(bigRead.headline)+'</h3><p class="fth-bigread-d">'+esc2(bigRead.stand)+'</p></div>') : '';
+  var bigReadHTML = bigRead ? ('<div class="fth-bigread" onclick="open_(\''+bigRead.id+'\')"><div class="fth-bigread-img" style="position:relative;height:170px;overflow:hidden;margin:0 0 22px">'+coverArt(bigRead)+'</div><span class="fth-bigread-k">The Big Read</span><h3>'+esc2(bigRead.headline)+'</h3><p class="fth-bigread-d">'+esc2(bigRead.stand)+'</p></div>') : '';
   var leadMediaHTML = lead ? ('<div class="fth-lead-cov" onclick="open_(\''+lead.id+'\')">'+coverArt(lead)+'</div>'+bigReadHTML) : '';
   var leadHTML = lead ? (
       '<span class="fth-eb fth-top">'+esc2(lead.eyebrow||lead.sec)+'</span>'
