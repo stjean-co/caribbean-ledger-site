@@ -300,10 +300,18 @@ if GA_ID:
                 if _changed:
                     open(_p, "w", encoding="utf-8").write(_s); ga_injected += 1
 
-# Lifestyle & Arts island pages and the Ledger Table: approved builds, copied as-is into dist/la/
+# Ledger Table page: approved build, copied as-is into dist/la/
+# Archived island pages (lifestyle-arts-*.html) are locked in archive/ and are NOT published.
 _pages = os.path.join(ROOT, "pages")
 if os.path.isdir(_pages):
-    shutil.copytree(_pages, os.path.join(OUT, "la"), dirs_exist_ok=True)
+    _keep = [f for f in os.listdir(_pages) if not f.startswith("lifestyle-arts-")]
+    os.makedirs(os.path.join(OUT, "la"), exist_ok=True)
+    for _f in _keep:
+        _src = os.path.join(_pages, _f)
+        if os.path.isdir(_src):
+            shutil.copytree(_src, os.path.join(OUT, "la", _f), dirs_exist_ok=True)
+        else:
+            shutil.copy2(_src, os.path.join(OUT, "la", _f))
 
 # News and ad images referenced as news-img/... in the app: copied as-is into dist/news-img/
 _newsimg = os.path.join(ROOT, "news-img")
@@ -314,5 +322,59 @@ if os.path.isdir(_newsimg):
 _wxsky = os.path.join(ROOT, "wxsky")
 if os.path.isdir(_wxsky):
     shutil.copytree(_wxsky, os.path.join(OUT, "wxsky"), dirs_exist_ok=True)
+
+
+# ---------------------------------------------------------------------------
+# QC GUARD. If any check fails, the build stops here, so Cloudflare keeps the
+# previous live version and nothing broken is published. Checks are permanent.
+# ---------------------------------------------------------------------------
+import re as _re
+def _qc_failures():
+    fails = []
+    # 1. Old island design must never be linked or published again.
+    for root_dir, _d, files in os.walk(OUT):
+        for f in files:
+            if f.endswith(".html"):
+                t = open(os.path.join(root_dir, f), encoding="utf-8", errors="ignore").read()
+                if "lifestyle-arts-" in t:
+                    fails.append("old island link found in " + os.path.relpath(os.path.join(root_dir, f), OUT))
+                if "caribbean-ledger-site.pages.dev" in t:
+                    fails.append("pages.dev address found in " + os.path.relpath(os.path.join(root_dir, f), OUT))
+    # 2. Homepage template: no negative top margin on the Big Read image (overlap bug).
+    app_src = open(os.path.join(ROOT, "app", "index.html"), encoding="utf-8", errors="ignore").read()
+    if "margin:-52px -40px 22px" in app_src:
+        fails.append("homepage Big Read overlap CSS is back (margin:-52px -40px 22px)")
+    if "ISLE_LA_PAGE" in app_src or "TC_LA_PAGE" in app_src:
+        fails.append("old island page map is back in app/index.html")
+    # 3. Story text rules: no em dashes, no banned word "flag", no competitor outlet names.
+    def _strings(o):
+        if isinstance(o, str):
+            yield o
+        elif isinstance(o, list):
+            for v in o: yield from _strings(v)
+        elif isinstance(o, dict):
+            for k, v in o.items():
+                if k in ("img", "src", "audio"):
+                    continue
+                yield from _strings(v)
+    for x in json.load(open(os.path.join(ROOT, "content", "articles.json"), encoding="utf-8")):
+        txt = " ".join(_strings(x))
+        if "\u2014" in txt:
+            fails.append("em dash in story " + str(x.get("id")))
+        if _re.search(r"\bflag\b", txt, _re.I):
+            fails.append("banned word 'flag' in story " + str(x.get("id")))
+        if "Nevis Pages" in txt or "Yahoo" in txt:
+            fails.append("competitor outlet name in story " + str(x.get("id")))
+    return fails
+_qc = _qc_failures()
+if _qc:
+    print("QC FAILED. Build stopped; the live site will not change.")
+    for _m in _qc: print("  - " + _m)
+    raise SystemExit(1)
+print("QC PASSED: old design absent, overlap fix in place, story rules met.")
+
+# Redirect the default Cloudflare address to the main domain.
+with open(os.path.join(OUT, "_redirects"), "w", encoding="utf-8") as _r:
+    _r.write("https://caribbean-ledger-site.pages.dev/* https://www.caribbeanledger.com/:splat 301\n")
 
 print("BUILD OK — pages:", len(idx), "images:", len(os.listdir(OUT+'/images')), "news-sitemap:", len(newsitems), "rss:", min(40,len(rssitems)), "domain:", host, "analytics:", (GA_ID or "off"), "pages tagged:", ga_injected)

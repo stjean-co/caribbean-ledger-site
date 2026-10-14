@@ -18,3 +18,7 @@ and deploys automatically. No manual upload.
 
 ## Local build (optional)
 `python3 build.py`  →  writes everything to `dist/`
+
+## Standing rules
+- Island design: the current design is the island view in `app/index.html` (the "Island Edition" hero). The old static island pages are archived in `archive/old-island-design/` and are locked. Do not touch them unless Fletcher St. Jean requests it.
+- `build.py` does not publish `pages/lifestyle-arts-*.html`. Only `pages/ledger-table.html` and `pages/img/` are copied to `dist/la/`.
