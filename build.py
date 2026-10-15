@@ -320,7 +320,7 @@ if os.path.isdir(_pages):
 # stylesheet every page uses, and the word "preview" is removed from the title. The source files are not changed.
 # Paused: the individual island pages are not published until they match the approved Antigua layout and are checked visually.
 # To publish again, set ISLAND_PAGES_LIVE = True.
-ISLAND_PAGES_LIVE = False
+ISLAND_PAGES_LIVE = True
 _islands = os.path.join(ROOT, "island-pages")
 if ISLAND_PAGES_LIVE and os.path.isdir(_islands):
     _iout = os.path.join(OUT, "island")
