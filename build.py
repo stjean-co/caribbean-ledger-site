@@ -318,8 +318,11 @@ if os.path.isdir(_pages):
 # At publish time: links to Lifestyle & Arts pages move from ../pages/ to ../la/, the Antigua preview's
 # local-file ad links become plain "#" links, its missing saved stylesheet is replaced with the Google Fonts
 # stylesheet every page uses, and the word "preview" is removed from the title. The source files are not changed.
+# Paused: the individual island pages are not published until they match the approved Antigua layout and are checked visually.
+# To publish again, set ISLAND_PAGES_LIVE = True.
+ISLAND_PAGES_LIVE = False
 _islands = os.path.join(ROOT, "island-pages")
-if os.path.isdir(_islands):
+if ISLAND_PAGES_LIVE and os.path.isdir(_islands):
     _iout = os.path.join(OUT, "island")
     os.makedirs(_iout, exist_ok=True)
     _fonts = ('<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600'

@@ -5365,11 +5365,11 @@ function homeView(scope){
    + '.fth-eb{font-family:Inter,sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block}'
    + '.fth-ts h3{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:16.5px;line-height:1.16;color:var(--ink);margin:4px 0 0}'
    + '.fth-by{font-family:Inter,sans-serif;font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-top:5px}'
-   + '.fth-lead-cov{width:100%;flex:1 1 auto;min-height:240px;overflow:hidden;position:relative;cursor:pointer;background:#e7dfd0}'
+   + '.fth-lead-cov{width:100%;flex:3 1 0;min-height:240px;overflow:hidden;position:relative;cursor:pointer;background:#e7dfd0}'
    + '.fth-lead-cov>*{position:absolute;inset:0;width:100%;height:100%}'
    + '.fth-lead-cov img{object-fit:cover}'
    + '.fth-lead .fth-eb{margin:15px 0 8px}'
-   + '.fth-bigread{background:#F4E3D3;padding:52px 40px;text-align:center;cursor:pointer;margin:26px 0 0;flex:none;display:flex;flex-direction:column;justify-content:center}'
+   + '.fth-bigread{background:#F4E3D3;padding:52px 40px;text-align:center;cursor:pointer;margin:0;flex:2 1 0;min-height:0;display:flex;flex-direction:column;justify-content:center}'
    + '.fth-hero .fth-h{color:#9E1B32;border-bottom:1px solid #DDD5C4;padding-bottom:8px}'
    + '.fth-bigread-d{font-family:"EB Garamond",Georgia,serif;font-size:17px;line-height:1.45;color:#4a463d;margin:14px auto 0;max-width:40ch}'
    + '.fth-bigread-k{display:block;font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9E1B32}'
@@ -5514,7 +5514,7 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
   var _used = [lead&&lead.id].concat((subPair||[]).map(function(a){return a&&a.id;}));
   var _brPool = byRecency(ART.filter(function(a){return a&&a.kind==='desk'&&a.headline&&a.stand&&a.sec!=='Global Lens'&&_used.indexOf(a.id)<0;}));
   var bigRead = GS ? (take(rest.filter(function(a){return a&&a.stand;}),1)[0]||null) : (_brPool[0] || null);
-  var bigReadHTML = bigRead ? ('<div class="fth-bigread" onclick="open_(\''+bigRead.id+'\')"><div class="fth-bigread-img" style="position:relative;height:170px;overflow:hidden;margin:0 0 22px">'+coverArt(bigRead)+'</div><span class="fth-bigread-k">The Big Read</span><h3>'+esc2(bigRead.headline)+'</h3><p class="fth-bigread-d">'+esc2(bigRead.stand)+'</p></div>') : '';
+  var bigReadHTML = bigRead ? ('<div class="fth-bigread" onclick="open_(\''+bigRead.id+'\')"><span class="fth-bigread-k">'+esc2(bigRead.eyebrow||bigRead.sec||'The Big Read')+'</span><h3><b>The Big Read.</b> '+esc2(bigRead.headline)+'</h3></div>') : '';
   var leadMediaHTML = lead ? ('<div class="fth-lead-cov" onclick="open_(\''+lead.id+'\')">'+coverArt(lead)+'</div>'+bigReadHTML) : '';
   var leadHTML = lead ? (
       '<span class="fth-eb fth-top">'+esc2(lead.eyebrow||lead.sec)+'</span>'
