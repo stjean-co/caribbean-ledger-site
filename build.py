@@ -301,10 +301,11 @@ if GA_ID:
                     open(_p, "w", encoding="utf-8").write(_s); ga_injected += 1
 
 # Ledger Table page: approved build, copied as-is into dist/la/
-# Archived island pages (lifestyle-arts-*.html) are locked in archive/ and are NOT published.
+# Lifestyle & Arts pages (pages/lifestyle-arts-*.html) and their pictures are published under dist/la/.
+# The locked old island design in archive/ is never copied.
 _pages = os.path.join(ROOT, "pages")
 if os.path.isdir(_pages):
-    _keep = [f for f in os.listdir(_pages) if not f.startswith("lifestyle-arts-")]
+    _keep = [f for f in os.listdir(_pages)]
     os.makedirs(os.path.join(OUT, "la"), exist_ok=True)
     for _f in _keep:
         _src = os.path.join(_pages, _f)
@@ -312,6 +313,33 @@ if os.path.isdir(_pages):
             shutil.copytree(_src, os.path.join(OUT, "la", _f), dirs_exist_ok=True)
         else:
             shutil.copy2(_src, os.path.join(OUT, "la", _f))
+
+# Individual island pages (island-pages/*.html) and their pictures are published under dist/island/.
+# At publish time: links to Lifestyle & Arts pages move from ../pages/ to ../la/, the Antigua preview's
+# local-file ad links become plain "#" links, its missing saved stylesheet is replaced with the Google Fonts
+# stylesheet every page uses, and the word "preview" is removed from the title. The source files are not changed.
+_islands = os.path.join(ROOT, "island-pages")
+if os.path.isdir(_islands):
+    _iout = os.path.join(OUT, "island")
+    os.makedirs(_iout, exist_ok=True)
+    _fonts = ('<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600'
+              '&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">')
+    for _f in os.listdir(_islands):
+        _src = os.path.join(_islands, _f)
+        if os.path.isdir(_src):
+            shutil.copytree(_src, os.path.join(_iout, _f), dirs_exist_ok=True)
+        elif _f.endswith(".html"):
+            _s = open(_src, encoding="utf-8").read()
+            _s = _s.replace("../pages/", "../la/")
+            _s = re.sub(r'file:///[^"#]*#', '#', _s)
+            _s = re.sub(r'<!-- saved from url=[^>]*-->', '', _s)
+            _s = re.sub(r'<link href="\./[^"]*preview_files/css2" rel="stylesheet">', _fonts, _s)
+            if "fonts.googleapis.com" not in _s and "</head>" in _s:
+                _s = _s.replace("</head>", _fonts + "</head>", 1)
+            _s = _s.replace("Antigua and Barbuda island page preview", "Antigua and Barbuda island page")
+            open(os.path.join(_iout, _f), "w", encoding="utf-8").write(_s)
+        else:
+            shutil.copy2(_src, os.path.join(_iout, _f))
 
 # News and ad images referenced as news-img/... in the app: copied as-is into dist/news-img/
 _newsimg = os.path.join(ROOT, "news-img")
@@ -333,11 +361,26 @@ def _qc_failures():
     fails = []
     # 1. Old island design must never be linked or published again.
     for root_dir, _d, files in os.walk(OUT):
+        if os.path.abspath(root_dir).startswith(os.path.abspath(os.path.join(OUT, "island"))):
+            continue  # new individual island pages link to Lifestyle & Arts pages by design; checked below
         for f in files:
             if f.endswith(".html"):
                 t = open(os.path.join(root_dir, f), encoding="utf-8", errors="ignore").read()
                 if "lifestyle-arts-" in t:
                     fails.append("old island link found in " + os.path.relpath(os.path.join(root_dir, f), OUT))
+    # 1b. New individual island pages (dist/island/): no local file links, no leftover preview files,
+    #     no archive references, no pages.dev address, no em dash, no banned word.
+    for root_dir, _d, files in os.walk(os.path.join(OUT, "island")) if os.path.isdir(os.path.join(OUT, "island")) else []:
+        for f in files:
+            if f.endswith(".html"):
+                t = open(os.path.join(root_dir, f), encoding="utf-8", errors="ignore").read()
+                rel = os.path.relpath(os.path.join(root_dir, f), OUT)
+                if "file:///" in t or "preview_files" in t or "archive/" in t or "caribbean-ledger-site.pages.dev" in t:
+                    fails.append("island page has a local or old link: " + rel)
+                if "\u2014" in t:
+                    fails.append("em dash in island page " + rel)
+                if _re.search(r"\bflag\b", t, _re.I):
+                    fails.append("banned word in island page " + rel)
                 if "caribbean-ledger-site.pages.dev" in t:
                     fails.append("pages.dev address found in " + os.path.relpath(os.path.join(root_dir, f), OUT))
     # 2. Homepage template: no negative top margin on the Big Read image (overlap bug).
