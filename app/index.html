@@ -5517,7 +5517,8 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
   var _brPool = byRecency(ART.filter(function(a){return a&&a.kind==='desk'&&a.headline&&a.stand&&a.sec!=='Global Lens'&&_used.indexOf(a.id)<0;}));
   var bigRead = GS ? (take(rest.filter(function(a){return a&&a.stand;}),1)[0]||null) : (_brPool[0] || null);
   var bigReadHTML = bigRead ? ('<div class="fth-bigread" onclick="open_(\''+bigRead.id+'\')"><span class="fth-bigread-k">'+esc2(bigRead.eyebrow||bigRead.sec||'The Big Read')+'</span><h3><b>The Big Read.</b> '+esc2(bigRead.headline)+'</h3></div>') : '';
-  var leadMediaHTML = lead ? ('<div class="fth-lead-cov" onclick="open_(\''+lead.id+'\')">'+coverArt(lead)+'</div>'+bigReadHTML) : '';
+  var _bigCov = bigRead || lead;
+  var leadMediaHTML = lead ? ('<div class="fth-lead-cov" onclick="open_(\''+_bigCov.id+'\')">'+coverArt(_bigCov)+'</div>'+bigReadHTML) : '';
   var leadHTML = lead ? (
       '<span class="fth-eb fth-top">'+esc2(lead.eyebrow||lead.sec)+'</span>'
     + '<h1 onclick="open_(\''+lead.id+'\')">'+esc2(lead.headline)+'</h1>'
