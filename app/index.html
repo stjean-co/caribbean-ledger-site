@@ -157,7 +157,19 @@ body{background:var(--paper)}
    sides - the same fault as the lead, just smaller. Put every picture slot
    on the same 16:9 as the pictures themselves: nothing is cut, and every
    article's cover is now the identical shape. */
-.fth-cov{aspect-ratio:16/9!important}
+/* ===== One size for every small cover =====
+   The sections use different column counts, so covers were coming out at
+   265x149, 264x149 and 244x137 depending on which row they sat in. Pin them
+   all to one width and let 16:9 set the height, so every small article cover
+   on the page is the same picture size wherever it appears. max-width keeps
+   it inside the column on narrow screens. */
+/* The cards are all the same width, but the grid gutters gave them uneven
+   side padding - 0/20 in the first column, 20/20 in the middle, 20/0 in the
+   last - so the content box, and with it the picture, came out a different
+   width in each column. Even the padding up and every cover fills its card
+   identically: one size per row, no dead space beside the picture. */
+.fth-g4 .it{padding-left:14px!important;padding-right:14px!important}
+.fth-cov{aspect-ratio:16/9!important;width:100%!important}
 /* ===== Front-page lead, set like a wire story =====
    The shaded panel is gone, the block is left aligned, and the parts run in
    the order a reader expects: picture, then its credit on the right under it,
