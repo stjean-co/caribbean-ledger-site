@@ -431,5 +431,11 @@ print("QC PASSED: old design absent, overlap fix in place, story rules met.")
 # Redirect the default Cloudflare address to the main domain.
 with open(os.path.join(OUT, "_redirects"), "w", encoding="utf-8") as _r:
     _r.write("https://caribbean-ledger-site.pages.dev/* https://www.caribbeanledger.com/:splat 301\n")
+    # The bare domain was never handled here. CNAME pins www, and the Pages
+    # project only lists www as an alias, so anyone typing caribbeanledger.com
+    # without the www was being served by something other than this build and
+    # saw a site that never updated. Send the apex to the canonical host too.
+    _r.write("https://caribbeanledger.com/* https://www.caribbeanledger.com/:splat 301\n")
+    _r.write("http://caribbeanledger.com/* https://www.caribbeanledger.com/:splat 301\n")
 
 print("BUILD OK — pages:", len(idx), "images:", len(os.listdir(OUT+'/images')), "news-sitemap:", len(newsitems), "rss:", min(40,len(rssitems)), "domain:", host, "analytics:", (GA_ID or "off"), "pages tagged:", ga_injected)
