@@ -170,6 +170,9 @@ body{background:var(--paper)}
    identically: one size per row, no dead space beside the picture. */
 .fth-g4 .it{padding-left:14px!important;padding-right:14px!important}
 .fth-cov{aspect-ratio:16/9!important;width:100%!important}
+/* a very light wash, just enough to settle the pictures into one set */
+.fth-cov::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:rgba(27,26,23,.05)}
 /* ===== Front-page lead, set like a wire story =====
    The shaded panel is gone, the block is left aligned, and the parts run in
    the order a reader expects: picture, then its credit on the right under it,
@@ -3668,7 +3671,11 @@ function cvPattern(kind,W,H,accent,uid){
   return o;
 }
 function photoCover(spec,a,full,accent,eyebrow){
-  var credit=spec.credit?'<span class="cov-cr">'+esc(spec.credit)+'</span>':'';
+  // Every cover carries a plate. Where a photo credit exists it is used; the
+  // rest fall back to the article's own eyebrow ("Island in Focus · Cuba"),
+  // which is what the older baked covers printed in that corner anyway.
+  var _plate=spec.credit||a.eyebrow||eyebrow||a.sec||'';
+  var credit=_plate?'<span class="cov-cr">'+esc(_plate)+'</span>':'';
   var img='<img class="cov-img'+(spec.baked?' cov-baked':'')+'" src="'+spec.img+'" alt="'+esc(a.headline)+'" loading="lazy"'+(spec.pos?' style="object-position:'+spec.pos+'"':'')+'>';
   // The hero used to carry the kicker, headline, standfirst and byline laid
   // over the photograph, which made both hard to read - and the article page
