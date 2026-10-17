@@ -5559,7 +5559,7 @@ function homeView(scope){
    + '.ftad .box .m{font-family:Fraunces,serif;font-weight:500;font-size:18px;color:var(--ink)}'
    + '.ftad .box a{font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--paper);background:var(--ink);padding:9px 15px;cursor:pointer;white-space:nowrap}'
    + '.fth-hero .fth-lead{display:flex;flex-direction:column}.fth-hero .fth-lead .fth-lead-cov{flex:1 1 auto!important;min-height:261px!important;aspect-ratio:auto!important;height:auto}.fth-hero .fth-lead .fth-bigread{flex:0 0 auto!important}@media(max-width:1000px){.fth-hero{grid-template-columns:1fr}.fth-hero .fth-col{border:none!important;padding:0;border-top:1px solid var(--rule)!important;margin-top:16px;padding-top:16px}.fth-hero .fth-col:first-child{border-top:none!important;margin-top:0}.fth-g4{grid-template-columns:1fr 1fr}.fth-op{grid-template-columns:1fr}}'
-   + '</style>';
+   + '.fthome .fth-hero{border-bottom:4px dotted #B89849!important}'+'.fthome .fth-hero .fth-lead{display:flex!important;flex-direction:column!important}'+'.fthome .fth-hero .fth-lead .fth-lead-cov{flex:0 0 auto!important;height:auto!important;min-height:0!important;aspect-ratio:3/2!important;width:100%!important}'+'.fthome .fth-hero .fth-lead .fth-cov-credit{margin:6px 0 0!important;text-align:right!important}'+'.fthome .fth-hero .fth-lead .fth-bigread{flex:1 1 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;background:#EDE0C4!important;padding:clamp(22px,2.4vw,34px) clamp(18px,2vw,30px)!important;margin:14px 0 0!important;text-align:left!important;cursor:pointer}'+'.fthome .fth-g3{grid-template-columns:repeat(3,minmax(0,1fr))!important}'+'.fthome .fth-g3 .it{padding:0 20px!important;border-left:1px solid var(--rule)!important}'+'.fthome .fth-g3 .it:nth-child(3n+1){padding-left:0!important;border-left:none!important}'+'.fthome .fth-g3 .it:nth-child(3n){padding-right:0!important}'+'@media(max-width:1000px){.fthome .fth-g3{grid-template-columns:1fr 1fr!important}}'+'.fthome .fth-bl-list{margin-top:18px;border-top:1px solid #DDD5C4}'+'.fthome .fth-bl{display:block;padding:12px 0;border-bottom:1px solid #DDD5C4;cursor:pointer}'+'.fthome .fth-bl .fth-eb{font-size:10px;color:#9E1B32}'+'.fthome .fth-bl h4{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:17px;line-height:1.2;color:var(--ink);margin:4px 0 0}'+'</style>';
 
   var pool = GS ? byRecency(bySec('Global Lens').filter(function(a){return a&&a.headline;})) : byRecency(allArticles().filter(function(a){return a&&a.headline;}));
   var lead = GS ? pool[0] : ((typeof pickFrontLead==='function' && pickFrontLead()) || pool[0]);
@@ -5698,14 +5698,13 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
    +'@media(max-width:1000px){.lsn-row{grid-template-columns:1fr}.fth-prod{grid-template-columns:1fr}}'
    +'</style>';
   if(GS){
+    var gsPanelItems = take(pool.filter(function(a){return a&&lead&&a.id!==lead.id;}),3).map(function(a){return '<a class="fth-bl" onclick="open_(\''+a.id+'\')"><span class="fth-eb">'+esc2(a.eyebrow||a.sec)+'</span><h4>'+esc2(a.headline)+'</h4></a>';}).join('');
+    if(gsPanelItems && leadMediaHTML.slice(-6)==='</div>'){ leadMediaHTML = leadMediaHTML.slice(0,-6) + '<div class="fth-bl-list">'+gsPanelItems+'</div></div>'; }
     /* Global Lens front: the same masthead, rules, cards and band system as the home front, fed only with Global Lens stories. */
     if(!lead) return landView('global');
     var glPool=pool.filter(function(a){return a.id!==lead.id;});
     var glOf=function(k){return take(glPool.filter(function(a){return glBucket(a)===k;}),4);};
-    var glBandsHTML = band('The World','global',glOf('World'),glSub)
-      + band('Markets','markets',glOf('Markets'))
-      + band('Economy','economy',glOf('Economy'))
-      + band('Sport','sport',glOf('Sports'));
+    var glMore = take(glPool, 9); glMore = glMore.slice(0, Math.floor(glMore.length/3)*3); var glBandsHTML = glMore.length ? ('<section class="fth-band"><div class="fth-bh"><div class="t">More from Global Lens</div><a class="a" onclick="go(\'global\')">All Global Lens →</a></div><div class="fth-g4 fth-g3">'+glMore.map(g4).join('')+'</div></section>') : '';
     return CSS + extraCSS + '<div class="fthome">'
       + '<section class="fth-hero">'
       +   '<div class="fth-col fth-ltext">'+leadHTML+'</div>'
