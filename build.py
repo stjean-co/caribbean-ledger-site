@@ -25,6 +25,15 @@ arts = json.load(open(os.path.join(ROOT, "content", "articles.json"), encoding="
 # <img loading="lazy"> tags already in the app then load each photo only as the reader reaches it.
 os.makedirs(OUT + "/img", exist_ok=True)
 os.makedirs(OUT + "/media", exist_ok=True)
+# The photos and clips that used to sit inside app/index.html as base64 now live
+# as real files in img/ and media/, under the same names and URLs this build was
+# already generating (sha1[:16] of the bytes). Ship them as they are. The
+# externalise pass below still runs, so anything new that is pasted in as base64
+# keeps working exactly as before.
+for _static in ("img", "media"):
+    _sp = os.path.join(ROOT, _static)
+    if os.path.isdir(_sp):
+        shutil.copytree(_sp, os.path.join(OUT, _static), dirs_exist_ok=True)
 _front = open(os.path.join(ROOT, "app", "index.html"), encoding="utf-8", errors="ignore").read()
 _front_before = len(_front)
 _ext_map = {"jpeg": "jpg", "jpg": "jpg", "png": "png", "webp": "webp", "gif": "gif", "svg+xml": "svg",
