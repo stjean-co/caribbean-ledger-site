@@ -141,6 +141,27 @@ body{background:var(--paper)}
    frame instead. The letterbox lands on the cover's own ink background, and
    no slot changes size, so nothing else in the layout moves. */
 .cov-img.cov-baked{object-fit:contain;object-position:center;background:var(--ink,#1b1a17)}
+/* ===== Homepage hero: stop cropping the lead photo =====
+   .fth-col is a flex column and the two boxes in it were sharing its height
+   by ratio - the photo on flex:3, the Big Read band on flex:2 - so neither
+   got the height its content wanted. The column stretches to match the
+   tallest column on the page, so the photo's slot ended up a different shape
+   at every screen width (1.09 at 1440px, 1.11 at 1280, 1.12 at 1024, 1.38 on
+   a phone) while the photographs are all 16:9. object-fit:cover then threw
+   away whatever did not fit: 39%, 38%, 37% and 23% of the width respectively.
+   That is why the picture was cut differently as the window changed.
+   Pin the slot to the shape of the photographs instead and nothing is cut. */
+.fth-lead-cov{aspect-ratio:16/9!important;flex:0 0 auto!important;min-height:0!important}
+/* min-height:240px was a floor for the old stretch behaviour. With a fixed
+   aspect ratio it instead forced the height and let the width run past the
+   screen on a phone (427px wide in a 390px viewport), so it has to go: the
+   width now governs and the height follows from the ratio. */
+/* The band was sized by the same ratio split with min-height:0, so a long
+   headline spilled out of its own coloured panel - 41px of it on a phone,
+   which is the stray edge showing through the text. Let it size to what it
+   holds and take the slack, rather than being given a fixed share. */
+.fth-bigread{flex:0 0 auto!important;min-height:0}
+
 .rel-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 .rel-grid>*{min-width:0}
 @media(max-width:560px){.rel-grid{grid-template-columns:1fr!important}}
