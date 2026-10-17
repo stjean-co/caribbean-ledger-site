@@ -152,6 +152,12 @@ body{background:var(--paper)}
    That is why the picture was cut differently as the window changed.
    Pin the slot to the shape of the photographs instead and nothing is cut. */
 .fth-lead-cov{aspect-ratio:16/9!important;flex:0 0 auto!important;min-height:0!important}
+/* The card slots were 3/2 while the photographs are 16:9, so 30 of the 36
+   cards on the front page were having 16% of their width cropped off the
+   sides - the same fault as the lead, just smaller. Put every picture slot
+   on the same 16:9 as the pictures themselves: nothing is cut, and every
+   article's cover is now the identical shape. */
+.fth-cov{aspect-ratio:16/9!important}
 /* min-height:240px was a floor for the old stretch behaviour. With a fixed
    aspect ratio it instead forced the height and let the width run past the
    screen on a phone (427px wide in a 390px viewport), so it has to go: the
@@ -3599,14 +3605,10 @@ function cvPattern(kind,W,H,accent,uid){
 function photoCover(spec,a,full,accent,eyebrow){
   var credit=spec.credit?'<span class="cov-cr">'+esc(spec.credit)+'</span>':'';
   var img='<img class="cov-img'+(spec.baked?' cov-baked':'')+'" src="'+spec.img+'" alt="'+esc(a.headline)+'" loading="lazy"'+(spec.pos?' style="object-position:'+spec.pos+'"':'')+'>';
-  if(full&&!spec.baked){
-    var by=(a.kind==="signed"?"By "+(/Fletcher St\. Jean/.test(a.byline||"")?"Fletcher St. Jean":(a.byline||"The Caribbean Ledger")):"The Caribbean Ledger");
-    return img+'<div class="cov-scrim"></div><div class="cov-tx">'
-      +'<div class="cov-kick" style="color:'+accent+'">'+esc(eyebrow)+'</div>'
-      +'<h2 class="cov-head">'+esc(a.headline)+'</h2>'
-      +(a.stand?'<p class="cov-sub">'+esc(a.stand)+'</p>':'')
-      +'<div class="cov-by">'+esc(by)+'</div></div>'+credit;
-  }
+  // The hero used to carry the kicker, headline, standfirst and byline laid
+  // over the photograph, which made both hard to read - and the article page
+  // prints the same headline again immediately underneath, so it was doubled.
+  // The picture is now just the picture; the words sit below it.
   if(spec.baked)return img+credit;
   return img+'<div class="cov-scrim-s"></div>'+credit;
 }
