@@ -158,6 +158,26 @@ body{background:var(--paper)}
    on the same 16:9 as the pictures themselves: nothing is cut, and every
    article's cover is now the identical shape. */
 .fth-cov{aspect-ratio:16/9!important}
+/* ===== Front-page lead, set like a wire story =====
+   The shaded panel is gone, the block is left aligned, and the parts run in
+   the order a reader expects: picture, then its credit on the right under it,
+   then the headline, then the standfirst. The credit used to be a dark chip
+   sitting on top of the photograph; it now sits beneath it, out of the way
+   of the picture. */
+.fth-lead-cov .cov-cr{display:none}
+.fth-cov-credit{font-family:Inter,-apple-system,sans-serif;font-size:12px;line-height:1.35;
+  color:#6b6250;text-align:right;margin:7px 0 2px}
+.fth-bigread{background:none!important;text-align:left!important;padding:10px 0 0!important;
+  justify-content:flex-start!important}
+/* three later .fth-bigread h3 rules share this selector's specificity and
+   would otherwise win on order, so these have to be marked important */
+.fth-bigread h3{font-family:Inter,-apple-system,sans-serif!important;font-weight:700!important;
+  font-size:clamp(21px,2.05vw,29px)!important;line-height:1.17!important;letter-spacing:-.021em!important;
+  color:var(--ink,#1b1a17)!important;margin:5px 0 0!important}
+.fth-bigread-k{text-align:left!important}
+.fth-bigread-d{font-family:Inter,-apple-system,sans-serif!important;
+  font-size:clamp(15px,1.2vw,17px)!important;line-height:1.46;color:#5b564a;
+  margin:9px 0 0!important;max-width:62ch;text-align:left}
 /* min-height:240px was a floor for the old stretch behaviour. With a fixed
    aspect ratio it instead forced the height and let the width run past the
    screen on a phone (427px wide in a 390px viewport), so it has to go: the
@@ -5569,9 +5589,12 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
   var _used = [lead&&lead.id].concat((subPair||[]).map(function(a){return a&&a.id;}));
   var _brPool = byRecency(ART.filter(function(a){return a&&a.kind==='desk'&&a.headline&&a.stand&&a.sec!=='Global Lens'&&_used.indexOf(a.id)<0;}));
   var bigRead = GS ? (take(rest.filter(function(a){return a&&a.stand;}),1)[0]||null) : (_brPool[0] || null);
-  var bigReadHTML = bigRead ? ('<div class="fth-bigread" onclick="open_(\''+bigRead.id+'\')"><span class="fth-bigread-k">'+esc2(bigRead.eyebrow||bigRead.sec||'The Big Read')+'</span><h3><b>The Big Read.</b> '+esc2(bigRead.headline)+'</h3></div>') : '';
+  var bigReadHTML = bigRead ? ('<div class="fth-bigread" onclick="open_(\''+bigRead.id+'\')"><span class="fth-bigread-k">'+esc2(bigRead.eyebrow||bigRead.sec||'The Big Read')+'</span><h3><b>The Big Read.</b> '+esc2(bigRead.headline)+'</h3>'+(bigRead.stand?'<p class="fth-bigread-d">'+esc2(bigRead.stand)+'</p>':'')+'</div>') : '';
   var _bigCov = bigRead || lead;
-  var leadMediaHTML = lead ? ('<div class="fth-lead-cov" onclick="open_(\''+_bigCov.id+'\')">'+coverArt(_bigCov)+'</div>'+bigReadHTML) : '';
+  var _bcSpec = (typeof COVERS!=='undefined' && COVERS[_bigCov.id]) || {};
+  var _bcCredit = _bigCov.credit || _bcSpec.credit || '';
+  var _bcCreditHTML = _bcCredit ? '<div class="fth-cov-credit">'+esc2(_bcCredit)+'</div>' : '';
+  var leadMediaHTML = lead ? ('<div class="fth-lead-cov" onclick="open_(\''+_bigCov.id+'\')">'+coverArt(_bigCov)+'</div>'+_bcCreditHTML+bigReadHTML) : '';
   var leadHTML = lead ? (
       '<span class="fth-eb fth-top">'+esc2(lead.eyebrow||lead.sec)+'</span>'
     + '<h1 onclick="open_(\''+lead.id+'\')">'+esc2(lead.headline)+'</h1>'
