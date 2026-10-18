@@ -5577,7 +5577,7 @@ function homeView(scope){
   var topStories = GS ? [] : take(rest,8);
   var subPair = GS ? take(rest,2) : take(rest.filter(function(a){return a&&a.sec!=='Global Lens';}),2);
   var latestPick = GS ? take(rest,3) : take(rest.filter(function(a){return a&&a.sec!=='Global Lens';}),0);
-  var mostRead = take(rest,5);
+  var mostRead = take(rest, GS ? 8 : 5);
   var markets = take(byRecency(bySec('Markets')),4);
   var economy = take(byRecency(bySec('Economy').concat(bySec('Finance'))),4);
   var companies = take(byRecency(bySec('Companies')),4);
