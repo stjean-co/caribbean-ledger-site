@@ -5705,8 +5705,6 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
    +'@media(max-width:1000px){.lsn-row{grid-template-columns:1fr}.fth-prod{grid-template-columns:1fr}}'
    +'</style>';
   if(GS){
-    var gsPanelItems = take(pool.filter(function(a){return a&&lead&&a.id!==lead.id;}),3).map(function(a){return '<a class="fth-bl" onclick="open_(\''+a.id+'\')"><span class="fth-eb">'+esc2(a.eyebrow||a.sec)+'</span><h4>'+esc2(a.headline)+'</h4></a>';}).join('');
-    if(gsPanelItems && leadMediaHTML.slice(-6)==='</div>'){ leadMediaHTML = leadMediaHTML.slice(0,-6) + '<div class="fth-bl-list">'+gsPanelItems+'</div></div>'; }
     /* Global Lens front: the same masthead, rules, cards and band system as the home front, fed only with Global Lens stories. */
     if(!lead) return landView('global');
     var mrOwn = mostRead.slice(0,8).map(mrRow).join('');
