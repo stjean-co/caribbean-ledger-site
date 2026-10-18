@@ -5756,7 +5756,7 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
     var glPool=pool.filter(function(a){return a.id!==lead.id;});
     var glOf=function(k){return take(glPool.filter(function(a){return glBucket(a)===k;}),4);};
     var glShown={};
-    var glBlock=function(title,label,key,list,sub){var it=[];for(var j=0;j<list.length&&it.length<3;j++){var a=list[j];if(a&&!glShown[a.id]&&!used[a.id])it.push(a);}it=it.slice(0,3);if(it.length<1){if(key.indexOf('gl_')===0)return '<section class="fth-band"><div class="fth-bh"><div class="t">'+title+'</div><a class="a" onclick="go(\''+key+'\')">'+label+' →</a></div><p style="font-family:Georgia,serif;font-size:15px;line-height:1.5;color:#4a463d;margin:0">The desk is opening. New '+title+' coverage lands here first.</p></section>';return '';}it.forEach(function(a){glShown[a.id]=1;});return '<section class="fth-band"><div class="fth-bh"><div class="t">'+title+'</div><a class="a" onclick="go(\''+key+'\')">'+label+' →</a></div>'+(sub?subLinks(sub):'')+'<div class="fth-g4 fth-g3">'+it.map(g4).join('')+'</div></section>';};
+    var glBlock=function(title,label,key,list,sub){var inL={};list.forEach(function(a){if(a)inL[a.id]=1;});var cand=glPool.filter(function(a){return a&&!glShown[a.id];}).map(function(a,i){return {a:a,r:(inL[a.id]?0:1)+(used[a.id]?2:0),i:i};}).sort(function(x,y){return x.r-y.r||x.i-y.i;}).map(function(o){return o.a;});var it=cand.slice(0,4);if(it.length<1){if(key.indexOf('gl_')===0)return '<section class="fth-band"><div class="fth-bh"><div class="t">'+title+'</div><a class="a" onclick="go(\''+key+'\')">'+label+' →</a></div><p style="font-family:Georgia,serif;font-size:15px;line-height:1.5;color:#4a463d;margin:0">The desk is opening. New '+title+' coverage lands here first.</p></section>';return '';}it.forEach(function(a){glShown[a.id]=1;});return '<section class="fth-band"><div class="fth-bh"><div class="t">'+title+'</div><a class="a" onclick="go(\''+key+'\')">'+label+' →</a></div>'+(sub?subLinks(sub):'')+'<div class="fth-g4">'+it.map(g4).join('')+'</div></section>';};
     var glIs=function(ks){return function(a){return ks.indexOf(glBucket(a))>-1;};};
     var glBandsHTML = glBlock('The World','All World','global',glPool.filter(glIs(['World'])),glSub)
       + glBlock('Markets','All Markets','gl_markets',glPool.filter(glIs(['Markets'])))
@@ -5768,6 +5768,7 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
     var glCSS = '<style>'
       + '.fthome.fth-gl .fth-hero .fth-lead .fth-lead-cov{flex:0 0 auto!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important;background:#e7dfd0!important}'
       + '.fthome.fth-gl .fth-hero .fth-lead .fth-bigread{flex:0 0 auto!important;min-height:0!important}'
+      + '.fthome.fth-gl .fth-g4 p{text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto}'
       + '</style>';
     return CSS + extraCSS + glCSS + '<div class="fthome fth-gl">'
       + '<section class="fth-hero">'
