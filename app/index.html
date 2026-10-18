@@ -3717,6 +3717,18 @@ function photoCover(spec,a,full,accent,eyebrow){
   if(spec.baked)return img+credit;
   return img+'<div class="cov-scrim-s"></div>'+credit;
 }
+COVERS["ronaldo_portugal_walkout_0930"]={img:"news-img/ronaldo_portugal_walkout_0930-cover.jpg",credit:"The Caribbean Ledger"};
+COVERS["sparrow_tribute_0930"]={img:"news-img/sparrow_tribute_0930-cover.jpg",credit:"The Caribbean Ledger"};
+COVERS["bahamar_hotel_0924"]={img:"news-img/bahamar_hotel_0924-cover.jpg",credit:"The Caribbean Ledger"};
+COVERS["gl_sport_mlb_0923"]={img:"news-img/gl_sport_mlb_0923-cover.jpg",credit:"The Caribbean Ledger"};
+COVERS["usjobs1"]={img:"news-img/usjobs1-cover.jpg",credit:"The Caribbean Ledger"};
+COVERS["usjobs2"]={img:"news-img/usjobs2-cover.jpg",credit:"The Caribbean Ledger"};
+COVERS["nepalruins"]={img:"news-img/nepalruins-cover.jpg",credit:"The Caribbean Ledger"};
+COVERS["ghanaimf"]={img:"news-img/ghanaimf-cover.jpg",credit:"The Caribbean Ledger"};
+COVERS["usdebt40"]={img:"news-img/usdebt40-cover.jpg",credit:"The Caribbean Ledger"};
+COVERS["jamsofa"]={img:"news-img/jamsofa-cover.jpg",credit:"The Caribbean Ledger"};
+COVERS["global_lens_brazil_runoff_1005"]={img:"news-img/global_lens_brazil_runoff_1005-cover.jpg",credit:"The Caribbean Ledger"};
+COVERS["global_lens_italy_plates_1006"]={img:"news-img/global_lens_italy_plates_1006-cover.jpg",credit:"The Caribbean Ledger"};
 COVERS["isl_pr_gomez_1013"]={img:"/img/83195f9d9cdb244c.jpg",pos:"50% 30%"};
 function coverArt(a,mode){
   mode=mode||"compact";var full=(mode==="full");
@@ -5693,7 +5705,7 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
   var econSub=[['Growth','economy'],['Trade','economy'],['Finance','economy'],['Companies','companies'],['Central Banks','economy']];
   var sportSub=[['Cricket','sport_cricket'],['Football','sport_football'],['Track & Field','sport_athletics'],['More Sports','sport_more']];
   var glSub=[['Markets','gl_markets'],['Economy','gl_economy'],['Sports','gl_sport']];
-  var extraCSS='<style>'+'.fthome .fth-hero .fth-lead .fth-lead-cov{flex:0 0 auto!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important;background:#e7dfd0!important}'
+  var extraCSS='<style>'
    +'.fth-sub{display:flex;flex-wrap:wrap;gap:6px 18px;margin:-2px 0 14px}'
    +'.fth-sub a{font-family:Inter,sans-serif;font-size:12px;font-weight:600;color:#4a463d;cursor:pointer;border-bottom:1px solid transparent}'
    +'.fth-sub a:hover{color:var(--ink);border-bottom-color:var(--ink)}'
@@ -5744,12 +5756,15 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
     var glPool=pool.filter(function(a){return a.id!==lead.id;});
     var glOf=function(k){return take(glPool.filter(function(a){return glBucket(a)===k;}),4);};
     var glShown={};
-    var glBlock=function(title,label,key,list,sub){var it=[];for(var j=0;j<list.length&&it.length<6;j++){var a=list[j];if(a&&!glShown[a.id]&&!used[a.id])it.push(a);}it=it.slice(0,Math.floor(it.length/3)*3);if(it.length<3)return '';it.forEach(function(a){glShown[a.id]=1;});return '<section class="fth-band"><div class="fth-bh"><div class="t">'+title+'</div><a class="a" onclick="go(\''+key+'\')">'+label+' →</a></div>'+(sub?subLinks(sub):'')+'<div class="fth-g4 fth-g3">'+it.map(g4).join('')+'</div></section>';};
+    var glBlock=function(title,label,key,list,sub){var it=[];for(var j=0;j<list.length&&it.length<3;j++){var a=list[j];if(a&&!glShown[a.id]&&!used[a.id])it.push(a);}it=it.slice(0,3);if(it.length<1){if(key.indexOf('gl_')===0)return '<section class="fth-band"><div class="fth-bh"><div class="t">'+title+'</div><a class="a" onclick="go(\''+key+'\')">'+label+' →</a></div><p style="font-family:Georgia,serif;font-size:15px;line-height:1.5;color:#4a463d;margin:0">The desk is opening. New '+title+' coverage lands here first.</p></section>';return '';}it.forEach(function(a){glShown[a.id]=1;});return '<section class="fth-band"><div class="fth-bh"><div class="t">'+title+'</div><a class="a" onclick="go(\''+key+'\')">'+label+' →</a></div>'+(sub?subLinks(sub):'')+'<div class="fth-g4 fth-g3">'+it.map(g4).join('')+'</div></section>';};
     var glIs=function(ks){return function(a){return ks.indexOf(glBucket(a))>-1;};};
     var glBandsHTML = glBlock('The World','All World','global',glPool.filter(glIs(['World'])),glSub)
-      + glBlock('Markets and Economy','All Markets','markets',glPool.filter(glIs(['Markets','Economy'])))
-      + glBlock('Sport','All Sport','sport',glPool.filter(glIs(['Sports'])))
+      + glBlock('Markets','All Markets','gl_markets',glPool.filter(glIs(['Markets'])))
+      + glBlock('Economy','All Economy','gl_economy',glPool.filter(glIs(['Economy'])))
+      + glBlock('Sports','All Sports','gl_sport',glPool.filter(glIs(['Sports'])))
       + glBlock('More from Global Lens','All Global Lens','global',glPool);
+    var glFill=take(byRecency(glPool.filter(function(a){return !glShown[a.id];})),4);
+    if(glFill.length<4)glFill=glFill.concat(take(byRecency(allArticles().filter(function(a){return a&&a.headline&&a.sec!=='Global Lens';})),4-glFill.length));
     var glCSS = '<style>'
       + '.fthome.fth-gl .fth-hero .fth-lead .fth-lead-cov{flex:0 0 auto!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important;background:#e7dfd0!important}'
       + '.fthome.fth-gl .fth-hero .fth-lead .fth-bigread{flex:0 0 auto!important;min-height:0!important}'
@@ -5757,7 +5772,7 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
     return CSS + extraCSS + glCSS + '<div class="fthome fth-gl">'
       + '<section class="fth-hero">'
       +   '<div class="fth-col fth-ltext">'+leadHTML+'</div>'
-      +   '<div class="fth-col fth-lead">'+leadMediaHTML+'</div>'
+      +   '<div class="fth-col fth-lead">'+leadMediaHTML+'<div class="glfill" style="display:grid;grid-template-columns:1fr 1fr;gap:22px 18px;margin-top:22px">'+glFill.map(function(a){return '<a class="it" onclick="open_(\''+a.id+'\')" style="cursor:pointer;padding:0"><div class="fth-cov">'+coverArt(a)+'</div><span class="fth-eb">'+esc2(a.sub||a.eyebrow||a.sec)+'</span><h3 style="font-family:Fraunces,serif;font-weight:500;font-size:16px;line-height:1.15;margin:6px 0 0;color:var(--ink)">'+esc2(a.headline)+'</h3></a>';}).join('')+'</div></div>'
       +   '<div class="fth-col fth-rcol"><div class="fth-h">Most Read</div>'+mrOwn+'<div class="fth-rail-foot">'+inChairRail()+'</div></div>'
       + '</section>'
       + nagicoBillboard()
