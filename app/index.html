@@ -170,6 +170,9 @@ body{background:var(--paper)}
    identically: one size per row, no dead space beside the picture. */
 .fth-g4 .it{padding-left:14px!important;padding-right:14px!important}
 .fth-cov{aspect-ratio:16/9!important;width:100%!important}
+/* a very light wash, just enough to settle the pictures into one set */
+.fth-cov::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:rgba(27,26,23,.05)}
 /* ===== Front-page lead, set like a wire story =====
    The shaded panel is gone, the block is left aligned, and the parts run in
    the order a reader expects: picture, then its credit on the right under it,
@@ -3668,7 +3671,11 @@ function cvPattern(kind,W,H,accent,uid){
   return o;
 }
 function photoCover(spec,a,full,accent,eyebrow){
-  var credit=spec.credit?'<span class="cov-cr">'+esc(spec.credit)+'</span>':'';
+  // Every cover carries a plate. Where a photo credit exists it is used; the
+  // rest fall back to the article's own eyebrow ("Island in Focus · Cuba"),
+  // which is what the older baked covers printed in that corner anyway.
+  var _plate=spec.credit||a.eyebrow||eyebrow||a.sec||'';
+  var credit=_plate?'<span class="cov-cr">'+esc(_plate)+'</span>':'';
   var img='<img class="cov-img'+(spec.baked?' cov-baked':'')+'" src="'+spec.img+'" alt="'+esc(a.headline)+'" loading="lazy"'+(spec.pos?' style="object-position:'+spec.pos+'"':'')+'>';
   // The hero used to carry the kicker, headline, standfirst and byline laid
   // over the photograph, which made both hard to read - and the article page
@@ -5559,7 +5566,7 @@ function homeView(scope){
    + '.ftad .box .m{font-family:Fraunces,serif;font-weight:500;font-size:18px;color:var(--ink)}'
    + '.ftad .box a{font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--paper);background:var(--ink);padding:9px 15px;cursor:pointer;white-space:nowrap}'
    + '.fth-hero .fth-lead{display:flex;flex-direction:column}.fth-hero .fth-lead .fth-lead-cov{flex:1 1 auto!important;min-height:261px!important;aspect-ratio:auto!important;height:auto}.fth-hero .fth-lead .fth-bigread{flex:0 0 auto!important}@media(max-width:1000px){.fth-hero{grid-template-columns:1fr}.fth-hero .fth-col{border:none!important;padding:0;border-top:1px solid var(--rule)!important;margin-top:16px;padding-top:16px}.fth-hero .fth-col:first-child{border-top:none!important;margin-top:0}.fth-g4{grid-template-columns:1fr 1fr}.fth-op{grid-template-columns:1fr}}'
-   + '.fthome .fth-hero{border-bottom:4px dotted #B89849!important}'+'.fthome .fth-hero .fth-lead{display:flex!important;flex-direction:column!important}'+'.fthome .fth-hero .fth-lead .fth-lead-cov{flex:1 1 auto!important;height:auto!important;min-height:240px!important;aspect-ratio:auto!important;width:100%!important}'+'@media(max-width:1000px){.fthome .fth-hero .fth-lead .fth-lead-cov{flex:0 0 auto!important;aspect-ratio:3/2!important;min-height:0!important}}'+'.fthome .fth-hero .fth-lead .fth-cov-credit{margin:6px 0 0!important;text-align:right!important}'+'.fthome .fth-hero .fth-lead .fth-bigread{flex:0 0 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;background:#EDE0C4!important;padding:clamp(22px,2.4vw,34px) clamp(18px,2vw,30px)!important;margin:14px 0 0!important;text-align:left!important;cursor:pointer}'+'.fthome .fth-g3{grid-template-columns:repeat(3,minmax(0,1fr))!important}'+'.fthome .fth-g3 .it{padding:0 20px!important;border-left:1px solid var(--rule)!important}'+'.fthome .fth-g3 .it:nth-child(3n+1){padding-left:0!important;border-left:none!important}'+'.fthome .fth-g3 .it:nth-child(3n){padding-right:0!important}'+'@media(max-width:1000px){.fthome .fth-g3{grid-template-columns:1fr 1fr!important}}'+'.fthome .fth-bl-list{margin-top:18px;border-top:1px solid #DDD5C4}'+'.fthome .fth-bl{display:block;padding:12px 0;border-bottom:1px solid #DDD5C4;cursor:pointer}'+'.fthome .fth-bl .fth-eb{font-size:10px;color:#9E1B32}'+'.fthome .fth-bl h4{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:17px;line-height:1.2;color:var(--ink);margin:4px 0 0}'+'</style>';
+   + '.fthome .fth-hero{border-bottom:4px dotted #B89849!important;padding-bottom:24px!important}.fthome .fth-hero .fth-rcol{display:flex!important;flex-direction:column!important}.fthome .fth-hero .fth-rcol .fth-rail-foot{margin-top:auto!important}'+'.fthome .fth-hero .fth-lead{display:flex!important;flex-direction:column!important}'+'.fthome .fth-hero .fth-lead .fth-lead-cov{flex:1 1 auto!important;height:auto!important;min-height:240px!important;aspect-ratio:auto!important;width:100%!important}'+'@media(max-width:1000px){.fthome .fth-hero .fth-lead .fth-lead-cov{flex:0 0 auto!important;aspect-ratio:3/2!important;min-height:0!important}}'+'.fthome .fth-hero .fth-lead .fth-cov-credit{margin:6px 0 0!important;text-align:right!important}'+'.fthome .fth-hero .fth-lead .fth-bigread{flex:0 0 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;background:#EDE0C4!important;padding:clamp(22px,2.4vw,34px) clamp(18px,2vw,30px)!important;margin:14px 0 0!important;text-align:left!important;cursor:pointer}'+'.fthome .fth-g3{grid-template-columns:repeat(3,minmax(0,1fr))!important}'+'.fthome .fth-g3 .it{padding:0 20px!important;border-left:1px solid var(--rule)!important}'+'.fthome .fth-g3 .it:nth-child(3n+1){padding-left:0!important;border-left:none!important}'+'.fthome .fth-g3 .it:nth-child(3n){padding-right:0!important}'+'@media(max-width:1000px){.fthome .fth-g3{grid-template-columns:1fr 1fr!important}}'+'.fthome .fth-bl-list{margin-top:18px;border-top:1px solid #DDD5C4}'+'.fthome .fth-bl{display:block;padding:12px 0;border-bottom:1px solid #DDD5C4;cursor:pointer}'+'.fthome .fth-bl .fth-eb{font-size:10px;color:#9E1B32}'+'.fthome .fth-bl h4{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:17px;line-height:1.2;color:var(--ink);margin:4px 0 0}'+'</style>';
 
   var pool = GS ? byRecency(bySec('Global Lens').filter(function(a){return a&&a.headline;})) : byRecency(allArticles().filter(function(a){return a&&a.headline;}));
   var lead = GS ? pool[0] : ((typeof pickFrontLead==='function' && pickFrontLead()) || pool[0]);
@@ -5702,6 +5709,7 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
     if(gsPanelItems && leadMediaHTML.slice(-6)==='</div>'){ leadMediaHTML = leadMediaHTML.slice(0,-6) + '<div class="fth-bl-list">'+gsPanelItems+'</div></div>'; }
     /* Global Lens front: the same masthead, rules, cards and band system as the home front, fed only with Global Lens stories. */
     if(!lead) return landView('global');
+    var mrOwn = mostRead.slice(0,8).map(mrRow).join('');
     var glPool=pool.filter(function(a){return a.id!==lead.id;});
     var glOf=function(k){return take(glPool.filter(function(a){return glBucket(a)===k;}),4);};
     var glShown={};
@@ -5715,7 +5723,7 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
       + '<section class="fth-hero">'
       +   '<div class="fth-col fth-ltext">'+leadHTML+'</div>'
       +   '<div class="fth-col fth-lead">'+leadMediaHTML+'</div>'
-      +   '<div class="fth-col"><div class="fth-h">Most Read</div>'+mostReadHTML+inChairRail()+'</div>'
+      +   '<div class="fth-col fth-rcol"><div class="fth-h">Most Read</div>'+mrOwn+'<div class="fth-rail-foot">'+inChairRail()+'</div></div>'
       + '</section>'
       + nagicoBillboard()
       + glBandsHTML
