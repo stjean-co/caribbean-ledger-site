@@ -5107,6 +5107,10 @@ function islOverview(name){
   var leftArts=fillN(null,9);
   var leftInner='<div class="h3-lab">More from '+esc(name)+'</div><div class="tstory-wrap">'+leftArts.map(ledTstory).join('')+'</div>';
   if(leftArts.length<5){var _rg=[];for(var _r=0;_r<REG.length&&_rg.length<(6-leftArts.length);_r++){var _a=REG[_r];if(_a&&_a.id&&!used[_a.id]){used[_a.id]=1;_rg.push(_a);}}if(_rg.length)leftInner+='<div class="h3-lab" style="margin-top:24px">Across the Caribbean</div><div class="tstory-wrap">'+_rg.map(ledTstory).join('')+'</div>';}
+  var _rgN=(typeof _rg!=='undefined')?_rg.length:0;
+  var _short=6-leftArts.length-_rgN;
+  if(_short>0){var _fill=byRecency(ART.filter(function(a){return a&&a.kind==='desk'&&a.headline&&!used[a.id];})).slice(0,_short);
+    if(_fill.length){_fill.forEach(function(a){used[a.id]=1;});leftInner+='<div class="h3-lab" style="margin-top:24px">Latest across the region</div><div class="tstory-wrap">'+_fill.map(ledTstory).join('')+'</div>';}}
   var mr=fillN(null,4);
   var mrInner=mr.length?('<div class="h3-lab" style="margin-top:28px">Most read</div><div class="tstory-wrap">'+mr.map(ledTstory).join('')+'</div>'):'';
   var mast='<section class="hero"><div class="hgrid3 hg-isle">'
