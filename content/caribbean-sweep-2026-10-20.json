@@ -1,0 +1,654 @@
+{
+  "edition": "2026-10-20",
+  "asof": "2026-10-20",
+  "count": 11,
+  "articles": [
+    {
+      "id": "20261020-gd-election-feature",
+      "kind": "feature",
+      "sec": "Policy",
+      "sub": "Grenada",
+      "eyebrow": "Grenada decides, November 5",
+      "headline": "Grenada's two weeks: a crowded ballot of promises, and a bill nobody has added up",
+      "stand": "With the vote 16 days out, the opposition New National Party has opened its campaign on a platform of tax cuts and free services. The arithmetic will decide whether any of it survives contact with the Treasury.",
+      "byline": "Ledger Contributor",
+      "filed": "2026-10-20",
+      "series": "Grenada general election",
+      "seriesKey": "grenada-election",
+      "front": true,
+      "words": 1614,
+      "blocks": [
+        {
+          "t": "p",
+          "text": "There is a particular kind of quiet that settles over a small island in the fortnight before it votes, and it is not the quiet of indecision. It is the quiet of a country doing sums. Grenada reached that moment this weekend, when the opposition New National Party rolled its supporters into the car park of the National Stadium at Queen's Park and launched a campaign it has named, with the directness that campaigns prefer, Better Grenada. The general election is set for November 5, 2026, a date Prime Minister Dickon Mitchell confirmed earlier this month. Sixteen days now separate the promises from the counting."
+        },
+        {
+          "t": "img",
+          "src": "news-img/grenada-leaders-three.png",
+          "alt": "Prime Minister of Grenada, Emmalin Pierre, and Peter David",
+          "cap": "From left: Prime Minister of Grenada, Emmalin Pierre, and Peter David."
+        },
+        {
+          "t": "p",
+          "x": "A third party is also in the field. The Democratic People's Movement launched in November 2025, with former Foreign Minister Peter David as its leader. David resigned from the New National Party and sat as an independent MP from January 2025, and he is expected to contest the election. Pierre leads the NNP, so the campaign now has three parties competing for the same voters."
+        },
+        {
+          "t": "img",
+          "src": "news-img/grenada-emmerlin-pierre.png",
+          "alt": "Emmalin Pierre",
+          "cap": "Emmalin Pierre."
+        },
+        {
+          "t": "img",
+          "src": "news-img/grenada-peter-david.png",
+          "alt": "Peter David",
+          "cap": "Peter David."
+        },
+        {
+          "t": "p",
+          "text": "The launch, reported by The New Today on October 16 and 17, 2026, was notable before a single pledge was read out. The party that governed Grenada for the better part of three decades under Keith Mitchell walked into this election led, for the first time since its formation in August 1984, by a woman. Emmalin Pierre, a former Minister of Education, now carries the NNP's colors against the incumbent National Democratic Congress. That the former prime minister, Keith Mitchell, took the platform to give a brief address, alongside the former St George North-east member Tobias Clement, told its own story: the old guard has not left the building, but the face of the ballot has changed."
+        },
+        {
+          "t": "h",
+          "text": "A platform built almost entirely on relief"
+        },
+        {
+          "t": "p",
+          "text": "The substance of the Better Grenada launch was a long list of things that would cost households less. Pierre promised to cut the corporate tax rate from 28% to 25%. She promised to raise the monthly personal income tax threshold from EC$3,000 to EC$6,000, which would lift a band of lower earners out of the income tax net altogether. She promised to remove the value-added tax on electricity and on sugar, to abolish the water levy, and to exempt tips, gratuities and bonuses from tax. Each of those is a line that comes off the revenue side of the government's books, and she offered them together."
+        },
+        {
+          "t": "p",
+          "text": "On the spending side, the list was just as full. A pilot of free transportation for students who need it, to be run with the Bus Association, with night and weekend bus services expanded. Free tuition, along with help for meals and uniforms. A medical card that would cover free doctor visits and basic prescription medication. Solar farms in Grenada, Carriacou and Petite Martinique to bring down the cost of electricity. A fund for farmers hit by praedial larceny, the crop theft that quietly bleeds Caribbean agriculture. An arrangement with the National Insurance Scheme to let workers choose retirement between 60 and 65 rather than be forced to the later age. And, running beneath it all, a pledge to accelerate oil and gas exploration, the hope that has hovered over Grenada's maritime zone for a generation."
+        },
+        {
+          "t": "p",
+          "text": "It is a platform that speaks fluently to the cost-of-living anxiety that has defined this electoral cycle across the Eastern Caribbean. It is also, on its face, a platform that cuts taxes and expands services at the same time. Pierre was candid that the reconciliation of the two would wait. The full funding plan, she said, will be revealed when the manifesto is launched. Voters are being asked, in other words, to accept the shape of the promise now and the price of it later."
+        },
+        {
+          "t": "stat",
+          "k": "28% to 25%",
+          "v": "The corporate tax cut the NNP has pledged, alongside a higher income tax threshold and VAT removals",
+          "src": "The New Today, October 16, 2026"
+        },
+        {
+          "t": "h",
+          "text": "The incumbent's case, and the dynastic subtext"
+        },
+        {
+          "t": "p",
+          "text": "The National Democratic Congress goes into November 5 as the party of government. Dickon Mitchell led it to power in 2022, ending a long stretch of NNP rule, and he seeks a second term on a record rather than a wish list. The Ledger will set out the NDC's manifesto in full when it is launched, and will hold both parties' numbers to the same standard; it would be a disservice to readers to characterize the governing party's specific pledges before they are on the table. What can be said now is structural. An incumbent in the Eastern Caribbean runs on stability: the stability of the EC dollar, pegged to the United States dollar through the Eastern Caribbean Central Bank, and the stability of the fiscal rules that peg underwrites. Every giveaway on an opposition platform is, to a sitting finance ministry, a question about that stability."
+        },
+        {
+          "t": "p",
+          "text": "There is a subtext that Grenadians read without needing it spelled out. The surname Mitchell sits on both sides of this contest, Keith on the NNP's history and Dickon at the head of the NDC, though the two are not related. One Mitchell built the modern NNP and governed for decades. The other dismantled that order four years ago. That the older man returned to the platform this weekend to help a new leader chase the office he once held gives the campaign a texture that polling numbers cannot capture. It is a contest about the future conducted, in part, as an argument about the recent past."
+        },
+        {
+          "t": "h",
+          "text": "Why the arithmetic is the story"
+        },
+        {
+          "t": "p",
+          "text": "Grenada is a member of the currency union, and that membership is the single most important fact in any honest reading of this campaign. The Eastern Caribbean Central Bank holds the line on the peg by holding its members to fiscal discipline, and the regional benchmark that governments are urged toward is a debt-to-GDP ratio of 60% by 2035. A platform that removes VAT on electricity and sugar, abolishes the water levy, cuts corporate tax, lifts the income tax threshold, and then layers free tuition, a medical card and subsidized transport on top of the spending line is not impossible to fund. But it is only fundable in one of three ways: faster growth, new revenue, or borrowing. Pierre has pointed at the first, through oil and gas and through the energy savings of solar, and has deferred the detail to the manifesto."
+        },
+        {
+          "t": "p",
+          "text": "That deferral is the fulcrum of the next two weeks. Caribbean electorates have grown more literate about these trade-offs, not less. They have watched neighbors go to the International Monetary Fund and come back with conditions. They have watched the price of a giveaway arrive, late, as a cut somewhere else. The question that will decide Better Grenada is not whether voters like the list. Almost everyone likes the list. The question is whether the NNP can show, in a manifesto that Pierre says is coming, that the list adds up without putting the island's hard-won fiscal credibility at risk."
+        },
+        {
+          "t": "p",
+          "text": "Pierre's own framing acknowledged the pressure of the final fortnight. 'Don't mind the bribery and propaganda,' she told supporters, 'I say one thing to you, stay focus and mind your business until 6.00 p.m. on the Fifth of November,' the hour when polls close and, she predicted, a new government would take office. It was the language of a campaign that believes momentum is with it and wants nothing to disturb that belief before the count."
+        },
+        {
+          "t": "p",
+          "text": "Grenada's revenue base is narrow, which is what makes a platform of cuts and giveaways such a delicate proposition. The island leans on tourism, on remittances from a large diaspora, on agriculture, and on a Citizenship by Investment programme that sells economic citizenship to foreign applicants, a revenue stream now under pressure across the Eastern Caribbean as the United States and the European Union press the region to tighten due diligence. A government that removes value-added tax on electricity and sugar, abolishes the water levy and cuts corporate tax is narrowing that base further, and betting that growth, from energy and from the solar savings Pierre promises, will refill it. It is a plausible bet. It is not a costed one, not yet."
+        },
+        {
+          "t": "p",
+          "text": "The NNP's wager is also a reading of the regional mood. Across the Caribbean, incumbents have spent two years absorbing the anger of voters squeezed by the cost of living, and challengers have prospered by promising relief. Grenada's diaspora, large and engaged, will watch the campaign from London, New York and Toronto and send its views home, and turnout in the swing constituencies that decided 2022 will matter more than any national average. The danger for an opposition running on generosity is the one every such campaign faces: that the promises raise expectations a currency-union budget cannot meet, and that the reckoning, deferred past the manifesto, arrives after the win rather than before it."
+        },
+        {
+          "t": "h",
+          "text": "What the Ledger will be watching"
+        },
+        {
+          "t": "p",
+          "text": "Three things will tell the real story between now and the vote. The first is the manifesto, and specifically the funding annex: a costed opposition platform is a serious document, an uncosted one is a slogan, and Grenadians deserve to know which they are being handed. The second is the NDC's own prospectus, the record it chooses to run on and the forward promises it attaches to that record, which the Ledger will cover with the same scrutiny. The third is turnout in the constituencies that decided 2022, the swing seats where a few hundred votes move a government, because a national mood only matters where it is concentrated."
+        },
+        {
+          "t": "p",
+          "text": "Grenada has done this before, and it tends to do it with a seriousness that larger democracies might envy. The island will spend the next two weeks weighing a long list of relief against a currency peg it cannot afford to wobble and a growth story that has been promised more often than delivered. On the evening of November 5, 2026, the sums will be settled the only way that counts, one ballot at a time. Until then, the campaign belongs to the promises. The bill, as Pierre herself conceded, comes with the manifesto."
+        }
+      ],
+      "img": "news-img/grenada-dpm-candidates.png",
+      "imgAlt": "Candidates on stage at a campaign event in Grenada"
+    },
+    {
+      "id": "20261020-gy-nrf-markets",
+      "kind": "sub",
+      "sec": "Markets",
+      "sub": "Guyana",
+      "eyebrow": "Markets / Guyana",
+      "headline": "Guyana's sovereign fund crosses US$4 billion, and the argument turns to spending it",
+      "stand": "The Natural Resource Fund stood at US$4.1 billion by the official count, even as Georgetown lines up its largest approved drawdown yet. With output climbing and crude prices softening, the save-or-spend question is now the market's question.",
+      "byline": "Ledger Contributor",
+      "filed": "2026-10-20",
+      "series": "Guyana oil",
+      "seriesKey": "guyana-oil",
+      "front": true,
+      "words": 879,
+      "blocks": [
+        {
+          "t": "p",
+          "text": "The headline number for the fastest-growing oil economy in the hemisphere is no longer how much Guyana pumps. It is how much Guyana keeps, and what it decides to do with the pile. By the official reckoning filed under the Natural Resource Fund Act, the balance in the Fund stood at US$4.1 billion at the end of April 2026, a figure the Ministry of Finance notified in the Official Gazette on April 2, 2026 and that Finance Minister Dr. Ashni Singh presented to the National Assembly, as reported by INews Guyana on June 5, 2026. The notification covered petroleum revenues paid into the Fund between December 30, 2025 and March 31, 2026."
+        },
+        {
+          "t": "p",
+          "text": "A sovereign wealth fund passing four billion dollars would be a milestone for any economy. For a country of under a million people, it is the central fact of national life, and it has turned the public conversation away from production and toward distribution. Parliament has approved a withdrawal of US$2.374 billion, roughly G$495 billion, from the Fund in 2026, under the NRF Act of 2021 as amended by the Fiscal Enactments (Amendment) Act of 2024. That is the largest approved drawdown in the Fund's short history, and it is the pivot on which the market is now watching Georgetown turn."
+        },
+        {
+          "t": "stat",
+          "k": "US$4.1 billion",
+          "v": "Natural Resource Fund balance at end-April 2026, per the Ministry of Finance Gazette notification",
+          "src": "INews Guyana, June 5, 2026"
+        },
+        {
+          "t": "h",
+          "text": "The money keeps coming"
+        },
+        {
+          "t": "p",
+          "text": "The inflows that feed the Fund remain heavy. OilNOW, citing official figures, reported that Guyana earned close to US$2 billion in oil revenues in the first half of 2026, and that the daily take ran to roughly US$11 million in July. The government's own growth projection, which Dr. Singh has put at 16.2% for 2026, rests overwhelmingly on the offshore Stabroek Block, where ExxonMobil operates with partners Hess and CNOOC. Exxon has said it expects Guyanese output to rise toward one million barrels a day as additional floating production vessels come online, which would place a country that produced no oil before the end of 2019 among the more significant non-OPEC producers within the decade."
+        },
+        {
+          "t": "p",
+          "text": "That trajectory is the reason the save-or-spend debate is not academic. A fund that is still filling faster than it is being drawn can support an aggressive public investment program, in roads, in power, in the sea defenses a low-lying coast cannot live without, without eating into the principal that is meant to steady the economy when the oil price turns. The risk is the mirror image: a drawdown schedule that ratchets up with each budget until the Fund becomes a current-spending account dressed as a savings account. RioTimes reported in 2026 that the rate of withdrawal relative to inflows eased for the first time, a sign the authorities are at least conscious of the line they are walking."
+        },
+        {
+          "t": "h",
+          "text": "Why the oil price matters more now, not less"
+        },
+        {
+          "t": "p",
+          "text": "The caution in the system this week comes from the price deck. Crude eased in mid-October, with Reuters and CNBC both reporting on October 19, 2026 that oil retreated as the market weighed supply against softer demand signals ahead of the United States Federal Reserve's rate decision. For a consumer economy, cheaper oil is relief. For Guyana, it is a direct line through the revenue forecast, because every dollar off the barrel is a dollar off the government take on the lifts it sells. The Fund's balance is a snapshot of money already banked. The forecast that justifies a US$2.374 billion withdrawal is a bet on prices that have just moved the wrong way."
+        },
+        {
+          "t": "p",
+          "text": "None of this is a crisis. Guyana's problem is the enviable one of managing abundance, and the institutional scaffolding, the NRF Act, the Gazette notifications, the Bank of Guyana's monthly and quarterly reporting, is more transparent than most first-generation petrostates ever built. The International Monetary Fund's most recent Article IV assessment praised the country's progress on oil-wealth governance and fiscal transparency. The market's attention has simply moved to the harder question that transparency makes possible to ask out loud: a fund this large is only as prudent as the discipline of the hands reaching into it, and 2026 is the year those hands reach deepest."
+        },
+        {
+          "t": "p",
+          "text": "What to watch from here is straightforward. The Bank of Guyana publishes monthly and quarterly updates on the Fund, and the next report will show whether the balance has kept climbing against the record 2026 drawdown. The oil price will set the pace of the inflows, which is why the mid-October softening in crude matters to the forecast. And the ratio that ultimately decides the Fund's future, deposits measured against withdrawals, will reveal whether discipline or appetite is winning the argument in Georgetown."
+        },
+        {
+          "t": "p",
+          "text": "For the rest of the region, Guyana's sovereign fund is both an envy and a lesson. Trinidad and Tobago's Heritage and Stabilization Fund, built over decades of gas, is the cautionary precedent of what happens when the drawdowns outrun the deposits in lean years. Georgetown has the advantage of writing its rules while the money is still rising. The discipline it shows in 2026, with four billion dollars banked and the biggest withdrawal in its history authorized, will tell the Caribbean whether a small state can hold the line that larger ones have struggled to hold."
+        }
+      ],
+      "img": "news-img/guyana-oil-rig-render.png",
+      "imgAlt": "Offshore oil rig at sunset"
+    },
+    {
+      "id": "20261020-reg-tourism-economy",
+      "kind": "sub",
+      "sec": "Economy",
+      "sub": "Regional",
+      "eyebrow": "Economy / Regional",
+      "headline": "A two-speed season: stopover arrivals cool as cruise sets another record",
+      "stand": "Fresh Caribbean Tourism Organization numbers show stayover visits up less than 2% in the first half of 2026 while cruise traffic surged 11% to a record. For islands that live on high-yield beds, the shape of the recovery matters more than the headline.",
+      "byline": "Ledger Contributor",
+      "filed": "2026-10-20",
+      "series": "Caribbean tourism",
+      "seriesKey": "caribbean-tourism",
+      "front": true,
+      "words": 851,
+      "blocks": [
+        {
+          "t": "p",
+          "text": "The Caribbean's tourism recovery has not stalled. It has split in two, and the two halves pull the region's economies in different directions. Figures the Caribbean Tourism Organization presented at its State of the Tourism Industry Conference in Guyana, reported by the Jamaica Gleaner on October 13, 2026, show stayover arrivals across the region rose just 1.9% in the first half of 2026, to about 18.9 million from 18.6 million a year earlier. Over the same six months, cruise passenger visits jumped 11%, to a record 21.7 million. The region is being visited by more people than ever. It is being slept in by only slightly more."
+        },
+        {
+          "t": "p",
+          "text": "The quarter-by-quarter path explains the unease behind the headline. Stayover arrivals grew 4.1% in the first quarter, to roughly 10 million, then slipped 0.4% in the second, to 8.9 million. Aliyyah Shakeer, the CTO's Director of Research, cautioned against reading the dip as a collapse, noting that the second quarter of 2026 was measured against an unusually strong second quarter of 2025, when arrivals had risen 5%. She also reminded the conference that cruise passenger visits are not unique visitors, because a single passenger is counted at each port of an itinerary. Both cautions are fair. Neither erases the pattern."
+        },
+        {
+          "t": "stat",
+          "k": "+1.9% vs +11%",
+          "v": "First-half 2026 growth: stayover arrivals (to 18.9m) against cruise visits (to a record 21.7m)",
+          "src": "Caribbean Tourism Organization, via Jamaica Gleaner, October 13, 2026"
+        },
+        {
+          "t": "h",
+          "text": "Why the mix is the money"
+        },
+        {
+          "t": "p",
+          "text": "The distinction matters because the two kinds of visitor spend very differently on the ground. A stayover guest fills a hotel room, eats in local restaurants across several nights, hires taxis and tours, and leaves a far larger footprint in the domestic economy than a cruise passenger ashore for a few hours. The CTO's own hotel metrics underline the point. In the first half of 2026 regional occupancy held at 73.1%, the average daily rate rose 9.2% to US$414.52, and revenue per available room climbed 11.4% to US$303.15. Hotels are charging more and earning more per room even as the growth in heads on pillows flattens. That is a healthy yield picture, but it is a fragile one, built on price rather than volume."
+        },
+        {
+          "t": "p",
+          "text": "The source markets add texture. The United States remained dominant at 48.4% of arrivals, about 9.18 million, up 1.6%. Canada grew 5.9% to 1.77 million. Europe was nearly flat at about 2.56 million. The standout was South America, up 19.5% to roughly 1.19 million, the fastest-growing source of all, a reminder that the region's nearest large neighbors are becoming a market in their own right. Intra-Caribbean travel, the visits islanders pay one another, rose 4.4% to about 578,000."
+        },
+        {
+          "t": "h",
+          "text": "Who is winning the split"
+        },
+        {
+          "t": "p",
+          "text": "Underneath the regional average sit very different national stories. St Vincent and the Grenadines reported visitor arrivals up 8.4% from January to August 2026, a strong run for an island that has bet on new airlift and the Grenadines' high-end anchorages. Turks and Caicos counted 494,466 stayover visitors over the same period, up 5%, alongside 776,438 cruise passengers, figures its destination marketing arm presented at the conference. St Kitts offered perhaps the most telling data point: on-island tourism spending rose 22%, from US$28.3 million to US$34.5 million, according to Mastercard figures cited at the event. Spending growth that outpaces arrival growth is exactly the yield story the region needs, and it is not evenly shared."
+        },
+        {
+          "t": "p",
+          "text": "The CTO's full-year projection frames the stakes plainly. It expects stayover arrivals to end 2026 up 2% to 3%, at about 36 million, and cruise visits up 5% to 7%, at about 38 million. On those numbers, the Caribbean will, for the first time, host more cruise passenger visits than overnight guests in a full year. For ministries of finance that is a warning dressed as a record. Cruise calls deliver headlines and head taxes; stayover beds deliver the wages, the room nights and the value-added tax receipts that actually carry a tourism economy. The islands that spend the next six months defending their stopover yield, rather than chasing cruise volume, will be the ones that come out of this two-speed season ahead."
+        },
+        {
+          "t": "p",
+          "text": "Airlift is the lever the islands actually control. Stopover growth follows seats, and the destinations that have added reliable air service out of North America and, increasingly, South America are the ones holding their high-yield numbers up while others drift. The CTO figures quietly reward the islands that have invested in access and expose those that have not, which is why the fastest-growing source market, South America at 19.5%, will be chased hardest by the governments paying attention."
+        },
+        {
+          "t": "p",
+          "text": "The policy implication is uncomfortable but clear. A region whose growth is increasingly carried by day-trippers is a region exposed to the thinnest margins in the business, at the mercy of cruise lines' itineraries and the single-digit dollars a passenger leaves behind. The CTO's numbers are not a cause for alarm. They are a cause for choosing. The destinations that treat the first half of 2026 as a signal, and protect the high-yield bed, will decide whether the Caribbean's tourism decade is one of value or merely of volume."
+        }
+      ],
+      "img": "news-img/airport-terminal.png",
+      "imgAlt": "Airport terminal with passengers in the queue area"
+    },
+    {
+      "id": "20261020-wi-cricket-sports",
+      "kind": "sub",
+      "sec": "Sports",
+      "sub": "West Indies",
+      "eyebrow": "Sports / West Indies",
+      "headline": "From a drawn tour in India to a red-ball test in Bangladesh, West Indies switch codes",
+      "stand": "A white-ball series in India ended level. Now the harder examination begins: a two-match World Test Championship series in Bangladesh, on pitches built to punish, with the regional team's Test standing on the line.",
+      "byline": "Ledger Contributor",
+      "filed": "2026-10-20",
+      "series": "West Indies cricket",
+      "seriesKey": "wi-cricket",
+      "front": true,
+      "words": 845,
+      "blocks": [
+        {
+          "t": "p",
+          "text": "West Indies cricket closed one chapter in the rain and opened another on a plane. The limited-overs tour of India finished level at 2-2, the deciding Twenty20 international washed out in Bengaluru on October 19, 2026, a result that flattered no one and settled little, as reported by ESPNcricinfo. There was no time to dwell on it. By the time the covers came off an empty square, the squad's attention had already turned east, to a two-match World Test Championship series in Bangladesh that will test a very different set of skills."
+        },
+        {
+          "t": "p",
+          "text": "The itinerary, confirmed by the Bangladesh Cricket Board and reported by the Dhaka Tribune, is unforgiving in its compression. West Indies arrived in Bangladesh on October 18, 2026. A three-day warm-up follows on October 22 to 24 at the Bashundhara Sports Complex in Dhaka. The first Test runs from October 28 to November 1 at the Sher-e-Bangla National Cricket Stadium in Dhaka, and the second from November 5 to 9 at the Sylhet International Cricket Stadium. Two Tests, two venues, and barely a week of acclimatization between formats."
+        },
+        {
+          "t": "h",
+          "text": "Why the switch is so brutal"
+        },
+        {
+          "t": "p",
+          "text": "Few transitions in sport are as abrupt as the one West Indies have just made. A T20 tour rewards improvisation, short bursts and a clear head for a few overs at a time. A Test match in Bangladesh rewards the opposite virtues: patience against spin that grips and turns from the opening session, the discipline to bat for a day rather than a powerplay, and the physical durability to bowl long spells in heat and humidity. The pitches in Dhaka and Sylhet are built to bring the ball on slowly and to reward the side that occupies the crease. For a team that has spent the autumn playing the shortest format, the adjustment is as mental as it is technical."
+        },
+        {
+          "t": "p",
+          "text": "The World Test Championship context raises the stakes beyond the two results. Every Test in the 2025 to 2027 cycle feeds a points table that decides which two sides reach the final, and the smaller Test nations, West Indies and Bangladesh among them, know that series like this are where a campaign is quietly made or lost. There is no television gloss here, no franchise money, only the oldest form of the game and a standings line that matters. For West Indies, whose Test fortunes have swung between flashes of brilliance and long stretches of struggle, a series win on the subcontinent would be worth more than its two points."
+        },
+        {
+          "t": "h",
+          "text": "A program that never lets up"
+        },
+        {
+          "t": "p",
+          "text": "The deeper story is the schedule itself. West Indies cricketers now move between India and Bangladesh, between white ball and red, between the cash of the franchise circuit and the prestige of the Test arena, with a relentlessness that would test any squad's depth and any board's planning. Cricket West Indies has spent recent cycles trying to manage workloads and keep its best players available across formats, a balancing act made harder by the pull of global T20 leagues. The India series that just ended and the Bangladesh series about to begin are, in effect, two different teams' worth of demands pressed into a single month."
+        },
+        {
+          "t": "p",
+          "text": "History says West Indies can win in Asia, even when recent form argues they should not. The side that stunned Australia at the Gabba in January 2024, with a last-day pace spell for the ages, is proof that this team's ceiling sits far above its place in the standings. Subcontinental conditions are a different examination from Australian pace and bounce, demanding spin craft and the patience to bat sessions rather than overs, but the underlying lesson holds: a West Indies team that applies itself for five days can beat anyone, and one that does not can lose to anyone."
+        },
+        {
+          "t": "p",
+          "text": "The structural backdrop is the harder part. Cricket West Indies continues to balance the pull of franchise Twenty20 leagues against the demands of the Test calendar, a tension that complicates selection and player availability for a tour like this one. Red-ball cricket pays the least and asks the most, and holding a full-strength side together for two Tests in Bangladesh, in the middle of a crowded international year, is itself a feat of planning. The result in Dhaka and Sylhet will be read, fairly or not, as a verdict on whether that planning is working."
+        },
+        {
+          "t": "p",
+          "text": "For the Caribbean supporter, the pleasure and the pain of following West Indies has always been this unpredictability. The side that could not force a result in the Indian white-ball series may yet find, on a turning track in Sylhet, the stubbornness that Test cricket demands and the short game does not. Or it may be undone by the same inconsistency that has haunted it for a decade. What is certain is that the next three weeks will tell a truer story about the health of West Indies cricket than any amount of Twenty20. The warm-up begins October 22. The real examination begins October 28. The Ledger will carry every verified result as it lands, and not a score before it is confirmed."
+        }
+      ],
+      "img": "news-img/cricket-ball.png",
+      "imgAlt": "Red cricket ball on grass"
+    },
+    {
+      "id": "20261020-global-fed-oil-gold",
+      "kind": "global",
+      "sec": "Global Lens",
+      "sub": "Global",
+      "eyebrow": "Global Lens",
+      "headline": "A softer barrel, a nervous Fed, and record gold: the three dials that move the Caribbean",
+      "stand": "Oil eased and gold held near US$4,150 this week as markets waited on the Federal Reserve. For a region that imports its fuel, pegs its money to the dollar and, in places, digs gold out of the ground, each of those moves lands somewhere concrete.",
+      "byline": "Ledger Contributor",
+      "filed": "2026-10-20",
+      "series": "",
+      "seriesKey": "",
+      "front": true,
+      "words": 833,
+      "blocks": [
+        {
+          "t": "p",
+          "text": "Three numbers on the world's screens this week each run, by a short and direct path, into the daily life of the Caribbean. Oil softened. Gold held near a record. And the United States Federal Reserve moved to the center of every trader's attention ahead of its rate decision. CNBC and Reuters both reported on October 19, 2026 that gold edged higher as oil retreated and the market weighed the Fed's next step, with spot gold trading in the region of US$4,150 to US$4,180 an ounce, according to the day's precious-metals reporting. To a reader in Basseterre or Bridgetown that may sound like distant weather. It is not. It is the forecast for the electricity bill, the mortgage rate and the national reserves."
+        },
+        {
+          "t": "h",
+          "text": "The barrel: relief at the meter"
+        },
+        {
+          "t": "p",
+          "text": "Start with oil, because it is the dial most Caribbean households feel first. With a handful of exceptions, the islands import the fuel that runs their power plants and their vehicles, and the price of crude flows through, with a lag, to the cost of electricity and transport. When oil retreats, as it did in mid-October, the pressure on fuel surcharges and pump prices eases, and a little room opens in family budgets and in the import bills that weigh on small economies' foreign reserves. The relief is real but conditional. The same softness that lightens the importer's load tightens the producer's, which is why Georgetown and Paramaribo read a falling barrel very differently from Castries and Kingstown. A region that contains both the Caribbean's newest petrostates and its most fuel-dependent microstates has no single interest in the oil price. It has two opposing ones."
+        },
+        {
+          "t": "h",
+          "text": "The Fed: the peg's silent partner"
+        },
+        {
+          "t": "p",
+          "text": "The Federal Reserve's decision matters to the Caribbean for a reason that has nothing to do with American politics and everything to do with monetary plumbing. Several of the region's currencies are pegged to the United States dollar: the Bahamian and Barbadian dollars one to one, the Eastern Caribbean dollar at a fixed EC$2.70, the Belize dollar at two to one. A peg to the dollar is, in practice, a commitment to live with the dollar's interest-rate environment. When the Fed holds rates high, it raises the cost of dollar borrowing everywhere, and pegged economies import that tightening whether or not their own conditions call for it. For governments carrying heavy debt loads, the Fed's path is the difference between a manageable interest bill and a punishing one, and the debt-service line is where a Caribbean budget is most exposed to a decision made in Washington."
+        },
+        {
+          "t": "stat",
+          "k": "US$4,150 an ounce",
+          "v": "Approximate spot gold level on October 19, 2026 as markets awaited the Fed",
+          "src": "CNBC / Reuters, October 19, 2026"
+        },
+        {
+          "t": "h",
+          "text": "The metal: a producer's windfall and a banker's cushion"
+        },
+        {
+          "t": "p",
+          "text": "Gold's run to record territory is the third dial, and it cuts in the region's favor at both ends. For Guyana and Suriname, gold has long been an export earner that predates the oil, and a high price lifts the value of what the Guiana Shield's mines ship out. For central banks, gold is a reserve asset, and a metal trading near US$4,150 strengthens the balance sheets of institutions that hold it. The World Gold Council has documented a multi-year wave of central-bank gold buying, and while the smallest Caribbean monetary authorities are not the market's movers, the broader lesson holds: in a world where confidence in paper reserves wavers, the region's gold producers sell into strength and its reserve managers sit on an appreciating asset."
+        },
+        {
+          "t": "p",
+          "text": "The debt channel deserves its own line, because it is where the Fed's decision does the most damage or the most good. Much of the Caribbean carries public debt loads that rank among the highest in the world relative to the size of its economies, a legacy of hurricanes, the pandemic and the borrowing both forced. Every quarter the Fed holds rates high is a quarter those governments pay more to roll over and service that debt, crowding out the schools, clinics and sea defenses the same budgets are meant to fund. A Fed that finally eases would hand the region a measure of breathing room it cannot manufacture on its own."
+        },
+        {
+          "t": "p",
+          "text": "Put the three dials together and the picture is not a verdict but a balance. Cheaper oil is a gift to the many and a worry to the few. A cautious Fed is a relief if it cuts and a burden if it waits. Record gold is a quiet windfall for the producers and the reserve holders. The Caribbean does not get to vote in any of these decisions, and it cannot hedge all of them at once. What it can do, and what the better-run economies in the region already do, is read the dials honestly: budget for the Fed's caution rather than its mercy, treat the oil dividend as temporary, and bank the gold strength while it lasts. The world set these three numbers this week. The Caribbean will spend the next quarter living inside them."
+        }
+      ],
+      "img": "news-img/federal-reserve-board.png",
+      "imgAlt": "Federal Reserve Board building, Washington"
+    },
+    {
+      "id": "20261020-bonaire-focus",
+      "kind": "focus",
+      "sec": "Islands",
+      "sub": "Bonaire",
+      "eyebrow": "Island in Focus / Bonaire",
+      "headline": "Bonaire's quiet recovery, and the Kingdom table it does not sit at",
+      "stand": "The dive island's visitor numbers ticked up in September after a soft summer, but its own hospitality sector says there is still no economic plan to steer the growth. As the Dutch Kingdom prepares to meet next door, Bonaire's different constitutional status comes into sharp relief.",
+      "byline": "Ledger Contributor",
+      "filed": "2026-10-20",
+      "series": "Dutch Kingdom Summit",
+      "seriesKey": "kingdom-summit",
+      "front": true,
+      "words": 615,
+      "blocks": [
+        {
+          "t": "p",
+          "text": "The Caribbean Ledger turns its Island in Focus, for the first time, to Bonaire, the smallest and quietest of the three ABC islands, and finds a place recovering slowly and arguing with itself about what the recovery is for. After several months of disappointing figures, the island's tourism showed a small increase again in September 2026. Tourism Corporation Bonaire's preliminary count, reported by the BES Reporter on October 9, 2026, put stayover visitors at 12,758 for the month, up 4.6% from 12,196 in September 2025. It was a modest number and a welcome one, coming after July's 15,984 arrivals, which had been down 4% on the year."
+        },
+        {
+          "t": "p",
+          "text": "The composition of Bonaire's visitors tells you what kind of economy it is. In September the Netherlands supplied 48.9% of stayover guests, some 6,234 people, a reflection of the island's status as a Dutch public body and the direct air and family ties that status brings. The United States followed at 20.4%, about 2,613 visitors, and Curaçao at 12.5%, around 1,601. Among the American guests, diving was the main reason for the trip at 48.1%, ahead of general vacation at 40.5%, a reminder that Bonaire's brand is written underwater, on the reef that rings the island and the marine park that protects it."
+        },
+        {
+          "t": "stat",
+          "k": "12,758 visitors",
+          "v": "Bonaire stayover arrivals in September 2026, up 4.6% year on year after a soft summer",
+          "src": "Tourism Corporation Bonaire, via BES Reporter, October 9, 2026"
+        },
+        {
+          "t": "h",
+          "text": "Growth without a plan, the sector warns"
+        },
+        {
+          "t": "p",
+          "text": "A single month of recovery has not settled the island's central economic debate. The Bonaire Hospitality and Tourism Association, BONHATA, has argued publicly, as reported by the BES Reporter, that Bonaire still lacks a coherent economic plan for tourism, a strategy to decide how many visitors the island wants, of what kind, and how the reef, the roads and the water supply are to carry them. It is the quality-versus-volume question that the whole Caribbean is wrestling with, pressed onto an island small enough that the stakes are visible from any hilltop. More flights and more cruise calls would lift the numbers. Whether they would lift Bonairean livelihoods, or simply strain a fragile ecosystem, is the question BONHATA says no one has answered on paper."
+        },
+        {
+          "t": "h",
+          "text": "Near the summit, but not at the table"
+        },
+        {
+          "t": "p",
+          "text": "Bonaire's moment of definition arrives next month, and it arrives in a way that underscores the island's peculiar place in the Kingdom of the Netherlands. On November 17 and 18, 2026, the first Kingdom Summit will be held on Sint Maarten, bringing together the governments of the Netherlands, Aruba, Curaçao and Sint Maarten, each to present its State of the Nation. Bonaire will not sit at that table as a country, because it is not one. Since the dissolution of the Netherlands Antilles in 2010, Bonaire, together with St Eustatius and Saba, has been a special municipality of the Netherlands itself, governed more directly from The Hague than its autonomous neighbors are."
+        },
+        {
+          "t": "p",
+          "text": "That status is the backdrop to everything on the island, including the tourism debate. Decisions that Aruba and Curaçao take as self-governing countries, Bonaire often receives as a Dutch public body, which gives Dutch ministries both more responsibility for the island's development and more say over it. The recovery in the September figures is Bonaire's own to build on. The economic plan that BONHATA is asking for will have to be negotiated, at least in part, with a government that will spend mid-November focused on the three countries meeting next door rather than the municipality watching from across the water. For an island whose fortunes rise and fall with the Dutch visitor and the Dutch budget, that is the quiet fact beneath a quarter of slow improvement."
+        }
+      ],
+      "img": "news-img/bonaire-reef.png",
+      "imgAlt": "Coral reef with fish, Bonaire"
+    },
+    {
+      "id": "20261020-tci-security-report",
+      "kind": "report",
+      "sec": "Islands",
+      "sub": "Turks and Caicos",
+      "eyebrow": "Islands / Turks and Caicos",
+      "headline": "Turks and Caicos arms its coastline as Washington lifts its travel warning",
+      "stand": "Two new police patrol boats join a marine fleet stretched by irregular migration from Haiti, even as the islands count a sharp fall in murders and a fifth straight year of tourism growth.",
+      "byline": "Ledger Contributor",
+      "filed": "2026-10-20",
+      "series": "",
+      "seriesKey": "",
+      "front": false,
+      "words": 566,
+      "blocks": [
+        {
+          "t": "p",
+          "text": "Turks and Caicos has put two new vessels on the water in an effort to get ahead of the security pressures crowding in on a small, prosperous territory. The Royal Turks and Caicos Islands Police Force commissioned the Sea Guardian II and the Sea Enforcer II at a ceremony at South Bank Marina in Long Bay, Providenciales, on October 1, 2026, in a purchase reported by NewslineTCI on October 7, 2026. The two boats cost about US$3.5 million combined and took eighteen months to build, Premier Charles Washington Misick said at the commissioning."
+        },
+        {
+          "t": "img",
+          "src": "news-img/turks-patrol-boats-dock.png",
+          "alt": "Two police patrol boats moored at a dock",
+          "cap": ""
+        },
+        {
+          "t": "p",
+          "text": "The Premier framed the spending as a refusal to let the territory fall behind the threats it faces. 'We refuse to ask our officers to fight modern, sophisticated security threats with outdated tools,' Misick said. Police Commissioner Fitz Bailey said the vessels would strengthen the force's ability to protect the islands' borders and respond to illegal migration, adding a note of caution about upkeep: 'We can have as much asset as we want, but if we don't take care of them it makes no sense.'"
+        },
+        {
+          "t": "p",
+          "text": "The context for the purchase sits ninety miles to the south. Governor Dileeni Daniel-Selveratnam warned at the ceremony that instability in Haiti is driving irregular migration toward the territory, and that the same criminal networks moving people could also move firearms and narcotics. Bailey cited recent operations in which officers intercepted three vessels in a row and disrupted activity linked to another that reached shore. The territory is not acting alone: Jamaica's Deputy Prime Minister and Minister of National Security, Dr. Horace Chang, who attended, pledged continued partnership, including marine policing training for the force."
+        },
+        {
+          "t": "p",
+          "text": "The border story runs alongside a crime story that, by the government's account, is moving in the right direction. Governor Daniel-Selveratnam reported significant reductions in major crime categories during 2026, including a sharp fall in murders compared with the previous year. 'But progress must never become a reason for complacency,' she said, a line aimed as much at residents weary of headlines as at the officers taking delivery of the new boats."
+        },
+        {
+          "t": "p",
+          "text": "The headlines have had a commercial edge. The United States State Department elevated Turks and Caicos to a Level 2 travel advisory in 2026, citing rising crime, the kind of notice that can unsettle a destination that depends on American visitors for the bulk of its arrivals. The territory's answer has been to invest visibly in security and to let the tourism numbers speak. They have spoken well: the Caribbean Tourism Organization, in figures presented on October 13, 2026, counted 494,466 stayover visitors to Turks and Caicos from January to August 2026, up 5%, alongside 776,438 cruise passengers. A territory that can show both falling crime and rising arrivals has a stronger case to make to Washington than one that can show only one."
+        },
+        {
+          "t": "p",
+          "text": "For a string of islands with a small population and a long coastline, the arithmetic of security is daunting. Two boats will not seal a border against the push of a humanitarian crisis next door. But the commissioning was a statement of intent as much as a procurement, and the pairing of hardware with regional partnership, the Jamaican training offer chief among it, is the more durable part of the plan. The Ledger will track whether the investment translates into the interceptions the government is promising, and whether the travel advisory softens as the crime figures do."
+        }
+      ],
+      "img": "news-img/turks-officials-sea-enforcer.png",
+      "imgAlt": "Officials standing in front of the Sea Enforcer II police boat"
+    },
+    {
+      "id": "20261020-suriname-oil-report",
+      "kind": "report",
+      "sec": "Islands",
+      "sub": "Suriname",
+      "eyebrow": "Islands / Suriname",
+      "headline": "Suriname pours concrete for the oil that arrives in 2028",
+      "stand": "Two years before first oil from the GranMorgu field, Paramaribo is being rebuilt into a logistics hub, with new ports, quays and yards signed and under construction along its rivers.",
+      "byline": "Ledger Contributor",
+      "filed": "2026-10-20",
+      "series": "",
+      "seriesKey": "",
+      "front": false,
+      "words": 545,
+      "blocks": [
+        {
+          "t": "p",
+          "text": "Suriname is spending now for money that does not arrive until 2028, and the evidence is in the concrete going down along the Suriname and Commewijne rivers. The country is expanding its port and logistics infrastructure to prepare for first oil from the offshore GranMorgu project, Dagblad de West reported on October 16, 2026, in a survey of the bases, quays, pipeline yards and dredging works now planned or underway to serve the coming offshore industry."
+        },
+        {
+          "t": "p",
+          "text": "GranMorgu is the prize. The project develops the Sapakara and Krabdagu fields in Block 58, about 150 kilometers off the coast, with TotalEnergies as operator holding 40%, APA Corporation on 40%, and the state oil company Staatsolie on 20%. The floating production vessel being built for the field is designed to handle 220,000 barrels a day. Paramaribo is to become the main hub for the administration, operational support and logistics that an offshore development on that scale requires, a role that is already reshaping the capital's waterfront."
+        },
+        {
+          "t": "p",
+          "text": "The buildout is a roll call of signed deals and started works. A ten-year agreement for an integrated logistics base, the Kuldipsingh Port Facility, was signed with TotalEnergies EP Suriname on November 14, 2025, with work slated to begin in the first quarter of 2026. The pipe specialist Tenaris reported its new Paramaribo service center operational on June 30, 2026, a 74,500-square-meter site that prepares and inspects casing and tubing for TotalEnergies. A drilling-fluid installation with chemical storage, the VABI facility, is being developed with Baker Hughes. Further plans, grouped under the Commewijne Port Facility, add drilling-fluid handling, a waste-treatment plant and river dredging."
+        },
+        {
+          "t": "p",
+          "text": "The heaviest civil work is at the water's edge. At the Jules Sedney Haven, a new 140-meter quay designed to bear twenty tonnes per square meter began piling on September 9, 2026, after the construction contract was signed on July 24. Completion is expected within twelve months, with Haukes Construction as contractor and Hakrinbank providing the financing. A third phase of dredging on the Suriname River, a floating dry dock planned for Nickerie, and additional supply bases round out a program meant to turn a modest river port into an offshore service center."
+        },
+        {
+          "t": "p",
+          "text": "Officials laid out the existing and planned infrastructure at a Staatsolie public meeting on October 12, 2026, convened to discuss seismic surveys in shallow waters. The company did not attach investment totals to the projects in the material reported, and no single headline figure captures the spend, which is spread across many private contracts and public works. What the survey makes plain is sequencing: the ports, the pipe yards and the quays have to exist before the rigs can be supplied, which is why a country waiting on 2028 is building hard in 2026."
+        },
+        {
+          "t": "p",
+          "text": "For Suriname the stakes are national. First oil is expected to transform a small, heavily indebted economy that has leaned on gold and on the Dutch connection, and the government has staked its fiscal future on getting the groundwork right before the barrels flow. The risk in every pre-production boom is that the infrastructure bill arrives years before the revenue, straining budgets and borrowing in the interval. The Ledger will follow whether Suriname's buildout stays on schedule, and whether the financing holds, as the clock runs down to GranMorgu's first oil."
+        }
+      ],
+      "img": "news-img/staatsolie-plant.png",
+      "imgAlt": "Staatsolie Power Company Suriname plant"
+    },
+    {
+      "id": "20261020-sxm-summit-report",
+      "kind": "report",
+      "sec": "Islands",
+      "sub": "Sint Maarten",
+      "eyebrow": "Islands / Sint Maarten",
+      "headline": "Sint Maarten prepares to host the Kingdom's first summit",
+      "stand": "The Dutch government has confirmed that the four countries of the Kingdom will meet on Sint Maarten in November, a first that puts the smallest host at the center of a conversation about equal standing.",
+      "byline": "Ledger Contributor",
+      "filed": "2026-10-20",
+      "series": "Dutch Kingdom Summit",
+      "seriesKey": "kingdom-summit",
+      "front": false,
+      "words": 524,
+      "blocks": [
+        {
+          "t": "p",
+          "text": "Sint Maarten is readying itself for a diplomatic first. The governments of the Netherlands, Aruba, Curaçao and Sint Maarten will gather on the island on November 17 and 18, 2026 for the inaugural Kingdom Summit, the Dutch government announced on October 1, 2026 on its official Rijksoverheid platform. It will be the first time the four countries of the Kingdom of the Netherlands meet in this format, and the first time Sint Maarten, the smallest of the four by population, plays host to the gathering."
+        },
+        {
+          "t": "img",
+          "src": "news-img/sint-maarten-street.png",
+          "alt": "Pastel-colored street with cafe tables",
+          "cap": ""
+        },
+        {
+          "t": "p",
+          "text": "The summit is described as an administrative consultation between the governments of the Kingdom's autonomous countries, aimed at strengthening cooperation among the four. Each country is to present its own State of the Nation, with premiers setting out their successes and challenges and highlighting policy areas where new or closer cooperation is possible. The announcement named mutual respect for one another's position, the bonds between the countries, and a willingness to support one another as the meeting's guiding themes, alongside a practical goal: to bring more continuity and coherence to the regular government consultations that have often felt ad hoc."
+        },
+        {
+          "t": "p",
+          "text": "For the host, the symbolism is not incidental. Prime Minister Dr. Luc Mercelina said Sint Maarten looks forward to welcoming the governments of Aruba, Curaçao and the Netherlands to this first Kingdom Summit. Hosting places the island, which rebuilt itself after the devastation of Hurricane Irma in 2017 and has wrestled since with budget supervision from The Hague, at the center of a conversation it usually joins from the margins."
+        },
+        {
+          "t": "p",
+          "text": "That conversation has an edge the formal language smooths over. The Dutch Caribbean countries have pressed for years for a more equal footing within the Kingdom, chafing at financial oversight mechanisms and at a relationship many on the islands view as still too colonial in its reflexes. A summit that invites each country to deliver a State of the Nation on its own terms is, in part, an answer to that complaint, a format that treats the four governments as partners presenting to one another rather than dependencies reporting upward. Whether the substance matches the staging is the question the islands will be asking."
+        },
+        {
+          "t": "p",
+          "text": "The timing folds Sint Maarten's own pressures into the regional moment. Like its neighbors, the country has faced repeated scrutiny over the pace of its budget process and the conditions attached to Dutch financial support, the running friction of Kingdom relations. Bringing the summit to Philipsburg gives the Mercelina government a platform to argue its case for development and autonomy in front of the very partners who hold the purse, and to do so as host rather than petitioner."
+        },
+        {
+          "t": "p",
+          "text": "The Ledger will cover the summit's agenda and outcomes when the four governments convene in November. For now, the confirmation itself is the news: the Kingdom is coming to Sint Maarten, and a small island is preparing to set the table for a conversation about how the Kingdom should work. The rotation of these notes continues with Bonaire named today's Island in Focus, a reminder that the Dutch Caribbean is not one story but several, told from islands with very different standing in the same Kingdom."
+        }
+      ],
+      "img": "news-img/sint-maarten-government-building.png",
+      "imgAlt": "Government building in Sint Maarten"
+    },
+    {
+      "id": "20261020-dr-deportations-report",
+      "kind": "report",
+      "sec": "Islands",
+      "sub": "Dominican Republic",
+      "eyebrow": "Islands / Dominican Republic",
+      "headline": "The Dominican Republic's deportation machine runs at roughly a thousand a day",
+      "stand": "Migration authorities removed more than 250,000 people in the first seven months of 2026, almost all of them Haitian, in a campaign the government calls routine enforcement and critics call something harsher.",
+      "byline": "Ledger Contributor",
+      "filed": "2026-10-20",
+      "series": "Haiti transition",
+      "seriesKey": "haiti-transition",
+      "front": false,
+      "words": 560,
+      "blocks": [
+        {
+          "t": "p",
+          "text": "The Dominican Republic is carrying out one of the largest sustained deportation campaigns in the hemisphere, and the pace has become a fact of life along the border it shares with Haiti. The country's Directorate General of Migration, the DGM, detained 1,171 foreigners and deported 1,139 through border posts on Saturday, October 3, 2026, and sent 302 Haitians across the frontier at Dajabón the following day, RioTimes reported on October 5, 2026. The weekend's totals held at about a thousand removals a day, a rhythm that has defined the year."
+        },
+        {
+          "t": "p",
+          "text": "The annual figures give the daily ones their weight. From January to July 2026 the DGM deported 250,429 people, up 16.2% from 215,463 in the same period a year earlier, according to the reported data; the agency says almost all of those removed are Haitian. The DGM is led by Vice Admiral Luis Rafael Lee Ballester, a navy officer who said earlier in the year, as reported by Listín Diario, that more than 525,000 people had been removed since he took office. The removals are carried out with the army, the national police and the border security corps, CESFRONT."
+        },
+        {
+          "t": "p",
+          "text": "The government presents the campaign as the routine enforcement of migration law, specifically statute 285-04, and traces the current intensity to an order from President Luis Abinader's security council on October 2, 2024 to repatriate up to 10,000 undocumented Haitians a week. On that framing, the Dominican Republic is a sovereign state applying its own law at its own border, and the scale simply reflects the scale of irregular migration from a neighbor in collapse."
+        },
+        {
+          "t": "p",
+          "text": "That neighbor is the uncomfortable context. The United Nations describes Haiti's situation as one of the worst humanitarian crises in the Western Hemisphere, with gang control over much of the capital and a transition government struggling to restore order, the story the Ledger has tracked through the Gang Suppression Force and the stalled electoral timetable. Deporting people by the hundreds each day into that environment is what draws the criticism the government rejects, and the reporting noted no specific response from the United Nations or human rights organizations to these particular removals, even as the broader concern about conditions on the Haitian side is well established."
+        },
+        {
+          "t": "p",
+          "text": "There are details the authorities have not fully explained. The reporting noted that 32 of the foreigners detained on October 3 were not removed that day, without an account of why, and gave no information on how minors, asylum claims or medical checks are handled within a process moving at this speed. Those gaps are where the difference between lawful enforcement and something harsher is usually found, and they are the part of the story that a single weekend's numbers cannot resolve."
+        },
+        {
+          "t": "p",
+          "text": "For the Dominican Republic, the politics are not in dispute. The deportation drive is popular, and Abinader won re-election comfortably on a record that includes a hard line on migration. For the wider region, the campaign is a standing test of how a Caribbean state treats the most vulnerable people moving across its borders, and of whether the law's routine language can carry the weight of a quarter-million removals in seven months. The Ledger will continue to report the figures as the DGM publishes them, and to name the source and the date each time, because on a story this consequential the numbers are the only honest ground."
+        }
+      ],
+      "img": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjY3NSIgdmlld0JveD0iMCAwIDEyMDAgNjc1Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwYTFhMmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMjI4NGEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2NzUiIGZpbGw9InVybCgjZykiLz48cmVjdCB4PSIyOCIgeT0iMjgiIHdpZHRoPSIxMTQ0IiBoZWlnaHQ9IjYxOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhMjI3IiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI2MCIgeT0iOTIiIGZpbGw9IiNjOWEyMjciIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIyNiIgbGV0dGVyLXNwYWNpbmc9IjQiIGZvbnQtd2VpZ2h0PSJib2xkIj5USEUgQ0FSSUJCRUFOIExFREdFUjwvdGV4dD48bGluZSB4MT0iNjAiIHkxPSIxMTIiIHgyPSIxMTQwIiB5Mj0iMTEyIiBzdHJva2U9IiNjOWEyMjciIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMC42Ii8+PHRleHQgeD0iNjAiIHk9IjE5MCIgZmlsbD0iI2M5YTIyNyIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI0IiBsZXR0ZXItc3BhY2luZz0iMyI+SVNMQU5EUyAvIERPTUlOSUNBTiBSRVBVQkxJQzwvdGV4dD48dGV4dCB4PSI2MCIgeT0iMjUwIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0iR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iNTgiIGZvbnQtd2VpZ2h0PSJib2xkIj5UaGUgRG9taW5pY2FuIFJlcHVibGljJiN4Mjc7czwvdGV4dD48dGV4dCB4PSI2MCIgeT0iMzIwIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0iR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iNTgiIGZvbnQtd2VpZ2h0PSJib2xkIj5kZXBvcnRhdGlvbiBtYWNoaW5lIHJ1bnM8L3RleHQ+PHRleHQgeD0iNjAiIHk9IjM5MCIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsIHNlcmlmIiBmb250LXNpemU9IjU4IiBmb250LXdlaWdodD0iYm9sZCI+YXQgcm91Z2hseSBhIHRob3VzYW5kIGE8L3RleHQ+PHRleHQgeD0iNjAiIHk9IjQ2MCIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsIHNlcmlmIiBmb250LXNpemU9IjU4IiBmb250LXdlaWdodD0iYm9sZCI+ZGF5PC90ZXh0Pjx0ZXh0IHg9IjYwIiB5PSI2MjUiIGZpbGw9IiM5ZmIyY2MiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCI+TWlkbmlnaHQgZWRpdGlvbiwgMjAyNi0xMC0yMDwvdGV4dD48dGV4dCB4PSIxMTQwIiB5PSI2MjUiIGZpbGw9IiM5ZmIyY2MiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCI+SG91c2UgY292ZXI8L3RleHQ+PC9zdmc+"
+    },
+    {
+      "id": "20261020-montserrat-budget-report",
+      "kind": "report",
+      "sec": "Islands",
+      "sub": "Montserrat",
+      "eyebrow": "Islands / Montserrat",
+      "headline": "Montserrat's budget still leans on London, and its Premier wants that to change",
+      "stand": "The island's 2026/27 budget is built on British and European grants that cover most of its capital spending. Premier Reuben Meade says the goal is a Montserrat that one day does not survive on budget support alone.",
+      "byline": "Ledger Contributor",
+      "filed": "2026-10-20",
+      "series": "",
+      "seriesKey": "",
+      "front": false,
+      "words": 560,
+      "blocks": [
+        {
+          "t": "p",
+          "text": "Montserrat's public finances tell the story of a British Overseas Territory still rebuilding, three decades on, from the volcano that buried its capital. The island's 2026/27 budget, presented by Premier and Finance Minister Reuben T. Meade on April 21, 2026, totals XCD$345.95 million, of which the capital program is EC$162.2 million. The striking figure is where that capital money comes from: 62.64%, some EC$101.86 million, from the United Kingdom government through the Foreign, Commonwealth and Development Office, with a further 24.51% from the European Union and 12.31% from the Caribbean Development Bank."
+        },
+        {
+          "t": "p",
+          "text": "That dependence is the central fact of Montserrat's economy and has been since the Soufrière Hills eruptions of the 1990s destroyed Plymouth and displaced much of the population. A capital budget funded almost entirely by external grants is a capital budget set, in practice, in partnership with London and Brussels as much as in Brades, the de facto capital. The recurrent side of the ledger, which the budget documents did not fully break out, leans on the same relationship, and the UK conducts periodic budget-support missions that shape what the island can and cannot do."
+        },
+        {
+          "t": "p",
+          "text": "Meade used the budget to argue for a different horizon. He set out a vision of 'a restored rebuilt Montserrat that in years ahead will not survive only because of budgetary support,' language that frames the grants as a bridge rather than a destination. The government projects the economy to grow by 3% in 2026, and has pinned its hopes of greater self-reliance on a familiar list: a reliable airport and ferry link to reconnect the island to the region, and a geothermal resource that could, in time, cut the island's energy costs and its import bill. The capital program allocated the bulk of its spending to social and economic infrastructure, EC$97.69 million and EC$55.24 million respectively."
+        },
+        {
+          "t": "p",
+          "text": "The Premier was candid about the external pressures bearing on a tiny open economy. He pointed to 'conflicts in key regions, disruptions to major shipping routes, and the persistence of elevated tariffs' as forces that push up the cost of everything an island of a few thousand people must import. For Montserrat, where a single disrupted supply line or a single grant delay can move the whole budget, those global frictions are not abstractions. They are the difference between a project delivered and a project deferred."
+        },
+        {
+          "t": "p",
+          "text": "The island's predicament is shared, in milder form, across the Eastern Caribbean's smallest states, but Montserrat's is the sharpest case: a population and a tax base too small to fund the infrastructure a modern community expects, and a geography that still carries an active volcano and an exclusion zone over the old south. Self-reliance, in that setting, is less a slogan than a long engineering and fiscal project, measured in airport runways, ferry schedules and geothermal wells rather than in a single budget year."
+        },
+        {
+          "t": "p",
+          "text": "The Ledger notes this as a standing account of Montserrat's fiscal reality rather than a fresh development, and will return to the island when the next UK budget-support cycle or a decision on the geothermal and access projects gives it a new chapter. The structure, for now, is the story: a territory that has rebuilt a great deal, that still relies on London for most of what it builds, and whose Premier has set the goal, if not yet the date, of standing on its own."
+        }
+      ],
+      "img": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjY3NSIgdmlld0JveD0iMCAwIDEyMDAgNjc1Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwYTFhMmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMjI4NGEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2NzUiIGZpbGw9InVybCgjZykiLz48cmVjdCB4PSIyOCIgeT0iMjgiIHdpZHRoPSIxMTQ0IiBoZWlnaHQ9IjYxOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhMjI3IiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI2MCIgeT0iOTIiIGZpbGw9IiNjOWEyMjciIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIyNiIgbGV0dGVyLXNwYWNpbmc9IjQiIGZvbnQtd2VpZ2h0PSJib2xkIj5USEUgQ0FSSUJCRUFOIExFREdFUjwvdGV4dD48bGluZSB4MT0iNjAiIHkxPSIxMTIiIHgyPSIxMTQwIiB5Mj0iMTEyIiBzdHJva2U9IiNjOWEyMjciIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMC42Ii8+PHRleHQgeD0iNjAiIHk9IjE5MCIgZmlsbD0iI2M5YTIyNyIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI0IiBsZXR0ZXItc3BhY2luZz0iMyI+SVNMQU5EUyAvIE1PTlRTRVJSQVQ8L3RleHQ+PHRleHQgeD0iNjAiIHk9IjI1MCIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsIHNlcmlmIiBmb250LXNpemU9IjU4IiBmb250LXdlaWdodD0iYm9sZCI+TW9udHNlcnJhdCYjeDI3O3MgYnVkZ2V0PC90ZXh0Pjx0ZXh0IHg9IjYwIiB5PSIzMjAiIGZpbGw9IiNmZmZmZmYiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSI1OCIgZm9udC13ZWlnaHQ9ImJvbGQiPnN0aWxsIGxlYW5zIG9uIExvbmRvbiw8L3RleHQ+PHRleHQgeD0iNjAiIHk9IjM5MCIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsIHNlcmlmIiBmb250LXNpemU9IjU4IiBmb250LXdlaWdodD0iYm9sZCI+YW5kIGl0cyBQcmVtaWVyIHdhbnRzPC90ZXh0Pjx0ZXh0IHg9IjYwIiB5PSI0NjAiIGZpbGw9IiNmZmZmZmYiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSI1OCIgZm9udC13ZWlnaHQ9ImJvbGQiPnRoYXQgdG8gY2hhbmdlPC90ZXh0Pjx0ZXh0IHg9IjYwIiB5PSI2MjUiIGZpbGw9IiM5ZmIyY2MiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCI+TWlkbmlnaHQgZWRpdGlvbiwgMjAyNi0xMC0yMDwvdGV4dD48dGV4dCB4PSIxMTQwIiB5PSI2MjUiIGZpbGw9IiM5ZmIyY2MiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCI+SG91c2UgY292ZXI8L3RleHQ+PC9zdmc+"
+    }
+  ]
+}
