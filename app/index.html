@@ -8192,11 +8192,12 @@ function lifePillarView(pillar){
 }
 function ftSectionBody(items,L){
   if(!items||!items.length) return '';
-  var lead=items[0], leftList=items.slice(1,6), more=items.slice(6,12);
-  var usedIds=items.slice(0,6).map(function(a){return a.id;});
+  var lead=items[0], leftList=items.slice(1,9), more=items.slice(9,15);
+  var usedIds=items.slice(0,9).map(function(a){return a.id;});
   var centerLead='<article class="ftx-lead" onclick="open_(\''+lead.id+'\')"><div class="ftx-leadcov">'+coverArt(lead)+'</div><div class="ftx-eb">'+esc(lead.eyebrow||lead.sec||'')+'</div><h2>'+esc(lead.headline)+'</h2>'+(lead.stand?'<div class="ftx-sf">'+esc(lead.stand)+'</div>':'')+'<div class="ftx-by">'+esc(lead.byline||'The Caribbean Ledger')+(lead.filed?' · '+esc(lead.filed):'')+'</div></article>';
   var band1='<section class="hero ftx-hero"><div class="hgrid3 hg-stretch">'
-    +'<div class="h3-left"><div class="h3-lab">Latest in '+esc(L.t)+'</div><div class="tstory-wrap">'+leftList.map(ledTstory).join('')+'</div></div>'
+    +'<div class="h3-left" style="display:flex;flex-direction:column"><div class="h3-lab">Latest in '+esc(L.t)+'</div><div class="tstory-wrap">'+leftList.map(ledTstory).join('')+'</div>'
+    +'<div class="spfollow" style="margin-top:auto;padding-top:20px"><p>Get '+esc(L.t)+' and the rest of the region’s business in one free morning email.</p><button class="sbb-follow" onclick="openNewsletter(&#39;The Morning Email&#39;,&#39;The region’s business and markets, in one free morning email.&#39;)">Get the newsletter &rarr;</button></div></div>'
     +'<div class="h3-center">'+centerLead+'</div>'
     +'<div class="h3-right">'+ledRightModule(usedIds)+adSlot('mpu')+'</div>'
     +'</div></section>';
