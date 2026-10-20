@@ -5682,7 +5682,7 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
 
   var heroLeftHTML = topStories.map(tstory).join('');
   var _mrPool = mostRead.concat(rest||[]);
-  var _mrCar = _mrPool.filter(function(a){return a&&a.headline&&a.sec!=='Global Lens';})[0];
+  var _mrCar = _mrPool.filter(function(a){return a&&a.headline&&a.sec!=='Global Lens';})[0] || byRecency(ART.filter(function(a){return a&&a.headline&&a.kind==='desk'&&a.sec!=='Global Lens';}))[0];
   var _mrGL = _mrPool.filter(function(a){return a&&a.headline&&a.sec==='Global Lens';})[0];
   var _mrTop2 = [_mrCar,_mrGL].filter(Boolean);
   var mostReadHTML = _mrTop2.map(mrRow).join('');
@@ -5778,7 +5778,7 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
     return CSS + extraCSS + glCSS + '<div class="fthome fth-gl">'
       + '<section class="fth-hero">'
       +   '<div class="fth-col fth-ltext">'+leadHTML+'</div>'
-      +   '<div class="fth-col fth-lead">'+leadMediaHTML+'<div class="glfill" style="display:grid;grid-template-columns:1fr 1fr;gap:22px 18px;margin-top:22px">'+glFill.map(function(a){return '<a class="it" onclick="open_(\''+a.id+'\')" style="cursor:pointer;padding:0"><div class="fth-cov">'+coverArt(a)+'</div><span class="fth-eb">'+esc2(a.sub||a.eyebrow||a.sec)+'</span><h3 style="font-family:Fraunces,serif;font-weight:500;font-size:16px;line-height:1.15;margin:6px 0 0;color:var(--ink)">'+esc2(a.headline)+'</h3></a>';}).join('')+'</div></div>'
+      +   '<div class="fth-col fth-lead">'+leadMediaHTML+'</div>'
       +   '<div class="fth-col fth-rcol"><div class="fth-h">Most Read</div>'+mrOwn+inChairRail()+'</div>'
       + '</section>'
       + nagicoBillboard()
