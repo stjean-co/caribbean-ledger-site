@@ -5423,6 +5423,7 @@ function inChairRail(){
      +'</div>'
      +'<div class="ich-p" style="position:relative;z-index:2;font-family:Georgia,serif;color:#fff">Check out <span style="color:#E7B24A;font-weight:600">In the Chair</span>, the Ledger’s flagship conversation with the people who hold the region’s money, central bank governors, finance ministers and the heads of the institutions that set the rules.</div>'
      +'<div class="ich-p2" style="position:relative;z-index:2;font-family:Georgia,serif;color:#E7B24A;margin-top:10px">Listen or read, wherever you follow the Ledger.</div>'
+     +'<div style="font-family:Inter,sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-top:10px">Series one begins January 2027</div>'
      +'<div style="flex:1 1 auto;min-height:0"></div>'
      +'<div style="position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.15);margin-top:10px;padding-top:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px">'
        +'<span style="font-family:Inter,sans-serif;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6)">A Ledger series in this space</span>'
@@ -5680,7 +5681,11 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
   function productsStrip(){return '<section class="fth-prod"><a class="pr" onclick="go(\'estates\')"><div class="k">Ledger Estates</div><h3>Premium Caribbean property, for sale and for lease.</h3><span class="go">Browse listings →</span></a><a class="pr" onclick="go(\'careers\')"><div class="k">Ledger Careers</div><h3>The jobs that move the region, across every island.</h3><span class="go">See the board →</span></a></section>';}
 
   var heroLeftHTML = topStories.map(tstory).join('');
-  var mostReadHTML = mostRead.slice(0,3).map(mrRow).join('');
+  var _mrPool = mostRead.concat(rest||[]);
+  var _mrCar = _mrPool.filter(function(a){return a&&a.headline&&a.sec!=='Global Lens';})[0];
+  var _mrGL = _mrPool.filter(function(a){return a&&a.headline&&a.sec==='Global Lens';})[0];
+  var _mrTop2 = [_mrCar,_mrGL].filter(Boolean);
+  var mostReadHTML = _mrTop2.map(mrRow).join('');
   var subPairHTML = subPair.map(function(a){return '<a onclick="open_(\''+a.id+'\')"><span class="fth-eb">'+esc2(a.eyebrow||a.sec)+'</span><h3>'+esc2(a.headline)+'</h3>'+(a.stand?'<p>'+esc2(a.stand)+'</p>':'')+'</a>';}).join('');
 
   var _used = [lead&&lead.id].concat((subPair||[]).map(function(a){return a&&a.id;}));
