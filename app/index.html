@@ -5622,7 +5622,7 @@ function homeView(scope){
   var global = take(byRecency(bySec('Global Lens')),4);
   var topStories = GS ? [] : take(rest,8);
   var subPair = GS ? take(rest,2) : take(rest.filter(function(a){return a&&a.sec!=='Global Lens';}),2);
-  var latestPick = GS ? take(rest,3) : take(rest.filter(function(a){return a&&a.sec!=='Global Lens';}),0);
+  var latestPick = [];
   var mostRead = take(rest, GS ? 8 : 5);
   var markets = take(byRecency(bySec('Markets')),4);
   var economy = take(byRecency(bySec('Economy').concat(bySec('Finance'))),4);
@@ -5757,7 +5757,7 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
   if(GS){
     /* Global Lens front: the same masthead, rules, cards and band system as the home front, fed only with Global Lens stories. */
     if(!lead) return landView('global');
-    var mrOwn = mostRead.slice(0,8).map(mrRow).join('');
+    var mrOwn = _mrTop2.map(mrRow).join('');
     var glPool=pool.filter(function(a){return a.id!==lead.id;});
     var glOf=function(k){return take(glPool.filter(function(a){return glBucket(a)===k;}),4);};
     var glShown={};
@@ -5779,7 +5779,7 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
       + '<section class="fth-hero">'
       +   '<div class="fth-col fth-ltext">'+leadHTML+'</div>'
       +   '<div class="fth-col fth-lead">'+leadMediaHTML+'<div class="glfill" style="display:grid;grid-template-columns:1fr 1fr;gap:22px 18px;margin-top:22px">'+glFill.map(function(a){return '<a class="it" onclick="open_(\''+a.id+'\')" style="cursor:pointer;padding:0"><div class="fth-cov">'+coverArt(a)+'</div><span class="fth-eb">'+esc2(a.sub||a.eyebrow||a.sec)+'</span><h3 style="font-family:Fraunces,serif;font-weight:500;font-size:16px;line-height:1.15;margin:6px 0 0;color:var(--ink)">'+esc2(a.headline)+'</h3></a>';}).join('')+'</div></div>'
-      +   '<div class="fth-col fth-rcol"><div class="fth-h">Most Read</div>'+mrOwn+'<div class="fth-rail-foot">'+inChairRail()+'</div></div>'
+      +   '<div class="fth-col fth-rcol"><div class="fth-h">Most Read</div>'+mrOwn+inChairRail()+'</div>'
       + '</section>'
       + nagicoBillboard()
       + glBandsHTML
