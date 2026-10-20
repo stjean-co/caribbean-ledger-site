@@ -5621,7 +5621,7 @@ function homeView(scope){
   var rest = pool.filter(function(a){return !lead||a.id!==lead.id;});
   var global = take(byRecency(bySec('Global Lens')),4);
   var topStories = GS ? [] : take(rest,8);
-  var subPair = GS ? take(rest,2) : take(rest.filter(function(a){return a&&a.sec!=='Global Lens';}),2);
+  var subPair = GS ? take(byRecency(ART.filter(function(a){return a&&a.headline&&a.sec!=='Global Lens'&&(!lead||a.id!==lead.id);})),1) : take(byRecency(ART.filter(function(a){return a&&a.headline&&a.sec==='Global Lens'&&(!lead||a.id!==lead.id);})),1);
   var latestPick = [];
   var mostRead = take(rest, GS ? 8 : 5);
   var markets = take(byRecency(bySec('Markets')),4);
@@ -5686,7 +5686,7 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
   var _mrGL = _mrPool.filter(function(a){return a&&a.headline&&a.sec==='Global Lens';})[0];
   var _mrTop2 = [_mrCar,_mrGL].filter(Boolean);
   var mostReadHTML = _mrTop2.map(mrRow).join('');
-  var subPairHTML = subPair.map(function(a){return '<a onclick="open_(\''+a.id+'\')"><span class="fth-eb">'+esc2(a.eyebrow||a.sec)+'</span><h3>'+esc2(a.headline)+'</h3>'+(a.stand?'<p>'+esc2(a.stand)+'</p>':'')+'</a>';}).join('');
+  var subPairHTML = subPair.map(function(a){return '<a onclick="open_(\''+a.id+'\')"><span class="fth-eb">'+esc2(GS?(a.sec!=='Global Lens'?'Featured Caribbean':(a.eyebrow||a.sec)):(a.sec==='Global Lens'?'Featured Global Lens':(a.eyebrow||a.sec)))+'</span><h3>'+esc2(a.headline)+'</h3>'+(a.stand?'<p>'+esc2(a.stand)+'</p>':'')+'</a>';}).join('');
 
   var _used = [lead&&lead.id].concat((subPair||[]).map(function(a){return a&&a.id;}));
   var _brPool = byRecency(ART.filter(function(a){return a&&a.kind==='desk'&&a.headline&&a.stand&&a.sec!=='Global Lens'&&_used.indexOf(a.id)<0;}));
@@ -5771,6 +5771,7 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
     var glFill=take(byRecency(glPool.filter(function(a){return !glShown[a.id];})),4);
     if(glFill.length<4)glFill=glFill.concat(take(byRecency(allArticles().filter(function(a){return a&&a.headline&&a.sec!=='Global Lens';})),4-glFill.length));
     var glCSS = '<style>'
+      + '.fthome.fth-gl .fth-hero .fth-ltext .fth-subpair{display:block!important}'
       + '.fthome.fth-gl .fth-hero .fth-lead .fth-lead-cov{flex:0 0 auto!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important;background:#e7dfd0!important}'
       + '.fthome.fth-gl .fth-hero .fth-lead .fth-bigread{flex:0 0 auto!important;min-height:0!important}'
       + '.fthome.fth-gl .fth-g4 p{text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto}'
@@ -5787,7 +5788,7 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
       + '<div style="height:30px"></div>'
       + '</div>';
   }
-  return CSS + extraCSS + '<style>.fthome .fth-hero .fth-lead .fth-bigread{margin-top:22px!important}.fthome .fth-hero .fth-lead .fth-lead-cov{flex:0 0 auto!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important}</style><div class="fthome">'
+  return CSS + extraCSS + '<style>.fthome .fth-hero .fth-ltext .fth-subpair{display:block!important}.fthome .fth-hero .fth-lead .fth-bigread{margin-top:22px!important}.fthome .fth-hero .fth-lead .fth-lead-cov{flex:0 0 auto!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important}</style><div class="fthome">'
     + '<section class="fth-hero">'
     +   '<div class="fth-col fth-ltext">'+leadHTML+'</div>'
     +   '<div class="fth-col fth-lead">'+leadMediaHTML+'</div>'
