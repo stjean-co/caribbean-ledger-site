@@ -75,7 +75,6 @@
 .ftx-c .ftx-eb{margin-bottom:6px}
 .ftx-c h3{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:19px;line-height:1.16;color:var(--navy);margin:0}
 .ftx-c p{font-family:'EB Garamond',Georgia,serif;font-size:14.5px;line-height:1.45;color:var(--ink);margin:7px 0 0}
-.ftx-sf,.ftx-c p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .ftx-c .ftx-by{margin-top:9px}
 .ftx-leadcov img,.ftx-ccov img{width:100%;height:100%;object-fit:cover;display:block}
 @media(max-width:860px){.ftx-band{grid-template-columns:1fr;gap:26px}.ftx-side{border-left:none;padding-left:0;border-top:1px solid var(--navy);padding-top:14px}.ftx-lead h2{font-size:30px}.ftx-more{grid-template-columns:1fr}}
@@ -5105,10 +5104,6 @@ function islOverview(name){
   var leftArts=fillN(null,9);
   var leftInner='<div class="h3-lab">More from '+esc(name)+'</div><div class="tstory-wrap">'+leftArts.map(ledTstory).join('')+'</div>';
   if(leftArts.length<5){var _rg=[];for(var _r=0;_r<REG.length&&_rg.length<(6-leftArts.length);_r++){var _a=REG[_r];if(_a&&_a.id&&!used[_a.id]){used[_a.id]=1;_rg.push(_a);}}if(_rg.length)leftInner+='<div class="h3-lab" style="margin-top:24px">Across the Caribbean</div><div class="tstory-wrap">'+_rg.map(ledTstory).join('')+'</div>';}
-  var _rgN=(typeof _rg!=='undefined')?_rg.length:0;
-  var _short=6-leftArts.length-_rgN;
-  if(_short>0){var _fill=byRecency(ART.filter(function(a){return a&&a.kind==='desk'&&a.headline&&!used[a.id];})).slice(0,_short);
-    if(_fill.length){_fill.forEach(function(a){used[a.id]=1;});leftInner+='<div class="h3-lab" style="margin-top:24px">Latest across the region</div><div class="tstory-wrap">'+_fill.map(ledTstory).join('')+'</div>';}}
   var mr=fillN(null,4);
   var mrInner=mr.length?('<div class="h3-lab" style="margin-top:28px">Most read</div><div class="tstory-wrap">'+mr.map(ledTstory).join('')+'</div>'):'';
   var mast='<section class="hero"><div class="hgrid3 hg-isle">'
@@ -5696,9 +5691,7 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
   var _bcSpec = (typeof COVERS!=='undefined' && COVERS[_bigCov.id]) || {};
   var _bcCredit = _bigCov.credit || _bcSpec.credit || '';
   var _bcCreditHTML = _bcCredit ? '<div class="fth-cov-credit">'+esc2(_bcCredit)+'</div>' : '';
-  var moreHTML = (!GS && bigRead) ? _brPool.filter(function(a){return a.id!==bigRead.id;}).slice(0,4).map(function(a){return '<a onclick="open_(\''+a.id+'\')"><span class="fth-eb">'+esc2(a.eyebrow||a.sec)+'</span><h4>'+esc2(a.headline)+'</h4></a>';}).join('') : '';
-  var moreBlock = moreHTML ? '<div class="fth-latest fth-more" style="flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between">'+moreHTML+'</div>' : '';
-  var leadMediaHTML = lead ? ('<div class="fth-lead-cov" onclick="open_(\''+_bigCov.id+'\')">'+coverArt(_bigCov)+'</div>'+_bcCreditHTML+bigReadHTML+moreBlock) : '';
+  var leadMediaHTML = lead ? ('<div class="fth-lead-cov" onclick="open_(\''+_bigCov.id+'\')">'+coverArt(_bigCov)+'</div>'+_bcCreditHTML+bigReadHTML) : '';
   var leadHTML = lead ? (
       '<span class="fth-eb fth-top">'+esc2(lead.eyebrow||lead.sec)+'</span>'
     + '<h1 onclick="open_(\''+lead.id+'\')">'+esc2(lead.headline)+'</h1>'
