@@ -5680,7 +5680,7 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
   function productsStrip(){return '<section class="fth-prod"><a class="pr" onclick="go(\'estates\')"><div class="k">Ledger Estates</div><h3>Premium Caribbean property, for sale and for lease.</h3><span class="go">Browse listings →</span></a><a class="pr" onclick="go(\'careers\')"><div class="k">Ledger Careers</div><h3>The jobs that move the region, across every island.</h3><span class="go">See the board →</span></a></section>';}
 
   var heroLeftHTML = topStories.map(tstory).join('');
-  var mostReadHTML = mostRead.slice(0,4).map(mrRow).join('');
+  var mostReadHTML = mostRead.slice(0,3).map(mrRow).join('');
   var subPairHTML = subPair.map(function(a){return '<a onclick="open_(\''+a.id+'\')"><span class="fth-eb">'+esc2(a.eyebrow||a.sec)+'</span><h3>'+esc2(a.headline)+'</h3>'+(a.stand?'<p>'+esc2(a.stand)+'</p>':'')+'</a>';}).join('');
 
   var _used = [lead&&lead.id].concat((subPair||[]).map(function(a){return a&&a.id;}));
@@ -5782,13 +5782,12 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
       + '<div style="height:30px"></div>'
       + '</div>';
   }
-  return CSS + extraCSS + '<style>.fthome .fth-hero .fth-ltext .fth-subpair{margin-top:20px!important}.fthome .fth-hero .fth-rcol .fth-mr{padding:7px 0!important}.fthome .fth-hero .fth-rcol .fth-rail-foot>div{margin-top:14px!important}.fthome .fth-hero .fth-lead .fth-bigread{margin-top:22px!important}.fthome .fth-hero .fth-lead .fth-lead-cov{flex:0 0 auto!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important}</style><div class="fthome">'
+  return CSS + extraCSS + '<style>.fthome .fth-hero .fth-lead .fth-bigread{margin-top:22px!important}.fthome .fth-hero .fth-lead .fth-lead-cov{flex:0 0 auto!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important}</style><div class="fthome">'
     + '<section class="fth-hero">'
     +   '<div class="fth-col fth-ltext">'+leadHTML+'</div>'
     +   '<div class="fth-col fth-lead">'+leadMediaHTML+'</div>'
-    +   '<div class="fth-col"><div class="fth-h">Most Read</div>'+mostReadHTML+'</div>'
+    +   '<div class="fth-col"><div class="fth-h">Most Read</div>'+mostReadHTML+inChairRail()+'</div>'
     + '</section>'
-    + '<div style="width:270px;margin:22px 0 0 auto">'+inChairRail()+'</div>'
     + nagicoBillboard()
     + band('Global Lens','global',global,glSub)
     + band('Markets','markets',markets,marketsSub)
