@@ -401,7 +401,7 @@ def _qc_failures():
         fails.append("homepage Big Read overlap CSS is back (margin:-52px -40px 22px)")
     if "ISLE_LA_PAGE" in app_src or "TC_LA_PAGE" in app_src:
         fails.append("old island page map is back in app/index.html")
-    # 3. Story text rules: no em dashes, no banned word "flag", no competitor outlet names.
+    # 3. Story text rules: no em dashes, no banned word "flag", no competitor outlet names (Yahoo Finance is allowed as a credit).
     def _strings(o):
         if isinstance(o, str):
             yield o
@@ -418,7 +418,7 @@ def _qc_failures():
             fails.append("em dash in story " + str(x.get("id")))
         if _re.search(r"\bflag\b", txt, _re.I):
             fails.append("banned word 'flag' in story " + str(x.get("id")))
-        if "Nevis Pages" in txt or "Yahoo" in txt:
+        if "Nevis Pages" in txt or _re.search(r"Yahoo(?! Finance)", txt):
             fails.append("competitor outlet name in story " + str(x.get("id")))
     return fails
 _qc = _qc_failures()
