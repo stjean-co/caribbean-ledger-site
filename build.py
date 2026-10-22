@@ -193,6 +193,15 @@ HUBS=[
  ("cayman-islands","Cayman Islands","Cayman Islands finance, funds and economy news, from The Caribbean Ledger.",r"cayman"),
  ("turks-and-caicos","Turks and Caicos","Turks and Caicos business and tourism news, from The Caribbean Ledger.",r"turks|caicos|providenciales"),
  ("aruba","Aruba","Aruba tourism, business and economy news, from The Caribbean Ledger.",r"\baruba\b|oranjestad"),
+ ("bonaire","Bonaire","Bonaire news from The Caribbean Ledger: business, tourism, government and the reef economy.",r"bonaire|kralendijk"),
+ ("sint-maarten","Sint Maarten","Sint Maarten news from The Caribbean Ledger: government, tourism, finance and Kingdom affairs.",r"sint maarten|st\.? maarten|philipsburg|\bsxm\b"),
+ ("anguilla","Anguilla","Anguilla news from The Caribbean Ledger: budgets, tourism, housing and government.",r"anguilla"),
+ ("montserrat","Montserrat","Montserrat news from The Caribbean Ledger: budget, public finance, air links and government.",r"montserrat|plymouth|\bmvo\b"),
+ ("us-virgin-islands","US Virgin Islands","US Virgin Islands news from The Caribbean Ledger: government, economy, tourism and business.",r"virgin islands|\busvi\b|st\.? thomas|st\.? croix|charlotte amalie"),
+ ("british-virgin-islands","British Virgin Islands","British Virgin Islands news from The Caribbean Ledger: government, finance, tourism and business.",r"british virgin|\bbvi\b|road town|tortola"),
+ ("puerto-rico","Puerto Rico","Puerto Rico news from The Caribbean Ledger: economy, government, energy and business.",r"puerto rico|san juan|puerto rican"),
+ ("cuba","Cuba","Cuba news from The Caribbean Ledger: economy, energy, power and the region.",r"\bcuba\b|havana|cuban"),
+ ("saba-and-st-eustatius","Saba and St. Eustatius","Saba and St. Eustatius news from The Caribbean Ledger: government, budgets and island life.",r"\bsaba\b|eustatius|statia"),
  ("energy","Energy","Caribbean oil, gas and energy news, from The Caribbean Ledger.",r"\boil\b|\bgas\b|energy|petroleum|\blng\b|exxon|stabroek|refiner"),
  ("tourism","Tourism","Caribbean tourism and travel-business news, from The Caribbean Ledger.",r"touris|arrivals|hotel|cruise|stayover|visitor"),
  ("banking","Banking and Finance","Caribbean banking, finance and markets news, from The Caribbean Ledger.",r"\bbank|finance|\bloan|credit union|central bank|interest rate|de-risk|de-risk"),
@@ -365,6 +374,12 @@ if os.path.isdir(_wxsky):
 
 
 # ---------------------------------------------------------------------------
+# PRE-BUILD QC (qc_check.py): stops the build before any output if a story, photo, Big Read or cadence rule fails.
+import subprocess as _qcsp
+_qc = _qcsp.run(["python3", os.path.join(ROOT, "qc_check.py")])
+if _qc.returncode != 0:
+    raise SystemExit("QC check failed: build stopped, live site unchanged")
+
 # QC GUARD. If any check fails, the build stops here, so Cloudflare keeps the
 # previous live version and nothing broken is published. Checks are permanent.
 # ---------------------------------------------------------------------------
