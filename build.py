@@ -128,8 +128,46 @@ figure{margin:20px 0}figure img{width:100%;border-radius:4px}blockquote{border-l
 footer{border-top:2px solid var(--navy);margin-top:40px;padding:22px 0 40px;font-family:Arial,sans-serif;font-size:13px;color:var(--muted)}footer a{color:var(--gold)}
 .readapp{display:inline-block;margin-top:8px;font-family:Arial,sans-serif;font-size:13px}"""
 # Island article lists: stories that name the island (or carry its island tag) feed the island's list page.
-ISLAND_FEED_RX=re.compile(r"\bnevis\b|basseterre|charlestown|kittitian|brantley|\bskn\b|st\.? kitts and nevis", re.I)
-island_pool=[]
+# (list slug, display name, island page file, pattern for stories that name the island)
+ISLAND_FEEDS=[
+ ("nevis","Nevis","nevis-island-page.html", r"\bnevis|charlestown|brantley|st\.? kitts and nevis|st\.? kitts-nevis"),
+ ("st-kitts","St. Kitts","st-kitts-island-page.html", r"st\.? kitts|saint kitts|basseterre|kittitian|\bskn\b"),
+ ("jamaica","Jamaica","jamaica-island-page.html", r"jamaic|kingston|\bjse\b|bank of jamaica|\bboj\b|montego|gracekennedy"),
+ ("barbados","Barbados","barbados-island-page.html", r"barbado|bridgetown|\bbse\b"),
+ ("the-bahamas","The Bahamas","the-bahamas-island-page.html", r"baham|nassau"),
+ ("grenada","Grenada","grenada-island-page.html", r"\bgrenada\b|grenadian|st\.? george's"),
+ ("st-vincent-and-the-grenadines","St. Vincent and the Grenadines","st-vincent-and-the-grenadines-island-page.html", r"st\.? vincent|saint vincent|kingstown|vincentian|\bsvg\b"),
+ ("saint-lucia","Saint Lucia","saint-lucia-island-page.html", r"st\.? lucia|saint lucia|castries|\bslu\b"),
+ ("dominica","Dominica","dominica-island-page.html", r"\bdominica\b|roseau"),
+ ("antigua-and-barbuda","Antigua and Barbuda","antigua-and-barbuda-island-page.html", r"antigua|barbuda"),
+ ("dominican-republic","Dominican Republic","dominican-republic-island-page.html", r"dominican republic|santo domingo"),
+ ("belize","Belize","belize-island-page.html", r"\bbelize|belmopan"),
+ ("suriname","Suriname","suriname-island-page.html", r"suriname|paramaribo|surinamese"),
+ ("guyana","Guyana","guyana-island-page.html", r"guyan|georgetown|stabroek"),
+ ("trinidad-and-tobago","Trinidad and Tobago","trinidad-and-tobago-island-page.html", r"trinidad|tobago|port of spain|\bttse\b|point lisas"),
+ ("haiti","Haiti","haiti-island-page.html", r"\bhaiti\b|haitian|port-au-prince"),
+ ("curacao","Curacao","curacao-island-page.html", r"cura[cç]ao|willemstad"),
+ ("sint-maarten","Sint Maarten","sint-maarten-island-page.html", r"sint maarten|st\.? maarten|philipsburg|\bsxm\b"),
+ ("bonaire","Bonaire","bonaire-island-page.html", r"bonaire|kralendijk"),
+ ("saba","Saba","saba-island-page.html", r"\bsaba\b"),
+ ("sint-eustatius","Sint Eustatius","sint-eustatius-island-page.html", r"eustatius|statia"),
+ ("anguilla","Anguilla","anguilla-island-page.html", r"anguilla"),
+ ("montserrat","Montserrat","montserrat-island-page.html", r"montserrat|plymouth"),
+ ("us-virgin-islands","US Virgin Islands","us-virgin-islands-island-page.html", r"virgin islands|\busvi\b|st\.? thomas|st\.? croix|charlotte amalie"),
+ ("british-virgin-islands","British Virgin Islands","british-virgin-islands-island-page.html", r"british virgin|\bbvi\b|road town|tortola"),
+ ("puerto-rico","Puerto Rico","puerto-rico-island-page.html", r"puerto rico|san juan|puerto rican"),
+ ("cuba","Cuba","cuba-island-page.html", r"\bcuba\b|havana|cuban"),
+ ("cayman-islands","Cayman Islands","cayman-islands-island-page.html", r"cayman"),
+ ("turks-and-caicos","Turks and Caicos","turks-and-caicos-island-page.html", r"turks|caicos|providenciales"),
+ ("aruba","Aruba","aruba-island-page.html", r"\baruba\b|oranjestad"),
+ ("guadeloupe","Guadeloupe","guadeloupe-island-page.html", r"guadeloupe|pointe-a-pitre|pointe-à-pitre"),
+ ("martinique","Martinique","martinique-island-page.html", r"martinique|fort-de-france"),
+ ("saint-barthelemy","Saint Barthelemy","saint-barthelemy-island-page.html", r"saint-barth|st\.? barth|gustavia|st\.? barts"),
+ ("saint-martin","Saint Martin","saint-martin-island-page.html", r"french st\.? martin|saint-martin|marigot"),
+]
+ISLAND_FEED_RX={_fs:re.compile(_fp,re.I) for _fs,_fn,_ff,_fp in ISLAND_FEEDS}
+island_pools={_fs:[] for _fs,_fn,_ff,_fp in ISLAND_FEEDS}
+caribbean_pool=[]  # every story, newest first, for the "Around the Caribbean" row
 sm=[("/","1.0",None)]; idx=[]; newsitems=[]; rssitems=[]; allrecs=[]; today_d=datetime.date.today()
 for a in arts:
     hd=a.get("headline")
@@ -167,8 +205,11 @@ for a in arts:
         except Exception: pass
     allrecs.append((hd, f"/stories/{slug}.html", f"{hd} {stand} {eye} {sec} {sub}".lower(), filed, pub))
     _ihay=f"{hd} {stand} {sec} {sub} {a.get('island') or ''}"
-    if ISLAND_FEED_RX.search(_ihay) or str(a.get("island") or "").strip().lower()=="nevis":
-        island_pool.append({"hd":hd,"url":f"../stories/{slug}.html","eye":eye,"sec":sec,"stand":stand,"by":by,"filed":filed,"pub":pub or "","img":(f"../images/{imgfn}" if imgfn else ""),"words":str(a.get("words") or "0"),"big":bool(a.get("bigRead"))})
+    _irec={"hd":hd,"url":f"../stories/{slug}.html","eye":eye,"sec":sec,"stand":stand,"by":by,"filed":filed,"pub":pub or "","img":(f"../images/{imgfn}" if imgfn else ""),"words":str(a.get("words") or "0"),"big":bool(a.get("bigRead"))}
+    caribbean_pool.append(_irec)
+    for _fs,_fn,_ff,_fp in ISLAND_FEEDS:
+        if ISLAND_FEED_RX[_fs].search(_ihay) or str(a.get("island") or "").strip().lower()==_fn.lower():
+            island_pools[_fs].append(_irec)
 lis="\n".join(f"<li><a href='.{u[len('/stories'):]}'>{esc(h)}</a> <span class='m'>{esc(s)}{(' · '+esc(f)) if f else ''}</span></li>" for h,u,s,f in idx)
 open(f"{OUT}/stories/index.html","w",encoding="utf-8").write(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>All stories | The Caribbean Ledger</title><meta name="description" content="Every story from The Caribbean Ledger."><link rel="canonical" href="{BASE}/stories/">
@@ -246,95 +287,70 @@ for hslug,hname,hdesc,pat in HUBS:
     sm.append((f"/topics/{hslug}.html","0.7",today_d.isoformat()))
     hub_nav.append((hname,hurl,len(ms)))
 
-# --- Island article lists ("More <Island> articles"): one generator for every island page ---
-# Each list page is a subset of the same island pool: the newest stories rotate onto the island page,
-# and the full archive (newest first) lives on the list page. Add an island by adding a line to ISLAND_FEEDS.
-ISLAND_FEEDS=[("nevis","Nevis",island_pool)]
-ISLAND_LIST_CSS=""":root{--paper:#F9F4E8;--ink:#1b1a17;--ink2:#3d4a5c;--muted:#6b6457;--gold:#8F6E2E;--rule:#D9CFB8}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
-a{color:inherit}.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-.mast{border-bottom:2px solid var(--ink);padding:18px 0 14px}
-.brand{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:26px;text-decoration:none}
-.tag{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-left:16px}
-.hgrid3{display:grid;grid-template-columns:248px minmax(0,1fr) 300px;align-items:stretch;padding:26px 0}
-.h3-left{padding-right:28px}.h3-center{padding:0 32px;border-left:1px solid var(--rule);border-right:1px solid var(--rule)}.h3-right{padding-left:28px}
-.h3-lab{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);padding-bottom:11px;border-bottom:2px solid var(--ink);margin-bottom:15px}
-.tst{padding:12px 0;border-bottom:1px solid var(--rule)}.tst a{font-family:Fraunces,Georgia,serif;font-size:17px;line-height:1.25;text-decoration:none;font-weight:600}
-.tst span{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:var(--muted);margin-top:6px;text-transform:uppercase}
-.bigread{display:block;text-decoration:none}.bigread img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:4px;margin-bottom:14px}
-.eye{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-.bigread h1{font-family:Fraunces,Georgia,serif;font-size:44px;line-height:1.06;margin:8px 0 12px;font-weight:600}
-.stand{font-size:19px;line-height:1.5;color:var(--ink2);margin:0 0 12px}
-.by{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-.all{border-top:2px solid var(--ink);padding:26px 0 40px}
-.all input{width:100%;max-width:560px;font:inherit;font-size:17px;padding:12px 14px;border:1px solid var(--ink);background:#fff;margin:0 0 22px;border-radius:0}
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
-.card{border-top:1px solid var(--rule);padding-top:14px}.card h3{font-family:Fraunces,Georgia,serif;font-size:21px;line-height:1.2;margin:8px 0}
-.card h3 a{text-decoration:none}.card p{font-size:15px;line-height:1.5;color:var(--ink2);margin:0 0 10px}
-.back{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);text-decoration:none}
-.nomatch{font-size:16px;color:var(--muted)}
-footer{border-top:2px solid var(--ink);margin-top:10px;padding:22px 0 40px;font-family:Arial,sans-serif;font-size:13px;color:var(--muted)}footer a{color:var(--gold)}
-@media(max-width:900px){.hgrid3{grid-template-columns:1fr}.h3-left,.h3-right{padding:0}.h3-center{padding:18px 0;border:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.g3{grid-template-columns:1fr}.bigread h1{font-size:32px}}"""
-def _wcount(v):
-    try: return int(re.sub(r"[^0-9]", "", str(v)) or 0)
-    except Exception: return 0
-def island_list_page(iname, islug, pool):
-    seen=set(); items=[]
-    for p in sorted(pool, key=lambda p: p["pub"], reverse=True):
-        k=p["hd"].strip().lower()
-        if k in seen: continue
-        seen.add(k); items.append(p)
-    if not items: return None
-    flagged=[p for p in items if p["big"]]
-    bigp=flagged[0] if flagged else sorted(items, key=lambda p:(_wcount(p["words"]), p["pub"]), reverse=True)[0]
-    rest=[p for p in items if p is not bigp]
-    def tst(p): return f"<div class='tst'><a href='{p['url']}'>{esc(p['hd'])}</a><span>{esc(p['sec'])}{(' · '+esc(p['filed'])) if p['filed'] else ''}</span></div>"
-    latest="".join(tst(p) for p in rest[:5])
-    more="".join(tst(p) for p in rest[5:10])
-    bimg=f"<img src='{bigp['img']}' alt=''>" if bigp["img"] else ""
-    big=(f"<a class='bigread' href='{bigp['url']}'>{bimg}<div class='eye'>{esc(bigp['eye'])}</div>"
-         f"<h1>{esc(bigp['hd'])}</h1><p class='stand'>{esc(bigp['stand'])}</p>"
-         f"<div class='by'>{esc(bigp['by'])}{(' · '+esc(bigp['filed'])) if bigp['filed'] else ''}</div></a>")
-    cards=[]
-    for p in rest:
+# --- Island pages: three scrolling article rows, built from the same story data for every island ---
+# Rows sit on the island page so readers stay there (advertiser views stay on the page).
+# Pages carry placeholders: <!--ISLAND_ROW:markets-->, <!--ISLAND_ROW:sportlife-->, <!--ISLAND_ROW:caribbean-->.
+MARKET_SECS={"markets","economy","policy","politics and policy","politics","finance","companies"}
+SPORTLIFE_SECS={"sport","sports","lifestyle"}
+ISLAND_PAGE_KEYS={_ff:(_fs,_fn) for _fs,_fn,_ff,_fp in ISLAND_FEEDS}
+ISLAND_ROW_CSS=""".irow .iv2-bh{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.irow-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.irow-q{font:inherit;font-size:13px;padding:6px 10px;border:1px solid #1b1a17;background:#fff;border-radius:0;min-width:240px}
+.irail-ctl{display:inline-flex;gap:6px}
+.irail-ctl button{font:inherit;width:34px;height:34px;border:1px solid #1b1a17;background:#fff;color:#1b1a17;cursor:pointer;font-size:18px;line-height:1;padding:0}
+.irail-ctl button:hover{background:#1b1a17;color:#fff}
+.irow .iv2-g.irail{display:flex!important;grid-template-columns:none!important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;gap:24px;padding:4px 2px 10px;scrollbar-width:none}
+.irow .irail::-webkit-scrollbar{display:none}
+.irow .irail .iv2-c{flex:0 0 min(300px,78vw);scroll-snap-align:start;min-width:0}
+.irow .irail .iv2-c[hidden]{display:none!important}
+.irow-empty{font-family:Georgia,serif;color:#6b6457;margin:14px 0}"""
+ISLAND_ROW_JS="""(function(){
+var reduce=false;try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+document.querySelectorAll('.irow').forEach(function(row){
+  var rail=row.querySelector('.irail'); if(!rail) return;
+  function step(d){var c=rail.querySelector('.iv2-c:not([hidden])');var w=c?c.getBoundingClientRect().width+24:300;rail.scrollBy({left:d*w,behavior:'smooth'});}
+  var prev=row.querySelector('.irail-prev'),next=row.querySelector('.irail-next');
+  if(prev) prev.addEventListener('click',function(){step(-1)});
+  if(next) next.addEventListener('click',function(){step(1)});
+  var paused=false;
+  row.addEventListener('mouseenter',function(){paused=true});
+  row.addEventListener('mouseleave',function(){paused=false});
+  if(!reduce){setInterval(function(){
+    if(paused||document.hidden||rail.scrollWidth<=rail.clientWidth) return;
+    if(rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-4){rail.scrollTo({left:0,behavior:'smooth'});}else{step(1);}
+  },6000);}
+  var q=row.querySelector('.irow-q');
+  if(q){q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();
+    rail.querySelectorAll('.iv2-c').forEach(function(c){c.hidden=!!v&&(c.getAttribute('data-text')||'').indexOf(v)<0;});});}
+});
+})();"""
+def _row_cards(items):
+    out=[]
+    for p in items:
+        cov=f"<div class='iv2-cov'><img src='{esc(p['img'])}' alt=''></div>" if p["img"] else ""
         txt=(p["hd"]+" "+p["stand"]+" "+p["sec"]+" "+p["by"]).lower()
-        cards.append(f"<article class='card' data-text=\"{esc(txt)}\"><div class='eye'>{esc(p['sec'] or 'News')}</div>"
-                     f"<h3><a href='{p['url']}'>{esc(p['hd'])}</a></h3><p>{esc(p['stand'])}</p>"
-                     f"<div class='by'>{esc(p['filed'])}</div></article>")
-    url=f"{BASE}/island/{islug}-articles.html"
-    jsonld={"@context":"https://schema.org","@type":"CollectionPage","name":f"{iname} articles | The Caribbean Ledger","url":url,
-            "isPartOf":{"@type":"WebSite","name":"The Caribbean Ledger","url":BASE+"/"}}
-    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(iname)} articles | The Caribbean Ledger</title><meta name="description" content="Every {esc(iname)} story from The Caribbean Ledger, newest first."><link rel="canonical" href="{url}">
-<meta property="og:type" content="website"><meta property="og:title" content="{esc(iname)} articles | The Caribbean Ledger"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/og-card.png">
-<script type="application/ld+json">{json.dumps(jsonld,ensure_ascii=False)}</script>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style>{ISLAND_LIST_CSS}</style></head><body>
-<header class="mast"><div class="wrap"><a class="brand" href="{BASE}/">The Caribbean Ledger</a><span class="tag">{esc(iname)}</span></div></header>
-<main class="wrap">
-<div style="padding-top:18px"><a class="back" href="{islug}-island-page.html">&larr; Back to the {esc(iname)} page</a></div>
-<section class="hero"><div class="hgrid3">
-<div class="h3-left"><div class="h3-lab">Latest</div>{latest}</div>
-<div class="h3-center"><div class="h3-lab">Big Read</div>{big}</div>
-<div class="h3-right"><div class="h3-lab">More on {esc(iname)}</div>{more}</div>
-</div></section>
-<section class="all"><div class="h3-lab">All {esc(iname)} articles</div>
-<input id="q" type="search" placeholder="Search for a specific {esc(iname)} article on The Ledger" aria-label="Search {esc(iname)} articles">
-<div id="grid" class="g3">{''.join(cards)}</div><p id="none" class="nomatch" hidden>No {esc(iname)} articles match that search.</p></section>
-</main>
-<footer class="wrap"><div>The Caribbean Ledger · Published by St. Jean &amp; Co.</div><div><a href="{BASE}/">Home</a> · <a href="{BASE}/stories/">All stories</a></div></footer>
-<script>(function(){{var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('#grid .card')),none=document.getElementById('none');
-function f(){{var v=(q.value||'').trim().toLowerCase(),n=0;cards.forEach(function(c){{var ok=!v||c.getAttribute('data-text').indexOf(v)>-1;c.hidden=!ok;if(ok)n++;}});none.hidden=n>0;}}
-q.addEventListener('input',f);
-try{{var p=new URLSearchParams(location.search).get('q');if(p){{q.value=p;f();}}}}catch(e){{}}
-}})();</script>
-</body></html>"""
-os.makedirs(OUT+"/island", exist_ok=True)
-for _islug, _iname, _pool in ISLAND_FEEDS:
-    _doc=island_list_page(_iname, _islug, _pool)
-    if _doc:
-        open(f"{OUT}/island/{_islug}-articles.html","w",encoding="utf-8").write(_doc)
-        sm.append((f"/island/{_islug}-articles.html","0.7",today_d.isoformat()))
+        out.append(f"<div class='iv2-c iv-click' onclick='ivOpenPop(this)' data-h=\"{esc(p['hd'])}\" data-eye=\"{esc(p['eye'])}\" data-d=\"{esc(p['stand'])}\" data-img=\"{esc(p['img'])}\" data-text=\"{esc(txt)}\">"
+                   f"{cov}<span class='iv2-eb'>{esc(p['eye'])}</span><h3>{esc(p['hd'])}</h3><p>{esc(p['stand'])}</p><div class='iv2-by'>The Caribbean Ledger</div></div>")
+    return "".join(out)
+def _row_band(kind, iname, title, items, search=False):
+    q=(f"<input class='irow-q' type='search' placeholder='Search for a specific {esc(iname)} article on The Ledger' aria-label='Search {esc(iname)} articles'>") if search else ""
+    ctl="<span class='irail-ctl'><button type='button' class='irail-prev' aria-label='Previous stories'>&lsaquo;</button><button type='button' class='irail-next' aria-label='Next stories'>&rsaquo;</button></span>"
+    body=(f"<div class='iv2-g irail'>{_row_cards(items)}</div>" if items
+          else f"<p class='irow-empty'>{esc(iname)} stories will appear here as they are published.</p>")
+    return f"<section class='iv2-band irow irow-{kind}'><div class='iv2-bh'><span class='t'>{esc(title)}</span><span class='irow-tools'>{q}{ctl}</span></div>{body}</section>"
+def _island_rows_sub(fname, s):
+    if fname not in ISLAND_PAGE_KEYS or "<!--ISLAND_ROW:" not in s: return s
+    fs,fn=ISLAND_PAGE_KEYS[fname]
+    pool=island_pools[fs]
+    mk=_row_band("markets",fn,f"{fn} Markets, Economy, Policy, and Politics articles",
+                 [p for p in pool if p["sec"].strip().lower() in MARKET_SECS][:12],search=True)
+    sl=_row_band("sportlife",fn,f"{fn} Sports and Lifestyle articles",
+                 [p for p in pool if p["sec"].strip().lower() in SPORTLIFE_SECS][:12])
+    cb=_row_band("caribbean",fn,"Around the Caribbean articles",caribbean_pool[:12])
+    s=s.replace("<!--ISLAND_ROW:markets-->",mk).replace("<!--ISLAND_ROW:sportlife-->",sl).replace("<!--ISLAND_ROW:caribbean-->",cb)
+    s=s.replace("</head>","<style>"+ISLAND_ROW_CSS+"</style></head>",1)
+    s=s.replace("</body>","<script>"+ISLAND_ROW_JS+"</script></body>",1)
+    return s
 
 today=datetime.date.today().isoformat()
 rows=[f"  <url><loc>{BASE}{loc}</loc><lastmod>{lm or today}</lastmod><priority>{pr}</priority></url>" for loc,pr,lm in sm]
@@ -454,6 +470,7 @@ if ISLAND_PAGES_LIVE and os.path.isdir(_islands):
             if "fonts.googleapis.com" not in _s and "</head>" in _s:
                 _s = _s.replace("</head>", _fonts + "</head>", 1)
             _s = _s.replace("Antigua and Barbuda island page preview", "Antigua and Barbuda island page")
+            _s = _island_rows_sub(_f, _s)
             open(os.path.join(_iout, _f), "w", encoding="utf-8").write(_s)
         else:
             shutil.copy2(_src, os.path.join(_iout, _f))
