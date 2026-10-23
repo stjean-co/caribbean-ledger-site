@@ -293,22 +293,35 @@ for hslug,hname,hdesc,pat in HUBS:
 MARKET_SECS={"markets","economy","policy","politics and policy","politics","finance","companies"}
 SPORTLIFE_SECS={"sport","sports","lifestyle"}
 ISLAND_PAGE_KEYS={_ff:(_fs,_fn) for _fs,_fn,_ff,_fp in ISLAND_FEEDS}
-ISLAND_ROW_CSS=""".irow .iv2-bh{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
-.irow-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.irow-q{font:inherit;font-size:13px;padding:6px 10px;border:1px solid #1b1a17;background:#fff;border-radius:0;min-width:240px}
-.irail-ctl{display:inline-flex;gap:6px}
-.irail-ctl button{font:inherit;width:34px;height:34px;border:1px solid #1b1a17;background:#fff;color:#1b1a17;cursor:pointer;font-size:18px;line-height:1;padding:0}
-.irail-ctl button:hover{background:#1b1a17;color:#fff}
-.irow .iv2-g.irail{display:flex!important;grid-template-columns:none!important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;gap:24px;padding:4px 2px 10px;scrollbar-width:none}
+ISLAND_ROW_CSS=""".irow .iv2-bh{align-items:center;gap:16px;flex-wrap:wrap}
+.irow .iv2-bh .t{font-size:22px;line-height:1.25;font-weight:700}
+.irow-tools{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-left:auto}
+.irow-q{font:inherit;font-size:13px;padding:7px 10px;border:1px solid #1d1b16;background:#fff;border-radius:0;width:260px;max-width:100%;box-sizing:border-box}
+.irail-ctl{display:inline-flex;gap:8px}
+.irail-ctl button{font:inherit;width:34px;height:34px;border:1px solid #1d1b16;background:#fff;color:#1d1b16;cursor:pointer;font-size:18px;line-height:1;padding:0}
+.irail-ctl button:hover{background:#1d1b16;color:#fff}
+.irow .irail{display:flex!important;flex-wrap:nowrap!important;grid-template-columns:none!important;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin-top:22px;padding:0;scrollbar-width:none;-ms-overflow-style:none}
 .irow .irail::-webkit-scrollbar{display:none}
-.irow .irail .iv2-c{flex:0 0 min(300px,78vw);scroll-snap-align:start;min-width:0}
+.irow .irail .iv2-c{flex:0 0 calc((100% - 72px)/4);width:calc((100% - 72px)/4);min-width:0;padding:0;border-left:none;scroll-snap-align:start;display:block;color:inherit;text-decoration:none;cursor:pointer}
 .irow .irail .iv2-c[hidden]{display:none!important}
-.irow-empty{font-family:Georgia,serif;color:#6b6457;margin:14px 0}"""
+.irow .irail .iv2-cov{aspect-ratio:16/9;overflow:hidden;background:#e7dfd0}
+.irow .irail .iv2-cov img{width:100%;height:100%;object-fit:cover;display:block}
+.irow .irail .iv2-c h3{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:20px;line-height:1.2;margin:10px 0 8px;color:#1d1b16}
+.irow .irail .iv2-c p{font-family:Georgia,serif;font-size:15px;line-height:1.45;margin:0 0 8px;color:#3a372f}
+.irow .irail .iv2-by{font-family:Inter,sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6b6457}
+.irow .irail .iv2-c,.irow .irail .iv2-c *{text-decoration:none!important}
+.irow .irail .iv2-c p,.irow .irail .iv2-c .iv2-eb,.irow .irail .iv2-c .iv2-by{color:#3a372f}
+.irow-empty{font-family:Georgia,serif;color:#6b6457;margin:14px 0}
+@media (max-width:900px){.irow .irail .iv2-c{flex-basis:calc((100% - 24px)/2);width:calc((100% - 24px)/2)}}
+@media (max-width:520px){.irow .irail .iv2-c{flex-basis:100%;width:100%}}"""
 ISLAND_ROW_JS="""(function(){
 var reduce=false;try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
 document.querySelectorAll('.irow').forEach(function(row){
   var rail=row.querySelector('.irail'); if(!rail) return;
-  function step(d){var c=rail.querySelector('.iv2-c:not([hidden])');var w=c?c.getBoundingClientRect().width+24:300;rail.scrollBy({left:d*w,behavior:'smooth'});}
+  function vis(){return Array.prototype.filter.call(rail.querySelectorAll('.iv2-c'),function(c){return !c.hidden;});}
+  function gap(){return parseFloat(getComputedStyle(rail).columnGap)||24;}
+  function page(){var cs=vis(); if(cs.length<2) return rail.clientWidth; var g=gap(); var cw=cs[0].offsetWidth+g; var n=Math.max(1,Math.round((rail.clientWidth+g)/cw)); return n*cw;}
+  function step(d){rail.scrollBy({left:d*page(),behavior:reduce?'auto':'smooth'});}
   var prev=row.querySelector('.irail-prev'),next=row.querySelector('.irail-next');
   if(prev) prev.addEventListener('click',function(){step(-1)});
   if(next) next.addEventListener('click',function(){step(1)});
@@ -316,24 +329,37 @@ document.querySelectorAll('.irow').forEach(function(row){
   row.addEventListener('mouseenter',function(){paused=true});
   row.addEventListener('mouseleave',function(){paused=false});
   if(!reduce){setInterval(function(){
-    if(paused||document.hidden||rail.scrollWidth<=rail.clientWidth) return;
+    if(paused||document.hidden||rail.scrollWidth<=rail.clientWidth+4) return;
     if(rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-4){rail.scrollTo({left:0,behavior:'smooth'});}else{step(1);}
   },6000);}
   var q=row.querySelector('.irow-q');
   if(q){q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();
-    rail.querySelectorAll('.iv2-c').forEach(function(c){c.hidden=!!v&&(c.getAttribute('data-text')||'').indexOf(v)<0;});});}
+    rail.querySelectorAll('.iv2-c').forEach(function(c){c.hidden=!!v&&(c.getAttribute('data-text')||'').indexOf(v)<0;});
+    rail.scrollTo({left:0});});}
 });
 })();"""
+def _band_items(primary, cap=12, floor=8):
+    # Only stories with a cover photo enter a row (FT card standard). Up to 12 island items; if fewer than 8,
+    # the row is filled from the whole Ledger so every row scrolls in the same four-column structure.
+    out=[]; seen=set()
+    def take(src, limit):
+        for p in src:
+            if len(out)>=limit: break
+            if not p.get("img") or p["url"] in seen: continue
+            seen.add(p["url"]); out.append(p)
+    take(primary, cap)
+    if len(out)<floor: take(caribbean_pool, floor)
+    return out
 def _row_cards(items):
     out=[]
     for p in items:
-        cov=f"<div class='iv2-cov'><img src='{esc(p['img'])}' alt=''></div>" if p["img"] else ""
+        cov=f"<div class='iv2-cov'><img src='{esc(p['img'])}' alt='' loading='lazy'></div>"
         txt=(p["hd"]+" "+p["stand"]+" "+p["sec"]+" "+p["by"]).lower()
-        out.append(f"<div class='iv2-c iv-click' onclick='ivOpenPop(this)' data-h=\"{esc(p['hd'])}\" data-eye=\"{esc(p['eye'])}\" data-d=\"{esc(p['stand'])}\" data-img=\"{esc(p['img'])}\" data-text=\"{esc(txt)}\">"
-                   f"{cov}<span class='iv2-eb'>{esc(p['eye'])}</span><h3>{esc(p['hd'])}</h3><p>{esc(p['stand'])}</p><div class='iv2-by'>The Caribbean Ledger</div></div>")
+        out.append(f"<a class='iv2-c' href='{esc(p['url'])}' data-text=\"{esc(txt)}\">"
+                   f"{cov}<span class='iv2-eb'>{esc(p['eye'])}</span><h3>{esc(p['hd'])}</h3><p>{esc(p['stand'])}</p><div class='iv2-by'>The Caribbean Ledger</div></a>")
     return "".join(out)
 def _row_band(kind, iname, title, items, search=False):
-    q=(f"<input class='irow-q' type='search' placeholder='Search for a specific {esc(iname)} article on The Ledger' aria-label='Search {esc(iname)} articles'>") if search else ""
+    q=(f"<input class='irow-q' type='search' placeholder='Search for a specific {esc(iname)} article' aria-label='Search {esc(iname)} articles'>") if search else ""
     ctl="<span class='irail-ctl'><button type='button' class='irail-prev' aria-label='Previous stories'>&lsaquo;</button><button type='button' class='irail-next' aria-label='Next stories'>&rsaquo;</button></span>"
     body=(f"<div class='iv2-g irail'>{_row_cards(items)}</div>" if items
           else f"<p class='irow-empty'>{esc(iname)} stories will appear here as they are published.</p>")
@@ -343,13 +369,13 @@ def _island_rows_sub(fname, s):
     fs,fn=ISLAND_PAGE_KEYS[fname]
     pool=island_pools[fs]
     mk=_row_band("markets",fn,f"{fn} Markets, Economy, Policy, and Politics articles",
-                 [p for p in pool if p["sec"].strip().lower() in MARKET_SECS][:12],search=True)
+                 _band_items([p for p in pool if p["sec"].strip().lower() in MARKET_SECS]),search=True)
     sl=_row_band("sportlife",fn,f"{fn} Sports and Lifestyle articles",
-                 [p for p in pool if p["sec"].strip().lower() in SPORTLIFE_SECS][:12])
-    cb=_row_band("caribbean",fn,"Around the Caribbean articles",caribbean_pool[:12])
+                 _band_items([p for p in pool if p["sec"].strip().lower() in SPORTLIFE_SECS]))
+    cb=_row_band("caribbean",fn,"Around the Caribbean articles",_band_items([]))
     s=s.replace("<!--ISLAND_ROW:markets-->",mk).replace("<!--ISLAND_ROW:sportlife-->",sl).replace("<!--ISLAND_ROW:caribbean-->",cb)
-    s=s.replace("</head>","<style>"+ISLAND_ROW_CSS+"</style></head>",1)
-    s=s.replace("</body>","<script>"+ISLAND_ROW_JS+"</script></body>",1)
+    # Island pages have no </head> in their source, so the row styles and script go in just before </body>.
+    s=s.replace("</body>","<style>"+ISLAND_ROW_CSS+"</style><script>"+ISLAND_ROW_JS+"</script></body>",1)
     return s
 
 today=datetime.date.today().isoformat()
