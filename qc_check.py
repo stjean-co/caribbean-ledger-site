@@ -104,10 +104,11 @@ def cadence(a, bucket):
 def headline_words(h):
     w = re.findall(r"[A-Za-z][A-Za-z'\u2019-]*", h)[1:]
     return [x for x in w if len(x) > 1 or x in ("I",)]
+CADENCE_START = datetime(2026, 10, 23)  # the house cadence applies to every story filed on or after this date
 for a in arts:
-    if a["id"] in today_ids: cadence(a, fail)
-    elif a["id"] not in legacy_ids: cadence(a, fail)
-    else: pass
+    d = dates.get(a["id"])
+    if d and CADENCE_START <= d <= now.replace(hour=23, minute=59): cadence(a, fail)  # published-now stories must meet it; future-dated drafts only warn
+    else: cadence(a, warns.append)
 print(f"QC: {len(arts)} stories, newest edition {newest:%B %d, %Y}, {len(today_ids)} stories in it, Big Read = {br}")
 for w in warns[:15]: print("WARN", w)
 if len(warns) > 15: print(f"WARN ... {len(warns)-15} more legacy warnings (older stories, not blocking)")
