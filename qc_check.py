@@ -66,6 +66,13 @@ for i in br:
     else:
         if s.get("kind") != "desk": fail(f"Big Read {i} must be kind 'desk' (is {s.get('kind')})")
         if dates.get(i) != newest: fail(f"Big Read {i} is from {s.get('filed')}, not the newest edition date: repeated Big Read")
+        if not str(s.get("img", "")).startswith("data:image/"): fail(f"Big Read {i} has no embedded cover, so the homepage center would have no picture")
+# The homepage center must render the flagged Big Read record first. A fallback story here is how the wrong Big Read appeared.
+bl = next((ln for ln in html.splitlines() if ln.lstrip().startswith("var bigRead =")), "")
+if not bl: fail("homepage Big Read assignment not found in app/index.html")
+elif "_brRec" not in bl or html.find("var _brRec") < 0: fail("homepage Big Read no longer prefers the bigRead record; the center would show a fallback story")
+# The lead cannot silently replace the Big Read: the center cover and Big Read block must both point at the flagged id.
+if len(br) == 1 and "_bigCov = GS ? lead : (bigRead || lead)" not in html: fail("homepage center cover no longer uses the Big Read, so the center would show the lead or a fallback")
 
 # 5. Newest edition: each story has a headline, byline, cover, body, and cadence rules
 for i in today_ids:
