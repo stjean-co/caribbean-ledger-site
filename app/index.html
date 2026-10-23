@@ -2165,8 +2165,8 @@ footer{background:var(--ink);color:var(--paper);padding:44px 0 26px}
 @media(max-width:760px){.ldgrid{grid-template-columns:1fr}}
 .ldcard{display:block;text-decoration:none;color:var(--ink);cursor:pointer;border:1px solid var(--rule);border-radius:5px;overflow:hidden;background:var(--paper);transition:box-shadow .2s,transform .2s}
 .ldcard:hover{box-shadow:0 14px 34px rgba(27,26,23,.14);transform:translateY(-2px)}
-.ldportrait{position:relative;aspect-ratio:1/1;background:#2b2219;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.ldportrait img{width:100%;height:100%;object-fit:contain;background:#2b2219}
+.ldportrait{position:relative;aspect-ratio:1/1;background:#4F4E4B;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ldportrait img{width:100%;height:100%;object-fit:contain;background:#4F4E4B}
 .ldmono{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:62px;letter-spacing:.02em;color:#E0B93B;z-index:2}
 .ldring{position:absolute;width:62%;height:62%;border:1px solid rgba(27,26,23,.45);border-radius:50%}
 .ldcap{padding:16px 18px 18px}
@@ -8448,33 +8448,32 @@ function ldPortrait(l){
   return `<div class="ldportrait">${l.img?`<img src="${l.img}" alt="${esc(l.name)}">`:`<span class="ldmono">${l.mono}</span><span class="ldring"></span>`}</div>`;
 }
 function leadershipBody(){
-  const soon=[
-   {t:'Chief Editor',n:'Leads the newsroom, editorial standards and the daily report.'},
-   {t:'Head of Markets and Data',n:'Owns regional market coverage, live data and the Ledger\'s benchmarks.'},
-   {t:'Chief Operating Officer',n:'Runs operations, finance controls and the build-out of the platform.'},
-   {t:'Head of Advertising and Partnerships',n:'Leads sponsorship, advertising and partner relationships across the region.'}
-  ];
   const css='<style>'
-   +'.lp2-stmt{font-family:Fraunces,Georgia,serif;font-size:clamp(22px,3vw,34px);font-weight:700;line-height:1.25;max-width:900px;margin:8px 0 34px;color:#1b1a17}'
-   +'.lp2-h2{font-family:Inter,sans-serif;font-size:clamp(22px,2.6vw,30px);font-weight:900;letter-spacing:-.01em;text-transform:uppercase;margin:56px 0 22px;padding-bottom:12px;border-bottom:1px solid #B89849}'
-   +'.lp2-hero{background:radial-gradient(120% 140% at 12% 0%,#3b2e22 0%,#2b2219 55%,#1f1812 100%);color:#FBF6E9;margin:-8px calc(50% - 50vw) 0;padding:64px 0 76px;position:relative;overflow:hidden}'
-   +'.lp2-hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#B89849}'
-   +'.lp2-hero-in{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}'
-   +'.lp2-eb{font-family:Inter,sans-serif;font-size:clamp(14px,1.6vw,18px);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#D9B66A;margin:0 0 22px}'
-   +'.lp2-hero .lp2-stmt{color:#FBF6E9;font-size:clamp(28px,4.2vw,52px);font-weight:800;line-height:1.14;letter-spacing:-.02em;max-width:980px;margin:0;font-family:Inter,sans-serif}'
+   +'.lp3-hero{position:relative;width:100vw;margin:-8px calc(50% - 50vw) 0;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#1b1a17;color:#FBF6E9}'
+   +'.lp3-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:lp3fade 20s infinite}'
+   +'.lp3-slide:nth-child(1){animation-delay:0s}.lp3-slide:nth-child(2){animation-delay:5s}.lp3-slide:nth-child(3){animation-delay:10s}.lp3-slide:nth-child(4){animation-delay:15s}'
+   +'@keyframes lp3fade{0%{opacity:0}4%{opacity:1}21%{opacity:1}25%{opacity:0}100%{opacity:0}}'
+   +'.lp3-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,26,23,.18) 0%,rgba(27,26,23,.30) 45%,rgba(27,26,23,.85) 100%)}'
+   +'.lp3-in{position:absolute;left:0;right:0;bottom:0;max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px) clamp(40px,9vh,104px)}'
+   +'.lp3-eb{font-family:Inter,sans-serif;font-size:clamp(14px,1.6vw,18px);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#D9B66A;margin:0 0 20px}'
+   +'.lp3-stmt{font-family:Inter,sans-serif;font-size:clamp(28px,4.4vw,60px);font-weight:800;line-height:1.12;letter-spacing:-.02em;max-width:1000px;margin:0;color:#FBF6E9}'
+   +'.lp3-wrap{background:#FFFFFF;padding:64px clamp(16px,4vw,40px) 80px}'
+   +'.lp3-inner{max-width:1180px;margin:0 auto}'
+   +'.lp2-h2{font-family:Inter,sans-serif;font-size:clamp(22px,2.6vw,30px);font-weight:900;letter-spacing:-.01em;text-transform:uppercase;color:#1b1a17;margin:0 0 24px;padding-bottom:12px;border-bottom:1px solid #B89849}'
+   +'.lp3-sec+.lp3-sec{margin-top:64px}'
    +'.lp2-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}'
    +'.lp2-card{background:#FBF1E3;color:#1b1a17;cursor:pointer;display:block;border:0;padding:0;text-align:left;width:100%;font:inherit}'
-   +'.lp2-port{height:300px;background:#2b2219;position:relative;overflow:hidden}'
-   +'.lp2-port img{width:100%;height:100%;object-fit:contain;display:block;background:#2b2219}'
+   +'.lp2-port{height:300px;background:#4F4E4B;position:relative;overflow:hidden}'
+   +'.lp2-port img{width:100%;height:100%;object-fit:contain;display:block}'
    +'.lp2-mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Fraunces,Georgia,serif;font-size:44px;color:#D9B66A}'
-   +'.lp2-cap{padding:20px 22px 24px}'
+   +'.lp2-cap{padding:20px 22px 24px;background:#FBF1E3}'
    +'.lp2-nm{font-family:Inter,sans-serif;font-size:22px;font-weight:800;letter-spacing:-.01em}'
    +'.lp2-ti{font-family:Inter,sans-serif;font-size:14px;color:#4a463d;margin-top:6px;line-height:1.4}'
    +'.lp2-more{display:inline-block;margin-top:14px;font-family:Inter,sans-serif;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8a6d2b}'
-   +'.lp2-soon{background:#fff;border:1px dashed #B89849;color:#1b1a17;padding:0;display:block;cursor:default}'
-   +'.lp2-soon .lp2-port{background:#F4EBD8;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px}'
-   +'.lp2-soon .lp2-badge{font-family:JetBrains Mono,monospace;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8a6d2b}'
-   +'.lp2-soon .lp2-q{font-family:Fraunces,Georgia,serif;font-size:40px;color:#B89849}'
+   +'.lp2-soon{background:#FBF1E3;border:1px dashed #B89849;color:#1b1a17;padding:0;display:block;cursor:default}'
+   +'.lp2-soon .lp2-port{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px}'
+   +'.lp2-soon .lp2-badge{font-family:JetBrains Mono,monospace;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#D9B66A}'
+   +'.lp2-soon .lp2-q{font-family:Fraunces,Georgia,serif;font-size:40px;color:#D9B66A}'
    +'.lp2-soon .lp2-nm{font-size:19px}'
    +'.lp2-soon p{font-family:Inter,sans-serif;font-size:14px;line-height:1.5;color:#4a463d;margin:10px 0 0}'
    +'.ldmodal{position:fixed;inset:0;background:rgba(20,18,14,.62);display:none;align-items:center;justify-content:center;z-index:3000;padding:20px}'
@@ -8482,26 +8481,44 @@ function leadershipBody(){
    +'.ldmodal-box{background:#FBF6E9;color:#1b1a17;max-width:720px;width:100%;max-height:88vh;overflow:auto;position:relative;padding:34px clamp(20px,4vw,44px) 40px;box-shadow:0 20px 60px rgba(0,0,0,.35)}'
    +'.ldmodal-x{position:absolute;top:10px;right:14px;background:none;border:0;font-size:32px;line-height:1;cursor:pointer;color:#1b1a17}'
    +'.ldmodal-top{display:flex;gap:22px;align-items:flex-start;margin-bottom:18px;flex-wrap:wrap}'
-   +'.ldmodal-top .ldportrait{width:130px;height:150px;flex:0 0 130px;position:relative;overflow:hidden;background:#2b2219}'
+   +'.ldmodal-top .ldportrait{width:130px;height:150px;flex:0 0 130px;position:relative;overflow:hidden;background:#4F4E4B}'
    +'.ldmodal-eb{font-family:JetBrains Mono,monospace;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8a6d2b}'
    +'.ldmodal h2{font-family:Inter,sans-serif;font-size:clamp(24px,3vw,30px);font-weight:900;letter-spacing:-.02em;margin:8px 0 6px;line-height:1.1}'
    +'.ldmodal p{font-family:Inter,sans-serif;font-size:16px;line-height:1.6;margin:0 0 14px;color:#2a2823}'
    +'@media(max-width:600px){.lp2-port{height:240px}}'
+   +'@media(prefers-reduced-motion:reduce){.lp3-slide{animation:none}.lp3-slide:nth-child(1){opacity:1}}'
    +'</style>';
+  const slides=[
+    ['/img/leadership-hero-1-nevis.jpg','Nevis'],
+    ['/img/leadership-hero-2-antigua.jpg','Antigua and Barbuda'],
+    ['/img/leadership-hero-3-dominica.jpg','Dominica'],
+    ['/img/leadership-hero-4-stlucia.jpg','Saint Lucia']
+  ];
+  const hero='<section class="lp3-hero" aria-label="Leadership">'
+    +slides.map(s=>'<div class="lp3-slide" role="img" aria-label="'+esc(s[1])+'" style="background-image:url(\''+s[0]+'\')"></div>').join('')
+    +'<div class="lp3-shade"></div>'
+    +'<div class="lp3-in"><div class="lp3-eb">Leadership</div><p class="lp3-stmt">The Ledger\'s leadership is responsible for editorial independence, the Ledger\'s strategy, and the day-to-day management of the business.</p></div>'
+    +'</section>';
   const leaderCard=l=>{
     const port=l.img?'<img src="'+l.img+'" alt="'+esc(l.name)+'">':'<span class="lp2-mono">'+l.mono+'</span>';
     return '<button class="lp2-card" onclick="openLeader(\''+l.id+'\')"><div class="lp2-port">'+port+'</div><div class="lp2-cap"><div class="lp2-nm">'+l.name+'</div><div class="lp2-ti">'+l.title+'</div><span class="lp2-more">Read biography &rarr;</span></div></button>';
   };
   const soonCard=(t,n)=>'<div class="lp2-card lp2-soon" aria-label="Coming soon: '+esc(t)+'"><div class="lp2-port"><span class="lp2-badge">Coming soon</span><span class="lp2-q">?</span></div><div class="lp2-cap"><div class="lp2-nm">'+esc(t)+'</div><p>'+esc(n)+'</p></div></div>';
-  const leaders=LEADERS.map(leaderCard).join('')+soon.map(s=>soonCard(s.t,s.n)).join('');
+  const soon=[
+   {t:'Chief Editor',n:'Leads the newsroom, editorial standards and the daily report.'},
+   {t:'Head of Markets and Data',n:'Owns regional market coverage, live data and the Ledger\'s benchmarks.'},
+   {t:'Chief Operating Officer',n:'Runs operations, finance controls and the build-out of the platform.'},
+   {t:'Head of Advertising and Partnerships',n:'Leads sponsorship, advertising and partner relationships across the region.'}
+  ];
   const advisors=LEADERS.map(leaderCard).join('')
     +[1,2,3].map(()=>soonCard('Board of Advisors seat','An independent advisor, to be named once the appointment is confirmed.')).join('');
-  return css+'<section class="lp2-hero"><div class="lp2-hero-in"><div class="lp2-eb">Leadership</div><p class="lp2-stmt">The Ledger\'s leadership is responsible for editorial independence, the Ledger\'s strategy, and the day-to-day management of the business.</p></div></section>'
-   +'<div class="lp2-wrap" style="max-width:1180px;margin:44px auto 0;padding:0 clamp(16px,4vw,40px)">'
-   +'<div class="lp2-grid">'+leaders+'</div>'
-   +'<h2 class="lp2-h2">Board of Advisors</h2>'
-   +'<div class="lp2-grid">'+advisors+'</div>'
-   +'<div class="ldnote">Additional members of the Board and the newsroom\'s senior editors will be named ahead of the November 20, 2026 launch. See our open roles under <a onclick="go(\'careers\')" style="color:var(--gold-d);cursor:pointer;font-weight:700">Careers</a>.</div></div>';
+  const management=LEADERS.map(leaderCard).join('')+soon.map(s=>soonCard(s.t,s.n)).join('');
+  return css+hero
+   +'<div class="lp3-wrap"><div class="lp3-inner">'
+   +'<section class="lp3-sec"><h2 class="lp2-h2">Board of Advisors</h2><div class="lp2-grid">'+advisors+'</div></section>'
+   +'<section class="lp3-sec"><h2 class="lp2-h2">Management Team</h2><div class="lp2-grid">'+management+'</div></section>'
+   +'<div class="ldnote" style="margin-top:48px">Additional members of the Board and the newsroom\'s senior editors will be named ahead of the November 20, 2026 launch. See our open roles under <a onclick="go(\'careers\')" style="color:var(--gold-d);cursor:pointer;font-weight:700">Careers</a>.</div>'
+   +'</div></div>';
 }
 function leaderBioHTML(id){
   const l=leaderById[id]; if(!l) return '';
@@ -9004,7 +9021,7 @@ function aboutBody(){
    +'.ab2-lede{font-family:Fraunces,Georgia,serif;font-size:clamp(24px,3.4vw,38px);font-weight:700;line-height:1.22;letter-spacing:-.01em;max-width:880px;margin:0 0 56px}'
    +'.ab2-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}'
    +'.ab2-card{background:#FBF1E3;color:#1b1a17;cursor:pointer;padding:0 clamp(20px,5vw,64px) 36px;position:relative;display:block}'
-   +'.ab2-img{height:230px;margin:-56px clamp(0px,4vw,60px) 0;position:relative;overflow:hidden;background:#2b2219}'
+   +'.ab2-img{height:230px;margin:-56px clamp(0px,4vw,60px) 0;position:relative;overflow:hidden;background:#4F4E4B}'
    +'.ab2-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}'
    +'.ab2-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Fraunces,Georgia,serif;font-size:26px;color:#D9B66A}'
    +'.ab2-h{font-family:Inter,sans-serif;font-size:clamp(20px,2.4vw,26px);font-weight:900;text-transform:uppercase;letter-spacing:-.005em;margin:30px 0 0}'
