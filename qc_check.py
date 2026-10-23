@@ -83,6 +83,31 @@ for i in today_ids:
 # lead: a newest-edition front story must exist
 if not any(next(x for x in arts if x["id"] == i).get("front") for i in today_ids): fail("no front-page story in the newest edition")
 
+# 6. House cadence (FT, Reuters, Bloomberg practice). Newest edition must meet it; older stories only warn.
+def sentence_count(t):
+    t=re.sub(r"\b(U\.S|U\.K|Dr|Mr|Mrs|Ms|St|No|Inc|Jr|vs|Co|Corp|approx)\.", lambda m: m.group(0).replace(".", "#"), t)
+    return len([x for x in re.split(r"(?<=[.!?])\s+(?=[\"\u201c(A-Z0-9])", t) if x.strip()])
+def cadence(a, bucket):
+    i = a["id"]
+    if not str(a.get("stand", "")).strip(): bucket(f"standfirst missing in {i}")
+    blocks = a.get("blocks", [])
+    paras = [b.get("x", "") for b in blocks if b.get("t") == "p"]
+    if paras and not re.match(r"^[A-Z][A-Z.' -]{2,}\. \S", paras[0]):
+        bucket(f"dateline missing in {i}: open the first paragraph with a capitalized place, e.g. KINGSTON.")
+    for n, t in enumerate(paras, 1):
+        if sentence_count(t) > 4: bucket(f"paragraph {n} of {i} has {sentence_count(t)} sentences (house maximum is 4)")
+    hs = [h for h in headline_words(a.get("headline", ""))]
+    if hs and sum(1 for w in hs if w[0].isupper()) / len(hs) > 0.5:
+        bucket(f"headline in {i} reads as title case; use sentence case (capitalize the first word and proper nouns only)")
+    if int(str(a.get("words") or 0).replace(",", "") or 0) >= 900 and sum(1 for b in blocks if b.get("t") == "h") < 2:
+        bucket(f"long feature {i} needs at least two subheads")
+def headline_words(h):
+    w = re.findall(r"[A-Za-z][A-Za-z'\u2019-]*", h)[1:]
+    return [x for x in w if len(x) > 1 or x in ("I",)]
+for a in arts:
+    if a["id"] in today_ids: cadence(a, fail)
+    elif a["id"] not in legacy_ids: cadence(a, fail)
+    else: pass
 print(f"QC: {len(arts)} stories, newest edition {newest:%B %d, %Y}, {len(today_ids)} stories in it, Big Read = {br}")
 for w in warns[:15]: print("WARN", w)
 if len(warns) > 15: print(f"WARN ... {len(warns)-15} more legacy warnings (older stories, not blocking)")
