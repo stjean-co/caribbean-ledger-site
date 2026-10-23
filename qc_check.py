@@ -71,6 +71,11 @@ for i in br:
 bl = next((ln for ln in html.splitlines() if ln.lstrip().startswith("var bigRead =")), "")
 if not bl: fail("homepage Big Read assignment not found in app/index.html")
 elif "_brRec" not in bl or html.find("var _brRec") < 0: fail("homepage Big Read no longer prefers the bigRead record; the center would show a fallback story")
+# The Big Read must not also lead the left column or fill the rails: the lead and the pool both exclude it.
+if "allArticles().filter(function(a){return a&&a.headline&&!a.bigRead;})" not in html:
+    fail("homepage lead picker can select the Big Read; the left column would repeat the center story")
+pool_line = next((ln for ln in html.splitlines() if ln.lstrip().startswith("var pool = GS")), "")
+if "!a.bigRead" not in pool_line: fail("homepage story pool includes the Big Read; it would repeat in the left column and rails")
 # The lead cannot silently replace the Big Read: the center cover and Big Read block must both point at the flagged id.
 if len(br) == 1 and "_bigCov = GS ? lead : (bigRead || lead)" not in html: fail("homepage center cover no longer uses the Big Read, so the center would show the lead or a fallback")
 
