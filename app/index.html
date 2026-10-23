@@ -8449,10 +8449,10 @@ function ldPortrait(l){
 }
 function leadershipBody(){
   const css='<style>'
-   +'.lp3-hero{position:relative;width:100vw;margin:-8px calc(50% - 50vw) 0;height:90vh;height:90svh;min-height:620px;overflow:hidden;background:#1b1a17;color:#FBF6E9}'
+   +'.lp3-hero{position:relative;width:100vw;margin:-8px calc(50% - 50vw) 0;height:100vh;height:100svh;min-height:620px;overflow:hidden;background:#1b1a17;color:#FBF6E9}'
    +'.lp3-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:26px clamp(16px,4vw,48px);font-family:JetBrains Mono,monospace;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#FBF6E9;z-index:3}'
    +'.lp3-top b{color:#D9B66A;font-weight:700}.lp3-top a{cursor:pointer;color:#FBF6E9}'
-   +'body:has(.lp3-hero) .ft-hd,body:has(.lp3-hero) #topticker,body:has(.lp3-hero) .ticker,body:has(.lp3-hero) .adslot,body:has(.lp3-hero) .land-hd{display:none!important}'
+   +'body:has(.lp3-hero) .ft-hd,body:has(.lp3-hero) #topticker,body:has(.lp3-hero) .ticker,body:has(.lp3-hero) .adslot,body:has(.lp3-hero) .land-hd{display:none!important}body:has(.lp3-hero) #headerAd,body:has(.lp3-hero) #view>.wrap>div:first-child{display:none!important}body:has(.lp3-hero) #view{padding-top:0!important;margin-top:0!important}'
    +'.lp3-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:lp3fade 15s infinite}'
    +'.lp3-slide:nth-child(1){animation-delay:0s}.lp3-slide:nth-child(2){animation-delay:5s}.lp3-slide:nth-child(3){animation-delay:10s}'
    +'@keyframes lp3fade{0%{opacity:0}3%{opacity:1}30%{opacity:1}34%{opacity:0}100%{opacity:0}}'
@@ -8491,8 +8491,9 @@ function leadershipBody(){
    +'@media(max-width:600px){.lp2-port{height:240px}}'
    +'@media(prefers-reduced-motion:reduce){.lp3-slide{animation:none}.lp3-slide:nth-child(1){opacity:1}}'
    +'</style>';
+  const _lbr=(ART.filter(function(a){return a&&a.bigRead&&a.kind==='desk'&&a.img;})[0])||null;
   const slides=[
-    ['/img/leadership-hero-ledger.jpg','The Caribbean Ledger home page'],
+    [_lbr?_lbr.img:'/img/leadership-hero-ledger.jpg', _lbr?('Today\'s Big Read: '+_lbr.headline):'The Caribbean Ledger home page'],
     ['/img/leadership-hero-stjean.jpg','St. Jean & Company home page'],
     ['/img/leadership-hero-boardroom.jpg','Boardroom']
   ];
