@@ -126,7 +126,9 @@ h1{font-size:34px;line-height:1.15;margin:0 0 14px;color:var(--navy)}.stand{font
 .stat .n{display:block;font-size:26px;font-weight:bold;color:var(--gold)}.stat .l{display:block;font-family:Arial,sans-serif;font-size:12px;color:var(--muted);line-height:1.4}
 figure{margin:20px 0}figure img{width:100%;border-radius:4px}blockquote{border-left:3px solid var(--gold);margin:20px 0;padding:4px 0 4px 18px;font-size:20px;color:var(--ink2)}
 footer{border-top:2px solid var(--navy);margin-top:40px;padding:22px 0 40px;font-family:Arial,sans-serif;font-size:13px;color:var(--muted)}footer a{color:var(--gold)}
-.readapp{display:inline-block;margin-top:8px;font-family:Arial,sans-serif;font-size:13px}"""
+.readapp{display:inline-block;margin-top:8px;font-family:Arial,sans-serif;font-size:13px}
+article p,article h2,article blockquote{text-align:left;hyphens:manual}
+"""
 # Island article lists: stories that name the island (or carry its island tag) feed the island's list page.
 # (list slug, display name, island page file, pattern for stories that name the island)
 ISLAND_FEEDS=[
@@ -307,7 +309,8 @@ ISLAND_ROW_CSS=""".irow .iv2-bh{align-items:center;gap:16px;flex-wrap:wrap}
 .irow .irail .iv2-cov{aspect-ratio:16/9;overflow:hidden;background:#e7dfd0}
 .irow .irail .iv2-cov img{width:100%;height:100%;object-fit:cover;display:block}
 .irow .irail .iv2-c h3{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:20px;line-height:1.2;margin:10px 0 8px;color:#1d1b16}
-.irow .irail .iv2-c p{font-family:Georgia,serif;font-size:15px;line-height:1.45;margin:0 0 8px;color:#3a372f}
+.irow .irail .iv2-c p{font-family:Georgia,serif;font-size:15px;line-height:1.45;margin:0 0 8px;color:#3a372f;text-align:left;hyphens:manual}
+.irow,.irow *{text-align:left!important}
 .irow .irail .iv2-by{font-family:Inter,sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6b6457}
 .irow .irail .iv2-c,.irow .irail .iv2-c *{text-decoration:none!important}
 .irow .irail .iv2-c{position:relative}
