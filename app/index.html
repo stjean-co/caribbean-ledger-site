@@ -3067,6 +3067,7 @@ footer{background:var(--ink);color:var(--paper);padding:44px 0 26px}
   <div id="ndone" class="ndone" style="display:none"></div>
 </div>
 
+<style id="drawer-right">#drawer.drawer-right{left:auto;right:0;transform:translateX(100%);box-shadow:-8px 0 40px rgba(27,26,23,.22)}#drawer.drawer-right.open{transform:none}</style>
 <div class="drawer-back" id="drawerBack" onclick="closeDrawer()"></div>
 <aside class="drawer" id="drawer" aria-label="All sections">
   <div class="drawer-hd"><span class="drawer-wm">The Caribbean Ledger</span><button class="drawer-x" onclick="closeDrawer()" aria-label="Close">&times;</button></div>
@@ -3154,7 +3155,7 @@ footer{background:var(--ink);color:var(--paper);padding:44px 0 26px}
       <div class="wm">The Caribbean Ledger</div>
       <p>Independent analysis of Caribbean finance, economics, and the forces shaping the region. Launching November 20, 2026.</p>
       <div class="contact">
-        <a href="mailto:fletcherstjean@gmail.com">fletcherstjean@gmail.com</a>
+        <a href="mailto:info@stjeanco.com">info@stjeanco.com</a>
         <a href="tel:+17215875492">+1 (721) 587-5492</a>
         <div class="who">Fletcher St. Jean, Publisher. Ahead of launch, this reaches us directly.</div>
       </div>
@@ -8447,8 +8448,54 @@ function ldPortrait(l){
   return `<div class="ldportrait">${l.img?`<img src="${l.img}" alt="${esc(l.name)}">`:`<span class="ldmono">${l.mono}</span><span class="ldring"></span>`}</div>`;
 }
 function leadershipBody(){
-  return `<div class="ldgrid">${LEADERS.map(l=>`<a class="ldcard" onclick="openLeader('${l.id}')">${ldPortrait(l)}<div class="ldcap"><div class="nm">${l.name}</div><div class="ti">${l.title}</div><span class="ldmore">Read biography →</span></div></a>`).join('')}</div>
-   <div class="ldnote">Additional members of the Board and the newsroom's senior editors will be named ahead of the November 20, 2026 launch, and their photographs added as each appointment is confirmed. See our open roles under <a onclick="go('careers')" style="color:var(--gold-d);cursor:pointer;font-weight:700">Careers</a>.</div>`;
+  const soon=[
+   {t:'Chief Editor',n:'Leads the newsroom, editorial standards and the daily report.'},
+   {t:'Head of Markets and Data',n:'Owns regional market coverage, live data and the Ledger\'s benchmarks.'},
+   {t:'Chief Operating Officer',n:'Runs operations, finance controls and the build-out of the platform.'},
+   {t:'Head of Advertising and Partnerships',n:'Leads sponsorship, advertising and partner relationships across the region.'}
+  ];
+  const css='<style>'
+   +'.lp2-stmt{font-family:Fraunces,Georgia,serif;font-size:clamp(22px,3vw,34px);font-weight:700;line-height:1.25;max-width:900px;margin:8px 0 34px;color:#1b1a17}'
+   +'.lp2-h2{font-family:Inter,sans-serif;font-size:clamp(22px,2.6vw,30px);font-weight:900;letter-spacing:-.01em;text-transform:uppercase;margin:56px 0 22px;padding-bottom:12px;border-bottom:1px solid #B89849}'
+   +'.lp2-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}'
+   +'.lp2-card{background:#FBF1E3;color:#1b1a17;cursor:pointer;display:block;border:0;padding:0;text-align:left;width:100%;font:inherit}'
+   +'.lp2-port{height:300px;background:#1b1a17;position:relative;overflow:hidden}'
+   +'.lp2-port img{width:100%;height:100%;object-fit:cover;display:block}'
+   +'.lp2-mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Fraunces,Georgia,serif;font-size:44px;color:#D9B66A}'
+   +'.lp2-cap{padding:20px 22px 24px}'
+   +'.lp2-nm{font-family:Inter,sans-serif;font-size:22px;font-weight:800;letter-spacing:-.01em}'
+   +'.lp2-ti{font-family:Inter,sans-serif;font-size:14px;color:#4a463d;margin-top:6px;line-height:1.4}'
+   +'.lp2-more{display:inline-block;margin-top:14px;font-family:Inter,sans-serif;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8a6d2b}'
+   +'.lp2-soon{background:#fff;border:1px dashed #B89849;color:#1b1a17;padding:0;display:block;cursor:default}'
+   +'.lp2-soon .lp2-port{background:#F4EBD8;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px}'
+   +'.lp2-soon .lp2-badge{font-family:JetBrains Mono,monospace;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8a6d2b}'
+   +'.lp2-soon .lp2-q{font-family:Fraunces,Georgia,serif;font-size:40px;color:#B89849}'
+   +'.lp2-soon .lp2-nm{font-size:19px}'
+   +'.lp2-soon p{font-family:Inter,sans-serif;font-size:14px;line-height:1.5;color:#4a463d;margin:10px 0 0}'
+   +'.ldmodal{position:fixed;inset:0;background:rgba(20,18,14,.62);display:none;align-items:center;justify-content:center;z-index:3000;padding:20px}'
+   +'.ldmodal.on{display:flex}'
+   +'.ldmodal-box{background:#FBF6E9;color:#1b1a17;max-width:720px;width:100%;max-height:88vh;overflow:auto;position:relative;padding:34px clamp(20px,4vw,44px) 40px;box-shadow:0 20px 60px rgba(0,0,0,.35)}'
+   +'.ldmodal-x{position:absolute;top:10px;right:14px;background:none;border:0;font-size:32px;line-height:1;cursor:pointer;color:#1b1a17}'
+   +'.ldmodal-top{display:flex;gap:22px;align-items:flex-start;margin-bottom:18px;flex-wrap:wrap}'
+   +'.ldmodal-top .ldportrait{width:130px;height:150px;flex:0 0 130px;position:relative;overflow:hidden;background:#1b1a17}'
+   +'.ldmodal-eb{font-family:JetBrains Mono,monospace;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8a6d2b}'
+   +'.ldmodal h2{font-family:Inter,sans-serif;font-size:clamp(24px,3vw,30px);font-weight:900;letter-spacing:-.02em;margin:8px 0 6px;line-height:1.1}'
+   +'.ldmodal p{font-family:Inter,sans-serif;font-size:16px;line-height:1.6;margin:0 0 14px;color:#2a2823}'
+   +'@media(max-width:600px){.lp2-port{height:240px}}'
+   +'</style>';
+  const leaderCard=l=>{
+    const port=l.img?'<img src="'+l.img+'" alt="'+esc(l.name)+'">':'<span class="lp2-mono">'+l.mono+'</span>';
+    return '<button class="lp2-card" onclick="openLeader(\''+l.id+'\')"><div class="lp2-port">'+port+'</div><div class="lp2-cap"><div class="lp2-nm">'+l.name+'</div><div class="lp2-ti">'+l.title+'</div><span class="lp2-more">Read biography &rarr;</span></div></button>';
+  };
+  const soonCard=(t,n)=>'<div class="lp2-card lp2-soon" aria-label="Coming soon: '+esc(t)+'"><div class="lp2-port"><span class="lp2-badge">Coming soon</span><span class="lp2-q">?</span></div><div class="lp2-cap"><div class="lp2-nm">'+esc(t)+'</div><p>'+esc(n)+'</p></div></div>';
+  const leaders=LEADERS.map(leaderCard).join('')+soon.map(s=>soonCard(s.t,s.n)).join('');
+  const advisors=LEADERS.map(leaderCard).join('')
+    +[1,2,3].map(()=>soonCard('Board of Advisors seat','An independent advisor, to be named once the appointment is confirmed.')).join('');
+  return css+'<p class="lp2-stmt">The Ledger\'s leadership is responsible for editorial independence, the Ledger\'s strategy, and the day-to-day management of the business.</p>'
+   +'<div class="lp2-grid">'+leaders+'</div>'
+   +'<h2 class="lp2-h2">Board of Advisors</h2>'
+   +'<div class="lp2-grid">'+advisors+'</div>'
+   +'<div class="ldnote">Additional members of the Board and the newsroom\'s senior editors will be named ahead of the November 20, 2026 launch. See our open roles under <a onclick="go(\'careers\')" style="color:var(--gold-d);cursor:pointer;font-weight:700">Careers</a>.</div>';
 }
 function leaderBioHTML(id){
   const l=leaderById[id]; if(!l) return '';
@@ -8466,10 +8513,26 @@ function leaderBioHTML(id){
   </div></div>`;
 }
 function openLeader(id){
-  document.getElementById('view').innerHTML=leaderBioHTML(id);
-  document.querySelectorAll('.nav-i').forEach(n=>n.classList.remove('on'));
-  window.scrollTo({top:0,behavior:'instant'});
+  var l=leaderById[id]; if(!l) return;
+  var m=document.getElementById('ldModal');
+  if(!m){
+    m=document.createElement('div'); m.id='ldModal'; m.className='ldmodal';
+    m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true');
+    m.onclick=function(e){ if(e.target===m) closeLeader(); };
+    document.body.appendChild(m);
+  }
+  var port=l.img?'<img src="'+l.img+'" alt="'+esc(l.name)+'" style="width:100%;height:100%;object-fit:cover">':'<span class="ldmono">'+l.mono+'</span>';
+  m.innerHTML='<div class="ldmodal-box" role="document"><button class="ldmodal-x" onclick="closeLeader()" aria-label="Close">&times;</button>'
+    +'<div class="ldmodal-top"><div class="ldportrait">'+port+'</div><div><div class="ldmodal-eb">The Caribbean Ledger · Leadership</div><h2>'+l.name+'</h2><div class="ldtitle">'+l.title+'</div></div></div>'
+    +l.bio.map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+'</div>';
+  m.classList.add('on');
+  document.body.style.overflow='hidden';
 }
+function closeLeader(){
+  var m=document.getElementById('ldModal'); if(m) m.classList.remove('on');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeLeader(); });
 
 /* ---------- myLedger dashboard ---------- */
 function myLedgerBody(){
@@ -8923,16 +8986,35 @@ var ABOUT_IMG={"The Newsroom":"/img/7e27faf216d0fdf3.jpg"};
 ABOUT_IMG["Careers"]="/img/5c38af49e5f88655.jpg";ABOUT_IMG["Leadership"]="/img/2c3f904a8f7921de.jpg";ABOUT_IMG["Standards"]="/img/173623ef9be96066.jpg";
 function aboutBody(){
   const cards=[
-   {k:'The Newsroom',t:'Who we are, and what we cover',d:'An independent publication of record for the Caribbean, built for the people who run its companies and set its policy.',go:"go('aboutco')",tint:'a1'},
-   {k:'Leadership',t:'The people who lead the Ledger',d:'Meet the Publisher and the team building the region\'s publication of record.',go:"go('leadership')",tint:'a2'},
-   {k:'Careers',t:'Build the Ledger with us',d:'We are hiring a Chief Editor, staff writers, and correspondents across the region ahead of launch.',go:"go('careers')",tint:'a3'},
-   {k:'Standards',t:'Independence and the firewall',d:'How the Ledger reports on the record, corrects openly, and separates its journalism from any interest.',go:"go('standards')",tint:'a4'}
+   {k:'The Newsroom',t:'Who we are, and what we cover',d:'An independent publication of record for the Caribbean, built for the people who run its companies and set its policy.',go:"go('aboutco')"},
+   {k:'Leadership',t:'The people who lead the Ledger',d:'Meet the Publisher and the team building the region\'s publication of record.',go:"go('leadership')"},
+   {k:'Careers',t:'Build the Ledger with us',d:'We are hiring a Chief Editor, staff writers, and correspondents across the region ahead of launch.',go:"go('careers')"},
+   {k:'Standards',t:'Independence and the firewall',d:'How the Ledger reports on the record, corrects openly, and separates its journalism from any interest.',go:"go('standards')"}
   ];
-  return `<p class="abtlede">The Caribbean Ledger connects the region's decision-makers to the information, people, and ideas that move Caribbean business, policy, and public life. We launch on November 20, 2026 at caribbeanledger.com.</p>
-   <div class="abtcards">${cards.map(c=>`<a class="abtcard ${c.tint}" onclick="${c.go}">
-     <div class="abtcover">${(typeof ABOUT_IMG!=='undefined'&&ABOUT_IMG[c.k])?`<img src="${ABOUT_IMG[c.k]}" alt="${esc(c.k)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:`<svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="300" fill="#1b1a17"/><g fill="none" stroke="#1b1a17"><path d="M-40 360 Q 300 40 760 200" stroke-width="2" opacity=".7"/><path d="M-40 400 Q 320 84 780 236" stroke-width="1.6" opacity=".4"/></g></svg>`}<span class="ac-k">${c.k}</span></div>
-     <div class="abtbody"><h3>${c.t}</h3><p>${c.d}</p><span class="abtmore">Find out more →</span></div>
-   </a>`).join('')}</div>`;
+  const css='<style>'
+   +'.ab2{background:#262A33;color:#FBF6E9;margin:-8px calc(50% - 50vw) 0;padding:44px 0 64px}'
+   +'.ab2-in{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}'
+   +'.ab2-eb{font-family:JetBrains Mono,monospace;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#D9B66A;margin:0 0 14px}'
+   +'.ab2-lede{font-family:Fraunces,Georgia,serif;font-size:clamp(24px,3.4vw,38px);font-weight:700;line-height:1.22;letter-spacing:-.01em;max-width:880px;margin:0 0 56px}'
+   +'.ab2-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}'
+   +'.ab2-card{background:#FBF1E3;color:#1b1a17;cursor:pointer;padding:0 clamp(20px,5vw,64px) 36px;position:relative;display:block}'
+   +'.ab2-img{height:230px;margin:-56px clamp(0px,4vw,60px) 0;position:relative;overflow:hidden;background:#1b1a17}'
+   +'.ab2-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}'
+   +'.ab2-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Fraunces,Georgia,serif;font-size:26px;color:#D9B66A}'
+   +'.ab2-h{font-family:Inter,sans-serif;font-size:clamp(20px,2.4vw,26px);font-weight:900;text-transform:uppercase;letter-spacing:-.005em;margin:30px 0 0}'
+   +'.ab2-rule{width:56px;height:3px;background:#1b1a17;margin:18px 0 18px}'
+   +'.ab2-d{font-family:Inter,sans-serif;font-size:16px;line-height:1.55;margin:0 0 18px;color:#2a2823}'
+   +'.ab2-more{font-family:Inter,sans-serif;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8a6d2b}'
+   +'.ab2-card:hover .ab2-more{text-decoration:underline}'
+   +'@media(max-width:760px){.ab2-grid{grid-template-columns:1fr}.ab2-img{height:200px;margin:-40px 0 0}}'
+   +'</style>';
+  return css+'<div class="ab2"><div class="ab2-in">'
+   +'<div class="ab2-eb">About the Ledger</div>'
+   +'<p class="ab2-lede">The Caribbean Ledger connects the region\'s decision-makers to the information, people, and ideas that move Caribbean business, policy, and public life. We launch on November 20, 2026.</p>'
+   +'<div class="ab2-grid">'+cards.map(c=>{
+      const img=(typeof ABOUT_IMG!=='undefined'&&ABOUT_IMG[c.k])?'<img src="'+ABOUT_IMG[c.k]+'" alt="'+esc(c.k)+'">':'<span class="ab2-ph">'+esc(c.k)+'</span>';
+      return '<a class="ab2-card" onclick="'+c.go+'"><div class="ab2-img">'+img+'</div><h3 class="ab2-h">'+c.t+'</h3><div class="ab2-rule"></div><p class="ab2-d">'+c.d+'</p><span class="ab2-more">Find out more &rarr;</span></a>';
+    }).join('')+'</div></div></div>';
 }
 function aboutCoBody(){
   const h3='font-size:21px;font-weight:800;letter-spacing:-.01em;margin:30px 0 11px;padding-bottom:7px;border-bottom:1px solid var(--rule)';
@@ -8960,7 +9042,7 @@ function _h3(){return 'font-size:21px;font-weight:800;letter-spacing:-.01em;marg
    composes a mailto to the advertising desk, so it works with no
    backend now and can post to the backend at launch.
    ============================================================ */
-var AD_DESK_EMAIL='fletcherstjean@gmail.com';
+var AD_DESK_EMAIL='info@stjeanco.com';
 function advertiseSend(ev){
   try{ if(ev&&ev.preventDefault) ev.preventDefault(); }catch(e){}
   var g=function(id){var el=document.getElementById(id);return el?(el.value||'').trim():'';};
@@ -9018,7 +9100,7 @@ function fpSearch(){
   var pr=(document.getElementById('fpProf')||{}).value||'';
   var il=(document.getElementById('fpIsle')||{}).value||'';
   var who=(pr||'Every profession')+(il?(' in '+il):', across every island');
-  r.innerHTML='<div class="fp-launch"><b>'+esc(who)+': opening at launch.</b> Verified listings go live on November 20, 2026, once primary-source verification with the regulator is complete. We never show a name we have not checked. <a href="mailto:fletcherstjean@gmail.com?subject=Notify%20me%20when%20the%20directory%20opens&body='+encodeURIComponent('Please tell me when the directory opens for: '+who)+'" style="color:var(--gold);font-weight:700;border-bottom:1px solid var(--gold)">Notify me when it opens &rarr;</a></div>';
+  r.innerHTML='<div class="fp-launch"><b>'+esc(who)+': opening at launch.</b> Verified listings go live on November 20, 2026, once primary-source verification with the regulator is complete. We never show a name we have not checked. <a href="mailto:info@stjeanco.com?subject=Notify%20me%20when%20the%20directory%20opens&body='+encodeURIComponent('Please tell me when the directory opens for: '+who)+'" style="color:var(--gold);font-weight:700;border-bottom:1px solid var(--gold)">Notify me when it opens &rarr;</a></div>';
 }
 function fpPick(prof){var s=document.getElementById('fpProf');if(s){for(var i=0;i<s.options.length;i++){if(s.options[i].value===prof){s.selectedIndex=i;break;}}}fpSearch();try{document.getElementById('fp-top').scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}}
 function findProView(){
@@ -9057,8 +9139,8 @@ function findProView(){
     +'<div class="stycode"><div class="stycode-h">A firewall on payment</div><p>Money can buy a clearly labeled featured placement. It can never buy a verified badge, a higher position, or a clean record.</p></div>'
     +'</div></section>';
   var forpros='<section class="sec"><div class="op-letters">'
-    +'<div class="op-letterbox"><div class="op-eyebrow">For professionals</div><h3>Claim your profile.</h3><p style="font-size:14px;line-height:1.6;color:var(--ink2);margin:0 0 12px">Your registration is listed from your regulator&rsquo;s public register, so you do not have to do anything to appear once your desk is live. To add your practice details, a photo and booking, claim your profile: we confirm it is you, and those extras show only with your consent. To correct or remove your listing, tell us and we will act.</p><a href="mailto:fletcherstjean@gmail.com?subject=Claim%20my%20profile" style="display:inline-block;font-family:JetBrains Mono,monospace;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-d);border-bottom:1px solid var(--gold)">Claim your listing &rarr;</a></div>'
-    +'<div class="op-letterbox" style="background:#fff"><div class="op-eyebrow">For firms</div><h3>Reach the people searching for you.</h3><p style="font-size:14px;line-height:1.6;color:var(--ink2);margin:0 0 12px">This is where the region looks for a doctor, a lawyer or an engineer. Featured placement and category sponsorship are available, always labeled as advertising, and always kept separate from verification.</p><a href="mailto:fletcherstjean@gmail.com?subject=Directory%20advertising" style="display:inline-block;font-family:JetBrains Mono,monospace;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-d);border-bottom:1px solid var(--gold)">Advertise with the Ledger &rarr;</a></div>'
+    +'<div class="op-letterbox"><div class="op-eyebrow">For professionals</div><h3>Claim your profile.</h3><p style="font-size:14px;line-height:1.6;color:var(--ink2);margin:0 0 12px">Your registration is listed from your regulator&rsquo;s public register, so you do not have to do anything to appear once your desk is live. To add your practice details, a photo and booking, claim your profile: we confirm it is you, and those extras show only with your consent. To correct or remove your listing, tell us and we will act.</p><a href="mailto:info@stjeanco.com?subject=Claim%20my%20profile" style="display:inline-block;font-family:JetBrains Mono,monospace;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-d);border-bottom:1px solid var(--gold)">Claim your listing &rarr;</a></div>'
+    +'<div class="op-letterbox" style="background:#fff"><div class="op-eyebrow">For firms</div><h3>Reach the people searching for you.</h3><p style="font-size:14px;line-height:1.6;color:var(--ink2);margin:0 0 12px">This is where the region looks for a doctor, a lawyer or an engineer. Featured placement and category sponsorship are available, always labeled as advertising, and always kept separate from verification.</p><a href="mailto:info@stjeanco.com?subject=Directory%20advertising" style="display:inline-block;font-family:JetBrains Mono,monospace;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-d);border-bottom:1px solid var(--gold)">Advertise with the Ledger &rarr;</a></div>'
     +'</div></section>';
   return '<div class="wrap"><div style="margin:2px 0 3px"><a class="all" onclick="go(&#39;home&#39;)" style="cursor:pointer">&larr; Back to the front page</a></div>'+hero+tiles+anatomy+board+trust+forpros+'</div>';
 }
@@ -9269,7 +9351,7 @@ function tvView(){
   var shows='<section class="sec"><div class="sec-h"><div class="t">The shows<span>What runs on the channel</span></div></div><div class="g3">'
     +TV_SHOWS.filter(function(s){return s.k!=='data';}).map(function(s){var act=(s.k==='chair')?'tvGoChair()':'go(&#39;tv&#39;)';return '<a class="tv-show" onclick="'+act+'"><div class="tv-show-tag">'+esc(s.tag)+(s.flag?' &middot; Flagship':'')+'</div><h4>'+esc(s.t)+'</h4><p>'+esc(s.desc)+'</p><div class="tv-show-when">'+esc(s.when)+'</div></a>';}).join('')
     +'</div></section>';
-  var advertise='<section class="sec"><div class="tv-adband"><div class="tv-adband-l"><div style="'+mono+';font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)">Advertise on Ledger TV</div><h2 class="tv-adband-h">Run your commercial across the channel.</h2><p class="tv-adband-p">Video sells. A spot on Ledger TV plays between and within the shows the region’s decision-makers watch, at a fraction of what regional television costs and with none of the waste. Send us a 15, 30 or 60 second commercial, or let our team produce one. Deliver MP4 (H.264), 1080p or 720p, 16:9, sound optional. Rates are by daypart, and every spot is clearly a commercial.</p><a class="tv-adband-cta" href="mailto:fletcherstjean@gmail.com?subject=Ledger%20TV%20commercial&body=We%20would%20like%20to%20run%20a%20commercial%20on%20Ledger%20TV.%0A%0ACompany%3A%20%0AContact%3A%20%0ASpot%20length%20(15%2F30%2F60s)%3A%20%0AWe%20will%20attach%20our%20MP4%20(1080p%20or%20720p%2C%2016%3A9).">Submit a commercial &rarr;</a> <a class="tv-adband-cta2" onclick="go(&#39;advertise&#39;)">See the media kit</a></div><div class="tv-adband-r"><div class="tv-adslotbox"><div class="tv-adslot-lab">Advertisement</div><div class="tv-adslot-inner"><span>Your 30-second spot, here</span></div></div></div></div></section>';
+  var advertise='<section class="sec"><div class="tv-adband"><div class="tv-adband-l"><div style="'+mono+';font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)">Advertise on Ledger TV</div><h2 class="tv-adband-h">Run your commercial across the channel.</h2><p class="tv-adband-p">Video sells. A spot on Ledger TV plays between and within the shows the region’s decision-makers watch, at a fraction of what regional television costs and with none of the waste. Send us a 15, 30 or 60 second commercial, or let our team produce one. Deliver MP4 (H.264), 1080p or 720p, 16:9, sound optional. Rates are by daypart, and every spot is clearly a commercial.</p><a class="tv-adband-cta" href="mailto:info@stjeanco.com?subject=Ledger%20TV%20commercial&body=We%20would%20like%20to%20run%20a%20commercial%20on%20Ledger%20TV.%0A%0ACompany%3A%20%0AContact%3A%20%0ASpot%20length%20(15%2F30%2F60s)%3A%20%0AWe%20will%20attach%20our%20MP4%20(1080p%20or%20720p%2C%2016%3A9).">Submit a commercial &rarr;</a> <a class="tv-adband-cta2" onclick="go(&#39;advertise&#39;)">See the media kit</a></div><div class="tv-adband-r"><div class="tv-adslotbox"><div class="tv-adslot-lab">Advertisement</div><div class="tv-adslot-inner"><span>Your 30-second spot, here</span></div></div></div></div></section>';
   var chair='<section class="sec"><a class="ledview" onclick="tvGoChair()" style="cursor:pointer"><div class="ledview-k">A Ledger Franchise</div><h2 class="ledview-h">In the Chair</h2><p class="ledview-s">The region’s most consequential leaders, one hour, on the record. The anchor programme of Ledger TV, with a single curated sponsor above the title for the season.</p><div class="ledview-m">Watch the trailer &rarr;</div></a></section>';
   return '<div class="wrap">'+head+stage+guide+shows+advertise+chair+'</div>';
 }
@@ -10989,8 +11071,8 @@ function jobsView(){
            es_employers -> employers, es_register -> register.
    ===================================================================== */
 
-var ES_MAIL='mailto:fletcherstjean@gmail.com?subject=Ledger%20Executive%20Search%2C%20in%20confidence&body=Please%20tell%20us%2C%20in%20confidence%3A%20the%20role%20or%20mandate%2C%20the%20institution%2C%20and%20the%20timing.';
-function esMailRole(t){return 'mailto:fletcherstjean@gmail.com?subject='+encodeURIComponent('Ledger Executive Search, in confidence: '+t)+'&body='+encodeURIComponent('I should like to enquire, in confidence, about this appointment: '+t+'.');}
+var ES_MAIL='mailto:info@stjeanco.com?subject=Ledger%20Executive%20Search%2C%20in%20confidence&body=Please%20tell%20us%2C%20in%20confidence%3A%20the%20role%20or%20mandate%2C%20the%20institution%2C%20and%20the%20timing.';
+function esMailRole(t){return 'mailto:info@stjeanco.com?subject='+encodeURIComponent('Ledger Executive Search, in confidence: '+t)+'&body='+encodeURIComponent('I should like to enquire, in confidence, about this appointment: '+t+'.');}
 
 var ES_EDGE=[
  ['Known from the inside','The newsroom that reports the region every day knows who is rising, who is ready, and who is quietly willing to move. That judgment is our starting point, not a database we bought.'],
@@ -11962,7 +12044,7 @@ function tick(){
   c.textContent=(chg<0?'▼ ':'▲ ')+Math.abs(chg).toFixed(2)+' ('+Math.abs(pct).toFixed(2)+'%)';
   const r=document.getElementById('r-cxni'); if(r) r.textContent=v.toFixed(2);
 }
-function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('drawerBack').classList.add('on');}
+function openDrawer(){var d=document.getElementById('drawer');var onAbout=!!document.querySelector('.ab2,.lp2-grid');d.classList.toggle('drawer-right',onAbout);d.classList.add('open');document.getElementById('drawerBack').classList.add('on');}
 function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('drawerBack').classList.remove('on');}
 function nav(k){closeDrawer();go(k);}
 function drawerMenusInit(){
@@ -12662,7 +12744,7 @@ tr:hover td{background:var(--panel2)}
 </div>
 
 <script>
-function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('drawerBack').classList.add('on');}
+function openDrawer(){var d=document.getElementById('drawer');var onAbout=!!document.querySelector('.ab2,.lp2-grid');d.classList.toggle('drawer-right',onAbout);d.classList.add('open');document.getElementById('drawerBack').classList.add('on');}
 function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('drawerBack').classList.remove('on');}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();});
 
@@ -13416,7 +13498,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space
       <div class="wm">The Caribbean Ledger</div>
       <p>Independent analysis of Caribbean finance, economics, and the forces shaping the region. Launching November 20, 2026.</p>
       <div class="contact">
-        <a href="mailto:fletcherstjean@gmail.com">fletcherstjean@gmail.com</a>
+        <a href="mailto:info@stjeanco.com">info@stjeanco.com</a>
         <a href="tel:+17215875492">+1 (721) 587-5492</a>
         <div class="who">Fletcher St. Jean, Publisher. Ahead of launch, this reaches us directly.</div>
       </div>
@@ -14356,7 +14438,7 @@ function renderRosters(){
   document.getElementById('seaRoster').innerHTML=SEA_ROSTER.map(function(c){return "<div class='carc'><div class='cn'>"+c[0]+"</div><div class='ch'>"+c[2]+"</div></div>";}).join('');
 }
 
-function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('drawerBack').classList.add('on');}
+function openDrawer(){var d=document.getElementById('drawer');var onAbout=!!document.querySelector('.ab2,.lp2-grid');d.classList.toggle('drawer-right',onAbout);d.classList.add('open');document.getElementById('drawerBack').classList.add('on');}
 function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('drawerBack').classList.remove('on');}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeDrawer();closeTA();}});
 
@@ -14572,7 +14654,7 @@ footer .g{color:var(--gold)}
 </div></footer>
 
 <script>
-function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('drawerBack').classList.add('on');}
+function openDrawer(){var d=document.getElementById('drawer');var onAbout=!!document.querySelector('.ab2,.lp2-grid');d.classList.toggle('drawer-right',onAbout);d.classList.add('open');document.getElementById('drawerBack').classList.add('on');}
 function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('drawerBack').classList.remove('on');}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer();});
 <\/script>
@@ -14871,7 +14953,7 @@ nav{background:var(--paper);border-top:1px solid var(--rule);border-bottom:1px s
 
 <script>
 /* Sections drawer */
-function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('drawerBack').classList.add('on');}
+function openDrawer(){var d=document.getElementById('drawer');var onAbout=!!document.querySelector('.ab2,.lp2-grid');d.classList.toggle('drawer-right',onAbout);d.classList.add('open');document.getElementById('drawerBack').classList.add('on');}
 function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('drawerBack').classList.remove('on');}
 
 /* reveal the title sequence on load */
@@ -15178,7 +15260,7 @@ nav.main{background:var(--paper);border-top:1px solid var(--rule);border-bottom:
 </div>
 
 <script>
-function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('drawerBack').classList.add('on');}
+function openDrawer(){var d=document.getElementById('drawer');var onAbout=!!document.querySelector('.ab2,.lp2-grid');d.classList.toggle('drawer-right',onAbout);d.classList.add('open');document.getElementById('drawerBack').classList.add('on');}
 function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('drawerBack').classList.remove('on');}
 const C=[
 {name:"Trinidad Carnival",island:"Trinidad and Tobago",month:"February",accent:"#B8431A",fb:"Trinidad Carnival",dek:"The greatest show on earth, and the festival every other carnival is measured against.",shows:[
@@ -16163,7 +16245,7 @@ nav.main{background:var(--paper);border-top:1px solid var(--rule);border-bottom:
 <section class="eps"><div class="wrap"><div class="h"><h2>The first season</h2><span class="s">Monthly · cross-sector</span></div><div class="eps-grid"><div class="ent"><div class="ent-top"><div class="n">No. 01 · January</div><div class="g">Finance</div></div><div class="b"><p>A regional bank chief on scale, de-risking, and the price of trust.</p><span class="w">Premieres 15 Jan 2027</span></div></div><div class="ent"><div class="ent-top"><div class="n">No. 02 · February</div><div class="g">Energy</div></div><div class="b"><p>A Guyana operator on the oil decade and what comes after it.</p><span class="w">February 2027</span></div></div><div class="ent"><div class="ent-top"><div class="n">No. 03 · March</div><div class="g">Consumer</div></div><div class="b"><p>A conglomerate leader on hard currency and the diaspora market.</p><span class="w">March 2027</span></div></div></div></div></section>
 <section class="note"><div class="wrap"><div class="k">How it works</div><p>CEO Corner is a monthly, long-form interview with the people who run the region's companies. Guests appear on the record. The Ledger keeps a firm wall between its journalism and any commercial interest, and any conversation touching an entity in which the Publisher holds an interest carries a disclosure.</p></div></section>
 <footer class="footer">THE CARIBBEAN LEDGER <span class="g">·</span> CEO Corner <span class="g">·</span> The region's leaders, on the record · Premieres January 2027</footer>
-<script>function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('drawerBack').classList.add('on');}function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('drawerBack').classList.remove('on');}<\/script>
+<script>function openDrawer(){var d=document.getElementById('drawer');var onAbout=!!document.querySelector('.ab2,.lp2-grid');d.classList.toggle('drawer-right',onAbout);d.classList.add('open');document.getElementById('drawerBack').classList.add('on');}function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('drawerBack').classList.remove('on');}<\/script>
 
 <script>(function(){
   function post(h){try{if(window.parent&&window.parent!==window){window.parent.postMessage({__ledgerNav:h},'*');return true;}}catch(e){}return false;}
@@ -16280,7 +16362,7 @@ nav.main{background:var(--paper);border-top:1px solid var(--rule);border-bottom:
 <section class="eps"><div class="wrap"><div class="h"><h2>In rotation</h2><span class="s">Monthly · the region's monetary authorities</span></div><div class="eps-grid"><div class="ent"><div class="ent-top"><div class="n">Column · I</div><div class="g">Monetary policy</div></div><div class="b"><p>The rate decision, the reasoning behind it, and what it asks of the region.</p><span class="w">At launch</span></div></div><div class="ent"><div class="ent-top"><div class="n">Column · II</div><div class="g">The currency union</div></div><div class="b"><p>Forty years of the EC dollar, and the discipline it demands.</p><span class="w">Rotation</span></div></div><div class="ent"><div class="ent-top"><div class="n">Column · III</div><div class="g">Correspondent banking</div></div><div class="b"><p>De-risking, settlement, and building the region's own financial infrastructure.</p><span class="w">Rotation</span></div></div></div></div></section>
 <section class="note"><div class="wrap"><div class="k">How it works</div><p>The Governor's Column is a signed opinion franchise. Columns carry the named byline of a sitting central bank governor and reflect that author's views, not the Ledger's. Invitations are extended to the region's monetary authorities in rotation.</p></div></section>
 <footer class="footer">THE CARIBBEAN LEDGER <span class="g">·</span> The Governor's Column <span class="g">·</span> The region's monetary authorities, in their own words</footer>
-<script>function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('drawerBack').classList.add('on');}function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('drawerBack').classList.remove('on');}<\/script>
+<script>function openDrawer(){var d=document.getElementById('drawer');var onAbout=!!document.querySelector('.ab2,.lp2-grid');d.classList.toggle('drawer-right',onAbout);d.classList.add('open');document.getElementById('drawerBack').classList.add('on');}function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('drawerBack').classList.remove('on');}<\/script>
 
 <script>(function(){
   function post(h){try{if(window.parent&&window.parent!==window){window.parent.postMessage({__ledgerNav:h},'*');return true;}}catch(e){}return false;}
@@ -16397,7 +16479,7 @@ nav.main{background:var(--paper);border-top:1px solid var(--rule);border-bottom:
 <section class="eps"><div class="wrap"><div class="h"><h2>The quarterly cycle</h2><span class="s">Quarterly · rotating authorities</span></div><div class="eps-grid"><div class="ent"><div class="ent-top"><div class="n">Q1</div><div class="g">ECCB</div></div><div class="b"><p>The Eastern Caribbean Currency Union, the Big Push, and the EC dollar at forty.</p><span class="w">Quarter one</span></div></div><div class="ent"><div class="ent-top"><div class="n">Q2</div><div class="g">Bank of Jamaica</div></div><div class="b"><p>Inflation, the policy rate, and rebuilding after Melissa.</p><span class="w">Quarter two</span></div></div><div class="ent"><div class="ent-top"><div class="n">Q3</div><div class="g">Central Bank of T&T</div></div><div class="b"><p>Foreign exchange, energy revenue, and the road to diversification.</p><span class="w">Quarter three</span></div></div></div></div></section>
 <section class="note"><div class="wrap"><div class="k">How it works</div><p>Central Bank Q&amp;A is a quarterly, on-the-record exchange with the region's monetary authorities. Answers are published in the authority's own words, edited only for length and clarity. The franchise is editorial and carries no commercial sponsorship of its content.</p></div></section>
 <footer class="footer">THE CARIBBEAN LEDGER <span class="g">·</span> Central Bank Q&A <span class="g">·</span> The region's monetary authorities, on the record</footer>
-<script>function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('drawerBack').classList.add('on');}function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('drawerBack').classList.remove('on');}<\/script>
+<script>function openDrawer(){var d=document.getElementById('drawer');var onAbout=!!document.querySelector('.ab2,.lp2-grid');d.classList.toggle('drawer-right',onAbout);d.classList.add('open');document.getElementById('drawerBack').classList.add('on');}function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('drawerBack').classList.remove('on');}<\/script>
 
 <script>(function(){
   function post(h){try{if(window.parent&&window.parent!==window){window.parent.postMessage({__ledgerNav:h},'*');return true;}}catch(e){}return false;}
