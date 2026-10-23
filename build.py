@@ -191,7 +191,7 @@ for a in arts:
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(hd)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{img_abs}">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script><style>{CSS}</style></head><body>
 <header class="mast"><div class="wrap"><a class="brand" href="{BASE}/">The Caribbean Ledger</a><span class="tag">Every island · One Caribbean</span></div></header>
-<div class="wrap"><article><div class="eyebrow">{esc(eye)}</div><h1>{esc(hd)}</h1>{f'<p class="stand">{esc(stand)}</p>' if stand else ''}
+<div class="wrap"><style>.back{{display:inline-block;margin:18px 0 6px;padding:8px 14px;border:1px solid #1d1b16;font:600 12px Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#1d1b16;text-decoration:none}}.back:hover{{background:#1d1b16;color:#fff}}</style><a class="back" href="{BASE}/" onclick="if(history.length>1&&document.referrer){{history.back();return false}}">&lsaquo; Back</a><article><div class="eyebrow">{esc(eye)}</div><h1>{esc(hd)}</h1>{f'<p class="stand">{esc(stand)}</p>' if stand else ''}
 <div class="byline">{esc(by)}{(' · '+esc(filed)) if filed else ''}</div>{hero}{blocks(a.get('blocks'))}
 <a class="readapp" href="{BASE}/">Read more at The Caribbean Ledger &rsaquo;</a></article>
 <footer><div>The Caribbean Ledger · Published by St. Jean &amp; Co.</div><div><a href="{BASE}/">Home</a> · <a href="{BASE}/stories/">All stories</a></div></footer></div></body></html>"""
@@ -310,6 +310,8 @@ ISLAND_ROW_CSS=""".irow .iv2-bh{align-items:center;gap:16px;flex-wrap:wrap}
 .irow .irail .iv2-c p{font-family:Georgia,serif;font-size:15px;line-height:1.45;margin:0 0 8px;color:#3a372f}
 .irow .irail .iv2-by{font-family:Inter,sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6b6457}
 .irow .irail .iv2-c,.irow .irail .iv2-c *{text-decoration:none!important}
+.irow .irail .iv2-c{position:relative}
+.irow .irail .iv2-c+.iv2-c::before{content:"";position:absolute;left:-12px;top:0;bottom:0;width:1px;background:#d8cfba}
 .irow .irail .iv2-c p,.irow .irail .iv2-c .iv2-eb,.irow .irail .iv2-c .iv2-by{color:#3a372f}
 .irow-empty{font-family:Georgia,serif;color:#6b6457;margin:14px 0}
 @media (max-width:900px){.irow .irail .iv2-c{flex-basis:calc((100% - 24px)/2);width:calc((100% - 24px)/2)}}
