@@ -2165,8 +2165,8 @@ footer{background:var(--ink);color:var(--paper);padding:44px 0 26px}
 @media(max-width:760px){.ldgrid{grid-template-columns:1fr}}
 .ldcard{display:block;text-decoration:none;color:var(--ink);cursor:pointer;border:1px solid var(--rule);border-radius:5px;overflow:hidden;background:var(--paper);transition:box-shadow .2s,transform .2s}
 .ldcard:hover{box-shadow:0 14px 34px rgba(27,26,23,.14);transform:translateY(-2px)}
-.ldportrait{position:relative;aspect-ratio:1/1;background:radial-gradient(120% 120% at 30% 18%,#1e2f4c,#1b1a17);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.ldportrait img{width:100%;height:100%;object-fit:cover}
+.ldportrait{position:relative;aspect-ratio:1/1;background:#2b2219;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ldportrait img{width:100%;height:100%;object-fit:contain;background:#2b2219}
 .ldmono{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:62px;letter-spacing:.02em;color:#E0B93B;z-index:2}
 .ldring{position:absolute;width:62%;height:62%;border:1px solid rgba(27,26,23,.45);border-radius:50%}
 .ldcap{padding:16px 18px 18px}
@@ -8415,7 +8415,7 @@ const LEADERS=[
    'He brings two decades of regional banking at Managing Director level, including a US$500 million institutional acquisition, and served as President of the Bankers Association of Saint Lucia. He is a fellow of the Wharton Executive Leadership Program, 2026.',
    'Born in Dominica and raised in Nevis, with most of his career in the United States, he writes the Ledger\'s Caribbean Banking Series and sets its editorial direction. Under the Ledger\'s Editorial Standards he is recused from coverage of any entity in which he holds an interest, and any such coverage carries a disclosure.'
   ]},
- {id:'dsj',name:'Dominic St. Jean',title:'Group Head of Finance &amp; Head of Strategy, Global Lens',mono:'DSJ',img:'',
+ {id:'dsj',name:'Dominic St. Jean',title:'Group Head of Finance &amp; Head of Strategy, Global Lens',mono:'DSJ',img:'/img/dominic-st-jean-v2.jpg',
   lead:'Head of Strategy for the Ledger\'s Global Lens, reporting the United States.',
   bio:[
    'Dominic St. Jean is Head of Strategy for Global Lens, the Ledger\'s read on how the wider world reaches the Caribbean. He reports from the United States on the decisions in Washington and on Wall Street that move Caribbean interest rates, remittances, tourism and trade, translating external conditions into what they mean for the region.',
@@ -8457,10 +8457,15 @@ function leadershipBody(){
   const css='<style>'
    +'.lp2-stmt{font-family:Fraunces,Georgia,serif;font-size:clamp(22px,3vw,34px);font-weight:700;line-height:1.25;max-width:900px;margin:8px 0 34px;color:#1b1a17}'
    +'.lp2-h2{font-family:Inter,sans-serif;font-size:clamp(22px,2.6vw,30px);font-weight:900;letter-spacing:-.01em;text-transform:uppercase;margin:56px 0 22px;padding-bottom:12px;border-bottom:1px solid #B89849}'
+   +'.lp2-hero{background:radial-gradient(120% 140% at 12% 0%,#3b2e22 0%,#2b2219 55%,#1f1812 100%);color:#FBF6E9;margin:-8px calc(50% - 50vw) 0;padding:64px 0 76px;position:relative;overflow:hidden}'
+   +'.lp2-hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#B89849}'
+   +'.lp2-hero-in{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}'
+   +'.lp2-eb{font-family:Inter,sans-serif;font-size:clamp(14px,1.6vw,18px);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#D9B66A;margin:0 0 22px}'
+   +'.lp2-hero .lp2-stmt{color:#FBF6E9;font-size:clamp(28px,4.2vw,52px);font-weight:800;line-height:1.14;letter-spacing:-.02em;max-width:980px;margin:0;font-family:Inter,sans-serif}'
    +'.lp2-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}'
    +'.lp2-card{background:#FBF1E3;color:#1b1a17;cursor:pointer;display:block;border:0;padding:0;text-align:left;width:100%;font:inherit}'
-   +'.lp2-port{height:300px;background:#1b1a17;position:relative;overflow:hidden}'
-   +'.lp2-port img{width:100%;height:100%;object-fit:cover;display:block}'
+   +'.lp2-port{height:300px;background:#2b2219;position:relative;overflow:hidden}'
+   +'.lp2-port img{width:100%;height:100%;object-fit:contain;display:block;background:#2b2219}'
    +'.lp2-mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Fraunces,Georgia,serif;font-size:44px;color:#D9B66A}'
    +'.lp2-cap{padding:20px 22px 24px}'
    +'.lp2-nm{font-family:Inter,sans-serif;font-size:22px;font-weight:800;letter-spacing:-.01em}'
@@ -8477,7 +8482,7 @@ function leadershipBody(){
    +'.ldmodal-box{background:#FBF6E9;color:#1b1a17;max-width:720px;width:100%;max-height:88vh;overflow:auto;position:relative;padding:34px clamp(20px,4vw,44px) 40px;box-shadow:0 20px 60px rgba(0,0,0,.35)}'
    +'.ldmodal-x{position:absolute;top:10px;right:14px;background:none;border:0;font-size:32px;line-height:1;cursor:pointer;color:#1b1a17}'
    +'.ldmodal-top{display:flex;gap:22px;align-items:flex-start;margin-bottom:18px;flex-wrap:wrap}'
-   +'.ldmodal-top .ldportrait{width:130px;height:150px;flex:0 0 130px;position:relative;overflow:hidden;background:#1b1a17}'
+   +'.ldmodal-top .ldportrait{width:130px;height:150px;flex:0 0 130px;position:relative;overflow:hidden;background:#2b2219}'
    +'.ldmodal-eb{font-family:JetBrains Mono,monospace;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8a6d2b}'
    +'.ldmodal h2{font-family:Inter,sans-serif;font-size:clamp(24px,3vw,30px);font-weight:900;letter-spacing:-.02em;margin:8px 0 6px;line-height:1.1}'
    +'.ldmodal p{font-family:Inter,sans-serif;font-size:16px;line-height:1.6;margin:0 0 14px;color:#2a2823}'
@@ -8491,11 +8496,12 @@ function leadershipBody(){
   const leaders=LEADERS.map(leaderCard).join('')+soon.map(s=>soonCard(s.t,s.n)).join('');
   const advisors=LEADERS.map(leaderCard).join('')
     +[1,2,3].map(()=>soonCard('Board of Advisors seat','An independent advisor, to be named once the appointment is confirmed.')).join('');
-  return css+'<p class="lp2-stmt">The Ledger\'s leadership is responsible for editorial independence, the Ledger\'s strategy, and the day-to-day management of the business.</p>'
+  return css+'<section class="lp2-hero"><div class="lp2-hero-in"><div class="lp2-eb">Leadership</div><p class="lp2-stmt">The Ledger\'s leadership is responsible for editorial independence, the Ledger\'s strategy, and the day-to-day management of the business.</p></div></section>'
+   +'<div class="lp2-wrap" style="max-width:1180px;margin:44px auto 0;padding:0 clamp(16px,4vw,40px)">'
    +'<div class="lp2-grid">'+leaders+'</div>'
    +'<h2 class="lp2-h2">Board of Advisors</h2>'
    +'<div class="lp2-grid">'+advisors+'</div>'
-   +'<div class="ldnote">Additional members of the Board and the newsroom\'s senior editors will be named ahead of the November 20, 2026 launch. See our open roles under <a onclick="go(\'careers\')" style="color:var(--gold-d);cursor:pointer;font-weight:700">Careers</a>.</div>';
+   +'<div class="ldnote">Additional members of the Board and the newsroom\'s senior editors will be named ahead of the November 20, 2026 launch. See our open roles under <a onclick="go(\'careers\')" style="color:var(--gold-d);cursor:pointer;font-weight:700">Careers</a>.</div></div>';
 }
 function leaderBioHTML(id){
   const l=leaderById[id]; if(!l) return '';
@@ -8998,7 +9004,7 @@ function aboutBody(){
    +'.ab2-lede{font-family:Fraunces,Georgia,serif;font-size:clamp(24px,3.4vw,38px);font-weight:700;line-height:1.22;letter-spacing:-.01em;max-width:880px;margin:0 0 56px}'
    +'.ab2-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}'
    +'.ab2-card{background:#FBF1E3;color:#1b1a17;cursor:pointer;padding:0 clamp(20px,5vw,64px) 36px;position:relative;display:block}'
-   +'.ab2-img{height:230px;margin:-56px clamp(0px,4vw,60px) 0;position:relative;overflow:hidden;background:#1b1a17}'
+   +'.ab2-img{height:230px;margin:-56px clamp(0px,4vw,60px) 0;position:relative;overflow:hidden;background:#2b2219}'
    +'.ab2-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}'
    +'.ab2-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Fraunces,Georgia,serif;font-size:26px;color:#D9B66A}'
    +'.ab2-h{font-family:Inter,sans-serif;font-size:clamp(20px,2.4vw,26px);font-weight:900;text-transform:uppercase;letter-spacing:-.005em;margin:30px 0 0}'
