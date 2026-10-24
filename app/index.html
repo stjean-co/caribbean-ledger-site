@@ -1189,6 +1189,70 @@ h1.lead{font-size:42px;line-height:1.1;letter-spacing:-.03em;font-weight:800;mar
 @media(max-width:640px){.lt-arrows{display:none}}
 /* authoritative: strip the scroll ticker (and top ad) on the Ledger Table page */
 body.lt-noticker #topticker,body.lt-noticker #headerAd{display:none!important}
+body.sp-mode #topticker{display:none!important}
+body.sp-mode .ft-nav .sp-back a{color:var(--muted)}
+.sps-g{flex:0 0 152px;width:152px;max-width:152px;min-width:0;min-height:0;padding:8px 10px 9px}
+.sps-st{display:flex;justify-content:space-between;align-items:center;gap:6px;font-family:JetBrains Mono,ui-monospace,monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-bottom:6px;border-bottom:1px solid var(--rule);margin-bottom:5px}
+.sps-st .fin{color:var(--ink);font-weight:700}
+.sps-st .up{color:var(--gold-d);font-weight:700}
+.sps-tr{display:flex;align-items:center;gap:7px;height:22px}
+.sps-mk{flex:none;width:18px;height:18px;border-radius:50%;border:1px solid #d8cfba;background:#F3ECDC;overflow:hidden;display:inline-block}
+.sps-mk svg{width:100%;height:100%;display:block}
+.sps-ab{flex:1;font-family:Inter,sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.sps-sc{font-family:Inter,sans-serif;font-size:13px;font-weight:700;color:var(--ink);min-width:16px;text-align:right;font-variant-numeric:tabular-nums}
+.sps-tr.lose .sps-ab,.sps-tr.lose .sps-sc{color:var(--muted);font-weight:600}
+.sps-txt{font-family:Fraunces,Georgia,serif;font-size:13px;font-weight:700;line-height:1.25;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media(min-width:821px){body.sp-mode .sport-hd{display:none}}
+@media(max-width:820px){body.sp-mode .sport-hd{margin:0;padding:0;border:none}}
+.lg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:0 0 6px}
+.lg-grid>*{min-width:0}
+.lg-card{background:#FFFDF7;border:1px solid var(--rule);border-top:2px solid var(--ink);display:flex;flex-direction:column}
+.lg-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:11px 14px 10px;border-bottom:1px solid var(--rule)}
+.lg-t{font-family:Inter,sans-serif;font-size:13px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--ink)}
+.lg-st{font-family:JetBrains Mono,ui-monospace,monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-d);white-space:nowrap}
+.lg-rows{list-style:none;margin:0;padding:0;flex:1}
+.lg-rows li{display:grid;grid-template-columns:30px 1fr;gap:6px;align-items:baseline;padding:7px 14px;border-bottom:1px solid var(--rule);font-family:Inter,sans-serif;font-size:13px;line-height:1.4;color:var(--ink2)}
+.lg-rows li:last-child{border-bottom:none}
+.lg-n{font-family:JetBrains Mono,ui-monospace,monospace;font-size:10px;letter-spacing:.04em;color:var(--muted)}
+.lg-f{padding:10px 14px;border-top:1px solid var(--rule)}
+.lg-f a{font-family:JetBrains Mono,ui-monospace,monospace;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);cursor:pointer;border-bottom:1px solid var(--gold);padding-bottom:1px}
+.lg-f a:hover{color:var(--gold-d)}
+body.sp-mode .scoreband .hgrid3{align-items:stretch}
+body.sp-mode .scoreband .sp-center{position:relative}
+body.sp-mode .scoreband .sp-center .spf-vis{flex:1 1 auto;height:auto;min-height:460px;position:relative}
+body.sp-mode .scoreband .sp-center .spf-vis>*{position:absolute;inset:0;width:100%;height:100%}
+body.sp-mode .scoreband .sp-center .spf-slot{flex:none;height:160px;margin-top:22px}
+body.sp-mode section.sec{border-top:1px solid var(--rule);padding-top:22px}
+body.sp-mode section.sec:first-of-type{border-top:none}
+.sp-pair{display:grid;grid-template-columns:1fr 1fr;margin-top:22px;border-top:1px solid var(--rule);padding-top:18px}
+.sp-pair-c{min-width:0;padding-right:16px}
+.sp-pair-c+.sp-pair-c{border-left:1px solid var(--rule);padding-left:16px;padding-right:0}
+.sp-pair-img{position:relative;aspect-ratio:16/10;overflow:hidden;margin-bottom:10px}
+.sp-pair-img>*{position:absolute;inset:0;width:100%;height:100%}
+.sp-pair-img img{object-fit:cover}
+.sp-pair-e{font-family:Inter,sans-serif;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.sp-pair-h{font-family:Fraunces,Georgia,serif;font-size:17px;font-weight:700;line-height:1.22;color:var(--ink);margin:6px 0 6px}
+.sp-pair-m{font-family:JetBrains Mono,ui-monospace,monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+body.sp-mode .scoreband .h3-left{display:flex;flex-direction:column}
+body.sp-mode .sp-vad{flex:1 1 auto;display:flex;flex-direction:column;margin-top:22px;min-height:300px}
+body.sp-mode .sp-vad-lab{font-family:Inter,sans-serif;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:8px}
+body.sp-mode .sp-vad-box{flex:1 1 auto;min-height:300px;background:#FFFDF7;border:1px solid var(--rule)}
+body.sp-mode section.hero{padding-top:0}
+body.sp-mode .hero .h3-center h1.lead{font-size:34px;line-height:1.12}
+body.sp-mode .hero .h3-center .stand{font-size:16px;line-height:1.5}
+body.sp-mode .sp-pair-h{font-size:15px;line-height:1.25;margin:6px 0 12px}
+body.sp-mode .sp-pair-m{margin-top:0}
+body.sp-mode .sp-pair-img{background:linear-gradient(120deg,#0b5a5e 0%,#148183 60%,#063b3e 100%)}
+body.sp-mode .sp-pair-img img{font-size:0;color:transparent}
+body.sp-mode .sp-pair-real{position:absolute;inset:0;z-index:1}
+body.sp-mode .sp-pair-real>*{position:absolute;inset:0;width:100%;height:100%}
+body.sp-mode .sp-ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;color:#fff;z-index:0}
+body.sp-mode .sp-ph b{font-family:Fraunces,Georgia,serif;font-size:17px;font-weight:700;letter-spacing:-.01em}
+body.sp-mode .sp-ph span{font-family:JetBrains Mono,ui-monospace,monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#bfe9e6}
+body.sp-mode .sp-pair-k{font-family:Inter,sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9E1B32;margin-bottom:6px}
+body.sp-mode .sp-center .spf-slot{height:367px;margin-top:22px}
+body.sp-mode .ft-nav{overflow:visible}
+@media(max-width:820px){body.sp-mode .ft-nav{display:none}}
 /* Michelin-style filter bar */
 .lt-filterbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}
 .lt-funnel{width:44px;height:44px;border-radius:999px;border:1px solid var(--rule);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink);flex:none}
@@ -5874,7 +5938,7 @@ function sectionCorrespondent(){
 }
 /* ---------- Sport section (real, sourced results within ~12 months) ---------- */
 var SCORES_ASOF='October 7, 2026';
-var SCORES=[{"sport":"Cricket","comp":"West Indies tour of India · 3rd T20I · upcoming","main":"West Indies vs India, 3rd T20I","note":"Indore · series level 1-1 · first ball 7pm IST","cls":"next","date":"Oct 11, 2026","team":"West Indies"},{"sport":"Baseball","comp":"MLB · ALDS Game 5 · upcoming","main":"White Sox at Guardians, decider","note":"Series tied 2-2 · winner meets the Rays in the ALCS","cls":"next","date":"Oct 10, 2026","team":"Global"},{"sport":"Baseball","comp":"MLB · NLCS Game 1 · upcoming","main":"Dodgers at Brewers","note":"Milwaukee host · both clubs swept into the League Championship Series","cls":"next","date":"Oct 11, 2026","team":"Global"},{"sport":"Baseball","comp":"MLB · ALCS Game 1 · upcoming","main":"ALCS Game 1 at the Rays","note":"Tampa Bay await the White Sox–Guardians winner","cls":"next","date":"Oct 12, 2026","team":"Global"},{"sport":"Basketball","comp":"WNBA Finals · Game 1 · upcoming","main":"Golden State Valkyries vs Atlanta Dream","note":"Both reached the Finals on semifinal sweeps · neither franchise has won a title","cls":"next","date":"Oct 17, 2026","team":"Global"},{"sport":"Football","comp":"English Premier League · upcoming","main":"League resumes this weekend","note":"First full round after the October international break, Oct 10–12","cls":"next","date":"Oct 10, 2026","team":"Global"},{"sport":"American Football","comp":"NFL · Week 5 · upcoming","main":"Sunday slate, 13 games","note":"Oct 11 · Bills at Rams on Monday night","cls":"next","date":"Oct 11, 2026","team":"Global"},{"sport":"Basketball","comp":"NBA · upcoming","main":"Regular season opens","note":"Preseason underway · season tips off Oct 20","cls":"next","date":"Oct 20, 2026","team":"Global"},{"sport":"Cricket","comp":"India v West Indies · 2nd T20I","main":"West Indies beat India by 6 wickets","note":"Ranchi · Shai Hope 102*, Sherfane Rutherford 84 · West Indies' highest T20I chase (252/4) · series level 1-1","cls":"win","date":"Oct 9, 2026","team":"West Indies"},{"sport":"Cricket","comp":"India v West Indies · 1st T20I","main":"India beat West Indies by 8 wickets","note":"Lucknow · Shreyas Iyer's maiden T20I century (100* off 42)","cls":"loss","date":"Oct 6, 2026","team":"West Indies"},{"sport":"Cricket","comp":"India v West Indies · 3rd ODI","main":"West Indies beat India by 5 wickets","note":"Shai Hope 162* · West Indies' highest ODI chase · India took the series 2-1","cls":"win","date":"Oct 3, 2026","team":"West Indies"},{"sport":"Football","comp":"Concacaf Nations League · League A","main":"Honduras 1–1 Jamaica","note":"Tegucigalpa · the draw sent Jamaica to the quarterfinals","cls":"draw","date":"Oct 5, 2026","team":"Jamaica"},{"sport":"Football","comp":"Concacaf Nations League · League A","main":"Costa Rica 2–0 Haiti","note":"San Jose · Haiti had already qualified","cls":"loss","date":"Oct 4, 2026","team":"Haiti"},{"sport":"Football","comp":"Concacaf Nations League · League A","main":"Trinidad & Tobago 1–1 Curaçao","note":"Hasely Crawford Stadium, Port of Spain","cls":"draw","date":"Oct 4, 2026","team":"Trinidad & Tobago"},{"sport":"Baseball","comp":"MLB · ALDS Game 4","main":"Guardians 9–5 White Sox","note":"Cleveland force a decider · series tied 2-2","cls":"win","date":"Oct 8, 2026","team":"Global"},{"sport":"Baseball","comp":"MLB · ALDS","main":"Rays sweep Yankees, 4–3 in Game 3","note":"Tampa Bay complete a 3-0 series and reach the ALCS","cls":"win","date":"Oct 7, 2026","team":"Global"},{"sport":"Baseball","comp":"MLB · NLDS","main":"Dodgers beat Braves 4–1 in Game 4","note":"Los Angeles win the series 3-1 and advance to the NLCS","cls":"win","date":"Oct 7, 2026","team":"Global"},{"sport":"Baseball","comp":"MLB · NLDS","main":"Brewers beat Padres 3–1 in Game 4","note":"Milwaukee take the series 3-1 and advance to the NLCS","cls":"win","date":"Oct 7, 2026","team":"Global"},{"sport":"American Football","comp":"NFL · Week 5","main":"Buccaneers 24–16 Cowboys","note":"Thursday night in Tampa","cls":"win","date":"Oct 8, 2026","team":"Global"},{"sport":"American Football","comp":"NCAAF · Week 6","main":"No. 25 Missouri 45–17 No. 8 Florida","note":"Saturday upset","cls":"win","date":"Oct 3, 2026","team":"Global"},{"sport":"Ice Hockey","comp":"NHL · regular season","main":"Golden Knights 4–3 Maple Leafs (SO)","note":"Vegas rallied from 3-0 down at T-Mobile Arena","cls":"win","date":"Oct 8, 2026","team":"Global"}];
+var SCORES=[{"sport": "Cricket", "comp": "West Indies tour of India · 3rd T20I · upcoming", "main": "West Indies vs India, 3rd T20I", "note": "Indore · series level 1-1 · first ball 7pm IST", "cls": "next", "date": "Oct 11, 2026", "team": "West Indies", "g": {"st": "Upcoming", "when": "Oct 11", "t": [{"n": "West Indies", "ab": "WI", "code": "", "s": "", "w": null}, {"n": "India", "ab": "IND", "code": "", "s": "", "w": null}]}}, {"sport": "Baseball", "comp": "MLB · ALDS Game 5 · upcoming", "main": "White Sox at Guardians, decider", "note": "Series tied 2-2 · winner meets the Rays in the ALCS", "cls": "next", "date": "Oct 10, 2026", "team": "Global", "g": {"st": "Upcoming", "when": "Oct 10", "t": [{"n": "White Sox", "ab": "CWS", "code": "", "s": "", "w": null}, {"n": "Guardians", "ab": "CLE", "code": "", "s": "", "w": null}]}}, {"sport": "Baseball", "comp": "MLB · NLCS Game 1 · upcoming", "main": "Dodgers at Brewers", "note": "Milwaukee host · both clubs swept into the League Championship Series", "cls": "next", "date": "Oct 11, 2026", "team": "Global", "g": {"st": "Upcoming", "when": "Oct 11", "t": [{"n": "Dodgers", "ab": "LAD", "code": "", "s": "", "w": null}, {"n": "Brewers", "ab": "MIL", "code": "", "s": "", "w": null}]}}, {"sport": "Baseball", "comp": "MLB · ALCS Game 1 · upcoming", "main": "ALCS Game 1 at the Rays", "note": "Tampa Bay await the White Sox–Guardians winner", "cls": "next", "date": "Oct 12, 2026", "team": "Global", "g": {"st": "Upcoming", "when": "Oct 12", "t": [{"n": "ALCS opponent", "ab": "TBD", "code": "", "s": "", "w": null}, {"n": "Rays", "ab": "TB", "code": "", "s": "", "w": null}]}}, {"sport": "Basketball", "comp": "WNBA Finals · Game 1 · upcoming", "main": "Golden State Valkyries vs Atlanta Dream", "note": "Both reached the Finals on semifinal sweeps · neither franchise has won a title", "cls": "next", "date": "Oct 17, 2026", "team": "Global", "g": {"st": "Upcoming", "when": "Oct 17", "t": [{"n": "Golden State Valkyries", "ab": "GSV", "code": "", "s": "", "w": null}, {"n": "Atlanta Dream", "ab": "ATL", "code": "", "s": "", "w": null}]}}, {"sport": "Football", "comp": "English Premier League · upcoming", "main": "League resumes this weekend", "note": "First full round after the October international break, Oct 10–12", "cls": "next", "date": "Oct 10, 2026", "team": "Global"}, {"sport": "American Football", "comp": "NFL · Week 5 · upcoming", "main": "Sunday slate, 13 games", "note": "Oct 11 · Bills at Rams on Monday night", "cls": "next", "date": "Oct 11, 2026", "team": "Global"}, {"sport": "Basketball", "comp": "NBA · upcoming", "main": "Regular season opens", "note": "Preseason underway · season tips off Oct 20", "cls": "next", "date": "Oct 20, 2026", "team": "Global"}, {"sport": "Cricket", "comp": "India v West Indies · 2nd T20I", "main": "West Indies beat India by 6 wickets", "note": "Ranchi · Shai Hope 102*, Sherfane Rutherford 84 · West Indies' highest T20I chase (252/4) · series level 1-1", "cls": "win", "date": "Oct 9, 2026", "team": "West Indies", "g": {"st": "Final", "when": "Oct 9", "t": [{"n": "West Indies", "ab": "WI", "code": "", "s": "", "w": 1}, {"n": "India", "ab": "IND", "code": "", "s": "", "w": 0}]}}, {"sport": "Cricket", "comp": "India v West Indies · 1st T20I", "main": "India beat West Indies by 8 wickets", "note": "Lucknow · Shreyas Iyer's maiden T20I century (100* off 42)", "cls": "loss", "date": "Oct 6, 2026", "team": "West Indies", "g": {"st": "Final", "when": "Oct 6", "t": [{"n": "West Indies", "ab": "WI", "code": "", "s": "", "w": 0}, {"n": "India", "ab": "IND", "code": "", "s": "", "w": 1}]}}, {"sport": "Cricket", "comp": "India v West Indies · 3rd ODI", "main": "West Indies beat India by 5 wickets", "note": "Shai Hope 162* · West Indies' highest ODI chase · India took the series 2-1", "cls": "win", "date": "Oct 3, 2026", "team": "West Indies", "g": {"st": "Final", "when": "Oct 3", "t": [{"n": "West Indies", "ab": "WI", "code": "", "s": "", "w": 1}, {"n": "India", "ab": "IND", "code": "", "s": "", "w": 0}]}}, {"sport": "Football", "comp": "Concacaf Nations League · League A", "main": "Honduras 1–1 Jamaica", "note": "Tegucigalpa · the draw sent Jamaica to the quarterfinals", "cls": "draw", "date": "Oct 5, 2026", "team": "Jamaica", "g": {"st": "Final", "when": "Oct 5", "t": [{"n": "Honduras", "ab": "HON", "code": "", "s": 1, "w": null}, {"n": "Jamaica", "ab": "JAM", "code": "JAM", "s": 1, "w": null}]}}, {"sport": "Football", "comp": "Concacaf Nations League · League A", "main": "Costa Rica 2–0 Haiti", "note": "San Jose · Haiti had already qualified", "cls": "loss", "date": "Oct 4, 2026", "team": "Haiti", "g": {"st": "Final", "when": "Oct 4", "t": [{"n": "Costa Rica", "ab": "CRC", "code": "", "s": 2, "w": 1}, {"n": "Haiti", "ab": "HAI", "code": "HTI", "s": 0, "w": 0}]}}, {"sport": "Football", "comp": "Concacaf Nations League · League A", "main": "Trinidad & Tobago 1–1 Curaçao", "note": "Hasely Crawford Stadium, Port of Spain", "cls": "draw", "date": "Oct 4, 2026", "team": "Trinidad & Tobago", "g": {"st": "Final", "when": "Oct 4", "t": [{"n": "Trinidad & Tobago", "ab": "TTO", "code": "TTO", "s": 1, "w": null}, {"n": "Curaçao", "ab": "CUW", "code": "", "s": 1, "w": null}]}}, {"sport": "Baseball", "comp": "MLB · ALDS Game 4", "main": "Guardians 9–5 White Sox", "note": "Cleveland force a decider · series tied 2-2", "cls": "win", "date": "Oct 8, 2026", "team": "Global", "g": {"st": "Final", "when": "Oct 8", "t": [{"n": "Guardians", "ab": "CLE", "code": "", "s": 9, "w": 1}, {"n": "White Sox", "ab": "CWS", "code": "", "s": 5, "w": 0}]}}, {"sport": "Baseball", "comp": "MLB · ALDS", "main": "Rays sweep Yankees, 4–3 in Game 3", "note": "Tampa Bay complete a 3-0 series and reach the ALCS", "cls": "win", "date": "Oct 7, 2026", "team": "Global", "g": {"st": "Final", "when": "Oct 7", "t": [{"n": "Rays", "ab": "TB", "code": "", "s": 4, "w": 1}, {"n": "Yankees", "ab": "NYY", "code": "", "s": 3, "w": 0}]}}, {"sport": "Baseball", "comp": "MLB · NLDS", "main": "Dodgers beat Braves 4–1 in Game 4", "note": "Los Angeles win the series 3-1 and advance to the NLCS", "cls": "win", "date": "Oct 7, 2026", "team": "Global", "g": {"st": "Final", "when": "Oct 7", "t": [{"n": "Dodgers", "ab": "LAD", "code": "", "s": 4, "w": 1}, {"n": "Braves", "ab": "ATL", "code": "", "s": 1, "w": 0}]}}, {"sport": "Baseball", "comp": "MLB · NLDS", "main": "Brewers beat Padres 3–1 in Game 4", "note": "Milwaukee take the series 3-1 and advance to the NLCS", "cls": "win", "date": "Oct 7, 2026", "team": "Global", "g": {"st": "Final", "when": "Oct 7", "t": [{"n": "Brewers", "ab": "MIL", "code": "", "s": 3, "w": 1}, {"n": "Padres", "ab": "SD", "code": "", "s": 1, "w": 0}]}}, {"sport": "American Football", "comp": "NFL · Week 5", "main": "Buccaneers 24–16 Cowboys", "note": "Thursday night in Tampa", "cls": "win", "date": "Oct 8, 2026", "team": "Global", "g": {"st": "Final", "when": "Oct 8", "t": [{"n": "Buccaneers", "ab": "TB", "code": "", "s": 24, "w": 1}, {"n": "Cowboys", "ab": "DAL", "code": "", "s": 16, "w": 0}]}}, {"sport": "American Football", "comp": "NCAAF · Week 6", "main": "No. 25 Missouri 45–17 No. 8 Florida", "note": "Saturday upset", "cls": "win", "date": "Oct 3, 2026", "team": "Global", "g": {"st": "Final", "when": "Oct 3", "t": [{"n": "Missouri", "ab": "MIZ", "code": "", "s": 45, "w": 1}, {"n": "Florida", "ab": "FLA", "code": "", "s": 17, "w": 0}]}}, {"sport": "Ice Hockey", "comp": "NHL · regular season", "main": "Golden Knights 4–3 Maple Leafs (SO)", "note": "Vegas rallied from 3-0 down at T-Mobile Arena", "cls": "win", "date": "Oct 8, 2026", "team": "Global", "g": {"st": "Final", "when": "Oct 8", "t": [{"n": "Golden Knights", "ab": "VGK", "code": "", "s": 4, "w": 1}, {"n": "Maple Leafs", "ab": "TOR", "code": "", "s": 3, "w": 0}]}}];
 var COVERAGE=[
  {group:'National & club leagues',items:['Jamaica Premier League (football)','TT Premier Football League','Regional first-class & club cricket','National netball leagues','National basketball leagues','Club rugby & volleyball']},
  {group:'Schools & youth',items:['ISSA / GraceKennedy Boys’ & Girls’ Champs','Manning Cup & DaCosta Cup football','Secondary Schools Football League (T&T)','CARIFTA Games & CARIFTA Aquatics','Penn Relays','Regional age-group cricket']},
@@ -6172,6 +6236,9 @@ function filterSport(cat,el){
     c.style.display=(cat==='All'||c.getAttribute('data-sport')===cat)?'':'none';
   });
 }
+function covLedger(g){
+  return '<div class="lg-card"><div class="lg-h"><span class="lg-t">'+esc(g.group)+'</span><span class="lg-st">Launching</span></div><ol class="lg-rows">'+g.items.map(function(i,n){return '<li><span class="lg-n">'+String(n+1).padStart(2,'0')+'</span><span class="lg-i">'+esc(i)+'</span></li>';}).join('')+'</ol><div class="lg-f"><a onclick="openNotify()">Follow this area &rarr;</a></div></div>';
+}
 function covBlock(g){
   return '<div class="covcard"><div class="cov-h"><span>'+esc(g.group)+'</span><span class="lc-soon">Launching</span></div><ul class="cov-list">'+g.items.map(function(i){return '<li>'+esc(i)+'</li>';}).join('')+'</ul><a class="sfollow" onclick="openNotify()">+ Follow this area</a></div>';
 }
@@ -6220,23 +6287,24 @@ function sportFantasyRail(){
 function sportBody(){
   var SP=byRecency(ART.filter(isSportArticle));
   var lead=SP[0];
-  var pair=SP.slice(1,3);
-  var leftList=SP.slice(3,8);
+  var lead1=SP[1];
+  var pair=SP.slice(2,4);
+  var leftList=SP.slice(6,11);
   var beforeBoard=SP.slice(3,6);
   var afterBoard=SP.slice(6,12);
   var usedIds=SP.slice(0,3).map(function(a){return a.id;});
   var head='<div style="padding-top:2px;margin-bottom:14px;border-bottom:1px solid var(--rule);padding-bottom:11px">'
     +'<h1 style="font-family:Fraunces,Georgia,serif;font-size:20px;font-weight:900;letter-spacing:-.01em;margin:0 0 2px;color:var(--ink)">Sports</h1>'
     +'</div>';
-  var centerLead=lead?('<article>'
-    +'<div class="lead-vis" onclick="open_(&#39;'+lead.id+'&#39;)" style="cursor:pointer">'+coverArt(lead)+'</div>'
-    +'<div class="hmeta"><span class="eb">'+esc(lead.eyebrow||lead.sec||'Sport')+'</span><span class="prem">Top Story</span><span class="eb" style="color:var(--muted)">'+readMin(lead.words)+' min read</span></div>'
-    +'<h1 class="lead" onclick="open_(&#39;'+lead.id+'&#39;)">'+esc(lead.headline)+'</h1>'
-    +'<p class="stand">'+esc(lead.stand||'')+'</p>'
-    +'<div class="byl">By '+esc(lead.byline||'The Caribbean Ledger')+(lead.filed?' &middot; Filed '+esc(lead.filed):'')+'</div>'
+  var centerLead=lead1?('<article>'
+    +'<div class="lead-vis" onclick="open_(&#39;'+lead1.id+'&#39;)" style="cursor:pointer">'+coverArt(lead1)+'</div>'
+    +'<div class="hmeta"><span class="eb">'+esc(lead1.eyebrow||lead1.sec||'Sport')+'</span><span class="prem">Top Story</span><span class="eb" style="color:var(--muted)">'+readMin(lead1.words)+' min read</span></div>'
+    +'<h1 class="lead" onclick="open_(&#39;'+lead1.id+'&#39;)">'+esc(lead1.headline)+'</h1>'
+    +'<p class="stand">'+esc(lead1.stand||'')+'</p>'
+    +'<div class="byl">By '+esc(lead1.byline||'The Caribbean Ledger')+(lead1.filed?' &middot; Filed '+esc(lead1.filed):'')+'</div>'
     +'</article>'
     +(pair.length?'<div class="h3-secpair">'+pair.map(function(a){return cardHTML(a,true);}).join('')+'</div>':'')):'';
-  var centerMore='<div class="h3-lab" style="margin-top:30px">More in sport</div><div style="display:flex;flex-direction:column;gap:18px">'+beforeBoard.concat(afterBoard).slice(0,2).map(function(a){return cardHTML(a,true);}).join('')+'</div>';
+  var centerMore='<div class="h3-lab" style="margin-top:30px">More in sport</div><div style="display:flex;flex-direction:column;gap:18px">'+SP.slice(4,6).map(function(a){return cardHTML(a,true);}).join('')+'</div>';
   var band1='<section class="hero"><div class="hgrid3">'
     +'<div class="h3-left"><div class="h3-lab">Sports stories</div><div class="tstory-wrap">'+leftList.map(ledTstory).join('')+'</div>'
       +'<div style="margin-top:26px">'+spInSeasonHTML()+'</div>'
@@ -6246,24 +6314,233 @@ function sportBody(){
     +'<div class="h3-right">'+sportFeatureCard(sportFeatureFor('sport'))+sportRelated()+'<div style="margin-top:26px">'+ledRightModule(usedIds)+'</div></div>'
     +'</div></section>';
   var bandBefore=beforeBoard.length?('<section class="sec"><div class="sec-h"><div class="t">The big stories in sport<span>The game, the money and the region</span></div><a class="all" onclick="go(&#39;latest&#39;)">Latest</a></div><div class="g3">'+beforeBoard.map(function(a){return cardHTML(a,true);}).join('')+'</div></section>'):'';
+  var capStory=SP.slice(2).filter(function(a){return a.sec!=='Global Lens';})[0];
+  var globStory=byRecency(ART.filter(function(a){return a&&a.headline&&a.sec==='Global Lens'&&/sport|football|cricket|basketball|baseball|rugby|league|olymp/i.test((a.sub||'')+' '+(a.eyebrow||'')+' '+(a.headline||''))&&(!SP[0]||a.id!==SP[0].id);}))[0];
+  var ISLAND_SPORT_IDS=[['isl_slu_14','Saint Lucia'],['isl_bah_14','Bahamas'],['isl_hti_13','Haiti'],['isl_cay_14','Cayman Islands']];
+  var ISLAND_PHOTOS={'isl_cay_14':'news-img/sport-cricket-stadium.jpg'};
+  var islandPick=function(i){var a=ART.filter(function(x){return x&&x.id===ISLAND_SPORT_IDS[i][0];})[0];if(!a)return null;return ISLAND_PHOTOS[a.id]?Object.assign({},a,{img:ISLAND_PHOTOS[a.id]}):a;};
+  var islandRows=spPairHTML([islandPick(0),islandPick(1)],['Island sport · '+ISLAND_SPORT_IDS[0][1],'Island sport · '+ISLAND_SPORT_IDS[1][1]])+spPairHTML([islandPick(2),islandPick(3)],['Island sport · '+ISLAND_SPORT_IDS[2][1],'Island sport · '+ISLAND_SPORT_IDS[3][1]]);
   var boardBand='<section class="scoreband"><div class="hgrid3">'
-    +'<div class="h3-left"><div class="h3-lab">Sport, in brief</div><div class="tstory-wrap">'+SP.slice(0,6).map(ledTstory).join('')+'</div><div class="spfollow" style="margin-top:20px"><p>Every Caribbean score in one place. Follow your team and we email you the moment they next play.</p><button class="sbb-follow" onclick="openNotify()">Follow your team &rarr;</button></div>'+'</div>'
-    +'<div class="h3-center"><div class="sec-h" style="margin-bottom:6px"><div class="t">Scoreboard<span>Every island, every sport</span></div></div>'+'<div class="sbb-now" id="sbbNow">'+sbbNowHTML()+'</div><div id="sbbBoard">'+sbbBoard()+'</div></div>'
+    +'<div class="h3-left"><div class="h3-lab">Sport, in brief</div><div class="tstory-wrap">'+SP.slice(0,6).map(ledTstory).join('')+'</div><div class="spfollow" style="margin-top:20px"><p>Every Caribbean score in one place. Follow your team and we email you the moment they next play.</p><button class="sbb-follow" onclick="openNotify()">Follow your team &rarr;</button></div><div class="sp-vad"><div class="sp-vad-lab">Advertisement</div><div class="sp-vad-box"></div></div>'+'</div>'
+    +'<div class="h3-center sp-center">'+spFeatured(SP[0])+spPairHTML([capStory,globStory],['Caribbean sport','Global sport'])+islandRows+'</div>'
     +'<div class="h3-right">'+spFollowSideHTML()+'<div class="h3-lab" style="margin-top:24px">More in sport</div><div class="tstory-wrap">'+SP.slice(4,8).map(ledTstory).join('')+'</div></div>'
     +'</div></section>';
-  var bandAfter=afterBoard.length?('<section class="sec"><div class="sec-h"><div class="t">More from the sports desk<span>Across the region and the diaspora</span></div><a class="all" onclick="go(&#39;latest&#39;)">All stories</a></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:0 40px">'+afterBoard.map(stHTML).join('')+'</div></section>'):'';
-  var coverage='<section class="sec"><div class="sec-h"><div class="t">What the Ledger tracks<span>Every competition, every island</span></div></div><div class="g3">'+COVERAGE.map(covBlock).join('')+'</div></section>';
+  var bandAfter=afterBoard.length?('<section class="sec"><div class="sec-h"><div class="t">More from the sports desk<span>Across the region and the diaspora</span></div><a class="all" onclick="go(&#39;latest&#39;)">All stories</a></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:0 40px;position:relative"><div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--rule)"></div>'+afterBoard.map(stHTML).join('')+'</div></section>'):'';
+  var coverage='<section class="sec"><div class="sec-h"><div class="t">What the Ledger tracks<span>Every competition, every island</span></div></div><div class="lg-grid">'+COVERAGE.map(covLedger).join('')+'</div></section>';
   var src='<div class="srcnote" style="margin-top:24px"><b>Sourcing.</b> Internationals from Concacaf and the federations; regional and school results from the Ledger sports desk and island correspondents, verified before they post. No score appears before the final whistle.</div>';
-  return '<div class="wrap"><style>.sp-topbar{display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:8px 0 10px;margin-bottom:16px}.sp-topbar .sp-ttl{font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:900;letter-spacing:-.01em;margin:0;color:var(--ink);flex:none}.sp-topbar .lifetabs{flex:1 1 auto;border-bottom:none!important;margin:0!important;padding:0!important}.sp-isle2{display:flex;align-items:center;gap:7px;border:1px solid #d8cfba;border-radius:7px;padding:6px 11px;background:#fff;color:var(--muted);flex:none;max-width:230px}.sp-isle2 input{border:none;outline:none;background:none;font-family:Inter,sans-serif;font-size:12.5px;color:var(--ink);width:150px}.sp-isle2 input::placeholder{color:var(--muted)}.sp-isle2x{border:none;background:none;color:var(--muted);cursor:pointer;font-size:16px;line-height:1;padding:0}@media(max-width:760px){.sp-isle2{width:100%;max-width:none}.sp-isle2 input{width:100%}}</style><div class="sport-hd"><div class="sp-topbar"><h1 class="sp-ttl">Sports</h1>'+sportTabs('sport')+sportIsleCompact('sport')+'</div></div>'+boardBand+band1+ledAd('Reach the fans who move Caribbean sport.','sport',true)+sportFantasy()+coverage+src+'</div>';
+  return '<div class="wrap"><style>'+SPORT_CSS+'</style><style>.sp-topbar{display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:8px 0 10px;margin-bottom:16px}.sp-topbar .sp-ttl{font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:900;letter-spacing:-.01em;margin:0;color:var(--ink);flex:none}.sp-topbar .lifetabs{flex:1 1 auto;border-bottom:none!important;margin:0!important;padding:0!important}.sp-isle2{display:flex;align-items:center;gap:7px;border:1px solid #d8cfba;border-radius:7px;padding:6px 11px;background:#fff;color:var(--muted);flex:none;max-width:230px}.sp-isle2 input{border:none;outline:none;background:none;font-family:Inter,sans-serif;font-size:12.5px;color:var(--ink);width:150px}.sp-isle2 input::placeholder{color:var(--muted)}.sp-isle2x{border:none;background:none;color:var(--muted);cursor:pointer;font-size:16px;line-height:1;padding:0}@media(max-width:760px){.sp-isle2{width:100%;max-width:none}.sp-isle2 input{width:100%}}</style><div class="sport-hd"><div class="sp-mpill"><div class="sp-mnav">'+spPillarsHTML('sport')+'</div></div></div>'+sportScoreRow()+boardBand+band1+sportPillarNudge()+rotBanner()+sportFantasy()+coverage+sportPillarNudge()+src+'</div>';
 }
+var SPORT_PILLARS=[['sport_cricket','Cricket'],['sport_football','Football'],['sport_athletics','Track &amp; Field']];
+var SP_LEAGUES=[
+  {k:'NBA',re:/\bNBA\b/,ar:/\bNBA\b/},
+  {k:'NFL',re:/\bNFL\b|American Football/,ar:/\bNFL\b/},
+  {k:'MLB',re:/\bMLB\b|Baseball/,ar:/\bMLB\b/},
+  {k:'WNBA',re:/WNBA/,ar:/WNBA/},
+  {k:'Premier League',re:/Premier League/,ar:/Premier League/},
+  {k:'NCAA',re:/NCAA/,ar:/\bNCAA\b/}
+];
+function spMoreHTML(){
+  return '<div class="nav-i sp-drop"><a class="sp-dropbtn" onclick="spToggleMore(event)">More Sports &#9662;</a><div class="sp-menu">'
+    +SP_LEAGUES.map(function(L){return '<a onclick="sportLeagueJump(&#39;'+L.k+'&#39;)">'+esc(L.k)+'</a>';}).join('')+'</div></div>';
+}
+function spPillarsHTML(key){
+  return SPORT_PILLARS.map(function(t){return '<div class="nav-i'+(key===t[0]?' on':'')+'"><a onclick="go(&#39;'+t[0]+'&#39;)">'+t[1]+'</a></div>';}).join('')+spMoreHTML();
+}
+function closeAllDrops(){document.querySelectorAll('.sp-drop.open').forEach(function(x){x.classList.remove('open');});}
+function spToggleMore(e){if(e)e.stopPropagation();var d=e.currentTarget.parentNode;var was=d.classList.contains('open');closeAllDrops();if(!was)d.classList.add('open');}
+function sportLeagueJump(k){
+  closeAllDrops();
+  var row=document.getElementById('spsRow');
+  var el=row?row.querySelector('.sps-grp[data-sp="'+k+'"]'):null;
+  if(!el){go('sport');setTimeout(function(){sportLeagueJump(k);},800);return;}
+  var sel=document.querySelector('.sps-sel select');if(sel&&sel.value!=='all'){sel.value='all';sportScoreFilter('all');}
+  row.closest('.sps').scrollIntoView({behavior:'smooth',block:'center'});
+  var dx=el.getBoundingClientRect().left-row.getBoundingClientRect().left;
+  row.scrollBy({left:dx-12,behavior:'smooth'});
+  el.classList.add('flash');setTimeout(function(){el.classList.remove('flash');},1600);
+}
+document.addEventListener('click',closeAllDrops);
+/* Sports page header: the sports creatives rotate in the top slot on sport pages only. Other pages keep their own header ad. */
+var SPORT_HDR_ADS=["news-img/ad-nike-run-dont-hide.jpg","news-img/ad-puma-forever-faster-header.jpg","news-img/ad-reebok-dmx-header.jpg","news-img/ad-adidas-campus-header.jpg","news-img/ad-nike-phantom-cleats.jpg"];
+function sportHeaderAd(on){
+  try{
+    var h=document.getElementById('headerAd'); if(!h) return;
+    if(on){
+      if(h.getAttribute('data-sport')==='1') return;
+      if(window.__hdrOrig===undefined) window.__hdrOrig=h.innerHTML;
+      h.setAttribute('data-sport','1');
+      var imgs=SPORT_HDR_ADS.map(function(src,i){return '<img alt="Advertisement" src="'+src+'" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:'+(i===0?'1':'0')+';transition:opacity .8s ease">';}).join('');
+      h.innerHTML='<div style="max-width:var(--w);margin:14px auto 12px;padding:0 16px;box-sizing:border-box"><p style="font:600 9px Inter,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#7a7266;margin:0 0 6px">Advertisement</p><div style="position:relative;width:100%;aspect-ratio:2.4/1;overflow:hidden;background:#FFFDF7">'+imgs+'</div></div>';
+      h.style.display='';
+      clearInterval(window.__hdrTimer);
+      var idx=0; window.__hdrTimer=setInterval(function(){
+        var els=h.querySelectorAll('img'); if(!els.length) return;
+        els[idx].style.opacity='0'; idx=(idx+1)%els.length; els[idx].style.opacity='1';
+      },6000);
+    } else if(h.getAttribute('data-sport')==='1'){
+      clearInterval(window.__hdrTimer);
+      h.innerHTML=window.__hdrOrig||'';
+      h.removeAttribute('data-sport');
+    }
+  }catch(e){}
+}
+function sportChrome(key){
+  var on=(key.indexOf('sport')===0);
+  try{sportHeaderAd(on);}catch(e){}
+  document.body.classList.toggle('sp-mode',on);
+  var wm=document.querySelector('.ft-mast .wm');
+  if(wm) wm.textContent=on?'The Ledger Sports':'The Caribbean Ledger';
+  var mast=document.querySelector('.ft-mast');
+  if(mast) mast.setAttribute('onclick', on?"go('sport')":"go('home')");
+  var nav=document.querySelector('.ft-nav');
+  if(!nav) return;
+  if(on){
+    if(!window._ftNavDefault) window._ftNavDefault=nav.innerHTML;
+    nav.innerHTML=spPillarsHTML(key);
+  } else if(window._ftNavDefault){
+    nav.innerHTML=window._ftNavDefault;
+  }
+}
+function sportLeaguesStrip(){
+  var SP=byRecency(ART.filter(isSportArticle));
+  var all=(typeof SCORES!=='undefined'&&SCORES)?SCORES:[];
+  var tiles=SP_LEAGUES.map(function(L){
+    var res=all.filter(function(s){return L.re.test((s.comp||'')+' '+(s.main||'')+' '+(s.note||'')+' '+(s.sport||''));})[0];
+    var story=SP.filter(function(a){return L.ar.test(a.headline||'');})[0];
+    return '<div class="splg-t" id="lg-'+L.k.replace(/ /g,'-')+'"><div class="splg-k">'+esc(L.k)+'</div>'
+      +'<div class="splg-r">'+(res?esc(res.main||'')+'<span>'+esc((res.note||'')+(res.date?(res.note?' · ':'')+res.date:''))+'</span>':'No result posted yet')+'</div>'
+      +'<div class="splg-s">'+(story?'<a onclick="open_(&#39;'+story.id+'&#39;)">'+esc(story.headline)+'</a>':'Stories from the desk land here first.')+'</div></div>';
+  }).join('');
+  return '<section class="splg-wrap"><div class="splg-h">Major leagues<span>followed across the region, with Caribbean players and fans in every one</span></div><div class="splg">'+tiles+'</div></section>';
+}
+var SPS_TAG={next:'Upcoming',gold:'Gold',sil:'Silver',bro:'Bronze'};
+function sportScoreRow(){
+  var list=(typeof SCORES!=='undefined'&&SCORES)?SCORES:[];
+  var order=[],groups={};
+  list.forEach(function(s){var k=s.sport||'Other';if(!groups[k]){groups[k]=[];order.push(k);}groups[k].push(s);});
+  var SPa=byRecency(ART.filter(isSportArticle));
+  var cardOf=function(s){
+    if(s.g) return spsGameCard(s);
+    var tag=SPS_TAG[s.cls]||'Final';
+    return '<div class="sps-card sps-g"><div class="sps-st"><span class="'+(s.cls==='next'?'up':'fin')+'">'+esc(tag)+'</span><span>'+esc(s.date||'')+'</span></div><div class="sps-txt">'+esc(s.main||'')+'</div></div>';
+  };
+  var cardOfOld=function(s){
+    var tag=SPS_TAG[s.cls]||'Final';
+    return '<div class="sps-card"><div class="sps-top"><span class="sps-tag'+(s.cls==='next'?' up':'')+'">'+esc(tag)+'</span><span class="sps-comp">'+esc(s.comp||'')+'</span></div>'
+      +'<div class="sps-main">'+esc(s.main||'')+'</div>'
+      +'<div class="sps-meta">'+esc((s.note||'')+(s.date?(s.note?' · ':'')+s.date:''))+'</div></div>';
+  };
+  var scoreGrps=order.map(function(k){
+    return '<div class="sps-grp" data-sp="'+esc(k)+'"><div class="sps-chip">'+esc(k)+'</div>'+groups[k].map(cardOf).join('')+'</div>';
+  }).join('');
+  var lgGrps=SP_LEAGUES.map(function(L){
+    var res=list.filter(function(s){return L.re.test((s.comp||'')+' '+(s.main||'')+' '+(s.note||'')+' '+(s.sport||''));})[0];
+    var story=SPa.filter(function(a){return L.ar.test(a.headline||'');})[0];
+    var card;
+    if(res) card=cardOf(res);
+    else if(story) card='<div class="sps-card sps-story" onclick="open_(&#39;'+story.id+'&#39;)"><div class="sps-top"><span class="sps-tag">Ledger</span><span class="sps-comp">'+esc(L.k)+'</span></div><div class="sps-main">'+esc(story.headline)+'</div><div class="sps-meta">'+esc(story.byline||'The Caribbean Ledger')+'</div></div>';
+    else card='<div class="sps-card"><div class="sps-top"><span class="sps-tag">Desk</span><span class="sps-comp">'+esc(L.k)+'</span></div><div class="sps-main">Results post here as they are verified.</div><div class="sps-meta"></div></div>';
+    return '<div class="sps-grp" data-sp="'+esc(L.k)+'"><div class="sps-chip">'+esc(L.k)+'</div>'+card+'</div>';
+  }).join('');
+  var opts='<option value="all">All</option>'+order.concat(SP_LEAGUES.map(function(L){return L.k;})).map(function(k){return '<option value="'+esc(k)+'">'+esc(k)+'</option>';}).join('');
+  return '<section class="sps" aria-label="Scores"><div class="sps-sel">Scores:<select onchange="sportScoreFilter(this.value)">'+opts+'</select></div>'
+    +'<div class="sps-row" id="spsRow">'+scoreGrps+lgGrps+'</div>'
+    +'<button class="sps-next" onclick="sportScoreScroll(1)" aria-label="Scroll scores">&rsaquo;</button></section>';
+}
+function spsGameCard(s){
+  var g=s.g, up=g.st==='Upcoming';
+  var rows=g.t.map(function(t){
+    var lose=(t.w===0);
+    var mk='<span class="sps-mk">'+(t.code&&NATFLAG[t.code]?'<svg viewBox="0 0 34 34" aria-hidden="true">'+NATFLAG[t.code]+'</svg>':'<img class="sps-logo" src="/img/teams/'+esc(t.ab)+'.png" alt="" loading="lazy" onerror="this.remove()">')+'</span>';
+    var sc=(t.s!==''&&t.s!=null)?'<span class="sps-sc">'+esc(String(t.s))+'</span>':'';
+    return '<div class="sps-tr'+(lose?' lose':'')+'">'+mk+'<span class="sps-ab">'+esc(t.ab)+'</span>'+sc+'</div>';
+  }).join('');
+  return '<div class="sps-card sps-g" title="'+esc(s.comp||'')+'"><div class="sps-st"><span class="'+(up?'up':'fin')+'">'+esc(g.st)+'</span><span>'+esc(g.when||s.date||'')+'</span></div>'+rows+'</div>';
+}
+function sportScoreFilter(v){document.querySelectorAll('#spsRow .sps-grp').forEach(function(g){g.style.display=(v==='all'||g.getAttribute('data-sp')===v)?'':'none';});}
+function sportScoreScroll(d){var r=document.getElementById('spsRow');if(r)r.scrollBy({left:d*400,behavior:'smooth'});}
+function spPairMedia(a,label){
+  var has=((COVERS[a.id]||{}).img||a.img);
+  var ph='<div class="sp-ph"><b>The Caribbean Ledger</b><span>'+esc(label||'Sport')+'</span></div>';
+  var real=has?'<div class="sp-pair-real">'+coverArt(a).replace(/<img /g,'<img onerror="this.style.visibility=&#39;hidden&#39;" ')+'</div>':'';
+  return '<div class="sp-pair-img">'+ph+real+'</div>';
+}
+function spPairHTML(arr,labels){
+  labels=labels||[];
+  var cell=function(a,i){ if(!a) return '<div class="sp-pair-c"></div>';
+    return '<div class="sp-pair-c"><article onclick="open_(&#39;'+a.id+'&#39;)" style="cursor:pointer"><div class="sp-pair-k">'+esc(labels[i]||'')+'</div>'+spPairMedia(a,labels[i])
+      +'<div class="sp-pair-e">'+esc(a.eyebrow||a.sec||'Sport')+'</div><h3 class="sp-pair-h">'+esc(a.headline)+'</h3>'
+      +'<div class="sp-pair-m">'+esc(a.byline||'The Caribbean Ledger')+'</div></article></div>'; };
+  return '<div class="sp-pair">'+cell(arr[0],0)+cell(arr[1],1)+'</div>';
+}
+function spFeatured(a){
+  if(!a) return '';
+  return '<article class="spf">'
+    +'<div class="lead-vis spf-vis" onclick="open_(&#39;'+a.id+'&#39;)">'+coverArt(a)+'</div>'
+    +'<div class="spf-panel" onclick="open_(&#39;'+a.id+'&#39;)"><span class="spf-k">Featured · Sport today · '+esc(readMin(a.words)+' min read')+'</span>'
+    +'<h1 class="spf-h">'+esc(a.headline)+'</h1>'
+    +'<p class="spf-d">'+esc(a.stand||'')+'</p></div>'
+    +'<div class="byl">By '+esc(a.byline||'The Caribbean Ledger')+(a.filed?' &middot; Filed '+esc(a.filed):'')+'</div></article>';
+}
+function sportPillarNudge(){
+  return '<div class="spnudge"><span class="spnudge-l">The rest of the Ledger</span><span class="spnudge-t">Back to the front page, or pick a pillar:</span>'
+    +[['home','Front page'],['economy','Economy'],['markets','Markets'],['policy','Policy'],['global','Global Lens']].map(function(p){return '<a onclick="go(&#39;'+p[0]+'&#39;)">'+p[1]+'</a>';}).join('')+'</div>';
+}
+var LG_CSS='.sp-drop{position:relative}.sp-dropbtn{cursor:pointer}'
++'.sp-menu{display:none;position:absolute;top:100%;left:0;background:#fff;border:1px solid var(--rule);border-radius:6px;box-shadow:0 8px 22px rgba(27,26,23,.12);padding:6px;min-width:170px;z-index:60;flex-direction:column}'
++'.sp-drop.open .sp-menu{display:flex}'
++'.sp-menu a{display:block;padding:8px 10px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;cursor:pointer;color:var(--ink);white-space:nowrap;border-radius:4px}'
++'.sp-menu a:hover{background:#F3ECDC}'
++'.splg-wrap{margin:0 0 24px}'
++'.splg-h{font-family:JetBrains Mono,ui-monospace,monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);font-weight:700;border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:12px}'
++'.splg-h span{color:var(--muted);font-weight:500;letter-spacing:.03em;text-transform:none;margin-left:10px;font-size:12px}'
++'.splg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}'
++'.splg-t{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--gold);border-radius:4px;padding:11px 12px;min-height:138px;box-sizing:border-box;transition:box-shadow .3s}'
++'.sps-grp.flash .sps-card,.sps-grp.flash .sps-chip{box-shadow:0 0 0 2px var(--gold)}'
++'.splg-k{font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:800;color:var(--ink);line-height:1.1}'
++'.splg-r{font-size:12px;color:var(--ink2);margin-top:7px;line-height:1.35}'
++'.splg-r span{display:block;color:var(--muted);font-size:10.5px;margin-top:2px}'
++'.splg-s{font-family:Fraunces,Georgia,serif;font-size:13px;font-weight:700;line-height:1.25;margin-top:9px;color:var(--ink)}'
++'.splg-s a{cursor:pointer}'
++'@media(max-width:1000px){.splg{grid-template-columns:repeat(3,minmax(0,1fr))}}'
++'@media(max-width:520px){.splg{grid-template-columns:repeat(2,minmax(0,1fr))}}';
+var SPORT_CSS='.sp-topbar2{width:100%;justify-content:flex-end;border-bottom:none;padding:4px 0 6px;margin-bottom:4px}'
++'.sps{display:flex;align-items:stretch;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:#FBF6E9;margin:0 0 22px;position:relative}'
++'.sps-sel{flex:none;width:118px;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:10px 12px;border-right:1px solid var(--rule);font-family:JetBrains Mono,ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}'
++'.sps-sel select{border:1px solid #d8cfba;border-radius:4px;background:#fff;font:inherit;font-size:12px;letter-spacing:0;text-transform:none;padding:3px 6px;color:var(--ink)}'
++'.sps-row{flex:1 1 auto;min-width:0;display:flex;align-items:stretch;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}'
++'.sps-row::-webkit-scrollbar{display:none}'
++'.sps-grp{flex:none;display:flex;align-items:stretch;gap:8px;padding:10px 12px 10px 0;margin-right:12px;border-right:1px solid var(--rule)}'
++'.sps-chip{flex:none;width:60px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:JetBrains Mono,ui-monospace,monospace;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);border-left:2px solid #B89849;padding:0 5px;line-height:1.2}'
++'.sps-card{flex:0 0 176px;width:176px;min-width:0;max-width:176px;background:#fff;border:1px solid var(--rule);border-radius:4px;padding:7px 9px;box-sizing:border-box;min-height:84px}'
++'.sps-top{display:flex;align-items:center;gap:6px;min-width:0}'
++'.sps-tag{flex:none;font-family:JetBrains Mono,ui-monospace,monospace;font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}'
++'.sps-tag.up{color:var(--gold-d)}'
++'.sps-comp{font-family:JetBrains Mono,ui-monospace,monospace;font-size:8.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}'
++'.sps-main{font-family:Fraunces,Georgia,serif;font-size:13px;font-weight:700;line-height:1.25;color:var(--ink);margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'
++'.sps-meta{font-size:10.5px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
++'.sps-next{flex:none;width:36px;border:none;border-left:1px solid var(--rule);background:#FBF6E9;color:var(--ink);font-size:20px;cursor:pointer}'
++'.sps-next:hover{background:#F3ECDC}'
++'.spf-vis{cursor:pointer;aspect-ratio:auto;height:460px;max-height:none;overflow:hidden}.spf-vis img,.spf-vis video{width:100%;height:100%;object-fit:cover;display:block}'
++'.spf-panel{background:#F4E3D3;padding:30px 32px;cursor:pointer;text-align:left}'
++'.spf-k{display:block;font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9E1B32}'
++'.spf-h{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:30px;line-height:1.14;color:#1b1a17;margin:10px 0 0}'
++'.spf-d{font-family:EB Garamond,Georgia,serif;font-size:17px;line-height:1.45;color:#4a463d;margin:12px 0 0}'
++'.sp-center{display:flex;flex-direction:column}.spf-slot{flex:none;height:190px;margin-top:22px;border:1px dashed #B89849;border-radius:6px;background:#F3ECDC;display:flex;align-items:center;justify-content:center;font-family:JetBrains Mono,ui-monospace,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6b6459}'
++'.sp-mpill{display:none}@media(max-width:820px){.sp-mpill{display:block;margin:0 0 10px}.sp-mnav{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;border-bottom:1px solid var(--rule);padding-bottom:8px}.sp-mnav .nav-i a{font-size:12px;letter-spacing:.05em;font-weight:700;text-transform:uppercase;color:var(--ink);cursor:pointer;white-space:nowrap}.sp-mnav .nav-i.on a{border-bottom:2px solid var(--ink)}.sp-mnav .sp-drop .sp-menu{top:100%}}'
++'.spnudge{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 0;margin:6px 0 22px;font-size:14px}'
++'.spnudge-l{font-family:JetBrains Mono,ui-monospace,monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);font-weight:700}'
++'.spnudge-t{color:var(--ink2)}'
++'.spnudge a{cursor:pointer;font-weight:600;color:var(--ink);border-bottom:1px solid var(--gold);padding-bottom:1px}'
++LG_CSS+'@media(max-width:760px){.sps-sel{width:84px}.sps-chip{width:46px;font-size:9px}.sps-card{flex-basis:160px}.spf-h{font-size:26px}}';
 function sportIsleCompact(tabKey){
   var dl='<datalist id="spIslDL2">'+ISLE_ORDER.map(function(n){return '<option value="'+esc(n)+'"></option>';}).join('')+'</datalist>';
   var val='';
   return '<div class="sp-isle2"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="7" cy="7" r="4.4"></circle><line x1="10.6" y1="10.6" x2="14" y2="14"></line></svg><input list="spIslDL2" placeholder="Search your island" autocomplete="off"'+val+' onchange="sportIslePick(this.value,&#39;'+tabKey+'&#39;)" onkeydown="if(event.key===&#39;Enter&#39;){event.preventDefault();sportIslePick(this.value,&#39;'+tabKey+'&#39;);}">'+dl+(CUR_SPORT_ISLE?'<button class="sp-isle2x" onclick="sportIslePick(&#39;&#39;,&#39;'+tabKey+'&#39;)" title="All Caribbean">&times;</button>':'')+'</div>';
 }
 function sportTabs(active){
-  var tabs=[['sport','Scoreboard'],['sport_cricket','Cricket'],['sport_football','Football'],['sport_athletics','Track & Field'],['sport_more','More Sports']];
-  return '<div class="lifetabs">'+tabs.map(function(t){return '<a class="'+(active===t[0]?'on':'')+'" onclick="go(&#39;'+t[0]+'&#39;)">'+esc(t[1])+'</a>';}).join('')+'</div>';
+  var tabs=[['sport_cricket','Cricket'],['sport_football','Football'],['sport_athletics','Track & Field']];
+  return '<div class="lifetabs">'+tabs.map(function(t){return '<a class="'+(active===t[0]?'on':'')+'" onclick="go(&#39;'+t[0]+'&#39;)">'+esc(t[1])+'</a>';}).join('')+spMoreHTML()+'</div>';
 }
 function sbbGroupsFor(sportArr){var out=[];try{Object.keys(SBB_LIVE).forEach(function(k){SBB_LIVE[k].forEach(function(g){if(sportArr.indexOf(g.sport)>=0)out.push(g);});});}catch(e){}return out;}
 function scoresFor(arr){try{return SCORES.filter(function(s){return arr.indexOf(s.sport)>=0;});}catch(e){return [];}}
@@ -12007,6 +12284,7 @@ function go(key){
     clearInterval(window._tk);window._tk=setInterval(tick,2600);}
   initHomeWeather();
   setTopTicker(key);
+  try{sportChrome(key);}catch(e){}
   try{var _tt=document.getElementById('topticker');if(_tt)_tt.style.display=((key==='arts'||key==='lifestyle')?'none':'');var _ha=document.getElementById('headerAd');if(_ha)_ha.style.display=((key==='lifestyle'||key==='ledgertable')?'none':'');}catch(e){}
   balanceHeroSoon();
   if(!_ccToastArmed){_ccToastArmed=true;setTimeout(ccToastMaybe,9000);}

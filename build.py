@@ -170,6 +170,20 @@ ISLAND_FEEDS=[
 ISLAND_FEED_RX={_fs:re.compile(_fp,re.I) for _fs,_fn,_ff,_fp in ISLAND_FEEDS}
 island_pools={_fs:[] for _fs,_fn,_ff,_fp in ISLAND_FEEDS}
 caribbean_pool=[]  # every story, newest first, for the "Around the Caribbean" row
+
+# Sports-only slide-up banner: shows after the reader passes the middle of an article, once per session, dismissible.
+SPORT_POP_ADS=["news-img/ad-nike-run-dont-hide.jpg","news-img/ad-puma-forever-faster-header.jpg","news-img/ad-reebok-dmx-header.jpg","news-img/ad-adidas-campus-header.jpg","news-img/ad-nike-phantom-cleats.jpg"]
+SPORT_POP_HTML=("<style>#spop{position:fixed;left:0;right:0;bottom:0;z-index:9999;transform:translateY(110%);transition:transform .35s ease;background:#FFFDF7;border-top:1px solid #d9cfb4;box-shadow:0 -6px 18px rgba(0,0,0,.12)}"
+ "#spop.on{transform:translateY(0)}#spop .spop-in{position:relative;max-width:980px;margin:0 auto;padding:8px 44px 8px 12px}"
+ "#spop .spop-lab{font:600 9px Inter,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#7a7266;margin:0 0 4px}"
+ "#spop img{display:block;width:100%;max-height:140px;object-fit:cover}"
+ "#spop .spop-x{position:absolute;top:8px;right:8px;width:30px;height:30px;border:1px solid #1d1b16;background:#fff;font-size:18px;line-height:1;cursor:pointer;color:#1d1b16}"
+ "@media(max-width:600px){#spop .spop-in{padding:8px 40px 8px 8px}#spop img{max-height:96px}}</style>"
+ "<div id='spop' role='complementary' aria-label='Advertisement'><div class='spop-in'><p class='spop-lab'>Advertisement</p><img id='spop-img' alt=''><button type='button' class='spop-x' aria-label='Close advertisement'>&times;</button></div></div>"
+ "<script>(function(){var ads="+json.dumps(SPORT_POP_ADS)+";var box=document.getElementById('spop');if(!box)return;var img=document.getElementById('spop-img');var seen=false;try{seen=sessionStorage.getItem('spop-closed')==='1'}catch(e){}"
+ "var pick=Math.floor(Math.random()*ads.length);img.src='../'+ads[pick];var shown=false;"
+ "function check(){if(shown||seen)return;var h=document.documentElement;var max=h.scrollHeight-window.innerHeight;if(max<=0)return;if(window.scrollY/max>=0.45){shown=true;box.classList.add('on')}}"
+ "window.addEventListener('scroll',check,{passive:true});box.querySelector('.spop-x').addEventListener('click',function(){box.classList.remove('on');try{sessionStorage.setItem('spop-closed','1')}catch(e){}});})();</script>")
 sm=[("/","1.0",None)]; idx=[]; newsitems=[]; rssitems=[]; allrecs=[]; today_d=datetime.date.today()
 for a in arts:
     hd=a.get("headline")
@@ -196,7 +210,7 @@ for a in arts:
 <div class="wrap"><style>.back{{display:inline-block;margin:18px 0 6px;padding:8px 14px;border:1px solid #1d1b16;font:600 12px Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#1d1b16;text-decoration:none}}.back:hover{{background:#1d1b16;color:#fff}}</style><a class="back" href="{BASE}/" onclick="if(history.length>1&&document.referrer){{history.back();return false}}">&lsaquo; Back</a><article><div class="eyebrow">{esc(eye)}</div><h1>{esc(hd)}</h1>{f'<p class="stand">{esc(stand)}</p>' if stand else ''}
 <div class="byline">{esc(by)}{(' · '+esc(filed)) if filed else ''}</div>{hero}{blocks(a.get('blocks'))}
 <a class="readapp" href="{BASE}/">Read more at The Caribbean Ledger &rsaquo;</a></article>
-<footer><div>The Caribbean Ledger · Published by St. Jean &amp; Co.</div><div><a href="{BASE}/">Home</a> · <a href="{BASE}/stories/">All stories</a></div></footer></div></body></html>"""
+<footer><div>The Caribbean Ledger · Published by St. Jean &amp; Co.</div><div><a href="{BASE}/">Home</a> · <a href="{BASE}/stories/">All stories</a></div></footer></div>{SPORT_POP_HTML if sec=='Sports' else ''}</body></html>"""
     open(f"{OUT}/stories/{slug}.html","w",encoding="utf-8").write(doc)
     sm.append((f"/stories/{slug}.html","0.8",pub)); idx.append((hd,f"/stories/{slug}.html",sec,filed))
     if pub:
