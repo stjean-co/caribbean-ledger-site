@@ -6325,7 +6325,7 @@ function sportBody(){
       +'<div style="margin-top:22px">'+sportFantasyRail()+'</div>'
       +'<div class="spfollow" style="margin-top:22px"><p>Follow a competition and we email you the moment the next result posts.</p><button class="sbb-follow" onclick="openNotify()">Follow &rarr;</button></div></div>'
     +'<div class="h3-center">'+centerLead+centerMore+'</div>'
-    +'<div class="h3-right">'+sportSmallAd()+sportFeatureCard(sportFeatureFor('sport'))+sportRelated()+'<div style="margin-top:26px">'+ledRightModule(usedIds)+'</div></div>'
+    +'<div class="h3-right">'+sportFeatureCard(sportFeatureFor('sport'))+sportRelated()+'<div style="margin-top:26px">'+ledRightModule(usedIds)+'</div></div>'
     +'</div></section>';
   var bandBefore=beforeBoard.length?('<section class="sec"><div class="sec-h"><div class="t">The big stories in sport<span>The game, the money and the region</span></div><a class="all" onclick="go(&#39;latest&#39;)">Latest</a></div><div class="g3">'+beforeBoard.map(function(a){return cardHTML(a,true);}).join('')+'</div></section>'):'';
   var capStory=SP.slice(2).filter(function(a){return a.sec!=='Global Lens';})[0];
@@ -6337,7 +6337,7 @@ function sportBody(){
   var boardBand='<section class="scoreband"><div class="hgrid3">'
     +'<div class="h3-left"><div class="h3-lab">Sport, in brief</div><div class="tstory-wrap">'+SP.slice(0,6).map(ledTstory).join('')+'</div><div class="spfollow" style="margin-top:20px"><p>Every Caribbean score in one place. Follow your team and we email you the moment they next play.</p><button class="sbb-follow" onclick="openNotify()">Follow your team &rarr;</button></div><div class="sp-vad"><div class="sp-vad-lab">Advertisement</div><div class="sp-vad-box" style="padding:0;overflow:hidden;background:#FFFDF7"><img alt="Advertisement: Angel Reese for Reebok" src="news-img/ad-reebok-angel-reese-vertical.jpg" loading="lazy" style="display:block;width:100%;height:100%;object-fit:fill"></div></div>'+'</div>'
     +'<div class="h3-center sp-center">'+spFeatured(SP[0])+spPairHTML([capStory,globStory],['Caribbean sport','Global sport'])+islandRows+'</div>'
-    +'<div class="h3-right">'+spFollowSideHTML()+'<div class="h3-lab" style="margin-top:24px">More in sport</div><div class="tstory-wrap">'+SP.slice(4,8).map(ledTstory).join('')+'</div></div>'
+    +'<div class="h3-right">'+spFollowSideHTML()+'<div class="h3-lab" style="margin-top:24px">More in sport</div><div class="tstory-wrap">'+SP.slice(4,8).map(ledTstory).join('')+'</div><div style="margin-top:26px">'+sportSmallAd()+'</div></div>'
     +'</div></section>';
   var bandAfter=afterBoard.length?('<section class="sec"><div class="sec-h"><div class="t">More from the sports desk<span>Across the region and the diaspora</span></div><a class="all" onclick="go(&#39;latest&#39;)">All stories</a></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:0 40px;position:relative"><div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--rule)"></div>'+afterBoard.map(stHTML).join('')+'</div></section>'):'';
   var coverage='<section class="sec"><div class="sec-h"><div class="t">What the Ledger tracks<span>Every competition, every island</span></div></div><div class="lg-grid">'+COVERAGE.map(covLedger).join('')+'</div></section>';
