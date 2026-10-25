@@ -13904,7 +13904,7 @@ var curIsland={cur:{}};
 /* ---- around the world: global city weather ---- */
 var WORLD_POOL=[["New York", "United States", 40.71, -74.01], ["London", "United Kingdom", 51.51, -0.13], ["Miami", "United States", 25.76, -80.19], ["Toronto", "Canada", 43.65, -79.38], ["Los Angeles", "United States", 34.05, -118.24], ["Geneva", "Switzerland", 46.2, 6.14], ["Amsterdam", "Netherlands", 52.37, 4.9], ["Paris", "France", 48.86, 2.35], ["Madrid", "Spain", 40.42, -3.7], ["Berlin", "Germany", 52.52, 13.41], ["Rome", "Italy", 41.9, 12.5], ["Lisbon", "Portugal", 38.72, -9.14], ["Mexico City", "Mexico", 19.43, -99.13], ["Bogota", "Colombia", 4.71, -74.07], ["Panama City", "Panama", 8.98, -79.52], ["Sao Paulo", "Brazil", -23.55, -46.63], ["Buenos Aires", "Argentina", -34.6, -58.38], ["Dubai", "United Arab Emirates", 25.2, 55.27], ["Lagos", "Nigeria", 6.52, 3.38], ["Johannesburg", "South Africa", -26.2, 28.04], ["Tokyo", "Japan", 35.68, 139.69], ["Sydney", "Australia", -33.87, 151.21], ["Mumbai", "India", 19.08, 72.88], ["Atlanta", "United States", 33.75, -84.39], ["Chicago", "United States", 41.88, -87.63]];
 var WORLD=WORLD_POOL;
-var WORLD_SHOW=[0,1,2,3,4,5,6];
+var WORLD_SHOW=[0,1,2,3,4,5];
 var WORLD_T=null;
 function wxWorldRender(){var el=$('worldRow');if(!el||!WORLD_T)return;el.innerHTML=WORLD_SHOW.map(function(idx){var P=WORLD_POOL[idx],T=WORLD_T[idx]||{k:'sun',night:false,t:'',tp:'–',fl:'–'};
   return '<div class="world-c k-'+T.k+'"><div class="nm">'+P[0]+'</div><div class="rg">'+P[1]+'</div>'+
@@ -14223,7 +14223,7 @@ function wxDetectHome(){try{
   }).catch(function(){WXLOC_SIDES=wxPickSides(WXLOC_HOME);wxRenderLocCards();wxFetchCardTemps();if(typeof loadDetail==='function')loadDetail(WXLOC_HOME.lat,WXLOC_HOME.lon,WXLOC_HOME.name);});
 }catch(e){WXLOC_SIDES=wxPickSides(WXLOC_HOME);wxRenderLocCards();wxFetchCardTemps();if(typeof loadDetail==='function')loadDetail(WXLOC_HOME.lat,WXLOC_HOME.lon,WXLOC_HOME.name);}}
 (function(){var el=document.getElementById('wxLocCards');if(el&&!el.__wired){el.__wired=1;el.addEventListener('click',function(e){var t=e.target,card=t&&t.closest?t.closest('.wxloc-card'):null;if(!card)return;var la=parseFloat(card.getAttribute('data-lat')),lo=parseFloat(card.getAttribute('data-lon')),nm=card.getAttribute('data-nm')||'';if(!isNaN(la)&&!isNaN(lo)&&typeof loadDetail==='function'){loadDetail(la,lo,nm);window.scrollTo({top:0,behavior:'smooth'});}});}})();
-(function(){wxSkyByTime();setInterval(wxSkyByTime,60000);setInterval(wxRotateSides,8000);setInterval(wxWorldRotate,8000);setInterval(loadWorld,600000);setInterval(wxFetchCardTemps,600000);try{wxRenderLocCards();wxDetectHome();}catch(_lc){}
+(function(){wxSkyByTime();setInterval(wxSkyByTime,60000);setInterval(wxRotateSides,5000);setInterval(wxWorldRotate,5000);setInterval(loadWorld,600000);setInterval(wxFetchCardTemps,600000);try{wxRenderLocCards();wxDetectHome();}catch(_lc){}
  try{var cc=document.getElementById('cc');if(cc&&'MutationObserver' in window){new MutationObserver(wxHeroSync).observe(cc,{childList:true,subtree:true});}}catch(e){}
  setTimeout(wxHeroSync,1500);setInterval(wxHeroSync,60000);})();
 <\/script>
