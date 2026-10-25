@@ -13318,7 +13318,7 @@ a{color:inherit;text-decoration:none}
 .wxbanner{margin-top:26px}
 .wxbanner-lab{font:600 9px Inter,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#7a7266;margin:0 0 6px}
 .wxbanner-box{position:relative;width:100%;aspect-ratio:2.4/1;overflow:hidden;background:#FFFDF7}
-.wxbanner-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s ease}
+.wxbanner-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s ease}.ns{position:absolute;inset:0;display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:100%;opacity:0;transition:opacity .8s ease;background:#0B2E1F;color:#fff;overflow:hidden}.ns.on{opacity:1}.ns-light{background:#fff;color:#0B2E1F}.ns-green{background:#018343;color:#fff}.ns-copy{position:relative;z-index:1;min-width:0;padding:clamp(16px,4vw,44px);display:flex;flex-direction:column;justify-content:center;gap:clamp(6px,1.3vw,12px)}.ns-k{font-family:var(--mono);font-size:clamp(9px,1vw,11px);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#F5C542}.ns-light .ns-k{color:#018343}.ns h3{font-family:var(--serif);font-weight:900;font-size:clamp(20px,3.5vw,44px);line-height:1.05;margin:0}.ns p{font-family:Inter,Arial,sans-serif;font-size:clamp(12px,1.35vw,15px);line-height:1.4;margin:0;opacity:.9}.ns ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;font-family:Inter,Arial,sans-serif;font-size:clamp(12px,1.3vw,15px)}.ns li{position:relative;padding-left:18px}.ns li::before{content:"";position:absolute;left:0;top:.45em;width:9px;height:9px;border-radius:50%;background:#F5C542}.ns-cta{align-self:flex-start;background:#F5C542;color:#0B2E1F;font-family:var(--mono);font-weight:700;font-size:clamp(9px,1vw,11px);letter-spacing:.08em;text-transform:uppercase;padding:9px 14px;border-radius:4px;margin-top:4px}.wxbanner-box .ns-pic{position:relative;inset:auto;width:100%;height:100%;min-width:0;min-height:0;max-height:100%;object-fit:cover;object-position:center 30%}.wxbanner-box .ns-logo{position:relative;inset:auto;width:auto;height:96px;object-fit:contain;align-self:flex-start}@media (max-width:600px){.ns{grid-template-columns:1fr}.wxbanner-box .ns-pic{display:none}.ns h3{font-size:19px}}
 .news3 .wxcol .e{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:7px}
 .news3 .wxcol h3{font-size:19px;line-height:1.22;font-weight:700;letter-spacing:-.015em;color:var(--ink);cursor:pointer;margin:0 0 9px}
 .news3 .wxcol p{font-size:13.5px;line-height:1.5;color:var(--ink2);margin:0 0 9px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -13806,15 +13806,21 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space
   <div class="wxbanner">
     <p class="wxbanner-lab">Advertisement</p>
     <div class="wxbanner-box" id="wxBanner">
-      <img alt="Advertisement" src="news-img/ad-reebok-angel-reese-horizontal.jpg" style="opacity:1">
-      <img alt="Advertisement" src="news-img/ad-nike-run-dont-hide.jpg" style="opacity:0">
-      <img alt="Advertisement" src="news-img/ad-puma-forever-faster-header.jpg" style="opacity:0">
-      <img alt="Advertisement" src="news-img/ad-reebok-dmx-header.jpg" style="opacity:0">
-      <img alt="Advertisement" src="news-img/ad-adidas-campus-header.jpg" style="opacity:0">
-      <img alt="Advertisement" src="news-img/ad-nike-phantom-cleats.jpg" style="opacity:0">
+      <div class="ns ns-dark">
+        <div class="ns-copy"><span class="ns-k">NAGICO Insurances</span><h3>Your home deserves more than hope.</h3><span class="ns-cta">Request a quote</span></div>
+        <img class="ns-pic" alt="NAGICO Insurances: Your home deserves more than hope" src="news-img/ad-nagico-home-hope.jpg" loading="lazy" style="object-fit:contain;background:#0B2E1F">
+      </div>
+      <div class="ns ns-light">
+        <div class="ns-copy"><img class="ns-logo" alt="NAGICO Insurances" src="news-img/ad-nagico-logo-green.jpg"><h3>You hold the moments. We'll hold the rest.</h3><p>NAGICO Property Insurance</p><span class="ns-cta">Request a quote</span></div>
+        <img class="ns-pic" alt="NAGICO Property Insurance: a family at home" src="news-img/ad-nagico-moments.jpg" loading="lazy">
+      </div>
+      <div class="ns ns-green">
+        <div class="ns-copy"><span class="ns-k">Introducing</span><h3>The NAGICO Hurricane Xtra Policy</h3><ul><li>You decide how to spend the payout</li><li>No deductible</li><li>No adjusters or estimates required</li><li>Faster payout</li></ul><span class="ns-cta">Request a quote</span></div>
+        <img class="ns-pic" alt="NAGICO Hurricane Xtra Policy" src="news-img/ad-nagico-hurricane-xtra.jpg" loading="lazy" style="object-fit:contain;background:#018343">
+      </div>
     </div>
   </div>
-  <script>(function(){var box=document.getElementById("wxBanner");if(!box)return;var els=box.querySelectorAll("img");if(els.length<2)return;var i=0;setInterval(function(){els[i].style.opacity="0";i=(i+1)%els.length;els[i].style.opacity="1";},6000);})();<\/script>
+  <script>(function(){var box=document.getElementById("wxBanner");if(!box)return;var els=box.querySelectorAll(".ns");if(els.length<2){if(els[0])els[0].classList.add("on");return;}var i=0;els[0].classList.add("on");setInterval(function(){els[i].classList.remove("on");i=(i+1)%els.length;els[i].classList.add("on");},6000);})();<\/script>
 <div class="wxfull">
     <!-- from the weather desk -->
     <div class="block">
