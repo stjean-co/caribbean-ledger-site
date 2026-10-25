@@ -13778,7 +13778,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space
           <span class="lg-item"><span class="lg-dot" style="background:#2f6f8f"></span> Depression</span>
           <span class="lg-item"><span class="lg-dot" style="background:#e9b200"></span> Tropical storm</span>
           <span class="lg-item"><span class="lg-dot" style="background:#e74c3c"></span> Hurricane</span>
-          <span id="sysline" style="margin-left:auto;color:var(--ink2)">Checking the basin…</span>
+          <span class="lg-item" style="color:var(--mut)">Radar: RainViewer</span><span id="sysline" style="margin-left:auto;color:var(--ink2)">Checking the basin…</span>
         </div>
       </div>
     </div>
@@ -14120,35 +14120,105 @@ $('topStories').innerHTML=tsRender([
 ]);
 
 /* ===================== STORM MAP ===================== */
+var wxRadarMap=null,wxRadarHome=null,wxRadarPlaceFn=null;
+function wxRadarCenter(lat,lon,label){
+  if(isNaN(+lat)||isNaN(+lon))return;
+  wxRadarHome={lat:+lat,lon:+lon,label:label||''};
+  try{if(wxRadarMap){wxRadarMap.setView([wxRadarHome.lat,wxRadarHome.lon],6);}}catch(e){}
+  try{if(wxRadarPlaceFn)wxRadarPlaceFn();}catch(e){}
+}
 function wxStormInit(_t){
-  if(typeof L==='undefined'){ if((_t||0)<25){return setTimeout(function(){wxStormInit((_t||0)+1);},300);} return; }
+  if(typeof L==='undefined'){ if((_t||0)<40){return setTimeout(function(){wxStormInit((_t||0)+1);},300);} return; }
   var _mc=document.getElementById('stormmap'); if(!_mc||_mc._leaflet_id){return;}
-  var map=L.map('stormmap',{center:[15.8,-66],zoom:4,minZoom:3,maxZoom:10,attributionControl:false,worldCopyJump:true});
-  // keyless Esri light-gray canvas (no API key, no watermark)
+  var start=wxRadarHome?[wxRadarHome.lat,wxRadarHome.lon]:[15.8,-66];
+  var startZoom=wxRadarHome?6:4;
+  var map=L.map('stormmap',{center:start,zoom:startZoom,minZoom:3,maxZoom:10,attributionControl:false,worldCopyJump:true});
+  wxRadarMap=map;
+  // keyless light basemap (no API key)
   L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,crossOrigin:true,attribution:'© OpenStreetMap, © CARTO'}).addTo(map);
-
   var nhc=null;try{nhc=L.esri.dynamicMapLayer({url:'https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/NHC_tropical_weather/MapServer',opacity:0.92,useCors:true});nhc.addTo(map);}catch(e){}
-  var rvHost='',radarF=[],satF=[],mode='radar',idx=0,timer=null,playing=true,rl={},sl={};
+  var RV_URL='https://api.rainviewer.com/public/weather-maps.json';
+  var rvHost='https://tilecache.rainviewer.com',radarF=[],satF=[],pastN=0,mode='radar',idx=0,timer=null,playing=true,rl={},sl={},marker=null,retryT=null,loadedOnce=false;
+  var onR=true,onS=false,onT=true;
   var stime=$('stime');
   function turl(path,kind){return kind==='sat'?rvHost+path+'/256/{z}/{x}/{y}/0/0_0.png':rvHost+path+'/256/{z}/{x}/{y}/4/1_1.png';}
-  function lyr(f,kind){var st=kind==='sat'?sl:rl;if(!st[f.path]){st[f.path]=L.tileLayer(turl(f.path,kind),{opacity:0,maxZoom:12,zIndex:kind==='sat'?200:300}).addTo(map);}return st[f.path];}
+  function lyr(f,kind){var st=kind==='sat'?sl:rl;if(!st[f.path]){st[f.path]=L.tileLayer(turl(f.path,kind),{opacity:0,maxZoom:12,maxNativeZoom:7,zIndex:kind==='sat'?200:300}).addTo(map);}return st[f.path];}
   function frames(){return mode==='sat'?satF:radarF;}
   function ft(ts){try{return new Date(ts*1000).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});}catch(e){return '';}}
-  function show(i){var fr=frames();if(!fr.length)return;idx=(i+fr.length)%fr.length;for(var k=0;k<fr.length;k++){var ly=lyr(fr[k],mode);ly.setUrl(turl(fr[k].path,mode));ly.setOpacity(k===idx?(mode==='sat'?0.9:0.78):0);}var ot=mode==='sat'?rl:sl;for(var p in ot)if(ot.hasOwnProperty(p))ot[p].setOpacity(0);stime.innerHTML=(mode==='sat'?'Satellite':'Radar')+' · <b>'+(idx===fr.length-1?'now':ft(fr[idx].time))+'</b>';}
+  function show(i){
+    var fr=frames();if(!fr.length)return;
+    idx=(i+fr.length)%fr.length;
+    for(var k=0;k<fr.length;k++){var ly=lyr(fr[k],mode);ly.setUrl(turl(fr[k].path,mode));ly.setOpacity(k===idx?(mode==='sat'?0.9:0.78):0);}
+    var ot=mode==='sat'?rl:sl;for(var p in ot)if(ot.hasOwnProperty(p))ot[p].setOpacity(0);
+    var tag=(mode==='radar'&&idx>=pastN)?'forecast ':'';
+    stime.innerHTML=(mode==='sat'?'Satellite':'Radar')+' · <b>'+tag+ft(fr[idx].time)+'</b>';
+  }
   function step(){show(idx+1);}
   function setIcon(){$('playicon').innerHTML=playing?'<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>':'<path d="M8 5v14l11-7z"/>';}
   function play(){playing=true;setIcon();if(timer)clearInterval(timer);timer=setInterval(step,700);}
   function pause(){playing=false;setIcon();if(timer){clearInterval(timer);timer=null;}}
   $('playbtn').onclick=function(){playing?pause():play();};
-  fetch('https://api.rainviewer.com/public/weather-maps.json').then(function(r){return r.json();}).then(function(d){rvHost=d.host;radarF=((d.radar&&d.radar.past)||[]).concat((d.radar&&d.radar.nowcast)||[]);satF=(d.satellite&&d.satellite.infrared)||[];if(radarF.length){idx=radarF.length-1;show(idx);play();}else stime.textContent='Radar unavailable';}).catch(function(){stime.textContent='Radar unavailable';});
-  var onR=true,onS=false,onT=true;
-  function apply(){mode=onS?'sat':'radar';for(var p in rl)rl[p].setOpacity(0);for(var q in sl)sl[q].setOpacity(0);if((mode==='radar'&&onR)||(mode==='sat'&&onS)){idx=frames().length-1;show(idx);}else stime.innerHTML=(onS?'Satellite':'Radar')+' · <b>off</b>';}
+  function apply(){
+    mode=onS?'sat':'radar';
+    for(var p in rl)rl[p].setOpacity(0);
+    for(var q in sl)sl[q].setOpacity(0);
+    if((mode==='radar'&&onR)||(mode==='sat'&&onS)){idx=frames().length-1;show(idx);}
+    else stime.innerHTML=(onS?'Satellite':'Radar')+' · <b>off</b>';
+  }
+  function placeHome(){
+    if(!wxRadarHome)return;
+    if(marker){try{map.removeLayer(marker);}catch(e){}}
+    marker=L.circleMarker([wxRadarHome.lat,wxRadarHome.lon],{radius:6,color:'#ffffff',weight:2,fillColor:'#0B2545',fillOpacity:1}).addTo(map);
+    if(wxRadarHome.label)marker.bindTooltip(wxRadarHome.label,{direction:'top',offset:[0,-6]});
+  }
+  wxRadarPlaceFn=placeHome;
+  if(wxRadarHome)placeHome();
+  // fetch with a hard timeout so the status can never sit on "Loading" forever
+  function fetchJSON(url,ms){
+    return new Promise(function(res,rej){
+      var fin=false,t=setTimeout(function(){if(!fin){fin=true;rej(new Error('timeout'));}},ms);
+      fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();})
+        .then(function(j){if(!fin){fin=true;clearTimeout(t);res(j);}})
+        .catch(function(e){if(!fin){fin=true;clearTimeout(t);rej(e);}});
+    });
+  }
+  function prune(store,keep){for(var p in store){if(store.hasOwnProperty(p)&&!keep[p]){try{map.removeLayer(store[p]);}catch(e){}delete store[p];}}}
+  function loadFrames(){
+    return fetchJSON(RV_URL,12000).then(function(d){
+      var past=(d.radar&&d.radar.past)||[],nc=(d.radar&&d.radar.nowcast)||[];
+      var nf=past.concat(nc);
+      if(!nf.length)throw new Error('no frames');
+      rvHost=d.host||rvHost;
+      radarF=nf;pastN=past.length;
+      satF=(d.satellite&&d.satellite.infrared)||[];
+      var kr={},ks={};
+      radarF.forEach(function(f){kr[f.path]=1;});
+      satF.forEach(function(f){ks[f.path]=1;});
+      prune(rl,kr);prune(sl,ks);
+      loadedOnce=true;
+      if(retryT){clearTimeout(retryT);retryT=null;}
+      return true;
+    }).catch(function(){
+      if(!loadedOnce)stime.textContent='Radar feed reconnecting…';
+      if(!retryT)retryT=setTimeout(function(){retryT=null;refresh();},60000);
+      return false;
+    });
+  }
+  function refresh(){
+    loadFrames().then(function(ok){
+      if(!ok)return;
+      apply();
+      if(onR&&!timer&&playing)play();
+    });
+  }
+  refresh();
+  setInterval(refresh,300000);
   $('lb-radar').onclick=function(){onR=!onR;this.classList.toggle('on',onR);if(onR){onS=false;$('lb-sat').classList.remove('on');}apply();};
   $('lb-sat').onclick=function(){onS=!onS;this.classList.toggle('on',onS);if(onS){onR=false;$('lb-radar').classList.remove('on');}apply();};
   $('lb-storm').onclick=function(){onT=!onT;this.classList.toggle('on',onT);if(nhc){if(onT)nhc.addTo(map);else map.removeLayer(nhc);}};
   function kt2mph(kt){return Math.round(kt*1.15078);}
   function clName(c){var m={TD:'Tropical Depression',TS:'Tropical Storm',HU:'Hurricane',PTC:'Potential Tropical Cyclone'};return m[c]||c;}
-  fetch('https://www.nhc.noaa.gov/CurrentStorms.json').then(function(r){return r.json();}).then(function(d){
+  fetchJSON('https://www.nhc.noaa.gov/CurrentStorms.json',12000).then(function(d){
     var list=(d&&d.activeStorms)||[];
     if(!list.length){$('sysline').textContent='No active tropical cyclones in the basin.';return;}
     $('sysline').textContent=list.map(function(s){return (s.name||'System')+' ('+clName(s.classification)+', '+kt2mph(parseFloat(s.intensity)||0)+' mph)';}).join(' · ');
@@ -14229,6 +14299,7 @@ function wxDetectHome(){try{
     var la=parseFloat(g.latitude),lo=parseFloat(g.longitude);
     if(!isNaN(la)&&!isNaN(lo)){var nm=g.city||g.region||g.country_name||'Your location';var sub=g.country_name||g.region||'';WXLOC_HOME={name:nm,sub:sub,lat:la,lon:lo};}
     WXLOC_SIDES=wxPickSides(WXLOC_HOME);wxRenderLocCards();wxFetchCardTemps();
+    try{wxRadarCenter(WXLOC_HOME.lat,WXLOC_HOME.lon,WXLOC_HOME.name);}catch(_rc){}
     if(typeof loadDetail==='function')loadDetail(WXLOC_HOME.lat,WXLOC_HOME.lon,WXLOC_HOME.name);
   }).catch(function(){WXLOC_SIDES=wxPickSides(WXLOC_HOME);wxRenderLocCards();wxFetchCardTemps();if(typeof loadDetail==='function')loadDetail(WXLOC_HOME.lat,WXLOC_HOME.lon,WXLOC_HOME.name);});
 }catch(e){WXLOC_SIDES=wxPickSides(WXLOC_HOME);wxRenderLocCards();wxFetchCardTemps();if(typeof loadDetail==='function')loadDetail(WXLOC_HOME.lat,WXLOC_HOME.lon,WXLOC_HOME.name);}}
@@ -14237,6 +14308,23 @@ function wxDetectHome(){try{
  try{var cc=document.getElementById('cc');if(cc&&'MutationObserver' in window){new MutationObserver(wxHeroSync).observe(cc,{childList:true,subtree:true});}}catch(e){}
  setTimeout(wxHeroSync,1500);setInterval(wxHeroSync,60000);})();
 <\/script>
+<script>(function(){
+function alignAd(){
+  var rad=document.querySelector(".wxrad"),ad=document.querySelector(".wxadv");
+  if(!rad||!ad)return;
+  ad.style.marginTop="";ad.style.height="";
+  var rr=rad.getBoundingClientRect(),ar=ad.getBoundingClientRect();
+  if(!rr.height||Math.abs(ar.left-rr.left)<60)return;
+  ad.style.marginTop=Math.max(0,Math.round(rr.top-ar.top))+"px";
+  ad.style.height=Math.round(rr.height)+"px";
+}
+window.wxAlignAd=alignAd;
+window.addEventListener("load",alignAd);
+window.addEventListener("resize",alignAd);
+if(window.ResizeObserver){var ro=new ResizeObserver(alignAd);[".wxrad",".wxrail",".main",".grid"].forEach(function(q){var el=document.querySelector(q);if(el)ro.observe(el);});}
+var n=0,t=setInterval(function(){alignAd();if(++n>60)clearInterval(t);},250);
+alignAd();
+})();<\/script>
 </body></html>
 </script>
 <script type="text/html" id="pg::ledger-store.html"><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>The Ledger Store, The Caribbean Ledger</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=JetBrains+Mono:wght@500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"><style>:root{--paper:#FBF6E9;--panel:#fff;--ink:#17202e;--ink2:#38435a;--mut:#71798a;--rule:#E4DCC6;--rule2:#eee7d3;--gold:#B89849;--gold-d:#8a6c2b;--warm:#B8431A;--cool:#2f6f8f;--navy:#0B2545;--navy2:#1F3A5F;--serif:'Fraunces',Georgia,serif;--body:'Source Serif 4',Georgia,serif;--mono:'JetBrains Mono',monospace;--w:1240px;--g:26px}*{box-sizing:border-box}html,body{margin:0}body{background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.5;overflow-x:hidden}a{color:inherit;text-decoration:none}.wrap{max-width:var(--w);margin:0 auto;padding:0 var(--g)}
