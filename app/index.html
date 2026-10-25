@@ -13280,6 +13280,7 @@ a{color:inherit;text-decoration:none}
 @media(max-width:1180px){.grid{grid-template-columns:minmax(0,1fr) 320px}.railL{display:none}}
 /* ===== AccuWeather-style sky hero ===== */
 .wxadband{background:var(--paper)}
+.wxsec{background-image:linear-gradient(rgba(249,244,232,.92),rgba(249,244,232,.92)),var(--wxhero-img,none);background-size:cover;background-position:center;border-radius:12px;padding:18px 20px}
 .wxhero{position:relative;min-height:clamp(430px,54vh,540px);display:flex;align-items:center;overflow:hidden;background:linear-gradient(180deg,#2f7fd0,#a7cfee);transition:background .8s ease}
 .wxhero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;z-index:0;opacity:0;transition:opacity .9s ease}
 .wxhero-bg.on{opacity:1}
@@ -13656,12 +13657,20 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space
   </div>
 </div></header>
 
-<!-- ===== section advertisement (Winair) ===== -->
-<div class="wxadband" style="max-width:1010px;margin:22px auto 2px;padding:0 16px;box-sizing:border-box"><div style="font-family:monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#71798a;text-align:center;margin:0 0 7px">Advertisement</div><a href="https://www.winair.sx/" target="_blank" rel="noopener sponsored" style="display:block;height:150px;border-radius:10px;overflow:hidden;box-shadow:0 8px 22px rgba(11,37,69,.14);border:1px solid #d8cfba;background:#0a3a78"><img src="news-img/ad-winair-promos.jpg" alt="Winair island-hopping fares" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block"></a></div>
 
 
 
 <div class="wrap">
+    <!-- forecast -->
+    <div class="block wxsec">
+      <div class="shead"><h2 id="fcTitle">Forecast</h2>
+        <div class="fc-tabs"><button class="fc-tab on" id="tabHourly">Hourly</button><button class="fc-tab" id="tab10">10-day</button></div></div>
+      <div class="fc-card">
+        <div id="fcHourly"><div class="hr-viewport"><div class="hr-track" id="hours"></div></div></div>
+        <div id="fc10" style="display:none"><div class="days10" id="days10"></div></div>
+      </div>
+    </div>
+
 <div class="wxnote"><span class="tag">Hurricane season active</span><span>This page aggregates authoritative data and is not itself a life-safety source. For warnings, follow your national meteorological service and local emergency guidance.</span></div>
 
 <div class="grid">
@@ -13693,20 +13702,10 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space
   <div class="main">
 
     <!-- current conditions for active island -->
-    <div class="block" id="cc"></div>
-
-    <!-- forecast -->
-    <div class="block">
-      <div class="shead"><h2 id="fcTitle">Forecast</h2>
-        <div class="fc-tabs"><button class="fc-tab on" id="tabHourly">Hourly</button><button class="fc-tab" id="tab10">10-day</button></div></div>
-      <div class="fc-card">
-        <div id="fcHourly"><div class="hr-viewport"><div class="hr-track" id="hours"></div></div></div>
-        <div id="fc10" style="display:none"><div class="days10" id="days10"></div></div>
-      </div>
-    </div>
+    <div class="block wxsec" id="cc"></div>
 
     <!-- around the world -->
-    <div class="block">
+    <div class="block wxsec">
       <div class="shead"><h2>Around the world</h2><span class="more">Weather where the world is watching</span></div>
       <div class="world-row" id="worldRow"></div>
     </div>
@@ -13715,7 +13714,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space
     <div style="max-width:1010px;margin:26px auto;padding:0 16px;box-sizing:border-box"><div style="font-family:monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#71798a;text-align:center;margin:0 0 8px">Advertisement</div><a href="ledger-home.html#advertise" style="display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(103deg,#0b5a5e,#148183);border-radius:6px;padding:0 26px;min-height:62px;text-decoration:none"><div style="font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:17px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Reach the people who move Caribbean capital.</div><span style="flex:none;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0b5a5e;background:#fff;padding:9px 18px;border-radius:3px">Get the media kit &rarr;</span></a></div>
 
     <!-- storm & radar -->
-    <div class="block">
+    <div class="block wxrad">
       <div class="shead"><h2>Caribbean storm &amp; radar</h2><span class="more">National Hurricane Center →</span></div>
       <div class="panel">
         <div class="panel-bar">
@@ -13741,30 +13740,30 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space
     </div>
 
     <!-- from the weather desk -->
-    <div class="block">
+    <div class="block wxsec">
       <div class="shead"><h2>From the weather desk</h2><span class="more">More climate →</span></div>
       <div class="news3" id="newsGrid"></div>
     </div>
 
     <!-- severe weather tracker -->
-    <div class="block">
+    <div class="block wxsec">
       <div class="shead"><h2>Severe weather tracker</h2><span class="more">Tropical outlook →</span></div>
       <div class="news3" id="severeGrid"></div>
     </div>
 
     <!-- trending today -->
-    <div class="block">
+    <div class="block wxsec">
       <div class="shead"><h2>Trending today</h2><span class="more">See more →</span></div>
       <div class="news3" id="trendGrid"></div>
     </div>
 
     <!-- climate reports -->
-    <div class="block">
+    <div class="block wxsec">
       <div class="shead"><h2>Climate reports</h2><span class="more">More climate →</span></div>
       <div class="news3" id="climateGrid"></div>
     </div>
 
-    <div class="block">
+    <div class="block wxsec">
       <div class="shead"><h2>Hurricane season clock</h2><span class="more">NHC climatology</span></div>
       <div id="hclock"></div>
     </div>
@@ -14131,7 +14130,6 @@ wxStormInit(0);
 /* boot */
 loadAll();
 loadWorld();
-loadDetail(18.04,-63.07,'Sint Maarten');
 wxMarkUnit();
 try{hclockRender();}catch(e){}
 setInterval(wxRefresh,180000);
@@ -14163,7 +14161,7 @@ function wxSkyByTime(){try{var h=new Date().getHours();var sky;
  var night=(h<5||h>=20);var st=document.getElementById('wxStars');if(st)st.style.opacity='0';
  try{var n=WXHEROS.length;var pic=WXHEROS[Math.floor(Date.now()/3600000)%n];
   var im=document.getElementById('wxHeroImg');
-  if(im&&pic){var want=pic.f;
+  if(im&&pic){var want=pic.f;try{document.documentElement.style.setProperty('--wxhero-img','url("'+want+'")');}catch(_v){}
    if(im.getAttribute('data-f')!==want){var pre=new Image();pre.onload=function(){im.src=want;im.style.objectPosition=pic.p;im.setAttribute('data-f',want);im.classList.add('on');};pre.onerror=function(){im.classList.remove('on');};pre.src=want;}
    else{im.classList.add('on');}}
  }catch(_p){}
@@ -14198,8 +14196,9 @@ function wxDetectHome(){try{
     var la=parseFloat(g.latitude),lo=parseFloat(g.longitude);
     if(!isNaN(la)&&!isNaN(lo)){var nm=g.city||g.region||g.country_name||'Your location';var sub=g.country_name||g.region||'';WXLOC_HOME={name:nm,sub:sub,lat:la,lon:lo};}
     WXLOC_SIDES=wxPickSides(WXLOC_HOME);wxRenderLocCards();wxFetchCardTemps();
-  }).catch(function(){WXLOC_SIDES=wxPickSides(WXLOC_HOME);wxRenderLocCards();wxFetchCardTemps();});
-}catch(e){WXLOC_SIDES=wxPickSides(WXLOC_HOME);wxRenderLocCards();wxFetchCardTemps();}}
+    if(typeof loadDetail==='function')loadDetail(WXLOC_HOME.lat,WXLOC_HOME.lon,WXLOC_HOME.name);
+  }).catch(function(){WXLOC_SIDES=wxPickSides(WXLOC_HOME);wxRenderLocCards();wxFetchCardTemps();if(typeof loadDetail==='function')loadDetail(WXLOC_HOME.lat,WXLOC_HOME.lon,WXLOC_HOME.name);});
+}catch(e){WXLOC_SIDES=wxPickSides(WXLOC_HOME);wxRenderLocCards();wxFetchCardTemps();if(typeof loadDetail==='function')loadDetail(WXLOC_HOME.lat,WXLOC_HOME.lon,WXLOC_HOME.name);}}
 (function(){var el=document.getElementById('wxLocCards');if(el&&!el.__wired){el.__wired=1;el.addEventListener('click',function(e){var t=e.target,card=t&&t.closest?t.closest('.wxloc-card'):null;if(!card)return;var la=parseFloat(card.getAttribute('data-lat')),lo=parseFloat(card.getAttribute('data-lon')),nm=card.getAttribute('data-nm')||'';if(!isNaN(la)&&!isNaN(lo)&&typeof loadDetail==='function'){loadDetail(la,lo,nm);window.scrollTo({top:0,behavior:'smooth'});}});}})();
 (function(){wxSkyByTime();setInterval(wxSkyByTime,60000);setInterval(wxRotateSides,1000);setInterval(wxFetchCardTemps,600000);try{wxRenderLocCards();wxDetectHome();}catch(_lc){}
  try{var cc=document.getElementById('cc');if(cc&&'MutationObserver' in window){new MutationObserver(wxHeroSync).observe(cc,{childList:true,subtree:true});}}catch(e){}
