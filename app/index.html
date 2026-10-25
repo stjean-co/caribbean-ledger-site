@@ -3407,7 +3407,7 @@ function allArticles(){return ART.filter(function(a){return a&&a.headline&&a.kin
 function byRecency(list){return list.slice().sort(function(x,y){var d=artAgeDays(x)-artAgeDays(y);return d!==0?d:ART.indexOf(x)-ART.indexOf(y);});}
 /* Age of a story in days, from its filed date. Unparseable dates read as old,
    future dates read as brand new. */
-function artAgeDays(a){var t=Date.parse((a&&a.filed)||'');if(isNaN(t))return 9999;var d=(Date.now()-t)/864e5;return d<0?99999:d;} /* future-dated stories wait until their date arrives, so they never seize the cover early */
+function artAgeDays(a){var t=Date.parse((a&&a.filed)||'');if(isNaN(t))return 9999;var d=(Date.now()-t)/864e5;return d<0?(d>-1?0:99999):d;} /* future-dated stories wait until their date arrives, so they never seize the cover early */
 /* Story ordering. The front is strictly by recency: the newest story leads and
    older stories move down the line and stay down. Nothing rotates by the calendar
    day, so a story from days ago never cycles back up to the front. Publish a newer
@@ -6301,8 +6301,8 @@ function sportBodyBannerStart(){
 function sportBody(){
   var SP=byRecency(ART.filter(isSportArticle));
   var lead=SP[0];
-  var lead1=SP[1];
-  var pair=SP.slice(2,4);
+  var lead1=SP[0];
+  var pair=SP.slice(1,3);
   var leftList=SP.slice(6,11);
   var beforeBoard=SP.slice(3,6);
   var afterBoard=SP.slice(6,12);
