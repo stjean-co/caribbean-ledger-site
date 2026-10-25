@@ -6639,6 +6639,14 @@ function sportBusinessSection(){
   var cards=BZ.slice(0,3).map(function(a){return cardHTML(a,true);}).join('');
   return '<section class="sec"><div class="sec-h"><div class="t">The Business of Sport<span>The money, the leagues and the policy of the Caribbean game</span></div></div>'+promo+(cards?'<div class="g3">'+cards+'</div>':'')+'</section>';
 }
+function sportMoreSection(){
+  var covered=SPORT_CFG.cricket.match,fb=SPORT_CFG.football.match,ath=SPORT_CFG.athletics.match;
+  var SP=byRecency(ART.filter(function(a){return a&&a.headline&&a.sec==='Sport'&&!covered(a)&&!fb(a)&&!ath(a);}));
+  var disciplines=['Netball, the Sunshine Series and the World Cup','Basketball, the national and club leagues','Swimming and aquatics','Volleyball, indoor and beach','Horse racing, the region’s tracks and classics','Motorsport and rallying','Windball and tapeball cricket','Rugby, club and sevens','Dominoes, from the yard to the world championship','Sailing and the regatta calendar','Boxing and cycling'];
+  var discGrid='<section class="sec"><div class="sec-h"><div class="t">What the Ledger tracks<span>Beyond the big three</span></div></div><div class="irc-grid">'+disciplines.map(function(d){var parts=d.split(', ');return '<div class="irc" style="cursor:default"><div class="irc-nm" style="font-size:18px">'+esc(parts[0])+'</div>'+(parts[1]?'<div class="irc-idl" style="margin-bottom:0">'+esc(parts.slice(1).join(', '))+'</div>':'')+'</div>';}).join('')+'</div></section>';
+  var cards=SP.slice(0,6).map(function(a){return cardHTML(a,false);}).join('');
+  return '<section class="sec" id="more-sports"><div class="sec-h"><div class="t">More sports<span>Netball, basketball, rugby and the rest, on the same desk</span></div></div>'+(cards?'<div class="g3">'+cards+'</div>':'<div style="font-size:13px;color:var(--ink2);line-height:1.55">New results land here first.</div>')+'</section>'+discGrid;
+}
 function sportMoreView(){
   var covered=SPORT_CFG.cricket.match,fb=SPORT_CFG.football.match,ath=SPORT_CFG.athletics.match;
   var SP=byRecency(ART.filter(function(a){return a&&a.headline&&a.sec==='Sport'&&!covered(a)&&!fb(a)&&!ath(a);}));
@@ -8683,7 +8691,7 @@ function landView(key,subSel){
   else if(key==='standards') body=standardsBody();
   else if(key==='aboutco') body=aboutCoBody();
   else if(key==='myledger') body=myLedgerBody();
-  else if(key==='sport') body=sportBody();
+  else if(key==='sport') body=sportBody()+sportMoreSection();
   else if(key==='subscribe') body=subscribeBody();
   else if(key==='university') body=universityBody();
   else if(subSel&&!items.length) body=`<div class="empty"><b>No ${esc(subSel)} stories in ${esc(L.t)} yet.</b><br>This strand opens with the platform on November 20, 2026.</div>`;
@@ -12260,7 +12268,7 @@ function go(key){
   else if(key==='sport_cricket') v.innerHTML=sportDiscView(SPORT_CFG.cricket);
   else if(key==='sport_football') v.innerHTML=sportDiscView(SPORT_CFG.football);
   else if(key==='sport_athletics') v.innerHTML=sportDiscView(SPORT_CFG.athletics);
-  else if(key==='sport_more') v.innerHTML=sportMoreView();
+  else if(key==='sport_more'){v.innerHTML=landView('sport');setTimeout(function(){var m=document.getElementById('more-sports');if(m)m.scrollIntoView({behavior:'smooth',block:'start'});},120);}
   else if(key==='gl_us') v.innerHTML=glRegionView(GL_CFG.us);
   else if(key==='gl_eu') v.innerHTML=glRegionView(GL_CFG.eu);
   else if(key==='scores_archive'){SCAR_Q='';SCAR_SPORT='All';v.innerHTML=scoresArchiveView();}
