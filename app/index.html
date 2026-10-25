@@ -13280,7 +13280,17 @@ a{color:inherit;text-decoration:none}
 @media(max-width:1180px){.grid{grid-template-columns:minmax(0,1fr) 320px}.railL{display:none}}
 /* ===== AccuWeather-style sky hero ===== */
 .wxadband{background:var(--paper)}
-.wxsec{background-image:linear-gradient(180deg,rgba(249,244,232,.6) 0,rgba(249,244,232,0) 130px),var(--wxhero-img,none);background-size:cover;background-position:50% 45%;border-radius:12px;padding:18px 20px}
+.wxsec{background-image:linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.30) 45%,rgba(0,0,0,.52)),var(--wxhero-img,none);background-size:cover;background-position:50% 45%;border-radius:12px;padding:18px 20px}
+.wxsec .shead{border-bottom-color:rgba(255,255,255,.75)}
+.wxsec .shead h2{color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.wxsec .shead .more{color:#f2d98f}
+#newsGrid,#severeGrid,#trendGrid,#climateGrid{display:block!important;background:#F9F4E8;border:1px solid #d8cfba;border-radius:10px;padding:4px 22px}
+#newsGrid .fth-ts,#severeGrid .fth-ts,#trendGrid .fth-ts,#climateGrid .fth-ts{padding:14px 0;border-top:1px solid #d8cfba}
+#newsGrid .fth-ts:first-child,#severeGrid .fth-ts:first-child,#trendGrid .fth-ts:first-child,#climateGrid .fth-ts:first-child{border-top:none}
+.wxrow-st{font-family:"Source Serif 4",Georgia,serif;font-size:15px;line-height:1.45;color:#3d4a5c;margin:6px 0 0}
+#newsGrid .fth-eb,#severeGrid .fth-eb,#trendGrid .fth-eb,#climateGrid .fth-eb{font-family:Inter,sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6B6250;display:block}
+#newsGrid .fth-ts h3,#severeGrid .fth-ts h3,#trendGrid .fth-ts h3,#climateGrid .fth-ts h3{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:17px;line-height:1.2;color:#1b1a17;margin:4px 0 0}
+#newsGrid .fth-by,#severeGrid .fth-by,#trendGrid .fth-by,#climateGrid .fth-by{font-family:Inter,sans-serif;font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#6B6250;margin-top:6px}
 .wxhero{position:relative;min-height:clamp(430px,54vh,540px);display:flex;align-items:center;overflow:hidden;background:linear-gradient(180deg,#2f7fd0,#a7cfee);transition:background .8s ease}
 .wxhero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;z-index:0;opacity:0;transition:opacity .9s ease}
 .wxhero-bg.on{opacity:1}
@@ -14027,6 +14037,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeWx();})
 /* full cards (eyebrow, headline, standfirst, byline, kind, body) */
 function ncRender(arr){return arr.map(function(n){var id=reg(n[0],n[1],n[2],n[3],n[4],n[5]);
   return '<a class="nc" role="button" tabindex="0" onclick="openWx('+id+')"><div class="cov k-'+n[4]+'">'+(WXIMG[n[1]]?'<img class="pw" src="'+WXIMG[n[1]]+'" alt="">':'<div class="wm">'+wmGlyph(n[4])+'</div>')+'<div class="e">'+n[0]+'</div><div class="h">'+n[1]+'</div></div><div class="b"><div class="st">'+n[2]+'</div><div class="by">'+n[3]+'</div></div></a>';}).join('');}
+function ncRows(arr){return arr.map(function(n){var id=reg(n[0],n[1],n[2],n[3],n[4],n[5]);
+  return '<a class="fth-ts" role="button" tabindex="0" onclick="openWx('+id+')"><span class="fth-eb">'+n[0]+'</span><h3>'+n[1]+'</h3><p class="wxrow-st">'+n[2]+'</p><div class="fth-by">'+n[3]+'</div></a>';}).join('');}
 /* rail items (eyebrow, headline, ago, kind, standfirst, body) */
 function tsRender(arr){return arr.map(function(t){var id=reg(t[0],t[1],t[4],'The Caribbean Ledger',t[3],t[5]);
   return '<a class="ts" role="button" tabindex="0" onclick="openWx('+id+')"><div class="meta"><div class="e">'+t[0]+'</div><div class="h">'+t[1]+'</div><div class="ago">'+t[2]+'</div></div><div class="thumb k-'+t[3]+'">'+(WXIMG[t[1]]?'<img class="pw" src="'+WXIMG[t[1]]+'" alt="">':'<div class="wm">'+wmGlyph(t[3])+'</div>')+'</div></a>';}).join('');}
@@ -14048,25 +14060,25 @@ var B_BVI='<p>The British Virgin Islands are fighting over a fuel subsidy and, u
 var B_USVI='<p>The United States Virgin Islands have sent a recovery request of about US$21.6 billion to the White House, a figure that measures how much rebuilding the territory still carries from past storms.</p><p>The number is a statement of need and a test of the federal relationship. Whether Washington meets it, and on what timetable, will shape the islands’ infrastructure for a generation.</p>';
 var B_SUR='<p>Suriname has roughly one year to get ready for first oil. The offshore development that will reshape the economy is approaching production, and the window to build the institutions, rules and savings framework to handle the windfall is closing.</p><p>The resource curse is a choice, not a fate. The countries that have managed sudden oil wealth well prepared before the money arrived. Suriname’s preparation is now on the clock.</p>';
 
-$('newsGrid').innerHTML=ncRender([
+$('newsGrid').innerHTML=ncRows([
  ['Climate · Hurricane Season','The quiet season and the loud bill','A below-normal hurricane year has spared the region, but the climate arithmetic has not eased.','The Caribbean Ledger · Oct 4','sun',B_QUIET],
  ['Economy · Puerto Rico','A record power rate as the oil price lands on the grid','An 18% increase makes Puerto Rico’s electricity the most expensive in its history.','The Caribbean Ledger · Oct 4','sun',B_PRECON],
  ['Economy · Barbados','Barbados between the peg and the oil price','Reserves near US$3 billion, but triple-digit crude is bearing down on the high season.','The Caribbean Ledger · Oct 4','cloud',B_BB]
 ]);
 
-$('severeGrid').innerHTML=ncRender([
+$('severeGrid').innerHTML=ncRows([
  ['Tropical outlook','No active tropical cyclones in the Atlantic basin','The National Hurricane Center is tracking no systems in the Caribbean or wider Atlantic at this hour.','The Caribbean Ledger · Oct 4','sun',B_NOSTORM],
  ['Hurricane season','NOAA holds its below-normal 2026 outlook','A strengthening El Nino continues to shear developing storms apart across the basin.','The Caribbean Ledger · Oct 4','cloud',B_NOAA],
  ['Flood risk','Why inland rain, not just wind, drives Caribbean damage','Even a weak system can flood and kill, which is why a quiet season is not a safe one.','The Caribbean Ledger · Oct 4','rain',B_FLOOD]
 ]);
 
-$('trendGrid').innerHTML=ncRender([
+$('trendGrid').innerHTML=ncRows([
  ['Sport · Football','Haiti rout the Dominican Republic as the Nations League charge rolls on','A 4-1 win put Haiti top of their group in a window that has belonged to the region.','Fletcher St. Jean · Oct 4','sun',B_HAITI],
  ['Lifestyle · The Lime','The devil woman comes home: a Trinbagonian horror film sweeps its festival','At the twentieth Trinidad and Tobago Film Festival, DANM reclaimed La Diablesse.','Fletcher St. Jean · Oct 4','storm',B_DANM],
  ['Global Lens · Citizenship','Argentina starts selling the passport the Caribbean is punished for','Buenos Aires unveiled a US$350,000 citizenship scheme the week the OECS flew to Brussels.','The Caribbean Ledger · Oct 4','sun',B_ARG]
 ]);
 
-$('climateGrid').innerHTML=ncRender([
+$('climateGrid').innerHTML=ncRows([
  ['The coastline','Sargassum makes 2026 the second-worst year on record','Only 2025 was worse, and remnants of that bloom seeded an early, heavy 2026.','The Caribbean Ledger · Oct 4','rain',B_SARG],
  ['Climate finance','A US$250 million facility against a US$14 billion gap','The loss-and-damage fund opened a pilot for fifteen countries, a down payment, not a fix.','The Caribbean Ledger · Oct 4','cloud',B_LND],
  ['Jamaica','One year on: what Hurricane Melissa cost','The 2025 storm devastated the island at a cost the government puts in the trillions of dollars.','The Caribbean Ledger · Oct 4','storm',B_MELISSA]
