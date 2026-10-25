@@ -13801,8 +13801,6 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space
         <div class="gcta">Request a quote</div>
       </div>
     </div>
-    <span class="lab" style="margin-top:22px">Top weather stories</span>
-    <div id="topStories"></div>
   </aside>
 </div>
   <div class="wxbanner">
@@ -14117,7 +14115,7 @@ $('climateGrid').innerHTML=ncRows([
  ['Jamaica','One year on: what Hurricane Melissa cost','The 2025 storm devastated the island at a cost the government puts in the trillions of dollars.','The Caribbean Ledger · Oct 4','storm',B_MELISSA]
 ]);
 
-$('topStories').innerHTML=tsRender([
+if($('topStories'))$('topStories').innerHTML=tsRender([
  ['Climate','The quiet season and the loud bill','1 hour ago','sun','A below-normal hurricane year has spared the region, but the climate arithmetic has not eased.',B_QUIET],
  ['Hurricane season','NHC keeps a below-normal Atlantic outlook','3 hours ago','cloud','A strengthening El Nino continues to shear developing storms apart across the basin.',B_NOAA],
  ['The coastline','Sargassum makes 2026 the second-worst year on record','Oct 4','rain','Only 2025 was worse, and remnants of that bloom seeded an early, heavy 2026.',B_SARG],
