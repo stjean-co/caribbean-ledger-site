@@ -13297,6 +13297,12 @@ a{color:inherit;text-decoration:none}
 .news3 .wxcol .v{background:var(--ink);aspect-ratio:1200/630;margin-bottom:14px;position:relative;overflow:hidden;border-radius:3px;cursor:pointer}
 .news3 .wxcol .v .pw{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .wxfull{margin-top:26px}
+.wxrail{display:flex;flex-direction:column}
+.wxrail .ad-mrec{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
+.wxbanner{margin-top:26px}
+.wxbanner-lab{font:600 9px Inter,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#7a7266;margin:0 0 6px}
+.wxbanner-box{position:relative;width:100%;aspect-ratio:2.4/1;overflow:hidden;background:#FFFDF7}
+.wxbanner-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s ease}
 .news3 .wxcol .e{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:7px}
 .news3 .wxcol h3{font-size:19px;line-height:1.22;font-weight:700;letter-spacing:-.015em;color:var(--ink);cursor:pointer;margin:0 0 9px}
 .news3 .wxcol p{font-size:13.5px;line-height:1.5;color:var(--ink2);margin:0 0 9px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -13763,7 +13769,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space
   </div>
 
   <!-- ===================== RIGHT RAIL ===================== -->
-  <aside class="rail">
+  <aside class="rail wxrail">
     <span class="lab">Top weather stories</span>
     <div id="topStories"></div>
 
@@ -13775,35 +13781,20 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space
       <a class="cta" href="#">Get the media kit →</a>
     </div>
 
-    <span class="lab" style="margin-top:26px">More weather news</span>
-    <div id="moreNews"></div>
-
-
-    <div class="nlcard">
-      <div class="nk">Free newsletter</div>
-      <h4>The Ledger Weather Briefing</h4>
-      <p>Storms, seasons and the cost of climate across the Caribbean, in your inbox every Friday.</p>
-      <div class="nl-f"><input type="email" placeholder="you@example.com" aria-label="Email address"><button type="button" onclick="return false">Follow</button></div>
-    </div>
-
-    <span class="lab" style="margin-top:26px">Season by the numbers</span>
-    <div class="statm">
-      <div class="row"><div class="sv">Below normal</div><div class="sl">2026 Atlantic outlook · NOAA</div></div>
-      <div class="row"><div class="sv">0 active systems</div><div class="sl">Atlantic basin · National Hurricane Center</div></div>
-      <div class="row"><div class="sv">2nd worst</div><div class="sl">2026 sargassum year on record · University of South Florida</div></div>
-      <div class="row"><div class="sv">November 30</div><div class="sl">Atlantic hurricane season officially ends</div></div>
-    </div>
-
-    <div class="adlabel" style="text-align:left;margin:22px 0 7px">Advertisement</div>
-    <div class="ad-rail ad-hp houseunit">
-      <div class="seal">TCL</div>
-      <div class="k">Advertise with the Ledger</div>
-      <h4>One readership, every island.</h4>
-      <p>A half-page space on the Caribbean's weather page, in front of the readers who move the region. Markets, economy, policy and the people who act on them.</p>
-      <a class="cta" href="#">Get the media kit →</a>
-    </div>
   </aside>
 </div>
+  <div class="wxbanner">
+    <p class="wxbanner-lab">Advertisement</p>
+    <div class="wxbanner-box" id="wxBanner">
+      <img alt="Advertisement" src="news-img/ad-reebok-angel-reese-horizontal.jpg" style="opacity:1">
+      <img alt="Advertisement" src="news-img/ad-nike-run-dont-hide.jpg" style="opacity:0">
+      <img alt="Advertisement" src="news-img/ad-puma-forever-faster-header.jpg" style="opacity:0">
+      <img alt="Advertisement" src="news-img/ad-reebok-dmx-header.jpg" style="opacity:0">
+      <img alt="Advertisement" src="news-img/ad-adidas-campus-header.jpg" style="opacity:0">
+      <img alt="Advertisement" src="news-img/ad-nike-phantom-cleats.jpg" style="opacity:0">
+    </div>
+  </div>
+  <script>(function(){var box=document.getElementById("wxBanner");if(!box)return;var els=box.querySelectorAll("img");if(els.length<2)return;var i=0;setInterval(function(){els[i].style.opacity="0";i=(i+1)%els.length;els[i].style.opacity="1";},6000);})();<\/script>
 <div class="wxfull">
     <!-- from the weather desk -->
     <div class="block">
@@ -14110,12 +14101,6 @@ $('topStories').innerHTML=tsRender([
  ['The coastline','Sargassum makes 2026 the second-worst year on record','Oct 4','rain','Only 2025 was worse, and remnants of that bloom seeded an early, heavy 2026.',B_SARG],
  ['Energy','Puerto Rico sets a record power rate','Oct 4','sun','An 18% increase makes Puerto Rico’s electricity the most expensive in its history.',B_PRECON],
  ['Barbados','The island between the peg and the oil price','Oct 4','cloud','Reserves near US$3 billion, but triple-digit crude is bearing down on the high season.',B_BB]
-]);
-$('moreNews').innerHTML=tsRender([
- ['Guadeloupe','An open-ended strike over prices, water and chlordecone','Oct 4','storm','An open-ended general strike over the cost of living, the water supply and the chlordecone legacy.',B_GUAD],
- ['British Virgin Islands','The fuel subsidy and the fight over who pays','Oct 4','cloud','A subsidy cushions the pump price, but the question of who carries the cost has moved to the center.',B_BVI],
- ['US Virgin Islands','A US$21.6 billion recovery goes to the White House','Oct 4','cloud','The territory sends Washington a measure of how much rebuilding it still carries.',B_USVI],
- ['Suriname','One year to get ready for oil','Oct 4','sun','First oil is roughly a year out, and the window to prepare the institutions is closing.',B_SUR]
 ]);
 
 /* ===================== STORM MAP ===================== */
