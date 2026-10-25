@@ -13777,7 +13777,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space
           <span class="lg-item"><span class="lg-dot" style="background:#2f6f8f"></span> Depression</span>
           <span class="lg-item"><span class="lg-dot" style="background:#e9b200"></span> Tropical storm</span>
           <span class="lg-item"><span class="lg-dot" style="background:#e74c3c"></span> Hurricane</span>
-          <span class="lg-item" style="color:var(--mut)">Radar: RainViewer</span><span id="sysline" style="margin-left:auto;color:var(--ink2)">Checking the basin…</span>
+          <span class="lg-item" style="color:var(--mut)">Map: Esri · Radar: RainViewer</span><span id="sysline" style="margin-left:auto;color:var(--ink2)">Checking the basin…</span>
         </div>
       </div>
     </div>
@@ -14165,7 +14165,7 @@ function wxStormInit(){
     var c=proj(view.lat,view.lon,view.z),z=view.z;
     var left=c.x-W/2,top=c.y-H/2;
     baseL.innerHTML='';
-    tiles(baseL,z,left,top,W,H,function(x,y,zz){return 'https://'+['a','b','c','d'][(x+y)%4]+'.basemaps.cartocdn.com/light_all/'+zz+'/'+x+'/'+y+'.png';});
+    tiles(baseL,z,left,top,W,H,function(x,y,zz){return 'https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/'+zz+'/'+y+'/'+x;});
     frameLayer(radL,radarF,function(p,x,y,zz){return rvHost+p+'/256/'+zz+'/'+x+'/'+y+'/4/1_1.png';},z,left,top,W,H);
     frameLayer(satL,satF,function(p,x,y,zz){return rvHost+p+'/256/'+zz+'/'+x+'/'+y+'/0/0_0.png';},z,left,top,W,H);
     // storm tracks from NHC, drawn for exactly this view
@@ -14248,7 +14248,7 @@ function wxStormInit(){
     var list=(d&&d.activeStorms)||[];
     if(!list.length){$('sysline').textContent='No active tropical cyclones in the basin.';return;}
     $('sysline').textContent=list.map(function(s){return (s.name||'System')+' ('+clName(s.classification)+', '+kt2mph(parseFloat(s.intensity)||0)+' mph)';}).join(' · ');
-  }).catch(function(){$('sysline').textContent='Live advisory feed reconnecting.';});
+  }).catch(function(){$('sysline').textContent='Active storms: see the National Hurricane Center.';});
   var rt=null;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){redraw();},200);});
 }
 wxStormInit();
