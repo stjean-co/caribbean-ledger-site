@@ -13289,6 +13289,8 @@ a{color:inherit;text-decoration:none}
 .news3>.wxcol:first-child{padding-left:0}
 .news3>.wxcol:last-child{padding-right:0}
 .news3>.wxcol+.wxcol{border-left:1px solid var(--rule)}
+#newsGrid.news3{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1000px){#newsGrid.news3{grid-template-columns:repeat(2,1fr)}#newsGrid.news3>.wxcol{border-left:0!important}}
 .news3 .wxcol .v{background:var(--ink);aspect-ratio:16/9;margin-bottom:14px;position:relative;overflow:hidden;border-radius:3px;cursor:pointer}
 .news3 .wxcol .v .pw{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .news3 .wxcol h3{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:21px;line-height:1.15;color:var(--ink);cursor:pointer;margin:0 0 9px}
@@ -13799,8 +13801,6 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space
     <span class="lab" style="margin-top:26px">More weather news</span>
     <div id="moreNews"></div>
 
-    <span class="lab" style="margin-top:26px">Across the islands now</span>
-    <div class="railisle" id="railIslands"></div>
 
     <div class="nlcard">
       <div class="nk">Free newsletter</div>
@@ -13931,7 +13931,7 @@ function loadAll(){
     var arr=Array.isArray(d)?d:[d];
     // ticker
     $('wxtrack').innerHTML=(function(){var s=arr.map(function(o,i){var c=o.current||{},inf=codeInfo(c.weather_code||0);return '<span class="wxi"><span class="ic">'+(inf.k==='rain'?'☔':inf.k==='cloud'?'⛅':(c.is_day===0?'☾':'☀'))+'</span><span class="tp">'+r0(c.temperature_2m)+'°</span><span class="nm">'+ISL[i][0]+'</span></span>';}).join('');return s+s;})();
-    $('railIslands').innerHTML=arr.map(function(o,i){var c=o.current||{},inf=codeInfo(c.weather_code||0);
+    var _ri=$('railIslands');if(_ri)_ri.innerHTML=arr.map(function(o,i){var c=o.current||{},inf=codeInfo(c.weather_code||0);
       return '<div class="ri" data-i="'+i+'" style="--rt:'+condTint(c.temperature_2m)+'"><span class="ri-bar"></span><div class="ic">'+icon(inf.k,c.is_day===0)+'</div><div class="nm">'+ISL[i][0]+'<span class="rg">'+ISL[i][1]+'</span></div><div class="tp">'+r0(c.temperature_2m)+'\u00b0</div></div>';
     }).join('');
     [].forEach.call(document.querySelectorAll('#railIslands .ri'),function(el){el.onclick=function(){selectIsland(+el.getAttribute('data-i'));window.scrollTo({top:0,behavior:'smooth'});};});
@@ -14048,8 +14048,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeWx();})
 /* full cards (eyebrow, headline, standfirst, byline, kind, body) */
 function ncRender(arr){return arr.map(function(n){var id=reg(n[0],n[1],n[2],n[3],n[4],n[5]);
   return '<a class="nc" role="button" tabindex="0" onclick="openWx('+id+')"><div class="cov k-'+n[4]+'">'+(WXIMG[n[1]]?'<img class="pw" src="'+WXIMG[n[1]]+'" alt="">':'<div class="wm">'+wmGlyph(n[4])+'</div>')+'<div class="e">'+n[0]+'</div><div class="h">'+n[1]+'</div></div><div class="b"><div class="st">'+n[2]+'</div><div class="by">'+n[3]+'</div></div></a>';}).join('');}
-function ncRows(arr){return arr.map(function(n){var id=reg(n[0],n[1],n[2],n[3],n[4],n[5]);var img=WXIMG[n[1]];
-  return '<article class="card wxcol"><div class="v" onclick="openWx('+id+')">'+(img?'<img class="pw" src="'+img+'" alt="">':'<div class="wm">'+wmGlyph(n[4])+'</div>')+'</div><div class="e">'+n[0]+'</div><h3 onclick="openWx('+id+')">'+n[1]+'</h3><p>'+n[2]+'</p><div class="m">'+n[3]+'</div></article>';}).join('');}
+function ncRows(arr){return arr.map(function(n){var id=reg(n[0],n[1],n[2],n[3],n[4],n[5]);var img=n[7]||WXIMG[n[1]];var go=n[6]?"open_('"+n[6]+"')":'openWx('+id+')';
+  return '<article class="card wxcol"><div class="v" onclick="'+go+'">'+(img?'<img class="pw" src="'+img+'" alt="">':'<div class="wm">'+wmGlyph(n[4])+'</div>')+'</div><div class="e">'+n[0]+'</div><h3 onclick="'+go+'">'+n[1]+'</h3><p>'+n[2]+'</p><div class="m">'+n[3]+'</div></article>';}).join('');}
 /* rail items (eyebrow, headline, ago, kind, standfirst, body) */
 function tsRender(arr){return arr.map(function(t){var id=reg(t[0],t[1],t[4],'The Caribbean Ledger',t[3],t[5]);
   return '<a class="ts" role="button" tabindex="0" onclick="openWx('+id+')"><div class="meta"><div class="e">'+t[0]+'</div><div class="h">'+t[1]+'</div><div class="ago">'+t[2]+'</div></div><div class="thumb k-'+t[3]+'">'+(WXIMG[t[1]]?'<img class="pw" src="'+WXIMG[t[1]]+'" alt="">':'<div class="wm">'+wmGlyph(t[3])+'</div>')+'</div></a>';}).join('');}
@@ -14072,6 +14072,7 @@ var B_USVI='<p>The United States Virgin Islands have sent a recovery request of 
 var B_SUR='<p>Suriname has roughly one year to get ready for first oil. The offshore development that will reshape the economy is approaching production, and the window to build the institutions, rules and savings framework to handle the windfall is closing.</p><p>The resource curse is a choice, not a fate. The countries that have managed sudden oil wealth well prepared before the money arrived. Suriname’s preparation is now on the clock.</p>';
 
 $('newsGrid').innerHTML=ncRows([
+ ["Climate · The Hurricane Belt", "The quietest Atlantic season in a century is a reprieve, not a reason to relax", "A strong El Nino has held the 2026 season to tropical storms, with a 121-year record for the latest first hurricane in view. A year after Melissa, the calm is the moment to build defenses, not trim them.", "The Caribbean Ledger · Oct 25", "storm", "", "20261025-reg-climate", "news-img/climate-noaa-hurricane-satellite.jpg"],
  ['Climate · Hurricane Season','The quiet season and the loud bill','A below-normal hurricane year has spared the region, but the climate arithmetic has not eased.','The Caribbean Ledger · Oct 4','sun',B_QUIET],
  ['Economy · Puerto Rico','A record power rate as the oil price lands on the grid','An 18% increase makes Puerto Rico’s electricity the most expensive in its history.','The Caribbean Ledger · Oct 4','sun',B_PRECON],
  ['Economy · Barbados','Barbados between the peg and the oil price','Reserves near US$3 billion, but triple-digit crude is bearing down on the high season.','The Caribbean Ledger · Oct 4','cloud',B_BB]
