@@ -13166,9 +13166,6 @@ setInterval(clock,1000);
 <script type="text/html" id="pg::ledger-weather.html"><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Weather, The Caribbean Ledger</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=JetBrains+Mono:wght@500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"><\/script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/esri-leaflet/3.0.12/esri-leaflet.min.js"><\/script>
 <style>
 :root{--paper:#FBF6E9;--panel:#fff;--ink:#17202e;--ink2:#38435a;--mut:#71798a;--rule:#E4DCC6;--rule2:#eee7d3;--gold:#B89849;--gold-d:#8a6c2b;--warm:#B8431A;--cool:#2f6f8f;--navy:#0B2545;--navy2:#1F3A5F;--serif:'Fraunces',Georgia,serif;--body:'Source Serif 4',Georgia,serif;--mono:'JetBrains Mono',monospace;--w:1240px;--g:26px}
 *{box-sizing:border-box}html,body{margin:0}body{background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.5}
@@ -13301,7 +13298,7 @@ a{color:inherit;text-decoration:none}
 .wxadv{display:flex;flex-direction:column}
 .wxadv .adlabel{flex:none}
 .wxgrd{display:flex;flex-direction:column;flex:none}.wxgrd .gcard{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;border-radius:8px;overflow:hidden;border:1px solid var(--rule);background:#0B2545}.gphoto{position:relative;flex:1 1 auto;min-height:200px;overflow:hidden}.gphoto>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block}.gshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,37,69,0) 25%,rgba(11,37,69,.94) 100%)}.gtxt{position:absolute;left:0;right:0;bottom:0;padding:12px 16px 14px;z-index:1}.gk{display:block;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#E9C46A}.gtxt h4{font-family:var(--serif);font-weight:900;font-size:22px;line-height:1.08;color:#fff;margin:6px 0 0}.gbar{flex:none;background:#fff;padding:9px 14px;border-top:3px solid #E9C46A;display:flex;align-items:center;justify-content:center}.gbar img{height:50px;width:auto;display:block}.gcta{flex:none;background:#E9C46A;color:#0B2545;text-align:center;font-family:var(--mono);font-weight:700;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:11px 10px}
-.wxtdc{position:relative;flex:1 1 auto;min-height:460px;border-radius:8px;overflow:hidden;background:#F08A24;border:1px solid var(--rule)}.wxtdc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.wxtdc{position:relative;display:flex;flex-direction:column;flex:1 1 auto;min-height:460px;border-radius:8px;overflow:hidden;background:#F08A24;border:1px solid var(--rule)}.tdc-pic{position:relative;flex:1 1 auto;min-height:0}.wxtdc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
 .wxg{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:#fff}
 .wxg-photo{position:relative;min-height:0;overflow:hidden;background:#EDE6D2}
 .wxg-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -13395,7 +13392,7 @@ a{color:inherit;text-decoration:none}
 .playrow{display:flex;align-items:center;gap:10px}
 .pbtn{width:34px;height:34px;border-radius:50%;border:1px solid var(--rule);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink)}
 .stime{font-family:var(--mono);font-size:11px;color:var(--mut);min-width:110px;text-align:right}.stime b{color:var(--ink)}
-#stormmap{height:440px;width:100%;background:#eef1f3}
+#stormmap{height:440px;width:100%;background:#dfe7ea;position:relative;overflow:hidden}.wxm-l{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none}.wxm-t{position:absolute;width:256px;height:256px;display:block;max-width:none}.wxm-nhc{width:100%;height:100%;object-fit:fill;transition:opacity .3s}.wxm-dot{position:absolute;left:50%;top:50%;width:13px;height:13px;margin:-6px 0 0 -6px;border-radius:50%;background:#0B2545;border:2px solid #fff;box-shadow:0 0 0 3px rgba(11,37,69,.25);z-index:500}.wxm-zoom{position:absolute;left:10px;top:10px;z-index:600;display:flex;flex-direction:column;border-radius:6px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.25)}.wxm-zoom button{width:30px;height:30px;border:0;background:#fff;color:#0B2545;font:700 18px/1 var(--mono);cursor:pointer}.wxm-zoom button+button{border-top:1px solid #ddd}
 .leaflet-container{font-family:var(--mono)}
 .panel-foot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:11px 15px;border-top:1px solid var(--rule);background:#FCF8EE;font-family:var(--mono);font-size:10px;color:var(--mut)}
 .lg-item{display:inline-flex;align-items:center;gap:6px}
@@ -13800,7 +13797,8 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space
     <div class="wxadv">
       <div class="adlabel" style="text-align:left;margin:22px 0 7px">Advertisement</div>
       <div class="wxtdc" aria-label="Advertisement: TDC Insurance Company">
-        <img src="news-img/ad-tdc-vertical.png" alt="TDC Insurance Company. Let us handle the What-Ifs! Insure your property with us. St. Kitts 869 465 2845. Nevis 869 469 0056." loading="lazy">
+        <div class="tdc-pic"><img src="news-img/ad-tdc-vertical.png" alt="TDC Insurance Company. Let us handle the What-Ifs! Insure your property with us. St. Kitts 869 465 2845. Nevis 869 469 0056." loading="lazy"></div>
+        <div class="gcta">Request a quote</div>
       </div>
     </div>
     <span class="lab" style="margin-top:22px">Top weather stories</span>
@@ -14126,60 +14124,85 @@ $('topStories').innerHTML=tsRender([
 ]);
 
 /* ===================== STORM MAP ===================== */
-var wxRadarMap=null,wxRadarHome=null,wxRadarPlaceFn=null;
+var wxRadarHome=null,wxRadarRedraw=null;
 function wxRadarCenter(lat,lon,label){
   if(isNaN(+lat)||isNaN(+lon))return;
   wxRadarHome={lat:+lat,lon:+lon,label:label||''};
-  try{if(wxRadarMap){wxRadarMap.setView([wxRadarHome.lat,wxRadarHome.lon],6);}}catch(e){}
-  try{if(wxRadarPlaceFn)wxRadarPlaceFn();}catch(e){}
+  try{if(wxRadarRedraw)wxRadarRedraw(true);}catch(e){}
 }
-function wxStormInit(_t){
-  if(typeof L==='undefined'){ if((_t||0)<40){return setTimeout(function(){wxStormInit((_t||0)+1);},300);} return; }
-  var _mc=document.getElementById('stormmap'); if(!_mc||_mc._leaflet_id){return;}
-  var start=wxRadarHome?[wxRadarHome.lat,wxRadarHome.lon]:[15.8,-66];
-  var startZoom=wxRadarHome?6:4;
-  var map=L.map('stormmap',{center:start,zoom:startZoom,minZoom:3,maxZoom:10,attributionControl:false,worldCopyJump:true});
-  wxRadarMap=map;
-  // keyless light basemap (no API key)
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,crossOrigin:true,attribution:'© OpenStreetMap, © CARTO'}).addTo(map);
-  var nhc=null;try{nhc=L.esri.dynamicMapLayer({url:'https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/NHC_tropical_weather/MapServer',opacity:0.92,useCors:true});nhc.addTo(map);}catch(e){}
+// Self-drawn radar: plain image tiles, no map library, so nothing depends on an outside script loading.
+function wxStormInit(){
+  var box=document.getElementById('stormmap'); if(!box||box.__wx)return; box.__wx=1;
   var RV_URL='https://api.rainviewer.com/public/weather-maps.json';
-  var rvHost='https://tilecache.rainviewer.com',radarF=[],satF=[],pastN=0,mode='radar',idx=0,timer=null,playing=true,rl={},sl={},marker=null,retryT=null,loadedOnce=false;
+  var NHC_EXPORT='https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/NHC_tropical_weather/MapServer/export';
+  var M=20037508.342789244;
+  var st=$('stime');
+  var view={lat:15.8,lon:-66,z:4};
+  var rvHost='https://tilecache.rainviewer.com',radarF=[],satF=[],pastN=0,mode='radar',idx=0,playing=true,timer=null,retryT=null,loadedOnce=false;
   var onR=true,onS=false,onT=true;
-  var stime=$('stime');
-  function turl(path,kind){return kind==='sat'?rvHost+path+'/256/{z}/{x}/{y}/0/0_0.png':rvHost+path+'/256/{z}/{x}/{y}/4/1_1.png';}
-  function lyr(f,kind){var st=kind==='sat'?sl:rl;if(!st[f.path]){st[f.path]=L.tileLayer(turl(f.path,kind),{opacity:0,maxZoom:12,maxNativeZoom:7,zIndex:kind==='sat'?200:300}).addTo(map);}return st[f.path];}
+  // layers
+  var baseL=document.createElement('div'),radL=document.createElement('div'),satL=document.createElement('div'),nhcI=document.createElement('img'),dot=document.createElement('div');
+  [baseL,radL,satL].forEach(function(d){d.className='wxm-l';box.appendChild(d);});
+  nhcI.className='wxm-l wxm-nhc';nhcI.alt='';box.appendChild(nhcI);
+  dot.className='wxm-dot';box.appendChild(dot);
+  var zc=document.createElement('div');zc.className='wxm-zoom';zc.innerHTML='<button type="button" aria-label="Zoom in">+</button><button type="button" aria-label="Zoom out">&minus;</button>';box.appendChild(zc);
+  var zb=zc.querySelectorAll('button');
+  zb[0].onclick=function(){zoomBy(1);};zb[1].onclick=function(){zoomBy(-1);};
+  function zoomBy(d){var nz=Math.max(3,Math.min(7,view.z+d));if(nz!==view.z){view.z=nz;redraw(false);}}
+  function proj(lat,lon,z){var n=256*Math.pow(2,z),r=lat*Math.PI/180;return {x:(lon+180)/360*n,y:(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n,n:n};}
+  function tiles(parent,z,left,top,W,H,urlFn){
+    var N=Math.pow(2,z),x0=Math.floor(left/256),x1=Math.floor((left+W)/256),y0=Math.floor(top/256),y1=Math.floor((top+H)/256);
+    for(var ty=y0;ty<=y1;ty++){if(ty<0||ty>=N)continue;
+      for(var tx=x0;tx<=x1;tx++){var wx=((tx%N)+N)%N;var im=new Image();im.className='wxm-t';im.alt='';
+        im.src=urlFn(wx,ty,z);im.style.left=(tx*256-left)+'px';im.style.top=(ty*256-top)+'px';parent.appendChild(im);}}
+  }
+  function frameLayer(parent,list,urlFn,z,left,top,W,H){
+    parent.innerHTML='';
+    list.forEach(function(f){var g=document.createElement('div');g.className='wxm-l';g.style.opacity='0';parent.appendChild(g);tiles(g,z,left,top,W,H,function(x,y,zz){return urlFn(f.path,x,y,zz);});});
+  }
+  function redraw(){
+    var W=box.clientWidth||500,H=box.clientHeight||440;
+    var c=proj(view.lat,view.lon,view.z),z=view.z;
+    var left=c.x-W/2,top=c.y-H/2;
+    baseL.innerHTML='';
+    tiles(baseL,z,left,top,W,H,function(x,y,zz){return 'https://'+['a','b','c','d'][(x+y)%4]+'.basemaps.cartocdn.com/light_all/'+zz+'/'+x+'/'+y+'.png';});
+    frameLayer(radL,radarF,function(p,x,y,zz){return rvHost+p+'/256/'+zz+'/'+x+'/'+y+'/4/1_1.png';},z,left,top,W,H);
+    frameLayer(satL,satF,function(p,x,y,zz){return rvHost+p+'/256/'+zz+'/'+x+'/'+y+'/0/0_0.png';},z,left,top,W,H);
+    // storm tracks from NHC, drawn for exactly this view
+    var x0=left/c.n*2*M-M,x1=(left+W)/c.n*2*M-M,y1=M-top/c.n*2*M,y0=M-(top+H)/c.n*2*M;
+    nhcI.src=NHC_EXPORT+'?bbox='+x0.toFixed(0)+','+y0.toFixed(0)+','+x1.toFixed(0)+','+y1.toFixed(0)+'&bboxSR=3857&imageSR=3857&size='+W+','+H+'&format=png32&transparent=true&f=image';
+    nhcI.style.opacity=onT?'1':'0';
+    apply();
+  }
+  wxRadarRedraw=function(recenter){
+    if(recenter&&wxRadarHome){view.lat=wxRadarHome.lat;view.lon=wxRadarHome.lon;view.z=6;}
+    redraw();
+  };
+  function setDot(){dot.title=wxRadarHome&&wxRadarHome.label?wxRadarHome.label:'';}
   function frames(){return mode==='sat'?satF:radarF;}
   function ft(ts){try{return new Date(ts*1000).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});}catch(e){return '';}}
   function show(i){
     var fr=frames();if(!fr.length)return;
     idx=(i+fr.length)%fr.length;
-    for(var k=0;k<fr.length;k++){var ly=lyr(fr[k],mode);ly.setUrl(turl(fr[k].path,mode));ly.setOpacity(k===idx?(mode==='sat'?0.9:0.78):0);}
-    var ot=mode==='sat'?rl:sl;for(var p in ot)if(ot.hasOwnProperty(p))ot[p].setOpacity(0);
+    var grp=mode==='sat'?satL:radL, other=mode==='sat'?radL:satL;
+    for(var k=0;k<other.children.length;k++)other.children[k].style.opacity='0';
+    for(var j=0;j<grp.children.length;j++)grp.children[j].style.opacity=(j===idx)?(mode==='sat'?'0.9':'0.78'):'0';
     var tag=(mode==='radar'&&idx>=pastN)?'forecast ':'';
-    stime.innerHTML=(mode==='sat'?'Satellite':'Radar')+' · <b>'+tag+ft(fr[idx].time)+'</b>';
+    st.innerHTML=(mode==='sat'?'Satellite':'Radar')+' · <b>'+tag+ft(fr[idx].time)+'</b>';
   }
-  function step(){show(idx+1);}
+  function step(){if(onR||onS)show(idx+1);}
   function setIcon(){$('playicon').innerHTML=playing?'<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>':'<path d="M8 5v14l11-7z"/>';}
   function play(){playing=true;setIcon();if(timer)clearInterval(timer);timer=setInterval(step,700);}
   function pause(){playing=false;setIcon();if(timer){clearInterval(timer);timer=null;}}
   $('playbtn').onclick=function(){playing?pause():play();};
   function apply(){
     mode=onS?'sat':'radar';
-    for(var p in rl)rl[p].setOpacity(0);
-    for(var q in sl)sl[q].setOpacity(0);
-    if((mode==='radar'&&onR)||(mode==='sat'&&onS)){idx=frames().length-1;show(idx);}
-    else stime.innerHTML=(onS?'Satellite':'Radar')+' · <b>off</b>';
+    radL.style.display=onR||onS?'':'none';satL.style.display=onS?'':'none';
+    if(!onR&&!onS){st.innerHTML='Radar · <b>off</b>';return;}
+    if(!frames().length){st.textContent=loadedOnce?'Radar frames unavailable':'Loading radar…';return;}
+    if(!onS&&!onR)return;
+    idx=frames().length-1;show(idx);
   }
-  function placeHome(){
-    if(!wxRadarHome)return;
-    if(marker){try{map.removeLayer(marker);}catch(e){}}
-    marker=L.circleMarker([wxRadarHome.lat,wxRadarHome.lon],{radius:6,color:'#ffffff',weight:2,fillColor:'#0B2545',fillOpacity:1}).addTo(map);
-    if(wxRadarHome.label)marker.bindTooltip(wxRadarHome.label,{direction:'top',offset:[0,-6]});
-  }
-  wxRadarPlaceFn=placeHome;
-  if(wxRadarHome)placeHome();
-  // fetch with a hard timeout so the status can never sit on "Loading" forever
   function fetchJSON(url,ms){
     return new Promise(function(res,rej){
       var fin=false,t=setTimeout(function(){if(!fin){fin=true;rej(new Error('timeout'));}},ms);
@@ -14188,7 +14211,6 @@ function wxStormInit(_t){
         .catch(function(e){if(!fin){fin=true;clearTimeout(t);rej(e);}});
     });
   }
-  function prune(store,keep){for(var p in store){if(store.hasOwnProperty(p)&&!keep[p]){try{map.removeLayer(store[p]);}catch(e){}delete store[p];}}}
   function loadFrames(){
     return fetchJSON(RV_URL,12000).then(function(d){
       var past=(d.radar&&d.radar.past)||[],nc=(d.radar&&d.radar.nowcast)||[];
@@ -14197,44 +14219,39 @@ function wxStormInit(_t){
       rvHost=d.host||rvHost;
       radarF=nf;pastN=past.length;
       satF=(d.satellite&&d.satellite.infrared)||[];
-      var kr={},ks={};
-      radarF.forEach(function(f){kr[f.path]=1;});
-      satF.forEach(function(f){ks[f.path]=1;});
-      prune(rl,kr);prune(sl,ks);
       loadedOnce=true;
       if(retryT){clearTimeout(retryT);retryT=null;}
       return true;
     }).catch(function(){
-      if(!loadedOnce)stime.textContent='Radar feed reconnecting…';
+      if(!loadedOnce)st.textContent='Radar feed reconnecting…';
       if(!retryT)retryT=setTimeout(function(){retryT=null;refresh();},60000);
       return false;
     });
   }
   function refresh(){
     loadFrames().then(function(ok){
-      if(!ok)return;
-      apply();
-      if(onR&&!timer&&playing)play();
+      redraw();
+      if(ok&&onR&&!timer&&playing)play();
     });
   }
-  refresh();
-  setInterval(refresh,300000);
-  $('lb-radar').onclick=function(){onR=!onR;this.classList.toggle('on',onR);if(onR){onS=false;$('lb-sat').classList.remove('on');}apply();};
-  $('lb-sat').onclick=function(){onS=!onS;this.classList.toggle('on',onS);if(onS){onR=false;$('lb-radar').classList.remove('on');}apply();};
-  $('lb-storm').onclick=function(){onT=!onT;this.classList.toggle('on',onT);if(nhc){if(onT)nhc.addTo(map);else map.removeLayer(nhc);}};
+  $('lb-radar').onclick=function(){onR=!onR;this.classList.toggle('on',onR);if(onR){onS=false;$('lb-sat').classList.remove('on');}redraw();};
+  $('lb-sat').onclick=function(){onS=!onS;this.classList.toggle('on',onS);if(onS){onR=false;$('lb-radar').classList.remove('on');}redraw();};
+  $('lb-storm').onclick=function(){onT=!onT;this.classList.toggle('on',onT);nhcI.style.opacity=onT?'1':'0';};
   function kt2mph(kt){return Math.round(kt*1.15078);}
   function clName(c){var m={TD:'Tropical Depression',TS:'Tropical Storm',HU:'Hurricane',PTC:'Potential Tropical Cyclone'};return m[c]||c;}
+  if(wxRadarHome){view.lat=wxRadarHome.lat;view.lon=wxRadarHome.lon;view.z=6;}
+  setDot();
+  redraw();
+  refresh();
+  setInterval(refresh,300000);
   fetchJSON('https://www.nhc.noaa.gov/CurrentStorms.json',12000).then(function(d){
     var list=(d&&d.activeStorms)||[];
     if(!list.length){$('sysline').textContent='No active tropical cyclones in the basin.';return;}
     $('sysline').textContent=list.map(function(s){return (s.name||'System')+' ('+clName(s.classification)+', '+kt2mph(parseFloat(s.intensity)||0)+' mph)';}).join(' · ');
   }).catch(function(){$('sysline').textContent='Live advisory feed reconnecting.';});
-  function _inv(){try{map.invalidateSize();}catch(e){}}
-  setTimeout(_inv,300);setTimeout(_inv,900);setTimeout(_inv,1800);
-  window.addEventListener('resize',_inv);
-  try{if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)_inv();});}).observe(document.getElementById('stormmap'));}}catch(e){}
+  var rt=null;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){redraw();},200);});
 }
-wxStormInit(0);
+wxStormInit();
 
 /* boot */
 loadAll();
