@@ -13660,7 +13660,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space
 <!-- ===== top advertisement: 970x250 billboard (Motorworld, original Ledger creative) ===== -->
 <header class="ft-hd"><div class="ft-hd-in">
   <div class="ft-hd-l">
-    <button class="menu-btn" onclick="if(window.__go){__go('ledger-home.html')}else{location.href='ledger-home.html'}"><span class="bars"><i></i><i></i><i></i></span>Sections</button>
+    <button class="menu-btn" onclick="openDrawer()"><span class="bars"><i></i><i></i><i></i></span>Sections</button>
     <a class="ft-mast" href="ledger-home.html"><span class="seal">TCL</span><span class="word">The Caribbean Ledger</span></a>
     <nav class="ft-nav"><a href="ledger-home.html#home">Home</a><a href="ledger-home.html#markets">Markets</a><a href="ledger-home.html#economy">Economy</a><a href="ledger-home.html#policy">Policy</a><a href="ledger-home.html#sport">Sport</a></nav>
   </div>
@@ -13902,19 +13902,27 @@ var curIsland={cur:{}};
 
 
 /* ---- around the world: global city weather ---- */
-var WORLD=[['New York','United States',40.71,-74.01],['London','United Kingdom',51.51,-0.13],['Miami','United States',25.76,-80.19],['Toronto','Canada',43.65,-79.38],['Los Angeles','United States',34.05,-118.24],['Geneva','Switzerland',46.20,6.14],['Amsterdam','Netherlands',52.37,4.90]];
+var WORLD_POOL=[["New York", "United States", 40.71, -74.01], ["London", "United Kingdom", 51.51, -0.13], ["Miami", "United States", 25.76, -80.19], ["Toronto", "Canada", 43.65, -79.38], ["Los Angeles", "United States", 34.05, -118.24], ["Geneva", "Switzerland", 46.2, 6.14], ["Amsterdam", "Netherlands", 52.37, 4.9], ["Paris", "France", 48.86, 2.35], ["Madrid", "Spain", 40.42, -3.7], ["Berlin", "Germany", 52.52, 13.41], ["Rome", "Italy", 41.9, 12.5], ["Lisbon", "Portugal", 38.72, -9.14], ["Mexico City", "Mexico", 19.43, -99.13], ["Bogota", "Colombia", 4.71, -74.07], ["Panama City", "Panama", 8.98, -79.52], ["Sao Paulo", "Brazil", -23.55, -46.63], ["Buenos Aires", "Argentina", -34.6, -58.38], ["Dubai", "United Arab Emirates", 25.2, 55.27], ["Lagos", "Nigeria", 6.52, 3.38], ["Johannesburg", "South Africa", -26.2, 28.04], ["Tokyo", "Japan", 35.68, 139.69], ["Sydney", "Australia", -33.87, 151.21], ["Mumbai", "India", 19.08, 72.88], ["Atlanta", "United States", 33.75, -84.39], ["Chicago", "United States", 41.88, -87.63]];
+var WORLD=WORLD_POOL;
+var WORLD_SHOW=[0,1,2,3,4,5,6];
+var WORLD_T=null;
+function wxWorldRender(){var el=$('worldRow');if(!el||!WORLD_T)return;el.innerHTML=WORLD_SHOW.map(function(idx){var P=WORLD_POOL[idx],T=WORLD_T[idx]||{k:'sun',night:false,t:'',tp:'–',fl:'–'};
+  return '<div class="world-c k-'+T.k+'"><div class="nm">'+P[0]+'</div><div class="rg">'+P[1]+'</div>'+
+    '<div class="mid"><div class="tp">'+T.tp+'°</div><div class="ic">'+icon(T.k,T.night)+'</div></div>'+
+    '<div class="fl">'+T.t+' · feels '+T.fl+'°</div></div>';}).join('');}
 function loadWorld(){
-  var lats=WORLD.map(function(x){return x[2];}).join(','),lons=WORLD.map(function(x){return x[3];}).join(',');
+  var lats=WORLD_POOL.map(function(x){return x[2];}).join(','),lons=WORLD_POOL.map(function(x){return x[3];}).join(',');
   var u='https://api.open-meteo.com/v1/forecast?latitude='+lats+'&longitude='+lons+'&current=temperature_2m,apparent_temperature,weather_code,is_day&temperature_unit='+wxUP()+'&timezone=auto';
   fetch(u).then(function(r){return r.json();}).then(function(d){
-    var arr=Array.isArray(d)?d:[d];var el=$('worldRow');if(!el)return;
-    el.innerHTML=arr.map(function(o,i){var c=o.current||{},inf=codeInfo(c.weather_code||0);
-      return '<div class="world-c k-'+inf.k+'"><div class="nm">'+WORLD[i][0]+'</div><div class="rg">'+WORLD[i][1]+'</div>'+
-        '<div class="mid"><div class="tp">'+r0(c.temperature_2m)+'°</div><div class="ic">'+icon(inf.k,c.is_day===0)+'</div></div>'+
-        '<div class="fl">'+inf.t+' · feels '+r0(c.apparent_temperature)+'°</div></div>';
-    }).join('');
+    var arr=Array.isArray(d)?d:[d];
+    WORLD_T=arr.map(function(o){var c=o.current||{},inf=codeInfo(c.weather_code||0);return {k:inf.k,night:c.is_day===0,t:inf.t,tp:r0(c.temperature_2m),fl:r0(c.apparent_temperature)};});
+    wxWorldRender();
   }).catch(function(){var el=$('worldRow');if(el&&!el.innerHTML){el.innerHTML='<div style="grid-column:1/-1;font-family:var(--mono);font-size:11px;color:var(--mut);padding:10px 2px">World feed reconnecting…</div>';}window.__wwR=(window.__wwR||0);if(window.__wwR<4){window.__wwR++;setTimeout(loadWorld,3500);}});
 }
+function wxWorldRotate(){try{if(!WORLD_T)return;var cur=WORLD_SHOW,avail=[],i;
+  for(i=0;i<WORLD_POOL.length;i++){if(cur.indexOf(i)<0&&WORLD_T[i])avail.push(i);}
+  for(i=avail.length-1;i>0;i--){var k=Math.floor(Math.random()*(i+1)),tmp=avail[i];avail[i]=avail[k];avail[k]=tmp;}
+  if(avail.length<cur.length)return;WORLD_SHOW=avail.slice(0,cur.length);wxWorldRender();}catch(e){}}
 
 function loadAll(){
   var lats=ISL.map(function(x){return x[2];}).join(','),lons=ISL.map(function(x){return x[3];}).join(',');
@@ -14215,7 +14223,7 @@ function wxDetectHome(){try{
   }).catch(function(){WXLOC_SIDES=wxPickSides(WXLOC_HOME);wxRenderLocCards();wxFetchCardTemps();if(typeof loadDetail==='function')loadDetail(WXLOC_HOME.lat,WXLOC_HOME.lon,WXLOC_HOME.name);});
 }catch(e){WXLOC_SIDES=wxPickSides(WXLOC_HOME);wxRenderLocCards();wxFetchCardTemps();if(typeof loadDetail==='function')loadDetail(WXLOC_HOME.lat,WXLOC_HOME.lon,WXLOC_HOME.name);}}
 (function(){var el=document.getElementById('wxLocCards');if(el&&!el.__wired){el.__wired=1;el.addEventListener('click',function(e){var t=e.target,card=t&&t.closest?t.closest('.wxloc-card'):null;if(!card)return;var la=parseFloat(card.getAttribute('data-lat')),lo=parseFloat(card.getAttribute('data-lon')),nm=card.getAttribute('data-nm')||'';if(!isNaN(la)&&!isNaN(lo)&&typeof loadDetail==='function'){loadDetail(la,lo,nm);window.scrollTo({top:0,behavior:'smooth'});}});}})();
-(function(){wxSkyByTime();setInterval(wxSkyByTime,60000);setInterval(wxRotateSides,1000);setInterval(wxFetchCardTemps,600000);try{wxRenderLocCards();wxDetectHome();}catch(_lc){}
+(function(){wxSkyByTime();setInterval(wxSkyByTime,60000);setInterval(wxRotateSides,8000);setInterval(wxWorldRotate,8000);setInterval(loadWorld,600000);setInterval(wxFetchCardTemps,600000);try{wxRenderLocCards();wxDetectHome();}catch(_lc){}
  try{var cc=document.getElementById('cc');if(cc&&'MutationObserver' in window){new MutationObserver(wxHeroSync).observe(cc,{childList:true,subtree:true});}}catch(e){}
  setTimeout(wxHeroSync,1500);setInterval(wxHeroSync,60000);})();
 <\/script>
