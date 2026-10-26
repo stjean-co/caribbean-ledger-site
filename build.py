@@ -139,7 +139,7 @@ def blocks(bs):
     return "\n".join(o)
 CSS=""":root{--paper:#FBF6E9;--ink:#211E17;--ink2:#4A4436;--muted:#7C7460;--navy:#0F1B2D;--gold:#8F6E2E;--rule:#E4DAC0}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6}
-.wrap{max-width:720px;margin:0 auto;padding:0 20px}header.mast{border-bottom:2px solid var(--navy);margin-bottom:28px}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}header.mast{border-bottom:2px solid var(--navy);margin-bottom:28px;position:sticky;top:0;z-index:50;background:var(--paper)}
 .mast .wrap{padding:18px 20px;display:flex;justify-content:space-between;align-items:baseline}
 .mast a.brand{font-weight:bold;font-size:22px;color:var(--navy);text-decoration:none}.mast .tag{font-family:Arial,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
 .eyebrow{font-family:Arial,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}

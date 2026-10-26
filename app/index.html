@@ -194,6 +194,14 @@ body{background:var(--paper)}
 }
 /* A headline that runs six lines is not a headline. Three, then stop. */
 .fth-g4 h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* ===== The masthead stays on screen =====
+   The ticker was already sticky at the top; the Caribbean Ledger bar below it
+   scrolled away, so on a long page there was no way back to the sections,
+   search or subscribe without scrolling to the top. It now sits directly
+   under the ticker, which measures itself into --tickH, and just below it in
+   the stack so the ticker always wins. The np-solo rule that hides both for
+   the standalone reader still applies. */
+.ft-hd{position:sticky;top:var(--tickH,44px);z-index:205}
 .fth-cov{aspect-ratio:16/9!important;width:100%!important}
 /* a very light wash, just enough to settle the pictures into one set */
 .fth-cov::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
