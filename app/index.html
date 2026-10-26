@@ -169,6 +169,16 @@ body{background:var(--paper)}
    width in each column. Even the padding up and every cover fills its card
    identically: one size per row, no dead space beside the picture. */
 .fth-g4 .it{padding-left:14px!important;padding-right:14px!important}
+/* ===== Previews carry the story, not the paperwork =====
+   Every card was printing a byline under it - 36 of them on the front page,
+   almost all reading THE CARIBBEAN LEDGER - which told the reader nothing and
+   repeated down the page. The byline belongs on the article, not the preview. */
+.it .fth-by,.fth-col>.fth-by{display:none!important}
+/* The summaries ran 28 to 44 words, five to seven lines on a phone, which is
+   most of a paragraph before the reader has chosen the story. Hold them to
+   three lines and let the headline do the work. */
+.it>p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;
+  overflow:hidden;margin-bottom:0}
 .fth-cov{aspect-ratio:16/9!important;width:100%!important}
 /* a very light wash, just enough to settle the pictures into one set */
 .fth-cov::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
