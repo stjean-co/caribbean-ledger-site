@@ -3108,10 +3108,11 @@ footer{background:var(--ink);color:var(--paper);padding:44px 0 26px}
   <div id="aNameRow" class="arow" style="display:none"><label class="nlab" for="aName">Your name</label><input id="aName" class="ninp" placeholder="e.g. Marcia Campbell" autocomplete="off"></div>
   <label class="nlab" for="aEmail">Email</label><input id="aEmail" class="ninp" type="email" placeholder="you@example.com" autocomplete="off">
   <label class="nlab" for="aPass">Password</label><input id="aPass" class="ninp" type="password" placeholder="Your password" autocomplete="off">
+  <div id="aMsg" class="asub" style="min-height:18px;color:#c0182b"></div>
   <button class="nbtn" id="aBtn" onclick="submitAuth()">Sign in</button>
   <div class="aor"><span>or</span></div>
-  <button class="asocial" onclick="submitAuth('Google member')"><b>G</b> Continue with Google</button><div class="aor"><span>or unlock with a VIP access code</span></div><label class="nlab" for="aCode">VIP access code</label><input id="aCode" class="ninp" placeholder="LEDGER-XXXX-XXXX" autocomplete="off" style="text-transform:uppercase;letter-spacing:.06em;font-family:monospace"><button class="nbtn" id="aVipBtn" onclick="redeemVIP()" style="background:#1b1a17;color:#1b1a17">Unlock my dashboard</button><div id="aCodeMsg" style="min-height:16px;font-size:12.5px;margin-top:8px"></div>
-  <div class="asec"><span class="alock">&#128274;</span> Your data is encrypted and never shared. This is a demonstration; secure sign-in and synced budgets activate at launch.</div>
+  <div class="aor"><span>or unlock with a VIP access code</span></div><label class="nlab" for="aCode">VIP access code</label><input id="aCode" class="ninp" placeholder="LEDGER-XXXX-XXXX" autocomplete="off" style="text-transform:uppercase;letter-spacing:.06em;font-family:monospace"><button class="nbtn" id="aVipBtn" onclick="redeemVIP()" style="background:#1b1a17;color:#1b1a17">Unlock my dashboard</button><div id="aCodeMsg" style="min-height:16px;font-size:12.5px;margin-top:8px"></div>
+  <div class="asec"><span class="alock">&#128274;</span> Your data is encrypted and never shared. Sign-in is handled by our secure account service, and your password is never stored on this site in readable form.</div>
 </div>
 
 <div id="notifyBack" class="nbk" onclick="closeNotify()"></div>
@@ -4650,50 +4651,54 @@ function renderDrill(){
   host.innerHTML='<div class="dbc">'+cr+'</div><div class="dlist">'+body+'</div>';
 }
 /* =====================================================================
-   EMAIL CAPTURE. Set CLJ_FORMS.endpoint to your form endpoint (a Formspree
-   URL, a Beehiiv or Mailchimp integration endpoint, or your own serverless
-   function that accepts a JSON POST). When it is set, every newsletter,
-   team-alert and beach-vote signup is sent there. Whether or not an endpoint
-   is set, every signup is also queued locally so nothing is ever lost during
-   the quiet phase; call cljExportLeads() in the console to copy the queue.
+   EMAIL CAPTURE. Every newsletter, team-alert and beach-vote signup is saved
+   to the Supabase subscribers table. The site can add a row and nothing else.
+   A repeat signup for the same list is treated as success.
    ===================================================================== */
-var CLJ_FORMS={ endpoint:"", method:"POST" };
-function cljCapture(kind,email,extra){
-  var rec={email:email,kind:kind,extra:(extra||''),source:'caribbeanledger.com',ts:new Date().toISOString()};
-  try{var q=JSON.parse(localStorage.getItem('clj_leads')||'[]');q.push(rec);localStorage.setItem('clj_leads',JSON.stringify(q));}catch(e){}
-  try{
-    if(CLJ_FORMS.endpoint){
-      fetch(CLJ_FORMS.endpoint,{method:CLJ_FORMS.method||'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(rec)}).catch(function(){});
-    }
-  }catch(e){}
+function sbAddSubscriber(rec){
+  return fetch(SB_URL+"/rest/v1/subscribers",{method:"POST",headers:Object.assign(sbHeaders(),{"Prefer":"return=minimal"}),body:JSON.stringify(rec)})
+    .then(function(r){ if(r.ok||r.status===409) return true; throw new Error("We could not save your signup just now. Please try again in a moment."); });
 }
-function cljExportLeads(){try{return JSON.parse(localStorage.getItem('clj_leads')||'[]');}catch(e){return [];}}
+function cljCapture(kind,email,extra){
+  return sbAddSubscriber({email:email,kind:kind,extra:(extra||''),source:'caribbeanledger.com'});
+}
+function cljExportLeads(){return [];}
+function cljNoteErr(msg){
+  var e=document.getElementById('nerr');
+  if(!e){ e=document.createElement('div'); e.id='nerr'; e.style.cssText='color:#c0182b;font-size:13px;margin-top:8px';
+    var f=document.getElementById('nform'); if(f&&f.parentNode) f.parentNode.insertBefore(e,f.nextSibling); }
+  e.textContent=msg;
+}
 function submitNotify(){
   var team=(FSEL||(document.getElementById('nteam')?document.getElementById('nteam').value:'')||'').trim();
   var email=(document.getElementById('nemail').value||'').trim();
   var ok=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+  var e0=document.getElementById('nerr'); if(e0) e0.textContent='';
   if(NOTIFY_MODE==='beach'){
     if(!ok){document.getElementById('nemail').focus();return;}
-    cljCapture('beach-vote',email,'');
-    document.getElementById('nform').style.display='none';
-    var db=document.getElementById('ndone'); db.style.display='block';
-    db.innerHTML='<div class="ok">&#10003;</div><h4>You are on the list</h4><p>We will email '+esc(email)+' the moment voting opens for the Ledger Beach Ranking on November 20, 2026.</p>';
+    cljCapture('beach-vote',email,'').then(function(){
+      document.getElementById('nform').style.display='none';
+      var db=document.getElementById('ndone'); db.style.display='block';
+      db.innerHTML='<div class="ok">&#10003;</div><h4>You are on the list</h4><p>We will email '+esc(email)+' the moment voting opens for the Ledger Beach Ranking on November 20, 2026.</p>';
+    }).catch(function(err){cljNoteErr(err.message);});
     return;
   }
   if(NOTIFY_MODE==='news'){
     if(!ok){document.getElementById('nemail').focus();return;}
-    cljCapture('newsletter',email,NOTIFY_NAME);
-    document.getElementById('nform').style.display='none';
-    var dc=document.getElementById('ndone'); dc.style.display='block';
-    dc.innerHTML='<div class="ok">&#10003;</div><h4>You are subscribed</h4><p>We will send '+esc(NOTIFY_NAME)+' to '+esc(email)+'. One email, and you can unsubscribe anytime.</p>';
+    cljCapture('newsletter',email,NOTIFY_NAME).then(function(){
+      document.getElementById('nform').style.display='none';
+      var dc=document.getElementById('ndone'); dc.style.display='block';
+      dc.innerHTML='<div class="ok">&#10003;</div><h4>You are subscribed</h4><p>We will send '+esc(NOTIFY_NAME)+' to '+esc(email)+'. One email, and you can unsubscribe anytime.</p>';
+    }).catch(function(err){cljNoteErr(err.message);});
     return;
   }
   if(!team){var h=document.getElementById('drill'); if(h)h.scrollIntoView({block:'nearest'}); return;}
   if(!ok){document.getElementById('nemail').focus();return;}
-  cljCapture('team-alert',email,team);
-  document.getElementById('nform').style.display='none';
-  var d=document.getElementById('ndone'); d.style.display='block';
-  d.innerHTML='<div class="ok">&#10003;</div><h4>You are following '+esc(team)+'</h4><p>We will email '+esc(email)+' when '+esc(team)+' next play. Alerts activate at launch on November 20, 2026.</p>';
+  cljCapture('team-alert',email,team).then(function(){
+    document.getElementById('nform').style.display='none';
+    var d=document.getElementById('ndone'); d.style.display='block';
+    d.innerHTML='<div class="ok">&#10003;</div><h4>You are following '+esc(team)+'</h4><p>We will email '+esc(email)+' when '+esc(team)+' next play. Alerts activate at launch on November 20, 2026.</p>';
+  }).catch(function(err){cljNoteErr(err.message);});
 }
 function glassCards(){
   return `<div class="infobar"><div class="infobar-in">
@@ -9166,7 +9171,47 @@ document.addEventListener('click',function(e){
 /* ===== Secure account (demo session; real encrypted auth at launch) ===== */
 function TCLstate(){var s;try{if(window.parent&&window.parent!==window&&window.parent.__TCL)s=window.parent.__TCL;}catch(e){}if(!s){try{if(window.top&&window.top.__TCL)s=window.top.__TCL;}catch(e){}}if(!s){s=window.__TCLlocal||(window.__TCLlocal={});}return s;}
 var CURRENT_USER=null;
-try{var _tclu=TCLstate().user;if(_tclu&&_tclu.member)CURRENT_USER=_tclu;}catch(e){}
+/* ===== Accounts: Supabase email and password sign-up and sign-in ===== */
+var SB_URL="https://fxiwvlnjbccmqjcnjvlh.supabase.co";
+var SB_KEY="sb_publishable_ytWfHGjWBq2O_sJzC2MOIA_eXvfAG90";
+var SB_SESSION_KEY="clj_sb_session";
+function sbHeaders(token){return {"apikey":SB_KEY,"Authorization":"Bearer "+(token||SB_KEY),"Content-Type":"application/json"};}
+function sbReadJson(r){return r.json().catch(function(){return {};});}
+function sbMsg(j,fallback){return (j&&(j.msg||j.error_description||j.message||j.error))||fallback;}
+function sbSaveSession(s){try{localStorage.setItem(SB_SESSION_KEY,JSON.stringify(s));}catch(e){}}
+function sbLoadSession(){try{return JSON.parse(localStorage.getItem(SB_SESSION_KEY)||"null");}catch(e){return null;}}
+function sbClearSession(){try{localStorage.removeItem(SB_SESSION_KEY);}catch(e){}}
+function sbStoreTokens(j){var s={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Date.now()+((j.expires_in||3600)*1000),user:j.user};sbSaveSession(s);return s;}
+function sbUserFromSession(s){var u=(s&&s.user)||{};var md=u.user_metadata||{};var nm=(md.name||"").trim()||((u.email||"Member").split("@")[0]);return {name:nm,email:u.email||"",member:true,id:u.id||""};}
+function sbSignUp(name,email,password,newsletter,extra){
+  var data=Object.assign({name:name,newsletter:!!newsletter},extra||{});
+  return fetch(SB_URL+"/auth/v1/signup",{method:"POST",headers:sbHeaders(),body:JSON.stringify({email:email,password:password,data:data})})
+    .then(function(r){return sbReadJson(r).then(function(j){
+      if(!r.ok) throw new Error(sbMsg(j,"We could not create your account. Please try again."));
+      if(j.identities&&j.identities.length===0) throw new Error("An account with this email already exists. Please sign in instead.");
+      return j;});});
+}
+function sbSignIn(email,password){
+  return fetch(SB_URL+"/auth/v1/token?grant_type=password",{method:"POST",headers:sbHeaders(),body:JSON.stringify({email:email,password:password})})
+    .then(function(r){return sbReadJson(r).then(function(j){
+      if(!r.ok){var m=sbMsg(j,"That email and password do not match an account.");if(/confirm/i.test(m))m="Please confirm your email first. We sent you a link.";throw new Error(m);}
+      return sbStoreTokens(j);});});
+}
+function sbRefresh(s){
+  return fetch(SB_URL+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:sbHeaders(),body:JSON.stringify({refresh_token:s.refresh_token})})
+    .then(function(r){if(!r.ok) throw new Error("expired"); return r.json();}).then(sbStoreTokens);
+}
+function sbRestoreSession(){
+  var s=sbLoadSession(); if(!s||!s.access_token) return;
+  if(s.expires_at>Date.now()+30000){CURRENT_USER=sbUserFromSession(s);return;}
+  if(!s.refresh_token){sbClearSession();return;}
+  sbRefresh(s).then(function(ns){CURRENT_USER=sbUserFromSession(ns);try{TCLstate().user=CURRENT_USER;}catch(e){}try{renderAuthState();}catch(e){}}).catch(function(){sbClearSession();});
+}
+function sbSignOut(){
+  var s=sbLoadSession(); sbClearSession();
+  if(s&&s.access_token){fetch(SB_URL+"/auth/v1/logout",{method:"POST",headers:sbHeaders(s.access_token)}).catch(function(){});}
+}
+sbRestoreSession();
 function renderAuthState(){
   var a=document.getElementById('authLink'); if(!a)return;
   if(CURRENT_USER){var fn=CURRENT_USER.name.split(' ')[0];a.innerHTML='Hi, '+esc(fn)+' <span onclick="signOut()" style="cursor:pointer;color:var(--muted);text-decoration:underline">Sign out</span>';a.onclick=null;a.style.cursor='default';}
@@ -9203,33 +9248,24 @@ function redeemVIP(){
  var target=rec.pub?'The-Ledger-360.html':'My-Ledger-360.html';
  setTimeout(function(){ closeAuth(); if(window.__go){window.__go(target);} else if(typeof go==='function'){go('myledger');} },550);
 }
-function submitAuth(provider){
-  var name,email;
-  if(provider){
-    var tn=((document.getElementById('aName')||{}).value||'').trim();
-    var te=((document.getElementById('aEmail')||{}).value||'').trim();
-    email=te||'you@gmail.com';
-    if(tn){name=tn;}
-    else if(te){var p=te.split('@')[0];name=p.charAt(0).toUpperCase()+p.slice(1);}
-    else{name='Member';}
-  }
-  else{
-    var up=document.getElementById('atUp').classList.contains('on');
-    email=(document.getElementById('aEmail').value||'').trim();
-    var pass=(document.getElementById('aPass').value||'').trim();
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){document.getElementById('aEmail').focus();return;}
-    if(pass.length<4){document.getElementById('aPass').focus();return;}
-    if(up){name=(document.getElementById('aName').value||'').trim();if(!name){document.getElementById('aName').focus();return;}}
-    else{name=email.split('@')[0];name=name.charAt(0).toUpperCase()+name.slice(1);}
-  }
-  CURRENT_USER={name:name,email:email,member:true};
-  try{TCLstate().user=CURRENT_USER;}catch(e){}
-  closeAuth();renderAuthState();
-  if(PENDING_CHECKOUT){PENDING_CHECKOUT=false;go('checkout');return;}
-  if(PENDING_GATE){var t=PENDING_GATE;PENDING_GATE=null;go(t);return;}
-  if(document.querySelector('.myl-grid'))go('myledger');
+function submitAuth(){
+  var em=document.getElementById('aEmail'),pw=document.getElementById('aPass'),btn=document.getElementById('aBtn'),msg=document.getElementById('aMsg');
+  var email=((em&&em.value)||'').trim(), pass=(pw&&pw.value)||'';
+  if(msg) msg.textContent='';
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){if(em)em.focus();return;}
+  if(!pass){if(pw)pw.focus();return;}
+  if(btn){btn.disabled=true;btn.textContent='Signing in...';}
+  sbSignIn(email,pass).then(function(){
+    CURRENT_USER=sbUserFromSession(sbLoadSession());
+    try{TCLstate().user=CURRENT_USER;}catch(err){}
+    closeAuth();renderAuthState();
+    if(PENDING_CHECKOUT){PENDING_CHECKOUT=false;go('checkout');return;}
+    if(PENDING_GATE){var t2=PENDING_GATE;PENDING_GATE=null;go(t2);return;}
+    if(document.querySelector('.myl-grid'))go('myledger');
+  }).catch(function(err){if(msg)msg.textContent=err.message;})
+  .then(function(){if(btn){btn.disabled=false;btn.textContent='Sign in';}});
 }
-function signOut(){CURRENT_USER=null;try{TCLstate().user=null;}catch(e){}renderAuthState();if(document.querySelector('.gate')||document.querySelector('.budwrap')||document.querySelector('.uhero'))go('university');}
+function signOut(){sbSignOut();CURRENT_USER=null;try{TCLstate().user=null;}catch(e){}renderAuthState();if(document.querySelector('.gate')||document.querySelector('.budwrap')||document.querySelector('.uhero'))go('university');}
 var PENDING_GATE=null;
 function isMember(){return !!(CURRENT_USER&&CURRENT_USER.member);}
 function requireMember(target,mode){PENDING_GATE=target||'university';openAuth(mode||'up');}
@@ -9788,9 +9824,9 @@ function privacyBody(){var h3=_h3();return legalPage('Privacy Policy','What we c
   <h3 style="${h3}">Why we use it</h3>
   <p class="ap">To deliver what you asked for: the newsletters you chose, your subscription or membership, and the job postings or orders you place. To send you receipts, invoices and service notices. To keep the site secure, and to understand what readers value so we can make the paper better. We do not sell your personal information to anyone, ever.</p>
   <h3 style="${h3}">Cookies and analytics</h3>
-  <p class="ap">We use a small number of cookies to keep you signed in and to remember your preferences, and we use privacy-minded analytics to count visits without building advertising profiles of you. You can clear cookies in your browser at any time, and where local law requires it we will ask your consent before any non-essential cookie is set.</p>
+  <p class="ap">We use a browser storage item to keep you signed in, which your account needs to work. Analytics cookies from Google Analytics help us count visits and see which stories are read. We set those only if you choose Accept on our cookie notice, and you can choose Reject and keep reading. Your choice is saved on your device, and you can change it by clearing this site's storage in your browser at any time.</p>
   <h3 style="${h3}">Who we share it with</h3>
-  <p class="ap">Only the service providers who help us run the paper: our payment provider to process payments, our email provider to send newsletters and receipts, and our hosting and analytics providers. Each is bound to use your data only to provide that service. We also share information where the law requires it. Nothing more.</p>
+  <p class="ap">Only the service providers who help us run the paper: Supabase, which stores account details and newsletter signups, our payment provider to process payments, our email provider to send newsletters and receipts, our hosting provider, and Google Analytics, only where you have accepted analytics cookies. Each is bound to use your data only to provide that service. We also share information where the law requires it. Nothing more.</p>
   <h3 style="${h3}">How long we keep it, and how we protect it</h3>
   <p class="ap">We keep your information for as long as you hold an account or subscription, and for a reasonable period afterward to meet legal, accounting and record-keeping duties, then we delete or anonymize it. Account and billing data is held to a banking-grade security standard, and payment card data stays with our payment provider, not with us.</p>
   <h3 style="${h3}">Your rights</h3>
@@ -12814,16 +12850,29 @@ function regFlash(id){
   if(el.focus) el.focus();
 }
 function regToggle(el){ el.classList.toggle("on"); }
+function regShowErr(msg){var e=document.getElementById('regErr'); if(e) e.textContent=msg;}
+function regNote(msg){var s=document.querySelector('#rstepOk .rsub'); if(s) s.textContent=msg;}
 function regFinish(){
   var nm=(document.getElementById("regName").value||"").trim()||"Member";
-  var em=(document.getElementById("regEmail").value||"").trim()||"you@example.com";
-  for(var i=1;i<=REG_MAX;i++){ var st=document.getElementById("rstep"+i); if(st) st.classList.remove("on"); }
-  document.getElementById("rstepOk").classList.add("on");
-  document.getElementById("rokName").textContent=nm.split(" ")[0];
-  for(var b=1;b<=REG_MAX;b++){ var bar=document.getElementById("rbar"+b); if(bar) bar.classList.add("on"); }
-  CURRENT_USER={name:nm,email:em,member:true};
-  try{TCLstate().user=CURRENT_USER;}catch(e){}
-  renderAuthState();
+  var em=(document.getElementById("regEmail").value||"").trim();
+  var pw=(document.getElementById("regPass").value||"");
+  var nl=Array.prototype.some.call(document.querySelectorAll('#rstep3 .sw'),function(sw,i){return i<2&&sw.classList.contains('on');});
+  var extra={yob:(document.getElementById("regYob")||{}).value||"",country:(document.getElementById("regCountry")||{}).value||"",industry:(document.getElementById("regIndustry")||{}).value||"",job:(document.getElementById("regJob")||{}).value||""};
+  var fin=document.querySelector('#rstep3 .nx');
+  if(fin){fin.disabled=true;fin.textContent='Creating your account...';}
+  regShowErr('');
+  sbSignUp(nm,em,pw,nl,extra).then(function(j){
+    for(var i=1;i<=REG_MAX;i++){ var st=document.getElementById("rstep"+i); if(st) st.classList.remove("on"); }
+    document.getElementById("rstepOk").classList.add("on");
+    document.getElementById("rokName").textContent=nm.split(" ")[0];
+    for(var b=1;b<=REG_MAX;b++){ var bar=document.getElementById("rbar"+b); if(bar) bar.classList.add("on"); }
+    if(j.access_token){ sbStoreTokens(j); CURRENT_USER=sbUserFromSession(sbLoadSession()); try{TCLstate().user=CURRENT_USER;}catch(e){} renderAuthState(); }
+    else { regNote("We sent a confirmation link to "+em+". Confirm your address, then sign in to open your account."); }
+    if(fin){fin.disabled=false;fin.textContent='Create account';}
+  }).catch(function(err){
+    if(fin){fin.disabled=false;fin.textContent='Create account';}
+    regShowErr(err.message);
+  });
 }
 function regDone(){
   closeReg();
@@ -12869,6 +12918,7 @@ function regDone(){
     <div class="rtog"><div class="tl">The Morning Ledger<small>The day&rsquo;s Caribbean business brief</small></div><div class="sw on" onclick="regToggle(this)"><i></i></div></div>
     <div class="rtog"><div class="tl">Global Lens weekly<small>The world, read for the region</small></div><div class="sw on" onclick="regToggle(this)"><i></i></div></div>
     <div class="rtog"><div class="tl">Offers and events<small>Summits, membership offers and partners</small></div><div class="sw" onclick="regToggle(this)"><i></i></div></div>
+    <div id="regErr" class="rsub" style="color:#c0182b;min-height:18px;margin-top:8px"></div>
     <div class="rnav"><button class="bk" onclick="regBack()">Back</button><button class="nx" onclick="regNext()">Create account</button></div>
   </div>
   <div class="rstep rok" id="rstepOk">

@@ -5,11 +5,35 @@ import json, re, os, base64, html, datetime, shutil, hashlib
 BASE = os.environ.get("SITE_BASE", "https://www.caribbeanledger.com")
 # Google Analytics 4: put your Measurement ID here (looks like G-XXXXXXXXXX). Empty = analytics off.
 GA_ID = os.environ.get("SITE_GA_ID", "G-K8WVQGYV3W")
+# Consent-gated analytics and cookie notice. Analytics loads only after a visitor clicks Accept.
+# Sign-in storage is strictly necessary, so it needs no consent and is not in this banner.
+CONSENT_JS = r"""(function(){
+ var GA='__GA_ID__';
+ window.dataLayer=window.dataLayer||[];
+ window.gtag=function(){dataLayer.push(arguments);};
+ gtag('consent','default',{analytics_storage:'denied'});
+ window.cljLoadAnalytics=function(){
+   if(window.__cljGA) return; window.__cljGA=1;
+   var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+GA; document.head.appendChild(s);
+   gtag('js',new Date()); gtag('config',GA,{anonymize_ip:true});
+ };
+ function get(){ try{ return localStorage.getItem('clj_consent'); }catch(e){ return null; } }
+ function save(v){ try{ localStorage.setItem('clj_consent',v); }catch(e){} }
+ if(get()==='yes') window.cljLoadAnalytics();
+ function banner(){
+   if(get()) return;
+   var b=document.createElement('div'); b.id='clj-consent'; b.setAttribute('role','dialog'); b.setAttribute('aria-label','Cookie choices');
+   b.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;max-width:640px;margin:0 auto;background:#1b1a17;color:#fbf6e9;border-radius:10px;padding:14px 16px;font:14px/1.45 system-ui,Segoe UI,Arial,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25)';
+   b.innerHTML='<div style="margin-bottom:10px">We store a small sign-in item in your browser to keep you signed in. It is always on. With your permission we also use analytics cookies to see which stories are read. <a href="ledger-home.html#privacy" style="color:#D8BA72">Privacy notice</a></div><div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button id="clj-no" style="background:transparent;color:#fbf6e9;border:1px solid #6b6557;border-radius:6px;padding:8px 14px;cursor:pointer">Reject analytics</button><button id="clj-yes" style="background:#D8BA72;color:#1b1a17;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;font-weight:700">Accept</button></div>';
+   document.body.appendChild(b);
+   document.getElementById('clj-yes').onclick=function(){ save('yes'); window.cljLoadAnalytics(); b.remove(); };
+   document.getElementById('clj-no').onclick=function(){ save('no'); b.remove(); };
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',banner); else banner();
+})();"""
 def ga_tag():
     if not GA_ID: return ""
-    return ('<script async src="https://www.googletagmanager.com/gtag/js?id=' + GA_ID + '"></script>'
-            '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}'
-            'gtag("js",new Date());gtag("config","' + GA_ID + '");</script>')
+    return '<script>' + CONSENT_JS.replace('__GA_ID__', GA_ID) + '</script>'
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT  = os.path.join(ROOT, "dist")
 if os.path.exists(OUT): shutil.rmtree(OUT)
@@ -600,6 +624,19 @@ if _qc:
     for _m in _qc: print("  - " + _m)
     raise SystemExit(1)
 print("QC PASSED: old design absent, overlap fix in place, story rules met.")
+# Final pass: add the consent notice to every built page, including pages written after the first pass.
+if GA_ID:
+    _tag = ga_tag()
+    _n = 0
+    for _root, _dirs, _files in os.walk(OUT):
+        for _fn in _files:
+            if _fn.endswith(".html"):
+                _p = os.path.join(_root, _fn)
+                _s = open(_p, encoding="utf-8", errors="ignore").read()
+                if "consent','default'" not in _s and "</head>" in _s:
+                    _s = _s.replace("</head>", _tag + "</head>", 1)
+                    open(_p, "w", encoding="utf-8").write(_s); _n += 1
+    print("consent notice added to", _n, "pages")
 
 # Redirect the default Cloudflare address to the main domain.
 with open(os.path.join(OUT, "_redirects"), "w", encoding="utf-8") as _r:
