@@ -179,6 +179,21 @@ body{background:var(--paper)}
    three lines and let the headline do the work. */
 .it>p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;
   overflow:hidden;margin-bottom:0}
+/* ===== Cards: one column on a phone, no column rules, shorter headlines =====
+   Two cards across a 390px screen left each picture about 137px wide - a
+   thumbnail - and squeezed the headline into five or six lines with the
+   summary cut mid-word, so the preview stopped previewing anything. One card
+   across gives the picture the full column and the text enough width that
+   three lines of summary is a real sentence. */
+.fth-g4 .it{border-left:none!important}
+@media(max-width:760px){
+  .fth-g4{grid-template-columns:1fr!important}
+  .fth-g4 .it{padding-left:0!important;padding-right:0!important;
+    border-top:1px solid var(--rule);padding-top:20px!important;margin-top:20px!important}
+  .fth-g4 .it:first-child{border-top:none;margin-top:0;padding-top:0!important}
+}
+/* A headline that runs six lines is not a headline. Three, then stop. */
+.fth-g4 h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .fth-cov{aspect-ratio:16/9!important;width:100%!important}
 /* a very light wash, just enough to settle the pictures into one set */
 .fth-cov::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
