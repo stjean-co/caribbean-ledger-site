@@ -5898,7 +5898,7 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
     var glBandsHTML = glBlock('The World','All World','global',glPool.filter(glIs(['World'])),glSub)
       + glBlock('Markets','All Markets','gl_markets',glPool.filter(glIs(['Markets'])))
       + glBlock('Economy','All Economy','gl_economy',glPool.filter(glIs(['Economy'])))
-      + glBlock('Sports','All Sports','gl_sport',glPool.filter(glIs(['Sports'])))
+      + glBlock('Sports','All Sports','gl_sport',glPool.filter(glIs(['Sports'])).concat(byRecency(allArticles().filter(function(a){return a&&a.headline&&a.sec==='Sport';}))))
       + glBlock('More from Global Lens','All Global Lens','global',glPool);
     var glFill=take(byRecency(glPool.filter(function(a){return !glShown[a.id];})),4);
     if(glFill.length<4)glFill=glFill.concat(take(byRecency(allArticles().filter(function(a){return a&&a.headline&&a.sec!=='Global Lens';})),4-glFill.length));
