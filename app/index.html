@@ -5955,16 +5955,8 @@ function crossRail(excludeIds){
   const ex=new Set(excludeIds);
   const pool=ART.filter(a=>a.kind==='desk'&&!ex.has(a.id)).slice(0,6);
   if(pool.length<4) return '';
-  const item=a=>`<a onclick="open_('${a.id}')" style="display:block;padding:13px 0;border-bottom:1px solid var(--rule);cursor:pointer">
-    <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)">${esc(a.eyebrow)}</div>
-    <div style="font-weight:700;font-size:16px;line-height:1.2;letter-spacing:-.01em;margin-top:4px;color:var(--ink)">${esc(a.headline)}</div></a>`;
-  const half=Math.ceil(pool.length/2);
-  return `<div style="margin:40px 0 0;padding-top:20px;border-top:2px solid var(--ink)">
-    <div class="eb" style="margin-bottom:6px">More across The Caribbean Ledger</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 34px">
-      <div>${pool.slice(0,half).map(item).join('')}</div>
-      <div>${pool.slice(half).map(item).join('')}</div>
-    </div></div>`;
+  /* Same three-column card grid as the Economy and Markets bottom sections, so every section closes the same way. */
+  return `<section class="sec"><div class="sec-h"><div class="t">More across The Caribbean Ledger<span>Across the region</span></div></div><div class="g3">${pool.slice(0,6).map(function(a){return cardHTML(a,true);}).join('')}</div></section>`;
 }
 function sectionCorrespondent(){
   const l=leaderById['dsj'];
