@@ -59,6 +59,15 @@ for _static in ("img", "media"):
     if os.path.isdir(_sp):
         shutil.copytree(_sp, os.path.join(OUT, _static), dirs_exist_ok=True)
 _front = open(os.path.join(ROOT, "app", "index.html"), encoding="utf-8", errors="ignore").read()
+# Keep the front-page ART array (homepage, pillar rows, Big Read, search) generated from
+# content/articles.json plus content/archive.json. Nothing is dropped: every id in
+# content/manifest.json must still exist, or the build stops.
+from sync_art import sync_art, check_manifest
+arts = json.load(open(os.path.join(ROOT, "content", "articles.json"), encoding="utf-8"))
+arts = arts["articles"] if isinstance(arts, dict) else arts
+archive = json.load(open(os.path.join(ROOT, "content", "archive.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "content", "archive.json")) else []
+check_manifest(arts, archive, os.path.join(ROOT, "content", "manifest.json"))
+_front = sync_art(_front, arts, archive)
 _front_before = len(_front)
 _ext_map = {"jpeg": "jpg", "jpg": "jpg", "png": "png", "webp": "webp", "gif": "gif", "svg+xml": "svg",
             "mpeg": "mp3", "mp3": "mp3", "wav": "wav", "ogg": "ogg", "mp4": "mp4", "webm": "webm"}
