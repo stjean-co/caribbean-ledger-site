@@ -215,6 +215,33 @@ body{background:var(--paper)}
 /* The markets masthead carries a section suffix and ran 393px wide on
    a 390px screen, clipping it. */
 .mast .wm{font-size:clamp(16px,5.4vw,26px)}}
+/* ===== One top bar, site wide =====
+   Every template carried its own chrome: .ft-hd on four pages, .ltop on
+   sport, a util strip over a 126-167px masthead on the column pages, and
+   a dark bar of its own on markets. They sat at different heights, some
+   scrolled away, and one renamed the paper. They are all hidden now and
+   this single fixed bar is injected into every page instead, so the bar
+   is identical everywhere and never moves. The drawer sits above it. */
+.ft-hd,.ltop,.util,header.mast,.mast,.land-hd{display:none!important}
+.tclbar{position:fixed;top:0;left:0;right:0;z-index:800;height:56px;
+  background:#F9F4E8;border-bottom:1px solid #d8cfba;box-shadow:0 1px 2px rgba(27,26,23,.05)}
+.tclbar-in{max-width:1240px;margin:0 auto;height:56px;display:flex;align-items:center;
+  gap:13px;padding:0 14px;box-sizing:border-box}
+.tclbar button{background:none;border:0;padding:0;cursor:pointer;color:#1b1a17;font:inherit}
+.tclbar-menu{display:inline-flex;flex-direction:column;gap:3.5px;width:23px;flex:none}
+.tclbar-menu i{display:block;height:2px;background:#1b1a17;border-radius:1px}
+.tclbar-rule{width:1px;height:26px;background:#d8cfba;flex:none}
+.tclbar-wm{font-family:'Fraunces',Georgia,serif;font-weight:800;letter-spacing:-.02em;
+  color:#1b1a17;white-space:nowrap;cursor:pointer;font-size:clamp(13px,3.7vw,21px)}
+.tclbar-r{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
+.tclbar-srch{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
+  border:1px solid #d8cfba;border-radius:50%;flex:none}
+.tclbar-sub{background:#1b1a17;color:#F9F4E8;font-family:'JetBrains Mono',monospace;font-size:11px;
+  font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:9px 14px;border-radius:2px;
+  white-space:nowrap;text-decoration:none}
+.tclbar-spacer{height:56px;flex:none}
+@media(max-width:400px){.tclbar-in{gap:9px;padding:0 10px}.tclbar-sub{padding:8px 10px;font-size:10px}}
+
 /* Section and column pages lead with a 126-167px masthead over a
    43-48px nav. The masthead is far too tall to pin on a phone, so the
    nav takes the top slot instead and every page keeps a bar of about
@@ -301,6 +328,54 @@ nav.nav{position:sticky;top:0;z-index:205}
      every wordmark that is not already a link, on whatever page is in #stage,
      and routes through the parent's pillGo so the front page switches view
      instead of reloading the document. -->
+<script type="text/plain" id="tcl-topbar">
+(function(){
+  if(document.getElementById('tclbar')) return;
+  function go_(fn){
+    try{ if(window.parent&&window.parent!==window&&typeof window.parent.pillGo==='function'){ window.parent.pillGo(fn); return true; } }catch(e){}
+    try{ if(typeof window.__go==='function'){ window.__go('ledger-home.html#'+fn); return true; } }catch(e){}
+    try{ location.href='ledger-home.html#'+fn; }catch(e){}
+    return false;
+  }
+  function home(){ go_('home'); }
+  function sections(){
+    try{ if(typeof openDrawer==='function'){ openDrawer(); return; } }catch(e){}
+    /* sport, weather and the store carry no drawer of their own, so the
+       shell loads the front page and opens its drawer there instead. */
+    try{ if(window.parent&&window.parent!==window){
+      window.parent.postMessage({__ledgerNav:'ledger-home.html',__openDrawer:true},'*'); return; } }catch(e){}
+    home();
+  }
+  function search(){
+    try{ if(typeof openSearch==='function'){ openSearch(); return; } }catch(e){}
+    home();
+  }
+  function build(){
+    if(document.getElementById('tclbar')||!document.body) return;
+    var bar=document.createElement('header');
+    bar.id='tclbar'; bar.className='tclbar';
+    bar.innerHTML='<div class="tclbar-in">'
+      +'<button class="tclbar-menu" aria-label="Sections"><i></i><i></i><i></i></button>'
+      +'<span class="tclbar-rule"></span>'
+      +'<span class="tclbar-wm" role="link" tabindex="0">The Caribbean Ledger</span>'
+      +'<span class="tclbar-r">'
+      +'<button class="tclbar-srch" aria-label="Search"><svg viewBox="0 0 24 24" width="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg></button>'
+      +'<a class="tclbar-sub">Subscribe</a>'
+      +'</span></div>';
+    document.body.insertBefore(bar, document.body.firstChild);
+    var sp=document.createElement('div'); sp.className='tclbar-spacer';
+    document.body.insertBefore(sp, bar.nextSibling);
+    bar.querySelector('.tclbar-menu').addEventListener('click',sections);
+    bar.querySelector('.tclbar-srch').addEventListener('click',search);
+    var wm=bar.querySelector('.tclbar-wm');
+    wm.addEventListener('click',home);
+    wm.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' ') home(); });
+    bar.querySelector('.tclbar-sub').addEventListener('click',function(){ go_('subscribe'); });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',build); else build();
+  setTimeout(build,500);
+})();
+</script>
 <script type="text/plain" id="tcl-home-link">
 (function(){
   function goHome(ev){
@@ -22560,6 +22635,10 @@ function load(target, __fromPop){
     if (hash){
       try { var w = stage.contentWindow; if (typeof w.go === 'function'){ w.go(hash); } } catch(e){}
     }
+    if (window.__tclOpenDrawer){
+      window.__tclOpenDrawer = false;
+      try { var w2 = stage.contentWindow; if (typeof w2.openDrawer === 'function'){ w2.openDrawer(); } } catch(e){}
+    }
   };
   // Every page rendered into #stage gets the mobile hard-stop layer, so an
   // article or section opened from the front page cannot pan sideways either.
@@ -22573,6 +22652,11 @@ function load(target, __fromPop){
     if (_hl) {
       var _js = '<script>' + _hl.textContent + '<\/script>';
       html = (html.indexOf('</body>') >= 0) ? html.replace('</body>', _js + '</body>') : html + _js;
+    }
+    var _tb = document.getElementById('tcl-topbar');
+    if (_tb && DASHBOARDS.indexOf(file) < 0) {
+      var _bj = '<script>' + _tb.textContent + '<\/script>';
+      html = (html.indexOf('</body>') >= 0) ? html.replace('</body>', _bj + '</body>') : html + _bj;
     }
   } catch(e){}
   stage.srcdoc = html;
@@ -22588,7 +22672,7 @@ window.addEventListener('popstate', function(e){
 });
 window.addEventListener('message', function(e){
   var d = e.data;
-  if (d && d.__ledgerNav){ load(d.__ledgerNav); }
+  if (d && d.__ledgerNav){ window.__tclOpenDrawer = !!d.__openDrawer; load(d.__ledgerNav); }
 });
 load('ledger-home.html');
 </script>
