@@ -14,7 +14,7 @@ run if an id from the manifest is missing from both master files.
 """
 import json, os
 
-SKIP = {'blocks', 'audio', 'audioNote', 'sources', 'result'}
+SKIP = {'audio', 'audioNote', 'result'}
 MARK = 'const ART = '
 
 def _body_text(a):
@@ -26,12 +26,21 @@ def _body_text(a):
             parts.extend(str(x) for x in b['items'])
     return ' '.join(parts)
 
+def _norm(b):
+    """The app's renderer reads stat blocks as items=[{n,l}]. Some records store one stat as k/v."""
+    if b.get('t') == 'stat' and not b.get('items') and 'k' in b:
+        return {'t': 'stat', 'items': [{'n': b.get('k'), 'l': b.get('v', '')}]}
+    if b.get('t') == 'stat' and not b.get('items') and ('value' in b or 'label' in b):
+        return {'t': 'stat', 'items': [{'n': b.get('value', ''), 'l': b.get('label', '')}]}
+    return b
+
 def live_records(arts):
     out = []
     for a in arts:
         if not (a.get('headline') and a.get('kind')):
             continue
         rec = {k: v for k, v in a.items() if k not in SKIP}
+        rec['blocks'] = [_norm(b) for b in (a.get('blocks') or [])]
         rec['bodyText'] = _body_text(a)
         out.append(rec)
     return out
@@ -42,6 +51,9 @@ def sync_art(html, arts, archive):
     live = live_records(arts)
     ids = {r['id'] for r in live}
     extra = [dict(r) for r in archive if r.get('id') not in ids]
+    for r in extra:
+        if not r.get('blocks'):
+            r['blocks'] = [{'t': 'p', 'x': r.get('stand') or r.get('headline', '')}, {'t': 'p', 'x': 'The full text of this story is held in the Ledger archive and is being restored to the site.'}]
     return html[:i] + json.dumps(live + extra, ensure_ascii=False) + html[j:]
 
 def check_manifest(arts, archive, manifest_path):
