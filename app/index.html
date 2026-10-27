@@ -208,6 +208,13 @@ body{background:var(--paper)}
 /* The tall masthead keeps its wordmark on one line at a fixed 44px,
    which measures 455px and runs off a 390px screen. */
 @media(max-width:760px){.mast-top .wm{font-size:clamp(19px,7vw,34px)}}
+/* Some templates hid the wordmark below 560px and showed only the seal,
+   so the paper's name disappeared on a phone on those pages and not on
+   others. The name stays, and shrinks to fit instead. */
+@media(max-width:560px){.ft-mast .word,.ft-mast .wm{display:inline-block!important;font-size:clamp(12.5px,3.6vw,19px)!important;white-space:nowrap;max-width:none}
+/* The markets masthead carries a section suffix and ran 393px wide on
+   a 390px screen, clipping it. */
+.mast .wm{font-size:clamp(16px,5.4vw,26px)}}
 /* Section and column pages lead with a 126-167px masthead over a
    43-48px nav. The masthead is far too tall to pin on a phone, so the
    nav takes the top slot instead and every page keeps a bar of about
@@ -6529,10 +6536,14 @@ function sportChrome(key){
   try{sportHeaderAd(on);}catch(e){}
   if(on) setTimeout(function(){try{sportBodyBannerStart();}catch(e){}},1500);
   document.body.classList.toggle('sp-mode',on);
+  // The masthead is the masthead everywhere. It used to read "The Ledger
+  // Sports" and point at the sport section while that section was open,
+  // so the paper appeared to change name and the wordmark stopped being
+  // the way home. It now always reads the same and always goes home.
   var wm=document.querySelector('.ft-mast .wm');
-  if(wm) wm.textContent=on?'The Ledger Sports':'The Caribbean Ledger';
+  if(wm) wm.textContent='The Caribbean Ledger';
   var mast=document.querySelector('.ft-mast');
-  if(mast) mast.setAttribute('onclick', on?"go('sport')":"go('home')");
+  if(mast) mast.setAttribute('onclick', "go('home')");
   var nav=document.querySelector('.ft-nav');
   if(!nav) return;
   if(on){
