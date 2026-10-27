@@ -22484,7 +22484,7 @@ window.__TCL = window.__TCL || {};
 var stage = document.getElementById('stage');
 var boot = document.getElementById('boot');
 var homebtn = document.getElementById('homebtn');
-function load(target){
+function load(target, __fromPop){
   target = String(target||'');
   var hash='', file=target;
   var hi = target.indexOf('#');
@@ -22504,6 +22504,20 @@ function load(target){
     if (file !== 'ledger-home.html' && PAGES['ledger-home.html']){ html = PAGES['ledger-home.html']; file = 'ledger-home.html'; hash = ''; }
     else { return; }
   }
+  // Back should walk the paper, not leave it. Every page is rendered by
+  // assigning stage.srcdoc, which creates no history entry of its own, so
+  // the top window only ever had the single entry it booted with and Back
+  // left the site. Record each resolved page here and replay it on popstate.
+  try {
+    if (!__fromPop) {
+      var __t = file + (hash ? '#' + hash : '');
+      if (history.state && history.state.tcl){
+        if (history.state.tcl !== __t) history.pushState({tcl:__t}, '');
+      } else {
+        history.replaceState({tcl:__t}, '');
+      }
+    }
+  } catch(e){}
   var isDash = DASHBOARDS.indexOf(file)>=0;
   if (homebtn){ homebtn.style.display = isDash ? 'inline-flex' : 'none'; }
   stage.onload = function(){
@@ -22535,6 +22549,11 @@ function pillGo(k){
   try{ var w = stage.contentWindow; if (w && typeof w.go === 'function' && w.document && w.document.getElementById('view')){ w.go(k); return; } }catch(e){}
   load('ledger-home.html#'+k);
 }
+window.addEventListener('popstate', function(e){
+  // Entries pushed from inside the iframe carry no .tcl, so the page's own
+  // section history keeps handling those and this only replays page loads.
+  if (e.state && e.state.tcl){ load(e.state.tcl, true); }
+});
 window.addEventListener('message', function(e){
   var d = e.data;
   if (d && d.__ledgerNav){ load(d.__ledgerNav); }
