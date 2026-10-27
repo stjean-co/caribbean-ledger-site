@@ -23,8 +23,8 @@ CONSENT_JS = r"""(function(){
  function banner(){
    if(get()) return;
    var b=document.createElement('div'); b.id='clj-consent'; b.setAttribute('role','dialog'); b.setAttribute('aria-label','Cookie choices');
-   b.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;max-width:640px;margin:0 auto;background:#1b1a17;color:#fbf6e9;border-radius:10px;padding:14px 16px;font:14px/1.45 system-ui,Segoe UI,Arial,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25)';
-   b.innerHTML='<div style="margin-bottom:10px">We store a small sign-in item in your browser to keep you signed in. It is always on. With your permission we also use analytics cookies to see which stories are read. <a href="ledger-home.html#privacy" style="color:#D8BA72">Privacy notice</a></div><div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button id="clj-no" style="background:transparent;color:#fbf6e9;border:1px solid #6b6557;border-radius:6px;padding:8px 14px;cursor:pointer">Reject analytics</button><button id="clj-yes" style="background:#D8BA72;color:#1b1a17;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;font-weight:700">Accept</button></div>';
+   b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#FFFFFF;color:#1b1a17;border-top:3px solid #1b1a17;padding:18px 20px;font:15px/1.5 Georgia,"Times New Roman",serif;box-shadow:none';
+   b.innerHTML='<div style="max-width:1100px;margin:0 auto;display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:space-between"><div style="flex:1 1 460px"><p style="margin:0 0 12px">At The Caribbean Ledger, we use cookies to make sure our website works properly, including keeping you signed in. With your permission, we also use cookies to understand how you use our website, so we can improve it and personalize your experience.</p><p style="margin:0 0 12px">You can accept all cookies by clicking on "Accept All Cookies", or reject the optional ones by clicking on "Reject All Cookies". You can change your choice at any time.</p><p style="margin:0;font-size:13px;color:#4A4436">For more information about the cookies on our website and how we use them, please see our <a href="ledger-home.html#privacy" style="color:#1b1a17;text-decoration:underline">Privacy Notice</a>.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button id="clj-no" style="background:#1b1a17;color:#FBF6E9;border:1px solid #1b1a17;border-radius:0;padding:12px 20px;font:600 14px system-ui,Arial,sans-serif;cursor:pointer">Reject All Cookies</button><button id="clj-yes" style="background:#FBF6E9;color:#1b1a17;border:1px solid #1b1a17;border-radius:0;padding:12px 20px;font:600 14px system-ui,Arial,sans-serif;cursor:pointer">Accept All Cookies</button></div></div>';
    document.body.appendChild(b);
    document.getElementById('clj-yes').onclick=function(){ save('yes'); window.cljLoadAnalytics(); b.remove(); };
    document.getElementById('clj-no').onclick=function(){ save('no'); b.remove(); };
@@ -59,6 +59,15 @@ for _static in ("img", "media"):
     if os.path.isdir(_sp):
         shutil.copytree(_sp, os.path.join(OUT, _static), dirs_exist_ok=True)
 _front = open(os.path.join(ROOT, "app", "index.html"), encoding="utf-8", errors="ignore").read()
+# Keep the front-page ART array (homepage, pillar rows, Big Read, search) generated from
+# content/articles.json plus content/archive.json. Nothing is dropped: every id in
+# content/manifest.json must still exist, or the build stops.
+from sync_art import sync_art, check_manifest
+arts = json.load(open(os.path.join(ROOT, "content", "articles.json"), encoding="utf-8"))
+arts = arts["articles"] if isinstance(arts, dict) else arts
+archive = json.load(open(os.path.join(ROOT, "content", "archive.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "content", "archive.json")) else []
+check_manifest(arts, archive, os.path.join(ROOT, "content", "manifest.json"))
+_front = sync_art(_front, arts, archive)
 _front_before = len(_front)
 _ext_map = {"jpeg": "jpg", "jpg": "jpg", "png": "png", "webp": "webp", "gif": "gif", "svg+xml": "svg",
             "mpeg": "mp3", "mp3": "mp3", "wav": "wav", "ogg": "ogg", "mp4": "mp4", "webm": "webm"}
@@ -134,12 +143,15 @@ def blocks(bs):
         elif t=="stat":
             it="".join(f"<div class='stat'><span class='n'>{esc(i.get('n'))}</span><span class='l'>{esc(i.get('l'))}</span></div>" for i in b.get("items",[]))
             o.append(f"<div class='stats'>{it}</div>")
-        elif t=="img": o.append(f"<figure><img src='{esc(b.get('src'))}' alt=''></figure>")
+        elif t=="img":
+            _src=b.get('src') or ''
+            if _src and not re.match(r'^(https?:|data:|/|\.\./)', _src): _src='../'+_src
+            o.append(f"<figure><img src='{esc(_src)}' alt=''></figure>")
         elif t in ("q","quote"): o.append(f"<blockquote>{esc(b.get('x') or b.get('text'))}</blockquote>")
     return "\n".join(o)
 CSS=""":root{--paper:#FBF6E9;--ink:#211E17;--ink2:#4A4436;--muted:#7C7460;--navy:#0F1B2D;--gold:#8F6E2E;--rule:#E4DAC0}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6}
-.wrap{max-width:720px;margin:0 auto;padding:0 20px}header.mast{border-bottom:2px solid var(--navy);margin-bottom:28px}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}header.mast{border-bottom:2px solid var(--navy);margin-bottom:28px;position:sticky;top:0;z-index:50;background:var(--paper)}
 .mast .wrap{padding:18px 20px;display:flex;justify-content:space-between;align-items:baseline}
 .mast a.brand{font-weight:bold;font-size:22px;color:var(--navy);text-decoration:none}.mast .tag{font-family:Arial,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
 .eyebrow{font-family:Arial,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
@@ -223,7 +235,7 @@ for a in arts:
         "mainEntityOfPage":{"@type":"WebPage","@id":url},"author":{"@type":"Person" if person else "Organization","name":by if person else "The Caribbean Ledger"},
         "publisher":{"@type":"Organization","name":"The Caribbean Ledger","logo":{"@type":"ImageObject","url":f"{BASE}/og-card.png"}},"articleSection":sec or "News"}
     if pub: ld["datePublished"]=pub; ld["dateModified"]=pub
-    doc=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    doc=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%27100%27%20r%3D%2796%27%20fill%3D%27%23000000%27%2F%3E%3Ctext%20x%3D%27100%27%20y%3D%27129%27%20fill%3D%27%23FFFFFF%27%20font-family%3D%27Georgia%2Cserif%27%20font-weight%3D%27900%27%20font-size%3D%2778%27%20text-anchor%3D%27middle%27%20letter-spacing%3D%27-4%27%3ETCL%3C%2Ftext%3E%3C%2Fsvg%3E">
 <title>{esc(hd)} | The Caribbean Ledger</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="The Caribbean Ledger"><meta property="og:title" content="{esc(hd)}">
 <meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{img_abs}">
@@ -251,7 +263,7 @@ for a in arts:
         if ISLAND_FEED_RX[_fs].search(_ihay) or str(a.get("island") or "").strip().lower()==_fn.lower():
             island_pools[_fs].append(_irec)
 lis="\n".join(f"<li><a href='.{u[len('/stories'):]}'>{esc(h)}</a> <span class='m'>{esc(s)}{(' · '+esc(f)) if f else ''}</span></li>" for h,u,s,f in idx)
-open(f"{OUT}/stories/index.html","w",encoding="utf-8").write(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+open(f"{OUT}/stories/index.html","w",encoding="utf-8").write(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%27100%27%20r%3D%2796%27%20fill%3D%27%23000000%27%2F%3E%3Ctext%20x%3D%27100%27%20y%3D%27129%27%20fill%3D%27%23FFFFFF%27%20font-family%3D%27Georgia%2Cserif%27%20font-weight%3D%27900%27%20font-size%3D%2778%27%20text-anchor%3D%27middle%27%20letter-spacing%3D%27-4%27%3ETCL%3C%2Ftext%3E%3C%2Fsvg%3E">
 <title>All stories | The Caribbean Ledger</title><meta name="description" content="Every story from The Caribbean Ledger."><link rel="canonical" href="{BASE}/stories/">
 <style>{CSS} li{{margin:8px 0;list-style:none}}ul{{padding:0}}.m{{font-family:Arial;font-size:12px;color:var(--muted)}}</style></head><body>
 <header class="mast"><div class="wrap"><a class="brand" href="{BASE}/">The Caribbean Ledger</a><span class="tag">All stories</span></div></header>
@@ -315,7 +327,7 @@ for hslug,hname,hdesc,pat in HUBS:
         li.append("<li><a href='../stories/"+esc(u.rsplit('/',1)[-1])+"'>"+esc(h)+"</a>"+meta+"</li>")
     items="".join(li)
     hld={"@context":"https://schema.org","@type":"CollectionPage","name":f"{hname} news | The Caribbean Ledger","description":hdesc,"url":hurl,"isPartOf":{"@type":"WebSite","name":"The Caribbean Ledger","url":BASE+"/"},"publisher":{"@type":"Organization","name":"The Caribbean Ledger"}}
-    hdoc=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    hdoc=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%27100%27%20r%3D%2796%27%20fill%3D%27%23000000%27%2F%3E%3Ctext%20x%3D%27100%27%20y%3D%27129%27%20fill%3D%27%23FFFFFF%27%20font-family%3D%27Georgia%2Cserif%27%20font-weight%3D%27900%27%20font-size%3D%2778%27%20text-anchor%3D%27middle%27%20letter-spacing%3D%27-4%27%3ETCL%3C%2Ftext%3E%3C%2Fsvg%3E">
 <title>{esc(hname)} news | The Caribbean Ledger</title><meta name="description" content="{esc(hdesc)}"><link rel="canonical" href="{hurl}">
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(hname)} news | The Caribbean Ledger"><meta property="og:description" content="{esc(hdesc)}"><meta property="og:url" content="{hurl}"><meta property="og:image" content="{BASE}/og-card.png">
 <script type="application/ld+json">{json.dumps(hld,ensure_ascii=False)}</script>
