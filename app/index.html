@@ -272,6 +272,57 @@ body{background:var(--paper)}
 .rel-grid>*{min-width:0}
 @media(max-width:560px){.rel-grid{grid-template-columns:1fr!important}}
 </style>
+<!-- The wordmark is the way home, on every page.
+     Most templates render "The Caribbean Ledger" as a plain <div class="wm">
+     inside .mast-top, and the drawer header as a plain <span class="drawer-wm">,
+     so neither was clickable. Only the three .ft-mast bars were. This binds
+     every wordmark that is not already a link, on whatever page is in #stage,
+     and routes through the parent's pillGo so the front page switches view
+     instead of reloading the document. -->
+<script type="text/plain" id="tcl-home-link">
+(function(){
+  function goHome(ev){
+    if(ev){ try{ ev.preventDefault(); ev.stopPropagation(); }catch(e){} }
+    try{ if(window.parent&&window.parent!==window&&typeof window.parent.pillGo==='function'){ window.parent.pillGo('home'); return; } }catch(e){}
+    try{ if(typeof window.__go==='function'){ window.__go('ledger-home.html#home'); return; } }catch(e){}
+    try{ location.href='ledger-home.html'; }catch(e){}
+  }
+  /* A wordmark is a leaf whose whole text is the masthead, set large and
+     bold. That catches the templates that use .wm, .ltop-wm or no class at
+     all, while leaving the SVG seal, the 10px credits and any mention of
+     the paper inside prose alone. */
+  function isWordmark(el){
+    if(el.children.length) return false;
+    if(el.namespaceURI&&el.namespaceURI.indexOf('svg')>-1) return false;
+    if(!/^The Caribbean Ledger$/i.test((el.textContent||'').trim())) return false;
+    try{ if(el.closest('a[href],p,li,blockquote,figcaption')) return false; }catch(e){ return false; }
+    var c=window.getComputedStyle(el);
+    if(parseFloat(c.fontSize)<15) return false;
+    if(parseInt(c.fontWeight,10)<600) return false;
+    return true;
+  }
+  function wire(el){
+    if(el.getAttribute('data-tcl-home')) return;
+    if(el.getAttribute('onclick')) return;
+    if(el.tagName==='A'&&el.getAttribute('href')) return;
+    if(!(el.textContent||'').trim()) return;
+    try{ if(el.closest('a[href]')) return; }catch(e){ return; }
+    el.setAttribute('data-tcl-home','1');
+    try{ el.style.cursor='pointer'; }catch(e){}
+    if(!el.getAttribute('role')) el.setAttribute('role','link');
+    if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex','0');
+    if(!el.getAttribute('aria-label')) el.setAttribute('aria-label','The Caribbean Ledger, front page');
+    el.addEventListener('click',goHome);
+    el.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' ') goHome(e); });
+  }
+  function bind(){
+    try{ Array.prototype.forEach.call(document.querySelectorAll('.wm,.drawer-wm,.ft-mast,.ltop-wm'),wire); }catch(e){}
+    try{ Array.prototype.forEach.call(document.querySelectorAll('span,div,h1,h2,strong,b'),function(el){ if(isWordmark(el)) wire(el); }); }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',bind); else bind();
+  setTimeout(bind,600); setTimeout(bind,1800);
+})();
+</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%27100%27%20r%3D%2796%27%20fill%3D%27%23000000%27%2F%3E%3Ctext%20x%3D%27100%27%20y%3D%27129%27%20fill%3D%27%23FFFFFF%27%20font-family%3D%27Georgia%2Cserif%27%20font-weight%3D%27900%27%20font-size%3D%2778%27%20text-anchor%3D%27middle%27%20letter-spacing%3D%27-4%27%3ETCL%3C%2Ftext%3E%3C%2Fsvg%3E"></head><body>
 <script>window.addEventListener("message",function(e){var d=e.data;if(!d||typeof d.__ledgerNav!=="string")return;var h=d.__ledgerNav;if(/^la\/[a-z0-9-]+\.html$/.test(h)){window.location.href=new URL(h,window.location.href).href;}});</script>
 <div id="boot" style="display: none;">The Caribbean Ledger</div>
@@ -22471,6 +22522,11 @@ function load(target){
     if (_ms) {
       var _css = '<style id="tcl-mobile-stop">' + _ms.textContent + '<\/style>';
       html = (html.indexOf('</head>') >= 0) ? html.replace('</head>', _css + '</head>') : html + _css;
+    }
+    var _hl = document.getElementById('tcl-home-link');
+    if (_hl) {
+      var _js = '<script>' + _hl.textContent + '<\/script>';
+      html = (html.indexOf('</body>') >= 0) ? html.replace('</body>', _js + '</body>') : html + _js;
     }
   } catch(e){}
   stage.srcdoc = html;
