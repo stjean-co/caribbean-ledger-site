@@ -1,0 +1,371 @@
+/* ============================================================
+   THE CARIBBEAN LEDGER — COMPONENTS
+   Built entirely from tokens.css. Requires tokens.css first.
+
+   Every class is prefixed `tcl-` so this file can be adopted
+   page by page without colliding with the existing .cta, .btn,
+   .card, .chip and .it rules.
+   ============================================================ */
+
+
+/* ---------- TYPE ROLES ---------- */
+/* Apply these instead of setting font properties ad hoc. */
+
+.tcl-wordmark {
+  font-family: var(--tcl-font-display);
+  font-size: var(--tcl-size-wordmark);
+  font-weight: var(--tcl-weight-black);
+  line-height: 1;
+  letter-spacing: var(--tcl-ls-wordmark);
+  color: var(--tcl-ink);
+  white-space: nowrap;
+}
+
+.tcl-headline {              /* lead headline, article H1 */
+  font-family: var(--tcl-font-display);
+  font-size: var(--tcl-size-display);
+  font-weight: var(--tcl-weight-semibold);
+  line-height: var(--tcl-lh-tight);
+  letter-spacing: var(--tcl-ls-display);
+  color: var(--tcl-ink);
+}
+
+.tcl-headline-feature {      /* Big Read */
+  font-family: var(--tcl-font-display);
+  font-size: var(--tcl-size-feature);
+  font-weight: var(--tcl-weight-semibold);
+  line-height: var(--tcl-lh-snug);
+  color: var(--tcl-ink);
+}
+
+.tcl-headline-card {         /* card and list headlines */
+  font-family: var(--tcl-font-display);
+  font-size: var(--tcl-size-body);
+  font-weight: var(--tcl-weight-medium);
+  line-height: var(--tcl-lh-snug);
+  color: var(--tcl-ink);
+}
+
+.tcl-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--tcl-space-8);
+  padding-bottom: var(--tcl-space-5);
+  border-bottom: 2px solid var(--tcl-ink);
+}
+.tcl-section-head > .tcl-t {
+  font-family: var(--tcl-font-display);
+  font-size: var(--tcl-size-section);
+  font-weight: var(--tcl-weight-bold);
+  letter-spacing: -0.025em;
+  color: var(--tcl-ink);
+}
+
+.tcl-kicker {                /* eyebrow above a headline */
+  font-family: var(--tcl-font-mono);
+  font-size: var(--tcl-size-kicker);
+  font-weight: var(--tcl-weight-bold);
+  letter-spacing: var(--tcl-ls-kicker);
+  text-transform: uppercase;
+  color: var(--tcl-gold-text);
+}
+
+.tcl-stand {                 /* standfirst under an article H1 */
+  font-family: var(--tcl-font-body);
+  font-size: var(--tcl-size-stand);
+  line-height: var(--tcl-lh-normal);
+  color: var(--tcl-ink-2);
+}
+
+.tcl-dek {                   /* card summary */
+  font-family: var(--tcl-font-body);
+  font-size: var(--tcl-size-body);
+  line-height: var(--tcl-lh-normal);
+  color: var(--tcl-ink-2);
+  max-width: 44ch;
+}
+
+.tcl-meta {                  /* byline, timestamp, caption */
+  font-family: var(--tcl-font-mono);
+  font-size: var(--tcl-size-meta);
+  letter-spacing: var(--tcl-ls-meta);
+  text-transform: uppercase;
+  color: var(--tcl-muted);
+}
+
+/* Clamp helpers. The house rule is 3 lines for headlines,
+   2 for deks — see design-system.md. */
+.tcl-clamp-2, .tcl-clamp-3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.tcl-clamp-2 { -webkit-line-clamp: 2; }
+.tcl-clamp-3 { -webkit-line-clamp: 3; }
+
+
+/* ---------- BUTTONS ---------- */
+/* Three variants, three sizes. Replaces the eight conflicting
+   definitions of .cta currently in app/index.html. */
+
+.tcl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--tcl-space-3);
+  font-family: var(--tcl-font-mono);
+  font-size: var(--tcl-size-meta);
+  font-weight: var(--tcl-weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1;
+  padding: var(--tcl-space-5) var(--tcl-space-7);
+  border: 1px solid transparent;
+  border-radius: var(--tcl-radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background var(--tcl-duration-fast) var(--tcl-ease),
+              color var(--tcl-duration-fast) var(--tcl-ease),
+              border-color var(--tcl-duration-fast) var(--tcl-ease);
+}
+
+/* Primary — the single call to action in a view. */
+.tcl-btn-primary {
+  background: var(--tcl-gold-fill);
+  color: var(--tcl-ink);               /* 9.27:1 */
+}
+.tcl-btn-primary:hover { background: #cda94f; }
+
+/* Secondary — Subscribe, Sign in, and other standing actions. */
+.tcl-btn-secondary {
+  background: var(--tcl-ink);
+  color: var(--tcl-paper);             /* 15.86:1 */
+}
+.tcl-btn-secondary:hover {
+  background: var(--tcl-gold-fill);
+  color: var(--tcl-ink);
+}
+
+/* Ghost — tertiary, and anything sitting on an image or a band. */
+.tcl-btn-ghost {
+  background: transparent;
+  color: var(--tcl-ink);
+  border-color: var(--tcl-rule);
+}
+.tcl-btn-ghost:hover {
+  border-color: var(--tcl-gold);
+  color: var(--tcl-gold-text);
+}
+
+.tcl-btn-sm { padding: var(--tcl-space-4) var(--tcl-space-5); font-size: var(--tcl-size-kicker); }
+.tcl-btn-lg { padding: var(--tcl-space-6) var(--tcl-space-9); font-size: 12px; }
+
+.tcl-btn:focus-visible {
+  outline: 2px solid var(--tcl-gold-text);
+  outline-offset: 2px;
+}
+
+
+/* ---------- CARDS ---------- */
+/* Editorial cards are square-cornered and unshadowed. Depth
+   comes from rules and whitespace, not from elevation. */
+
+.tcl-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;                /* so it can shrink inside a grid */
+  height: 100%;
+  background: transparent;
+  border-radius: var(--tcl-radius-none);
+  cursor: pointer;
+}
+
+.tcl-card-cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--tcl-cover-card);
+  overflow: hidden;
+  margin-bottom: var(--tcl-space-5);
+  background: var(--tcl-deep);
+}
+.tcl-card-cover > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* Covers with type already painted into the bitmap must not be
+   cropped. Add .tcl-cover-baked to letterbox instead. */
+.tcl-card-cover.tcl-cover-baked > img {
+  object-fit: contain;
+  background: var(--tcl-ink);
+}
+
+.tcl-card-body { display: flex; flex-direction: column; gap: var(--tcl-space-3); }
+
+/* Panel card — for non-editorial surfaces (ads, promos, forms). */
+.tcl-panel {
+  background: var(--tcl-panel);
+  border: 1px solid var(--tcl-rule);
+  border-radius: var(--tcl-radius-md);
+  padding: var(--tcl-space-8);
+  box-shadow: var(--tcl-shadow-sm);
+}
+
+
+/* ---------- NAVIGATION ---------- */
+
+.tcl-util {                  /* thin bar above the masthead */
+  background: var(--tcl-panel);
+  border-bottom: 1px solid var(--tcl-rule);
+  font-family: var(--tcl-font-mono);
+  font-size: var(--tcl-size-meta);
+  font-weight: var(--tcl-weight-bold);
+  letter-spacing: var(--tcl-ls-meta);
+  text-transform: uppercase;
+  color: var(--tcl-muted);
+}
+
+.tcl-nav {
+  background: var(--tcl-paper);
+  border-top: 1px solid var(--tcl-rule);
+  border-bottom: 1px solid var(--tcl-ink);
+}
+.tcl-nav-row {
+  max-width: var(--tcl-container);
+  margin: 0 auto;
+  padding: 0 var(--tcl-gutter);
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  scrollbar-width: none;
+  font-family: var(--tcl-font-mono);
+  font-size: 12px;
+  font-weight: var(--tcl-weight-bold);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.tcl-nav-row::-webkit-scrollbar { display: none; }
+
+.tcl-nav-item > a {
+  display: block;
+  padding: var(--tcl-space-5) var(--tcl-space-4) var(--tcl-space-5) 0;
+  margin-right: var(--tcl-space-2);
+  border-bottom: 2px solid transparent;
+  color: var(--tcl-muted);
+  white-space: nowrap;
+}
+.tcl-nav-item:hover > a,
+.tcl-nav-item.is-active > a {
+  color: var(--tcl-gold-text);
+  border-bottom-color: var(--tcl-gold);
+}
+
+/* Sticky chrome. overflow-x: clip (never hidden) on any ancestor,
+   or sticky silently dies. */
+.tcl-ticker { position: sticky; top: 0; z-index: var(--tcl-z-ticker); }
+.tcl-masthead-sticky {
+  position: sticky;
+  top: var(--tickH, 44px);
+  z-index: var(--tcl-z-sticky);
+  background: var(--tcl-paper);
+  border-bottom: 1px solid var(--tcl-rule);
+}
+
+
+/* ---------- ARTICLE ---------- */
+
+.tcl-article {
+  max-width: var(--tcl-measure);
+  margin: 0 auto;
+  padding: var(--tcl-space-9) 0 var(--tcl-space-12);
+}
+.tcl-article h1 {
+  font-family: var(--tcl-font-display);
+  font-size: var(--tcl-size-display);
+  font-weight: var(--tcl-weight-semibold);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--tcl-ink);
+  margin: var(--tcl-space-5) 0 var(--tcl-space-6);
+}
+.tcl-article h2,
+.tcl-article h3 {
+  font-family: var(--tcl-font-display);
+  font-size: var(--tcl-size-h3);
+  font-weight: var(--tcl-weight-bold);
+  letter-spacing: -0.02em;
+  margin: var(--tcl-space-9) 0 var(--tcl-space-5);
+  padding-bottom: var(--tcl-space-3);
+  border-bottom: 1px solid var(--tcl-rule);
+}
+.tcl-article p {
+  font-family: var(--tcl-font-body);
+  font-size: var(--tcl-size-body);
+  line-height: var(--tcl-lh-relaxed);
+  color: var(--tcl-ink);
+  margin-bottom: var(--tcl-space-6);
+  text-align: left;          /* not justified — see design-system.md */
+}
+.tcl-article .tcl-byline {
+  border-top: 1px solid var(--tcl-rule);
+  border-bottom: 1px solid var(--tcl-rule);
+  padding: var(--tcl-space-5) 0;
+  margin-bottom: var(--tcl-space-8);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--tcl-space-4);
+  font-family: var(--tcl-font-mono);
+  font-size: var(--tcl-size-meta);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tcl-muted);
+}
+.tcl-article blockquote {
+  border: 0;
+  border-left: 3px solid var(--tcl-gold);
+  margin: var(--tcl-space-9) 0;
+  padding: var(--tcl-space-3) 0 var(--tcl-space-3) var(--tcl-space-8);
+  font-family: var(--tcl-font-display);
+  font-size: var(--tcl-size-quote);
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--tcl-ink);
+}
+.tcl-article figcaption {
+  font-family: var(--tcl-font-body);
+  font-size: var(--tcl-size-meta);
+  font-style: italic;
+  line-height: var(--tcl-lh-normal);
+  color: var(--tcl-muted);
+  margin-top: var(--tcl-space-3);
+}
+
+
+/* ---------- RESPONSIVE ---------- */
+/* Four breakpoints only. */
+
+@media (max-width: 1000px) {
+  :root { --tcl-grid-gap: 20px; }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --tcl-size-wordmark: 30px;
+    --tcl-size-display:  28px;
+    --tcl-size-feature:  24px;
+    --tcl-size-section:  21px;
+    --tcl-size-quote:    20px;
+    --tcl-gutter:        16px;
+  }
+  /* Never let a page pan sideways. clip, not hidden. */
+  html, body { max-width: 100%; overflow-x: clip; overscroll-behavior-x: none; }
+  .tcl-article p { font-size: 16px; }
+}
+
+@media (max-width: 600px) {
+  :root { --tcl-size-display: 26px; --tcl-size-wordmark: 22px; }
+}
