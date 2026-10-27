@@ -9351,73 +9351,6 @@ function affordCheck(){
   out.style.display='block';out.className='aff-out '+cls;
   out.innerHTML='<div class="aff-msg">'+msg+'</div><div class="aff-disc">This shows how it affects your money. It is guidance, not financial advice, so the decision is yours.</div>';
 }
-function subscribeBody(){
-  var annual=(SUB_BILLING==='annual');
-  var PRICE={member:{m:'US$3',y:'US$30'},terminal:{m:'US$25',y:'US$250'}};
-  var feats=[
-    ['Read every story on the Ledger, with a free account',true,true,true],
-    ['Breaking-story alerts and the daily newsletters',true,true,true],
-    ['Ledger University: courses, the Budget Builder and the Money Tools',false,true,true],
-    ['Weekly briefing from the Publisher',false,true,true],
-    ['Ledger Perks and member events, as partners launch',false,true,true],
-    ['SJMM Terminal: live Caribbean market data on one screen',false,false,true],
-    ['Market Watch dashboard across every Caribbean stock exchange',false,false,true],
-    ['Portfolio tracker and saved market models',false,false,true]
-  ];
-  function cell(v){return v?'<td class="c sub3-y">&#10003;</td>':'<td class="c sub3-n">&ndash;</td>';}
-  var rows=feats.map(function(f){return '<tr><td>'+esc(f[0])+'</td>'+cell(f[1])+cell(f[2])+cell(f[3])+'</tr>';}).join('');
-  var priceCell=function(p){var t=PRICE[p];return annual?(t.y+'<small> per year</small>'):(t.m+'<small> per month</small>');};
-  var faqs=[
-    ['Is it really free?','Yes. Create a free account and read every story on the Ledger. Stories stay free, supported by advertising and by members.'],
-    ['Why is the Terminal priced differently from the Member plan?','The Terminal is a working market workspace. The Member plan is for learning and planning your money. Each plan costs what its tools cost to run, and no more.'],
-    ['Is the price the same everywhere?','Yes, for now. One price for every reader, whether you read from Kingston, Port of Spain or New York. We will tell you before any local pricing changes.'],
-    ['Can I cancel anytime?','Yes. Membership is month to month, or prepaid for the year. Cancel in one tap, with no penalty.'],
-    ['Is my money data safe?','Your budget and your account are encrypted and never sold. We do not buy or sell shares for you, and your money stays in your hands.'],
-    ['When do the Terminal and the perks go live?','Ledger University, the Budget Builder and the Money Tools are live now. The Terminal, Ledger Perks and alerts switch on at launch on November 20, 2026.']
-  ];
-  var faqHTML=faqs.map(function(q){return '<details class="sub3-faq"><summary>'+esc(q[0])+'</summary><div>'+esc(q[1])+'</div></details>';}).join('');
-  return '<style>'
-   +'.sub3{max-width:1000px;margin:0 auto;padding:8px 0 48px;color:var(--ink)}'
-   +'.sub3-top{border-bottom:3px solid var(--ink);padding-bottom:22px;margin-bottom:22px}'
-   +'.sub3-eb{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-d);margin-bottom:10px}'
-   +'.sub3-h{font-family:Fraunces,Georgia,serif;font-size:clamp(32px,5vw,50px);line-height:1.08;font-weight:800;margin:0 0 14px;color:var(--ink)}'
-   +'.sub3-deck{font-size:18px;line-height:1.55;color:var(--ink2);max-width:700px;margin:0}'
-   +'.sub3-bill{display:flex;border:1px solid var(--ink);width:max-content;max-width:100%;margin:0 0 16px}'
-   +'.sub3-bill button{background:transparent;border:0;padding:10px 18px;font:700 12px "JetBrains Mono",monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);cursor:pointer}'
-   +'.sub3-bill button.on{background:var(--ink);color:var(--paper)}'
-   +'.sub3-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}'
-   +'.sub3-tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}'
-   +'.sub3-tbl th,.sub3-tbl td{padding:12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:middle}'
-   +'.sub3-tbl thead th{vertical-align:top;border-bottom:2px solid var(--ink)}'
-   +'.sub3-tbl th.c,.sub3-tbl td.c{text-align:center;width:17%}'
-   +'.sub3-pn{font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:800;color:var(--ink)}'
-   +'.sub3-pp{font-family:Fraunces,Georgia,serif;font-size:28px;font-weight:800;margin:6px 0 4px;color:var(--ink)}'
-   +'.sub3-pp small{font-family:Georgia,serif;font-size:13px;color:var(--mut);font-weight:400}'
-   +'.sub3-pd{font-size:13px;color:var(--mut);margin:0 0 12px;line-height:1.4}'
-   +'.sub3-btn{width:100%;padding:11px 8px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);font:700 12px "JetBrains Mono",monospace;letter-spacing:.03em;text-transform:uppercase;cursor:pointer}'
-   +'.sub3-btn.alt{background:transparent;color:var(--ink)}'
-   +'.sub3-y{color:var(--ink);font-weight:700;font-size:17px}'
-   +'.sub3-n{color:var(--mut)}'
-   +'.sub3-note{font-size:14px;color:var(--mut);margin:16px 0 36px}'
-   +'.sub3-h2{font-family:Fraunces,Georgia,serif;font-size:26px;font-weight:800;margin:0 0 6px;border-top:3px solid var(--ink);padding-top:18px}'
-   +'.sub3-faq{border-bottom:1px solid var(--rule);padding:14px 0}'
-   +'.sub3-faq summary{cursor:pointer;font-family:Fraunces,Georgia,serif;font-size:18px;font-weight:700;color:var(--ink)}'
-   +'.sub3-faq div{margin-top:8px;font-size:15px;line-height:1.55;color:var(--ink2)}'
-   +'</style>'
-   +'<div class="sub3">'
-   +'<div class="sub3-top"><div class="sub3-eb">Membership</div>'
-   +'<h1 class="sub3-h">Read free. Pay for the tools.</h1>'
-   +'<p class="sub3-deck">Every story on the Ledger is free to read with a free account. Members pay for the school and the money tools, and for the Terminal, our live market workspace. One price for every reader, wherever you live.</p></div>'
-   +'<div class="sub3-bill"><button class="'+(annual?'':'on')+'" onclick="setBilling(\'monthly\')">Monthly</button><button class="'+(annual?'on':'')+'" onclick="setBilling(\'annual\')">Annual, two months free</button></div>'
-   +'<div class="sub3-scroll"><table class="sub3-tbl"><thead><tr><th></th>'
-   +'<th class="c"><div class="sub3-pn">Free account</div><div class="sub3-pp">US$0</div><div class="sub3-pd">Always free</div><button class="sub3-btn alt" onclick="openAuth(\'up\')">Create free account</button></th>'
-   +'<th class="c"><div class="sub3-pn">Member</div><div class="sub3-pp">'+priceCell('member')+'</div><div class="sub3-pd">Learn, plan and grow, without the Terminal</div><button class="sub3-btn" onclick="startCheckout(\'member\',\''+(annual?'annual':'monthly')+'\')">Become a member</button></th>'
-   +'<th class="c"><div class="sub3-pn">Terminal</div><div class="sub3-pp">'+priceCell('terminal')+'</div><div class="sub3-pd">Everything in Member, plus the SJMM Terminal</div><button class="sub3-btn alt" onclick="openAuth(\'up\')">Join the waitlist</button></th>'
-   +'</tr></thead><tbody>'+rows+'</tbody></table></div>'
-   +'<p class="sub3-note">Billing starts at launch on November 20, 2026. Cancel anytime. Students and newsrooms, talk to us about group rates.</p>'
-   +'<h2 class="sub3-h2">Questions</h2>'+faqHTML
-   +'</div>';
-}
 
 /* ---------- About landing (FT-style cards) ---------- */
 var ABOUT_IMG={"The Newsroom":"/img/7e27faf216d0fdf3.jpg"};
@@ -10439,40 +10372,147 @@ function mwCloseDetail(){var o=document.getElementById('mwOv');if(o)o.classList.
    Atlantic Commerce), set live:true and paste the secure payment links below.
    Members will then flow straight to secure checkout and their subscription
    will settle into the Ledger's bank account. Nothing else needs to change. */
-var CHECKOUT={ live:false, member:'', pro:'', support:'' };
+var CHECKOUT={ live:false, member:'', premium:'', pro:'', support:'' };
 var SELECTED_PLAN='member', PENDING_CHECKOUT=false;
 var SUB_BILLING='monthly',SELECTED_PERIOD='monthly';
-function setBilling(p){SUB_BILLING=(p==='annual')?'annual':'monthly';go('subscribe');}
-function startCheckout(plan,period){SELECTED_PLAN=plan||'member';SELECTED_PERIOD=(period==='annual')?'annual':'monthly';if(isMember()){PENDING_CHECKOUT=false;go('checkout');}else{PENDING_CHECKOUT=true;openAuth('up');}}
+var TIER_DEF={
+  plus:{name:'Ledger Plus',m:'US$3',y:'US$30',seat:false,
+    about:'For people learning to grow their money. Ledger University, the Budget Builder, the Money Tools and the weekly briefing from the Publisher.',
+    incl:['Everything in Ledger Free','Ledger University: eleven courses and short lessons','The Budget Builder and the Money Tools','The weekly briefing from the Publisher','Ledger Perks and member events, as partners launch']},
+  premium:{name:'Ledger Premium Digital',m:'US$9.99',y:'US$99',seat:false,
+    about:'For people who invest and track markets. Everything in Ledger Plus, plus the SJMM Terminal and Market Watch across every Caribbean exchange.',
+    incl:['Everything in Ledger Plus','The SJMM Terminal: live Caribbean market data on one screen','Market Watch across every Caribbean stock exchange','Portfolio tracker and saved market models','The weekly Market Watch note']},
+  pro:{name:'Ledger Pro',m:'US$25',y:'US$250',seat:true,
+    about:'For firms, advisers and teams. Ledger Premium Digital for every seat, with invoicing, team admin and the monthly and quarterly analysis. Minimum five seats.',
+    incl:['Ledger Premium Digital for every seat','Minimum five seats, invoiced to your organization','The Monthly Market Analysis','The Quarterly Company and Sector Analysis','Team administration, and site licenses on request']}
+};
+function tierInfo(k){
+  var T=TIER_DEF[k]; if(!T) return;
+  var box=document.getElementById('tierModal');
+  if(!box){box=document.createElement('div');box.id='tierModal';document.body.appendChild(box);}
+  box.innerHTML='<div onclick="tierClose()" style="position:fixed;inset:0;background:rgba(23,32,46,.55);z-index:100000"></div>'
+   +'<div role="dialog" aria-label="'+esc(T.name)+'" style="position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:100001;width:min(520px,calc(100% - 32px));max-height:86vh;overflow:auto;background:var(--paper);border-top:4px solid var(--ink);padding:26px 28px;color:var(--ink)">'
+   +'<div style="font-family:\'JetBrains Mono\',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-d)">'+(T.seat?'Per seat':'Membership')+'</div>'
+   +'<h3 style="font-family:Fraunces,Georgia,serif;font-size:26px;font-weight:800;margin:8px 0 10px">'+esc(T.name)+'</h3>'
+   +'<p style="font-size:15px;line-height:1.55;color:var(--ink2);margin:0 0 14px">'+esc(T.about)+'</p>'
+   +'<ul style="margin:0 0 20px;padding:0 0 0 18px;font-size:14px;line-height:1.7;color:var(--ink)">'+T.incl.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'
+   +'<button onclick="tierClose()" style="background:var(--ink);color:var(--paper);border:0;padding:11px 18px;font:700 12px \'JetBrains Mono\',monospace;letter-spacing:.04em;text-transform:uppercase;cursor:pointer">Close</button>'
+   +'</div>';
+}
+function tierClose(){var b=document.getElementById('tierModal');if(b)b.innerHTML='';}
+function subscribeBody(){
+  var annual=(SUB_BILLING==='annual');
+  function pr(k){var T=TIER_DEF[k];return annual?(T.y+'<small> per year'+(T.seat?' per seat':'')+'</small>'):(T.m+'<small> per month'+(T.seat?' per seat':'')+'</small>');}
+  function col(cls,head,price,desc,feats,btn){
+    return '<div class="ft-col'+cls+'">'
+      +'<div class="ft-kicker">'+head.kicker+'</div>'
+      +'<h2 class="ft-name">'+head.name+'</h2>'
+      +'<div class="ft-price">'+price+'</div>'
+      +'<p class="ft-desc">'+desc+'</p>'
+      +'<ul class="ft-list">'+feats.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'
+      +'<div class="ft-foot">'+btn+'<button class="ft-more" onclick="tierInfo(\''+head.k+'\')">About this plan</button></div>'
+      +'</div>';
+  }
+  var freeCol=col('',{k:'free',kicker:'Free account',name:'Ledger Free'},'US$0<small> always free</small>',
+    'Read every story on the Ledger, with a free account. Ads keep the newsroom open.',
+    ['Read every news story','Breaking-story alerts','The Morning Brief, weekdays','The Weather Cast and every sports score'],
+    '<button class="ft-btn alt" onclick="openAuth(\'up\')">Create free account</button>');
+  var plusCol=col('',{k:'plus',kicker:'Learn and plan',name:'Ledger Plus'},pr('plus'),
+    'Ledger University, the Budget Builder and the Money Tools, with the weekly briefing from the Publisher.',
+    TIER_DEF.plus.incl,
+    '<button class="ft-btn" onclick="startCheckout(\'plus\',\''+(annual?'annual':'monthly')+'\')">Choose Ledger Plus</button>');
+  var premCol=col(' ft-hot',{k:'premium',kicker:'Invest and track',name:'Ledger Premium Digital'},pr('premium'),
+    'Everything in Plus, plus the SJMM Terminal and Market Watch across every Caribbean exchange.',
+    TIER_DEF.premium.incl,
+    '<button class="ft-btn" onclick="startCheckout(\'premium\',\''+(annual?'annual':'monthly')+'\')">Choose Premium Digital</button>');
+  var proCol=col('',{k:'pro',kicker:'Firms and teams',name:'Ledger Pro'},pr('pro'),
+    'Premium Digital for every seat, with invoicing and team administration.',
+    TIER_DEF.pro.incl,
+    '<button class="ft-btn alt" onclick="startCheckout(\'pro\',\''+(annual?'annual':'monthly')+'\')">Choose Ledger Pro</button>');
+  var faqs=[
+    ['Is the Ledger free to read?','Yes. Create a free account and read every news story. Ads keep the newsroom open.'],
+    ['Is the price the same everywhere?','Yes. One price for every reader, whether you read from Kingston, Port of Spain or New York.'],
+    ['When do billing and the Terminal start?','Billing and the SJMM Terminal switch on at launch on November 20, 2026.'],
+    ['Can I cancel?','Yes. Monthly plans cancel in one tap with no penalty. Annual plans are paid once for the year.']
+  ];
+  var faqHTML=faqs.map(function(q){return '<div class="ft-faq"><div class="ft-faq-q">'+esc(q[0])+'</div><div class="ft-faq-a">'+esc(q[1])+'</div></div>';}).join('');
+  return '<style>'
+   +'.ft{max-width:1080px;margin:0 auto;padding:10px 0 56px;color:var(--ink);font-family:Georgia,"Times New Roman",serif}'
+   +'.ft-top{border-top:6px solid var(--ink);padding:26px 0 22px;border-bottom:1px solid var(--rule)}'
+   +'.ft-kicker{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-d);margin-bottom:10px}'
+   +'.ft-h{font-family:Fraunces,Georgia,serif;font-size:clamp(34px,5.4vw,58px);line-height:1.04;font-weight:800;margin:0 0 14px;letter-spacing:-.01em}'
+   +'.ft-deck{font-size:19px;line-height:1.5;color:var(--ink2);max-width:720px;margin:0}'
+   +'.ft-bill{display:flex;align-items:center;gap:0;margin:22px 0 0;flex-wrap:wrap}'
+   +'.ft-bill button{background:transparent;border:1px solid var(--ink);padding:9px 16px;font:700 12px "JetBrains Mono",monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);cursor:pointer}'
+   +'.ft-bill button+button{border-left:0}'
+   +'.ft-bill button.on{background:var(--ink);color:var(--paper)}'
+   +'.ft-grid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:30px;border-top:1px solid var(--rule)}'
+   +'.ft-col{padding:24px 22px 26px;border-left:1px solid var(--rule);display:flex;flex-direction:column}'
+   +'.ft-col:first-child{border-left:0;padding-left:0}'
+   +'.ft-col.ft-hot{background:#fff;border-top:3px solid var(--ink);margin-top:-1px}'
+   +'.ft-col .ft-kicker{margin-bottom:8px}'
+   +'.ft-name{font-family:Fraunces,Georgia,serif;font-size:23px;font-weight:800;line-height:1.15;margin:0 0 12px}'
+   +'.ft-price{font-family:Fraunces,Georgia,serif;font-size:34px;font-weight:800;line-height:1;margin:0 0 4px}'
+   +'.ft-price small{font-family:Georgia,serif;font-size:13px;color:var(--mut);font-weight:400}'
+   +'.ft-desc{font-size:15px;line-height:1.5;color:var(--ink2);margin:14px 0 14px;min-height:72px}'
+   +'.ft-list{list-style:none;padding:0;margin:0 0 22px;flex:1}'
+   +'.ft-list li{font-size:14px;line-height:1.45;padding:9px 0 9px 16px;border-top:1px solid var(--rule);position:relative;color:var(--ink)}'
+   +'.ft-list li:before{content:"";position:absolute;left:0;top:16px;width:6px;height:6px;background:var(--ink)}'
+   +'.ft-btn{width:100%;padding:13px 10px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);font:700 12px "JetBrains Mono",monospace;letter-spacing:.03em;text-transform:uppercase;cursor:pointer}'
+   +'.ft-btn.alt{background:transparent;color:var(--ink)}'
+   +'.ft-more{display:block;width:100%;margin-top:10px;background:none;border:0;padding:6px 0;font:700 12px "JetBrains Mono",monospace;letter-spacing:.03em;text-transform:uppercase;color:var(--ink);text-decoration:underline;cursor:pointer}'
+   +'.ft-sec{margin-top:44px;border-top:3px solid var(--ink);padding-top:16px}'
+   +'.ft-sec h2{font-family:Fraunces,Georgia,serif;font-size:28px;font-weight:800;margin:0 0 10px}'
+   +'.ft-sec p{font-size:16px;line-height:1.6;color:var(--ink2);max-width:760px;margin:0}'
+   +'.ft-faq{border-top:1px solid var(--rule);padding:16px 0}'
+   +'.ft-faq-q{font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:700;margin-bottom:6px}'
+   +'.ft-faq-a{font-size:15px;line-height:1.55;color:var(--ink2)}'
+   +'@media (max-width:900px){.ft-grid{grid-template-columns:1fr 1fr}.ft-col{border-left:0;padding-left:0;border-bottom:1px solid var(--rule)}.ft-col.ft-hot{padding-left:14px;padding-right:14px}.ft-desc{min-height:0}}'
+   +'@media (max-width:560px){.ft-grid{grid-template-columns:1fr}.ft-col{padding:22px 0}}'
+   +'</style>'
+   +'<div class="ft">'
+   +'<div class="ft-top"><div class="ft-kicker">Membership</div>'
+   +'<h1 class="ft-h">Read free. Pay for the tools.</h1>'
+   +'<p class="ft-deck">Every news story on the Ledger is free with a free account. Plans are for the learning and the market tools, at one price for every reader, wherever you live.</p>'
+   +'<div class="ft-bill"><button class="'+(annual?'':'on')+'" onclick="setBilling(\'monthly\')">Monthly</button><button class="'+(annual?'on':'')+'" onclick="setBilling(\'annual\')">Annual, two months free</button></div></div>'
+   +'<div class="ft-grid">'+freeCol+plusCol+premCol+proCol+'</div>'
+   +'<div class="ft-sec"><h2>Questions</h2>'+faqHTML+'</div>'
+   +'<p class="ft-deck" style="font-size:14px;margin-top:26px;color:var(--mut)">Billing starts at launch on November 20, 2026. Students and newsrooms, talk to us about group rates.</p>'
+   +'</div>';
+}
 function checkoutBody(){
-  var isPro=SELECTED_PLAN==='pro';
+  var plan=TIER_DEF[SELECTED_PLAN]?SELECTED_PLAN:'plus';
+  var T=TIER_DEF[plan];
   var annual=SELECTED_PERIOD==='annual';
-  var price=annual?(isPro?'US$90':'US$30'):(isPro?'US$9':'US$3');
-  var per=annual?'per year':'per month';
-  var ckPolicy=annual?'One payment for the year, two months free. No refunds on annual plans.':'Billed monthly. First month free, and you can cancel anytime.';
-  var name=isPro?'Institutional & Professional':'Member';
-  var incl=isPro?['Everything in Member','The Market Watch plus in-depth analysis','The Monthly Market Analysis','The Quarterly Company & Sector Analysis','Team and site licences']:['Full access to Ledger University','The Market Watch research desk','The Budget Builder and every money tool','A weekly briefing from the Publisher','Ledger Perks and member events'];
+  var price=annual?T.y:T.m;
+  var unit=T.seat?' per seat':'';
+  var ckPolicy=annual?('One payment for the year'+unit+', two months free. No refunds on annual plans.'):(T.seat?'Billed monthly per seat, with a minimum of five seats. Invoiced to your organization.':'Billed monthly. First month free, and you can cancel anytime.');
+  var freeRow=T.seat?'':'<div class="cko-row"><span>First month</span><span class="cko-free">Free</span></div>';
+  var dueRow=T.seat?'<div class="cko-row cko-due"><span>Due today</span><span>Invoiced at launch</span></div>':'<div class="cko-row cko-due"><span>Due today</span><span>US$0.00</span></div>';
   return '<div class="wrap"><div class="cko"><a class="all" onclick="go(\'subscribe\')">&larr; Back to plans</a>'
    +'<div class="cko-grid"><div class="cko-main"><div class="cko-eb">Checkout</div><h1 class="cko-h">Confirm your membership</h1>'
-    +'<p class="cko-s">You are joining as '+esc(name)+'. '+ckPolicy+'</p>'
-    +'<div class="cko-plan"><div><div class="cko-pn">'+esc(name)+'</div><div class="cko-pd">'+(annual?(price+' for the year, two months free'):('First month free, then '+price+' a month'))+', one price worldwide</div></div><div class="cko-pp">'+price+'<small>/'+(annual?'yr':'mo')+'</small></div></div>'
-    +'<ul class="cko-list">'+incl.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'
+    +'<p class="cko-s">You are joining as '+esc(T.name)+'. '+ckPolicy+'</p>'
+    +'<div class="cko-plan"><div><div class="cko-pn">'+esc(T.name)+'</div><div class="cko-pd">'+(annual?(price+' for the year'+unit+', two months free'):('First month free, then '+price+unit+' a month'))+', one price worldwide</div></div><div class="cko-pp">'+price+'<small>/'+(annual?'yr':'mo')+'</small></div></div>'
+    +'<ul class="cko-list">'+T.incl.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'
     +'<button class="cko-pay" onclick="payGo()">Continue to secure payment &rarr;</button>'
     +'<div id="ckoMsg" class="cko-msg"></div>'
     +'<div class="cko-sec"><span>&#128274;</span> Payment is handled by a secure processor and settles to The Caribbean Ledger. Your card details never touch our servers.</div></div>'
    +'<div class="cko-side"><div class="cko-sh">Order summary</div>'
-    +'<div class="cko-row"><span>'+esc(name)+'</span><span>'+price+'/mo</span></div>'
-    +'<div class="cko-row"><span>First month</span><span class="cko-free">Free</span></div>'
-    +'<div class="cko-row cko-due"><span>Due today</span><span>US$0.00</span></div>'
-    +'<div class="cko-side-note">Billing begins after your free month. One price for every reader, everywhere. Cancel in one tap, no penalty.</div></div>'
+    +'<div class="cko-row"><span>'+esc(T.name)+'</span><span>'+price+unit+'/'+(annual?'yr':'mo')+'</span></div>'
+    +freeRow+dueRow
+    +'<div class="cko-side-note">One price for every reader, everywhere. Cancel in one tap, no penalty.</div></div>'
    +'</div></div></div>';
 }
 function payGo(){
-  var url=SELECTED_PLAN==='pro'?CHECKOUT.pro:CHECKOUT.member;
+  var url=(SELECTED_PLAN==='pro')?CHECKOUT.pro:(SELECTED_PLAN==='premium'?CHECKOUT.premium:CHECKOUT.member);
   if(CHECKOUT.live&&url){window.location.href=url;return;}
   var m=document.getElementById('ckoMsg');
   if(m){m.className='cko-msg on';m.innerHTML='<b>Secure payment switches on at launch.</b> This is the connection point for the Ledger’s payment processor and bank account. Once the account and payment link are live, this button takes members straight to secure checkout, and the subscription settles to The Caribbean Ledger.';}
 }
+
+
+function setBilling(p){SUB_BILLING=(p==='annual')?'annual':'monthly';go('subscribe');}
+function startCheckout(plan,period){SELECTED_PLAN=plan||'member';SELECTED_PERIOD=(period==='annual')?'annual':'monthly';if(isMember()){PENDING_CHECKOUT=false;go('checkout');}else{PENDING_CHECKOUT=true;openAuth('up');}}
 
 /* ===== Support the Ledger: a tasteful reader-contribution layer (a gift, not a subscription) ===== */
 var SUP_AMT=10, SUP_FREQ='once';
