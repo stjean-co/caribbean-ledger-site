@@ -201,6 +201,21 @@ body{background:var(--paper)}
    so the bar reaches the very top and only one strip is ever held on screen.
    The np-solo rule that hides both for the standalone reader still applies. */
 .ft-hd{position:sticky;top:0;z-index:205}
+/* The sports page uses its own .ltop bar rather than .ft-hd. It was
+   static, so it scrolled away and cards ran above and below it while
+   every other page kept its bar pinned. Same treatment, same stack. */
+.ltop{position:sticky;top:0;z-index:205;background:var(--paper,#F9F4E8)}
+/* The tall masthead keeps its wordmark on one line at a fixed 44px,
+   which measures 455px and runs off a 390px screen. */
+@media(max-width:760px){.mast-top .wm{font-size:clamp(19px,7vw,34px)}}
+/* Section and column pages lead with a 126-167px masthead over a
+   43-48px nav. The masthead is far too tall to pin on a phone, so the
+   nav takes the top slot instead and every page keeps a bar of about
+   the same height on screen. :has keeps this off .ft-nav, which is a
+   nav inside the compact bar; browsers without :has simply scroll as
+   they do today. */
+nav:has(> .nav-row){position:sticky;top:0;z-index:205;background:var(--paper,#F9F4E8)}
+nav.nav{position:sticky;top:0;z-index:205}
 .fth-cov{aspect-ratio:16/9!important;width:100%!important}
 /* a very light wash, just enough to settle the pictures into one set */
 .fth-cov::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
@@ -16208,6 +16223,11 @@ a{text-decoration:none;color:inherit;cursor:pointer}
 .tier{flex:none;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);padding:10px 14px;border-bottom:2px solid transparent;white-space:nowrap}
 .tier.on{color:var(--ink);border-bottom-color:var(--accent)}
 .grid{display:grid;grid-template-columns:200px 1fr 300px;gap:26px;padding:22px 0 50px}
+/* 200 + 300 + gaps already exceeds a phone, and the middle track has an
+   automatic min-content floor, so the column grew to the width of its
+   widest headline and the page was laid out at 1577px inside 390px.
+   One column on a phone, and min-width:0 so the track may shrink. */
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:0;padding:14px 0 40px}.feed{grid-template-columns:1fr}.grid>*,.feed>*{min-width:0;max-width:100%}}
 .rail-l .blk{margin-bottom:22px}
 .rail-l h4{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);padding-bottom:8px;margin-bottom:6px;border-bottom:2px solid var(--ink)}
 .rail-l a{display:block;font-size:13.5px;color:var(--ink2);padding:6px 0;border-bottom:1px solid var(--line)}
