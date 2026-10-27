@@ -1,0 +1,181 @@
+/* ============================================================
+   THE CARIBBEAN LEDGER — DESIGN TOKENS
+   Single source of truth. Extracted from app/index.html (home
+   page template, lines 281–12983) and reconciled across all 17
+   page templates.
+
+   This file defines tokens only. It is not yet imported by any
+   page. See design-system.md for rules and adoption order.
+   ============================================================ */
+
+:root {
+
+  /* ---------- 1. COLOUR — primitives ---------- */
+
+  /* Ink: the brand black. Every page's primary text colour. */
+  --tcl-ink:            #1b1a17;
+  --tcl-ink-2:          #3d4a5c;   /* secondary text, deks */
+  --tcl-muted:          #6B6250;   /* bylines, captions, meta */
+
+  /* Paper: the warm newsprint family. Page and surface fills. */
+  --tcl-paper:          #F9F4E8;   /* page background */
+  --tcl-panel:          #F5EFD8;   /* raised surface, utility bar */
+  --tcl-deep:           #EDE5C5;   /* pressed / nested surface */
+  --tcl-feature:        #F4E3D3;   /* Big Read band only */
+
+  /* Rules: hairlines and dividers. */
+  --tcl-rule:           #d8cfba;   /* default 1px divider */
+  --tcl-rule-strong:    #c8bda2;   /* emphasised divider */
+
+  /* Gold: the accent. Three values, three jobs. Not
+     interchangeable — see contrast notes in design-system.md. */
+  --tcl-gold:           #B89849;   /* 2.51:1 on paper — NON-TEXT ONLY:
+                                      rules, borders, bullets, icons */
+  --tcl-gold-text:      #81611F;   /* 5.22:1 on paper — the only gold
+                                      permitted for text on a paper tint */
+  --tcl-gold-fill:      #D8BA72;   /* 1.71:1 on paper — FILL ONLY:
+                                      primary button, never text */
+
+  /* Navy: institutional secondary. Seals, terminal chrome, ads. */
+  --tcl-navy:           #0B2545;
+  --tcl-navy-2:         #1F3A5F;
+  --tcl-navy-deep:      #12203A;
+
+  /* Data: markets up / down. Never used for non-numeric meaning. */
+  --tcl-up:             #1f6b45;
+  --tcl-up-bright:      #1F9D63;   /* on dark surfaces only */
+  --tcl-down:           #9c2b2b;
+  --tcl-down-bright:    #C0182B;   /* on dark surfaces only */
+
+  /* Inverse: text on ink/navy surfaces. */
+  --tcl-on-dark:        #F9F4E8;
+  --tcl-on-dark-muted:  rgba(249,244,232,.72);
+
+
+  /* ---------- 2. TYPOGRAPHY — families ---------- */
+  /* Four families. Georgia is a fallback, never a primary. */
+
+  --tcl-font-display:   'Fraunces', Georgia, serif;          /* headlines, wordmark */
+  --tcl-font-body:      'Source Serif 4', Georgia, serif;    /* article text, deks */
+  --tcl-font-mono:      'JetBrains Mono', monospace;         /* kickers, meta, data */
+  --tcl-font-ui:        'Inter', -apple-system, sans-serif;  /* buttons, nav, chrome */
+
+
+  /* ---------- 3. TYPOGRAPHY — scale ---------- */
+  /* Eleven steps replacing the 28 ad-hoc sizes now in use. */
+
+  --tcl-size-wordmark:  44px;
+  --tcl-size-display:   40px;   /* lead headline, article H1 */
+  --tcl-size-feature:   30px;   /* Big Read */
+  --tcl-size-section:   27px;   /* section header */
+  --tcl-size-quote:     24px;   /* pull quote */
+  --tcl-size-h3:        21px;   /* article subhead */
+  --tcl-size-stand:     19px;   /* standfirst */
+  --tcl-size-body:      17px;   /* article body, card headline, dek */
+  --tcl-size-small:     14px;   /* secondary UI */
+  --tcl-size-meta:      11px;   /* byline, caption, nav */
+  --tcl-size-kicker:    10px;   /* eyebrow, section tag */
+
+  /* Weights — four only. */
+  --tcl-weight-regular:  400;
+  --tcl-weight-medium:   500;
+  --tcl-weight-semibold: 600;
+  --tcl-weight-bold:     700;
+  --tcl-weight-black:    900;   /* wordmark and seal only */
+
+  /* Line heights */
+  --tcl-lh-tight:   1.05;   /* display */
+  --tcl-lh-snug:    1.15;   /* headlines, card titles */
+  --tcl-lh-normal:  1.45;   /* deks, captions */
+  --tcl-lh-relaxed: 1.7;    /* article body */
+
+  /* Letter spacing */
+  --tcl-ls-display: -0.015em;
+  --tcl-ls-wordmark:-0.035em;
+  --tcl-ls-normal:   0;
+  --tcl-ls-meta:     0.09em;
+  --tcl-ls-kicker:   0.2em;
+
+
+  /* ---------- 4. SPACING — 4px base ---------- */
+  /* 4px, not 8px: only 20% of current spacing is a multiple of
+     8, while 6/10/14/18/22 are all heavily used. */
+
+  --tcl-space-0:   0;
+  --tcl-space-1:   2px;
+  --tcl-space-2:   4px;
+  --tcl-space-3:   6px;
+  --tcl-space-4:   8px;
+  --tcl-space-5:  12px;
+  --tcl-space-6:  16px;
+  --tcl-space-7:  20px;
+  --tcl-space-8:  24px;
+  --tcl-space-9:  32px;
+  --tcl-space-10: 40px;
+  --tcl-space-11: 48px;
+  --tcl-space-12: 64px;
+
+
+  /* ---------- 5. RADIUS ---------- */
+  /* Six values replacing the 26 now in use. */
+
+  --tcl-radius-none:  0;       /* editorial surfaces: cards, covers, bands */
+  --tcl-radius-xs:    2px;     /* subscribe button */
+  --tcl-radius-sm:    4px;     /* buttons, tags, inputs */
+  --tcl-radius-md:    8px;     /* panels, ad units */
+  --tcl-radius-lg:   12px;     /* modals, drawers */
+  --tcl-radius-pill: 999px;    /* chips */
+  --tcl-radius-full:  50%;     /* seal, avatars */
+
+
+  /* ---------- 6. ELEVATION ---------- */
+  /* Four levels, taken from the most-used real shadows. */
+
+  --tcl-shadow-sm: 0 1px 2px rgba(27,26,23,.05);
+  --tcl-shadow-md: 0 1px 2px rgba(27,26,23,.05), 0 6px 18px rgba(27,26,23,.08);
+  --tcl-shadow-lg: 0 2px 6px rgba(27,26,23,.08), 0 14px 32px rgba(27,26,23,.13);
+  --tcl-shadow-xl: 0 10px 36px rgba(27,26,23,.28);
+
+
+  /* ---------- 7. LAYOUT ---------- */
+
+  --tcl-container:   1240px;   /* page max-width */
+  --tcl-gutter:        24px;   /* page side padding (was 26px) */
+  --tcl-measure:      760px;   /* article reading column */
+  --tcl-rail:         340px;   /* right rail */
+  --tcl-grid-gap:      24px;   /* between editorial columns */
+
+  /* Cover aspect ratios */
+  --tcl-cover-lead: 16 / 9;    /* lead and hero covers */
+  --tcl-cover-card: 16 / 9;    /* all card covers — one ratio sitewide */
+
+
+  /* ---------- 8. Z-INDEX ---------- */
+
+  --tcl-z-base:      1;
+  --tcl-z-cover:     2;   /* credit plate over a cover */
+  --tcl-z-sticky:  200;   /* masthead */
+  --tcl-z-nav:     205;   /* section nav */
+  --tcl-z-ticker:  210;   /* markets ticker, always topmost bar */
+  --tcl-z-drawer:  900;
+  --tcl-z-modal:  1000;
+
+
+  /* ---------- 9. MOTION ---------- */
+
+  --tcl-ease:        cubic-bezier(.2,.6,.3,1);
+  --tcl-duration-fast: .15s;
+  --tcl-duration:      .25s;
+}
+
+/* Breakpoints are not custom properties (media queries cannot read
+   them). Use these four literals and no others:
+     600px   phone
+     760px   large phone / small tablet
+    1000px   tablet
+    1240px   container ceiling
+   The home page currently uses 27 distinct breakpoints. */
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --tcl-duration-fast: 0s; --tcl-duration: 0s; }
+}
