@@ -260,6 +260,7 @@ for a in arts:
     _irec={"hd":hd,"url":f"../stories/{slug}.html","eye":eye,"sec":sec,"stand":stand,"by":by,"filed":filed,"pub":pub or "","img":(f"../images/{imgfn}" if imgfn else ""),"words":str(a.get("words") or "0"),"big":bool(a.get("bigRead"))}
     caribbean_pool.append(_irec)
     for _fs,_fn,_ff,_fp in ISLAND_FEEDS:
+        if _fs=='nevis' and (a.get('id') in {'skn_retail_bond_0924','skn_retail_bond_1007','20261024-kn-retail-bond','caribbean_sweep_0926'} or 'kitts' in str(a.get('sub') or '').lower()): continue
         if ISLAND_FEED_RX[_fs].search(_ihay) or str(a.get("island") or "").strip().lower()==_fn.lower():
             island_pools[_fs].append(_irec)
 lis="\n".join(f"<li><a href='.{u[len('/stories'):]}'>{esc(h)}</a> <span class='m'>{esc(s)}{(' · '+esc(f)) if f else ''}</span></li>" for h,u,s,f in idx)
@@ -403,7 +404,7 @@ def _band_items(primary, cap=12, floor=8):
             if not p.get("img") or p["url"] in seen: continue
             seen.add(p["url"]); out.append(p)
     take(primary, cap)
-    if len(out)<floor: take(caribbean_pool, floor)
+    # Island rows show only that island's stories. No whole-Ledger filler.
     return out
 def _row_cards(items):
     out=[]
