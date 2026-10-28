@@ -6460,6 +6460,9 @@ function sportChrome(key){
   if(wm) wm.textContent=on?'The Ledger Sports':'The Caribbean Ledger';
   var mast=document.querySelector('.ft-mast');
   if(mast) mast.setAttribute('onclick', on?"go('sport')":"go('home')");
+   var spHome=document.getElementById('sp-home');
+   if(mast && !spHome){spHome=document.createElement('button');spHome.id='sp-home';spHome.type='button';spHome.textContent='Home';spHome.setAttribute('aria-label','Back to The Caribbean Ledger home');spHome.style.cssText='margin-left:14px;padding:6px 14px;border:1px solid #1d1b16;background:#fff;color:#1d1b16;font:700 12px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer';spHome.onclick=function(e){e.stopPropagation();go('home')};mast.appendChild(spHome);}
+   if(spHome) spHome.style.display=on?'inline-block':'none';
   var nav=document.querySelector('.ft-nav');
   if(!nav) return;
   if(on){

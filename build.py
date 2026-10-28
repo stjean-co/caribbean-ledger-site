@@ -146,7 +146,11 @@ def blocks(bs):
         elif t=="img":
             _src=b.get('src') or ''
             if _src and not re.match(r'^(https?:|data:|/|\.\./)', _src): _src='../'+_src
-            o.append(f"<figure><img src='{esc(_src)}' alt=''></figure>")
+            _fl=(b.get('float') or '').strip().lower()
+            _fc=f" class='fl-{'r' if _fl=='right' else 'l'}'" if _fl in ('left','right') else ""
+            _cap=b.get('cap') or ''
+            _capx=f"<figcaption>{esc(_cap)}</figcaption>" if _cap else ""
+            o.append(f"<figure{_fc}><img src='{esc(_src)}' alt='{esc(b.get('alt') or '')}'>{_capx}</figure>")
         elif t in ("q","quote"): o.append(f"<blockquote>{esc(b.get('x') or b.get('text'))}</blockquote>")
     return "\n".join(o)
 CSS=""":root{--paper:#FBF6E9;--ink:#211E17;--ink2:#4A4436;--muted:#7C7460;--navy:#0F1B2D;--gold:#8F6E2E;--rule:#E4DAC0}
@@ -160,7 +164,7 @@ h1{font-size:34px;line-height:1.15;margin:0 0 14px;color:var(--navy)}.stand{font
 .hero{width:100%;border-radius:4px;margin-bottom:22px}article p{font-size:18px;margin:0 0 18px}article h2{font-size:23px;color:var(--navy);margin:28px 0 12px}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:22px 0;padding:18px;background:#fff;border:1px solid var(--rule);border-radius:4px}
 .stat .n{display:block;font-size:26px;font-weight:bold;color:var(--gold)}.stat .l{display:block;font-family:Arial,sans-serif;font-size:12px;color:var(--muted);line-height:1.4}
-figure{margin:20px 0}figure img{width:100%;border-radius:4px}blockquote{border-left:3px solid var(--gold);margin:20px 0;padding:4px 0 4px 18px;font-size:20px;color:var(--ink2)}
+figure{margin:20px 0}figure img{width:100%;border-radius:4px}figure figcaption{font-family:Arial,sans-serif;font-size:12px;color:var(--muted);margin-top:6px;line-height:1.4}figure.fl-r,figure.fl-l{width:44%;margin:6px 0 16px}figure.fl-r{float:right;margin-left:22px}figure.fl-l{float:left;margin-right:22px}@media (max-width:640px){figure.fl-r,figure.fl-l{float:none;width:100%;margin:20px 0}}blockquote{border-left:3px solid var(--gold);margin:20px 0;padding:4px 0 4px 18px;font-size:20px;color:var(--ink2)}
 footer{border-top:2px solid var(--navy);margin-top:40px;padding:22px 0 40px;font-family:Arial,sans-serif;font-size:13px;color:var(--muted)}footer a{color:var(--gold)}
 .readapp{display:inline-block;margin-top:8px;font-family:Arial,sans-serif;font-size:13px}
 article p,article h2,article blockquote{text-align:left;hyphens:manual}
@@ -394,7 +398,7 @@ document.querySelectorAll('.irow').forEach(function(row){
     rail.scrollTo({left:0});});}
 });
 })();"""
-def _band_items(primary, cap=12, floor=8):
+def _band_items(primary, cap=12, floor=5, filler=None):
     # Only stories with a cover photo enter a row (FT card standard). Up to 12 island items; if fewer than 8,
     # the row is filled from the whole Ledger so every row scrolls in the same four-column structure.
     out=[]; seen=set()
@@ -404,7 +408,7 @@ def _band_items(primary, cap=12, floor=8):
             if not p.get("img") or p["url"] in seen: continue
             seen.add(p["url"]); out.append(p)
     take(primary, cap)
-    # Island rows show only that island's stories. No whole-Ledger filler.
+    if len(out)<floor and filler: take(filler, floor)
     return out
 def _row_cards(items):
     out=[]
@@ -425,11 +429,11 @@ def _island_rows_sub(fname, s):
     fs,fn=ISLAND_PAGE_KEYS[fname]
     pool=island_pools[fs]
     mk=_row_band("markets",fn,f"{fn} Markets, Economy, Policy, and Politics articles",
-                 _band_items([p for p in pool if p["sec"].strip().lower() in MARKET_SECS]),search=True)
+                 _band_items([p for p in pool if p["sec"].strip().lower() not in SPORTLIFE_SECS], filler=[p for p in caribbean_pool if p["sec"].strip().lower() in MARKET_SECS]),search=True)
     sl=_row_band("sportlife",fn,f"{fn} Sports and Lifestyle articles",
-                 _band_items([p for p in pool if p["sec"].strip().lower() in SPORTLIFE_SECS]))
-    cb=_row_band("caribbean",fn,"Around the Caribbean articles",_band_items([]))
-    s=s.replace("<!--ISLAND_ROW:markets-->",mk).replace("<!--ISLAND_ROW:sportlife-->",sl).replace("<!--ISLAND_ROW:caribbean-->",cb)
+                 _band_items([p for p in pool if p["sec"].strip().lower() in SPORTLIFE_SECS and p["hd"] not in {q["hd"] for q in pool if q["sec"].strip().lower() not in SPORTLIFE_SECS}], filler=[p for p in caribbean_pool if p["sec"].strip().lower() in {"sport","sports"}]))
+    # The island page shows only its own stories: no empty "Around the Caribbean" row, no off-topic filler.
+    s=s.replace("<!--ISLAND_ROW:markets-->",mk).replace("<!--ISLAND_ROW:sportlife-->",sl).replace("<!--ISLAND_ROW:caribbean-->","")
     # Island pages have no </head> in their source, so the row styles and script go in just before </body>.
     s=s.replace("</body>","<style>"+ISLAND_ROW_CSS+"</style><script>"+ISLAND_ROW_JS+"</script></body>",1)
     return s
