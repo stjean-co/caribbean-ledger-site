@@ -94,7 +94,7 @@
   },
   {
     "id": "20261026-ve-globallens",
-    "bigRead": true,
+    "bigRead": false,
     "kind": "desk",
     "sec": "Global Lens",
     "sub": "Venezuela",
@@ -20319,6 +20319,651 @@
       {
         "t": "p",
         "x": "SKN government: first-year release, August 23, 2023, distributed via GlobeNewswire. ZIZ Broadcasting: The Roundtable, July 2026. All photographs and welcome-service footage: The Caribbean Ledger."
+      }
+    ]
+  },
+  {
+    "id": "20261028-gph-ports",
+    "kind": "desk",
+    "sec": "Economy",
+    "sub": "Tourism",
+    "eyebrow": "Economy · Tourism",
+    "byline": "The Caribbean Ledger",
+    "filed": "October 28, 2026",
+    "series": null,
+    "seriesKey": null,
+    "headline": "How is Global Ports Holding reshaping the Caribbean's ports?",
+    "stand": "A company that calls itself the world's largest cruise port operator has signed deals in four Caribbean jurisdictions and one US territory since 2018. The pattern of those deals shows how the model works, and where it has not yet reached.",
+    "words": "852",
+    "front": true,
+    "img": "news-img/gph-ports-07832441-image.png",
+    "blocks": [
+      {
+        "t": "p",
+        "x": "Global Ports Holding describes itself, on its own website, as \"The World's Largest Cruise Port Operator.\" Its 2022 release on San Juan went further, calling it the world's largest independent cruise port operator. Whatever the precise ranking, the company's business is the same everywhere it works: take a government's cruise port, put in private capital and management, and run it on a long concession."
+      },
+      {
+        "t": "img",
+        "src": "news-img/gph-ports-82fde244-image.png",
+        "float": "right",
+        "alt": "Global Ports Holding logo",
+        "cap": "The Global Ports Holding logo."
+      },
+      {
+        "t": "p",
+        "x": "The Ledger has traced the company's agreements in the Caribbean by date. The chart above sets out what we could confirm from primary and company sources. It shows four island jurisdictions and one US territory."
+      },
+      {
+        "t": "img",
+        "src": "news-img/gph-ports-gph-caribbean-agreements-chart.png",
+        "float": "right",
+        "alt": "Timeline of Global Ports Holding agreements in the Caribbean, 2018 to 2026",
+        "cap": "Global Ports Holding agreements in the Caribbean, 2018 to 2026. Sources are listed at the end of this article."
+      },
+      {
+        "t": "p",
+        "x": "The first wave came in 2018 and 2019. Antigua and Barbuda signed a memorandum of understanding with its government, which the company's own account dates to November 9, and a 30-year concession was reported on February 5, 2019. In the same period, the Government of The Bahamas awarded GPH and its local partners a 25-year contract for the Nassau cruise port and related areas. GPH's chief executive said then that the company would \"work with all parties towards signing a concession for the wonderful destination of Nassau.\""
+      },
+      {
+        "t": "p",
+        "x": "The second wave came in 2022. Puerto Rico's Ports Authority granted a 30-year concession for the San Juan Cruise Port on August 15, 2022, with an upfront fee of US$75 million. Saint Lucia signed a memorandum of understanding with its government in October 2022, for a 30-year concession with a 10-year extension option. The Saint Lucia deal was tied to expanding the Point Seraphine berth to take Oasis-class ships."
+      },
+      {
+        "t": "p",
+        "x": "We found no new agreements in the Caribbean between 2023 and 2025. The search may have missed some, so this is a finding about what we could confirm, not a claim that none were made. Dominica, Grenada, Barbados and Jamaica appear nowhere in the agreements we could find."
+      },
+      {
+        "t": "img",
+        "src": "news-img/gph-ports-866e481e-image.png",
+        "float": "right",
+        "alt": "Cruise ships at berth at a Caribbean port",
+        "cap": "Cruise ships at berth at a Caribbean port, with the town and waterfront behind."
+      },
+      {
+        "t": "p",
+        "x": "The third wave is the one now under way. St. Vincent and the Grenadines signed a memorandum of understanding with GPH on June 11, 2026. On Monday, October 26, 2026, the government signed the agreement itself. Under its terms, GPH will manage, develop and operate the country's cruise port facilities, and the facilities will stay under government ownership. The first phase expands the existing Kingstown cruise berth, and the second adds a new cruise pier to the west. GPH must invest at least US$20 million in phase one and US$60 million in phase two. The agreement also includes exclusivity over its 30-year term, subject to minimum thresholds, and gives local investors the right to acquire up to 30 percent of the operating company."
+      },
+      {
+        "t": "img",
+        "src": "news-img/gph-ports-276acce0-image.png",
+        "float": "right",
+        "alt": "Seatrade Cruise Med promotion with Global Ports Holding branding",
+        "cap": "A Seatrade Cruise Med session on shoreside cruise infrastructure, held on Thursday, September 17 at the Las Palmas Cruise Port in Spain. The speaker, David Corbella, is the port's Projects and Construction Director."
+      },
+      {
+        "t": "p",
+        "x": "Three features run through these deals. The first is the length of the commitment. Every agreement we found runs for 25 to 30 years, with extension options in some cases. A cruise port is a long asset, and the operator wants long enough to recover its investment. The second is the phasing. Most deals begin with a memorandum, then a concession, then a schedule of works, with money committed in stages. The third is the arrangement over ownership. The St. Vincent and the Grenadines agreement states that the facilities remain under government ownership. The Puerto Rico concession gives the operator control of the port for 30 years, and the Bahamas award gives it the Nassau cruise port for 25 years. The ownership terms of those two deals are not described in the sources we reviewed."
+      },
+      {
+        "t": "p",
+        "x": "The company's own words describe where it is heading. In its Saint Lucia statement, GPH said it \"will invest in a material upgrade of the cruise port facilities.\" In its 2022 San Juan release, it said that \"hundreds of millions of US dollars\" would be invested in the port. Its website now lists a more than US$200 million infrastructure program for San Juan. The company's mission and vision pages were not accessible to us, so this piece does not quote a formal vision statement."
+      },
+      {
+        "t": "img",
+        "src": "news-img/gph-ports-4f86479e-image.png",
+        "float": "right",
+        "alt": "Aerial view of a Caribbean cruise port with a large ship at a pier",
+        "cap": "Aerial view of a Caribbean cruise port, with a large ship at the pier and residential towers on the shore."
+      },
+      {
+        "t": "p",
+        "x": "What this means for the region is that the Caribbean's cruise ports are becoming a portfolio. A government that signs with GPH is betting that the operator's capital and scale will bring more ships and more passengers. For the operator, each signing adds another port to a network that is now easier to present to cruise lines. The next test for the model is whether the money arrives on schedule, and whether the phases are completed, in St. Vincent and the Grenadines and at the older sites."
+      },
+      {
+        "t": "p",
+        "x": "Sources: Global Ports Holding, \"The World's Largest Cruise Port Operator\" (globalportsholding.com); GPH release on San Juan, August 15, 2022 (sanjuancruiseport.com); GPH release on Saint Lucia, October 21, 2022 (globalportsholding.com); GPH \"What's New\" items, June 2026 and October 21, 2026 (globalportsholding.com). Ship Technology, \"GPH secures 30-year concession to operate cruise port in Antigua,\" February 5, 2019. TravelPulse, \"Global Ports Holding awarded Nassau cruise port contract\" (undated, reports the Bahamas award). Cruise & Ferry, \"St Lucia and Global Ports Holding agree 30-year port management deal,\" October 24, 2022. Government of St. Vincent and the Grenadines, Minister of Tourism Kishore Shallow's statement in Parliament, October 22, 2026, as reported by iWitness News (iwnsvg.com). iWitness News, reports of the signing, October 27, 2026 (iwnsvg.com)."
+      }
+    ],
+    "bigRead": true
+  },
+  {
+    "id": "20261028-oil-russia",
+    "kind": "globallens",
+    "sec": "Global Lens",
+    "sub": "Markets",
+    "eyebrow": "Global Lens · Markets",
+    "byline": "The Caribbean Ledger",
+    "filed": "October 28, 2026",
+    "series": null,
+    "seriesKey": null,
+    "headline": "Washington and Moscow discuss energy deals, and the Caribbean pays at the pump",
+    "stand": "Talks to end the war in Ukraine now include the question of whether American oil companies can return to Russia. For Caribbean fuel buyers, the answer will show up in the price they pay.",
+    "words": "592",
+    "front": true,
+    "img": "",
+    "blocks": [
+      {
+        "t": "p",
+        "x": "The Financial Times reported this morning that Washington is discussing a potential return by American companies to the Russian oil market, as part of wider talks to end Russia's war in Ukraine. The Ledger has not seen the full FT article, which is behind a paywall, so this piece relies on the FT's published summary and on earlier reporting that the Ledger could verify."
+      },
+      {
+        "t": "p",
+        "x": "The earlier reporting comes from the New York Times, which first set out the energy angle on October 3, 2026. According to the Reuters wire story that carried it, the talks involve a multibillion-dollar deal covering oil fields, refineries and gas stations owned by Russian energy group Lukoil. The deal is contingent on approval from the US government and the Kremlin. The Reuters report says the investor group includes Todd Boehly, and that the arrangement would benefit Middle Eastern business executives with ties to US negotiators Steve Witkoff and Jared Kushner. The article quotes no official by name, and the White House and the US Treasury did not respond to requests for comment."
+      },
+      {
+        "t": "p",
+        "x": "The Kremlin's position is that the talks will continue. According to a report carried by Nation Thailand on October 22, the Kremlin said Vladimir Putin had agreed to resume US-mediated peace talks with Ukraine as early as November. Ukrainian President Volodymyr Zelenskiy said he supported the talks. The same report said that apparent progress toward a peace agreement had weighed on crude prices."
+      },
+      {
+        "t": "p",
+        "x": "Those prices matter far beyond Moscow. Brent crude settled at US$108.82 a barrel on October 21, 2026, almost unchanged on the day. The same report attributed intraday moves to fresh Houthi attacks on Saudi targets, and to diesel shortages linked to the wars in Iran and Ukraine."
+      },
+      {
+        "t": "p",
+        "x": "For the Caribbean, the transmission is direct. Jamaica's state-owned refinery, Petrojam, announced new pump prices on October 21, 2026, effective October 22. Regular E-10 87 gasoline fell by J$4.50 to J$201.81 per litre. Automotive diesel rose by J$1.59 to J$246.91 per litre, and ultra low sulphur diesel rose by J$2.94 to J$271.59. Petrojam said retailers would add their own mark-ups. The move split the market. Households buying gasoline saw relief. Businesses and transport operators buying diesel did not."
+      },
+      {
+        "t": "p",
+        "x": "That split is the point of the story. A deal that brings more Russian barrels into the market would tend to ease prices, which is the outcome many island importers want. A breakdown in talks would push prices the other way. Either way, the Caribbean is a price taker. None of the governments in the region set the price of crude. They set taxes, subsidies, and the margins that sit on top of it."
+      },
+      {
+        "t": "p",
+        "x": "The FT's headline frames the talks as a question of whether US oil majors return to Russia. For the Ledger's readers, the more useful question is what happens to the diesel line on the next Petrojam price notice, and to the freight and power costs that depend on it."
+      },
+      {
+        "t": "p",
+        "x": "The sources below carry the figures in this piece. The FT's summary is included for the headline. The body of the FT article was not reviewed."
+      },
+      {
+        "t": "p",
+        "x": "Sources: Financial Times, breaking news post on US and Russia discussing American oil company return to Russian oil market, October 28, 2026 (summary only, paywalled). Reuters, report on New York Times reporting of Lukoil oil deal discussions, October 3, 2026, carried by The Star (thestar.com.my). Reuters, report on oil prices and Kremlin statement on resumed talks, October 22, 2026, carried by Nation Thailand (nationthailand.com). Petrojam, state-owned refinery, fuel price announcement, October 21, 2026, carried by The Gleaner (jamaica-gleaner.com)."
+      }
+    ],
+    "bigRead": true
+  },
+  {
+    "id": "20261028-consulting-pay",
+    "kind": "globallens",
+    "sec": "Global Lens",
+    "sub": "Markets",
+    "eyebrow": "Global Lens · Markets",
+    "byline": "The Caribbean Ledger",
+    "filed": "October 28, 2026",
+    "series": null,
+    "seriesKey": null,
+    "headline": "The consulting firms that stopped paying more are paying more again",
+    "stand": "McKinsey, Bain and BCG are raising starting salaries for new US hires for the first time since the post-pandemic hiring surge. The reasons say as much about the market for talent as about the firms.",
+    "words": "571",
+    "front": true,
+    "img": "news-img/consulting-pay-mckinsey-building.png",
+    "blocks": [
+      {
+        "t": "p",
+        "x": "The Financial Times reported this morning that elite consulting firms have raised starting salaries for new US recruits for the first time since 2022, as competition for talent intensifies. The Ledger has not read the full FT article, which is behind a paywall. The figures below come from a dated, named research release that the Ledger could verify."
+      },
+      {
+        "t": "p",
+        "x": "Management Consulted released its research on October 27, 2026, and the trade publication Poets&Quants reported it the same day. It shows McKinsey & Company and Bain & Company each moving first-year base pay for post-MBA hires from US$192,000 to US$200,000, a rise of 4.2 percent. Boston Consulting Group moved its post-MBA base from US$190,000 to US$200,000, a rise of 5.3 percent. For pre-MBA hires, McKinsey and Bain moved from US$112,000 to US$120,000, a rise of 7.1 percent, and BCG moved from US$110,000 to US$120,000, a rise of 9.1 percent."
+      },
+      {
+        "t": "p",
+        "x": "The pattern is worth noticing. Each firm added roughly the same dollar amount at both levels, which means the younger hires received the larger percentage increase. The research does not give bonus figures. Its table notes that performance and signing bonuses are separate from the base numbers."
+      },
+      {
+        "t": "img",
+        "src": "news-img/consulting-pay-meeting-stock.png",
+        "float": "right",
+        "alt": "A consultant at a meeting table with a presenter at a whiteboard",
+        "cap": "Illustrative image. Not a photo of a specific firm or meeting."
+      },
+      {
+        "t": "p",
+        "x": "The firms had held base pay steady for several years. The article describes them as \"holding the line on base compensation since the post-pandemic hiring surge of 2021-2022.\" In that period, the firms leaned on bonuses for their strongest performers instead. The research says that approach had \"upped incentives like performance bonuses, which are paid out only to the top consultants.\""
+      },
+      {
+        "t": "p",
+        "x": "Three forces explain the change, according to the research. The first is competition from technology employers. The article notes that top tech companies increased software engineering hires by 20 percent in May. The second is a newer rival. The article says consulting firms now face \"a new rival in AI labs like OpenAI and Anthropic,\" which are competing for the same analytical graduates. The third is the knock-on effect that the research expects. Big Four accounting firms and boutique consultancies are likely to raise pay in response."
+      },
+      {
+        "t": "p",
+        "x": "Management Consulted's chief operating officer, Namaan Mian, pushed back on the idea that the sector is in decline. \"The death of consulting has been greatly exaggerated,\" he is quoted as saying, according to the research."
+      },
+      {
+        "t": "p",
+        "x": "For the Caribbean, the story is about a labor market that reaches beyond the region. Many students from the islands who study business in the United States, and many professionals who train in American firms, are part of the talent pool these firms recruit from. A higher starting salary in New York or Chicago changes the calculation for a graduate deciding where to work, and whether to return home. The Ledger has not found data on how many Caribbean graduates enter these firms, so this piece does not estimate that number."
+      },
+      {
+        "t": "p",
+        "x": "The larger point is the one the research makes itself. Talent is now the scarce input, and firms that once set pay by holding a line are competing for it again. For a region that loses skilled workers to larger markets, the question is whether the islands can offer comparable work at home, and whether the pay gap is closing or widening."
+      },
+      {
+        "t": "p",
+        "x": "Sources: Management Consulted, research on starting salaries at McKinsey, Bain and BCG, October 27, 2026, as reported by Poets&Quants, October 27, 2026 (poetsandquants.com). Financial Times, breaking news post on elite consulting firms raising starting salaries, October 28, 2026 (summary only, paywalled)."
+      }
+    ]
+  },
+  {
+    "id": "20261028-cdb-ccf",
+    "kind": "desk",
+    "sec": "Economy",
+    "sub": "Public Finance",
+    "eyebrow": "Economy · Public Finance",
+    "byline": "The Caribbean Ledger",
+    "filed": "October 28, 2026",
+    "series": null,
+    "seriesKey": null,
+    "headline": "A Safety Net for Development Banks, Built Before the Storm",
+    "stand": "The Caribbean Development Bank has designed a capital tool that lets development lenders keep working when shocks arrive, rather than scrambling after them.",
+    "words": "445",
+    "front": true,
+    "img": "news-img/cdb-ccf-cdb-banners-drive.png",
+    "blocks": [
+      {
+        "t": "p",
+        "x": "Every Caribbean government knows the rhythm of a bad season. A hurricane arrives, a commodity price drops, or a climate shock hits a tourism economy, and the first question is always the same: who can lend money quickly, and at what cost? The answer depends on institutions most people never think about, the multilateral development banks that finance roads, water systems, schools and power grids across the region."
+      },
+      {
+        "t": "p",
+        "x": "On October 14, 2026, in Bridgetown, the Caribbean Development Bank, known as CDB, announced a new solution to expand development financing and strengthen crisis response. The tool is called the Contingent Capacity Facility, or CCF. It sits in an area of finance that rarely makes headlines but shapes how much money development banks can put to work."
+      },
+      {
+        "t": "p",
+        "x": "The idea starts with a constraint every development bank lives with. A lender can only lend as much as its capital base allows. Regulators and rating agencies want a cushion, so that a bank can absorb losses and keep its credit standing. That cushion is a discipline, but it can also limit lending when countries need it most."
+      },
+      {
+        "t": "p",
+        "x": "The CCF offers a way around that trap without weakening the bank. In plain terms, a shareholder government agrees in advance to provide capital to the development bank if specified stress conditions are met. Because the support is arranged beforehand, the bank can count on it, and that gives it room to expand lending within its existing capital base."
+      },
+      {
+        "t": "img",
+        "src": "news-img/cdb-ccf-cdb-banners-building.png",
+        "float": "right",
+        "alt": "Banners line the approach to the Caribbean Development Bank building",
+        "cap": "Banners line the approach to the Caribbean Development Bank building."
+      },
+      {
+        "t": "p",
+        "x": "The concept was set out in a CDB working paper, titled *From Concept to Contract: Contingent Capital Facilities and the G20 Reform of MDB Capital Adequacy Frameworks*. CDB presented the paper on October 14, 2026 in Bangkok, on the margins of the annual meetings of the International Monetary Fund and the World Bank. The paper covers how such a facility would work and includes template legal agreements that other institutions can adapt."
+      },
+      {
+        "t": "p",
+        "x": "The work was developed with support from the Children's Investment Fund Foundation, with design partners Cantium, Ardhill Advisory and Linklaters. Daniel M. Best is CDB's President."
+      },
+      {
+        "t": "p",
+        "x": "For readers, the point is not only about a new financial instrument. It is about how the region's development money is built. The question now is whether the Contingent Capacity Facility moves from working paper to signed contract, and how quickly. The release does not say when a first facility will be signed, and this piece will not guess."
+      },
+      {
+        "t": "p",
+        "x": "Sources: Caribbean Development Bank, \"CDB Advances New Solution to Expand Development Financing and Strengthen Crisis Response,\" October 14, 2026, Bridgetown, Barbados (caribank.org). CDB working paper, \"From Concept to Contract: Contingent Capital Facilities and the G20 Reform of MDB Capital Adequacy Frameworks,\" presented October 14, 2026, Bangkok."
+      }
+    ]
+  },
+  {
+    "id": "20261028-guyana-us",
+    "kind": "sub",
+    "sec": "Markets",
+    "sub": "Guyana",
+    "eyebrow": "Markets · Guyana",
+    "byline": "The Caribbean Ledger",
+    "filed": "October 28, 2026",
+    "series": null,
+    "seriesKey": null,
+    "headline": "Guyana Makes Its Case in Washington: Oil, Gas and a Data Centre Hub",
+    "stand": "A meeting between President Irfaan Ali and US Commerce Secretary Howard Lutnick points to a bigger ambition for Guyana: to be more than an oil story.",
+    "words": "464",
+    "front": true,
+    "img": "news-img/guyana-us-president-ali.png",
+    "blocks": [
+      {
+        "t": "p",
+        "x": "Few countries have changed as fast as Guyana. Offshore oil arrived, and the country's output, revenue and international profile followed. Now its leaders are asking what comes after the first wave of oil, and how a small country turns a resource windfall into a lasting economic base."
+      },
+      {
+        "t": "img",
+        "src": "news-img/guyana-us-oil-pipelines.png",
+        "float": "right",
+        "alt": "Pipelines laid along a rural road in Guyana",
+        "cap": "Pipeline installation along a rural road in Guyana."
+      },
+      {
+        "t": "p",
+        "x": "The latest chapter was written in Washington, D.C. The Government of Guyana's Department of Public Information (DPI) published the President's account of his talks with Secretary Lutnick on October 23, 2026, under the headline \"Guyana, US explores investment in oil and gas, data centres.\" According to that account, the discussions took place on a Wednesday, and they covered four areas."
+      },
+      {
+        "t": "p",
+        "x": "The first is oil and gas, where the talks focused on exploration. The second is infrastructure. The President said development and better connectivity could make Guyana a trade and commerce gateway to South America. The third is agriculture and housing, where he said US expertise could help create jobs, support food security and open opportunities for Guyanese families. The fourth, and the most forward-looking, is technology. The President said US support could help turn Guyana into a regional data centre hub and advance artificial intelligence, a move he said would create opportunities for Guyanese professionals and businesses."
+      },
+      {
+        "t": "p",
+        "x": "It is worth being precise about what was and was not announced. The government's account reports that Secretary Lutnick reaffirmed the United States' \"strong interest in continued investment in Guyana\" and recognized the country \"as a valued partner for growth and prosperity in the Americas.\" These are the President's words describing the meeting, not a direct statement from the Secretary. The account gives no dollar amounts, names no investors, sets no project dates and does not report any agreement signed. A meeting of this kind is a door opening, not a contract being signed."
+      },
+      {
+        "t": "img",
+        "src": "news-img/guyana-us-secretary-lutnick.png",
+        "float": "right",
+        "alt": "US Commerce Secretary Howard Lutnick",
+        "cap": "US Commerce Secretary Howard Lutnick."
+      },
+      {
+        "t": "p",
+        "x": "The data centre idea is not new in Guyana. In May 2026, DPI reported that President Ali had told a US-Guyana Business Exchange reception in Houston, Texas, that Guyana had drawn interest from some of the largest global data-centre developers. The Government of Guyana has now put data infrastructure on the agenda in Washington as well."
+      },
+      {
+        "t": "p",
+        "x": "For the Ledger's readers, the signal is clear. Guyana is trying to use its energy position to open new industries, from data infrastructure to agriculture and housing, and it is courting partners at the highest level of the US government. The meeting itself produced words, not contracts. The next signals to watch are concrete: a signed agreement, a named investor, or a timeline for the hub the President described."
+      },
+      {
+        "t": "p",
+        "x": "Sources: Department of Public Information, Government of Guyana, \"Guyana, US explores investment in oil and gas, data centres,\" October 23, 2026 (dpi.gov.gy). Department of Public Information, Government of Guyana, \"Guyana attracting major data centre investments: Pres Ali,\" May 7, 2026 (dpi.gov.gy)."
+      }
+    ]
+  },
+  {
+    "id": "20261028-guyana-dark-fleet",
+    "kind": "feature",
+    "sec": "Politics",
+    "sub": "Security",
+    "eyebrow": "Politics · Security",
+    "byline": "The Caribbean Ledger",
+    "filed": "October 28, 2026",
+    "series": null,
+    "seriesKey": null,
+    "headline": "The ghosts sailing under Guyana's name: how a region's good name became a smuggler's disguise",
+    "stand": "A Guyanese minister told the Caribbean Shipping Association that criminal operators are falsely registering ships under Caribbean states to move sanctioned oil, guns and people. For a region that lives by the sea, its own registries are now a target.",
+    "words": "974",
+    "front": true,
+    "img": "news-img/guyana-dark-fleet-parliament-georgetown.png",
+    "blocks": [
+      {
+        "t": "p",
+        "x": "There is a particular insult in having your name stolen by a criminal, and that is what Guyana told the Caribbean this week is happening at sea. On Monday, October 26, 2026, at the opening of the 56th annual general meeting, conference and exhibition of the Caribbean Shipping Association in Georgetown, Minister of Public Utilities and Aviation Deodat Indar said that a so-called dark fleet is fraudulently claiming the national registrations of Caribbean states in order to move guns, sanctioned oil and smuggled people. The Guyana Chronicle and the Jamaica Observer carried his remarks on October 26 and 27. He did not reach for diplomatic language. The practice, he said, is \"a curse on the shipping industry\" and \"a black stain on maritime authorities.\" The region cannot end it alone, he told the gathering: \"If we don't work together, [we] simply can't stamp it out.\""
+      },
+      {
+        "t": "p",
+        "x": "He spoke with authority because Guyana has its own case. In April 2026, United States forces seized a tanker, the Majestic X, in the Indian Ocean while it was carrying Iranian oil and claiming Guyanese registration. The United States had sanctioned the same vessel in 2024 under its earlier name, PHONIX. Guyana's Maritime Administration Department (MARAD) has said the claim was false and that the ship was never registered in Guyana. In a separate statement reported in December 2025, MARAD raised concerns about the sanctioned tanker SKIPPER, formerly ADISA, which US authorities seized off Venezuela while it was falsely displaying Guyana's registration."
+      },
+      {
+        "t": "p",
+        "x": "Indar said he had seen the problem firsthand together with MARAD Director General Stephen Thomas. MARAD says it has identified cases of vessels falsely claiming Guyanese registration since 2021, and that it shares information on fraudulent registrations with UN maritime states and international bodies. Indar also described an operator who registered vessels to a fake state based on a tiny, uninhabited island in the South Pacific. The reports do not name the island."
+      },
+      {
+        "t": "h",
+        "x": "What a false registration buys"
+      },
+      {
+        "t": "p",
+        "x": "Every ship sails under the authority of the country that registers it, and that authority is what gives a vessel standing at sea. A false registration is therefore worth exactly what a real one is worth to the people checking it, which is why it is so useful to a sanctions evader. A ship that appears to belong to a respectable register can carry barred cargo until someone takes the trouble to check the paperwork."
+      },
+      {
+        "t": "p",
+        "x": "Guyana's own rules make that check possible. Its registry is closed. According to the reports of Indar's remarks, only vessels owned by Guyanese nationals and residents, CARICOM citizens, or companies established under Guyana's laws may be registered. A claim to a Guyanese registration that falls outside those owners is a claim that can be tested, and MARAD says it has been doing that testing for years."
+      },
+      {
+        "t": "h",
+        "x": "Why the cost lands on legitimate registries"
+      },
+      {
+        "t": "p",
+        "x": "Indar's warning was that the damage does not stay with the criminal. It reaches legitimate registries, shipping lines and insurers. A criminal operator who is caught simply disappears behind a new name. The register whose name was used is left answering questions about its own integrity, and every honest owner who registers a ship there pays for the doubt."
+      },
+      {
+        "t": "p",
+        "x": "That is the core of the regional problem. The Caribbean's registries compete for legitimate business, and a single exposed fraud can make all of them look less reliable. Guyana is not the only state in that position, and the reports make clear that Indar's concern is shared across the region rather than limited to one country."
+      },
+      {
+        "t": "h",
+        "x": "Guyana's oil and its good name"
+      },
+      {
+        "t": "p",
+        "x": "The issue is sharper for Guyana because it is now a major energy story. President Irfaan Ali, speaking to reporters on April 24, 2026, said the problem had been raised with an international body and with other partners. \"It's not a matter of being concerned; it's a matter that you have fraudsters operating out there,\" he said. \"We have raised this to the international body, we have raised this, and we have raised this with all other partners.\""
+      },
+      {
+        "t": "p",
+        "x": "A country that wants lenders, insurers and buyers to see it as a well-governed energy exporter cannot afford to have its registration turn up on a sanctioned tanker in the Indian Ocean. Whether that reputational risk becomes a financial one depends on how quickly the fraud is exposed and how credibly the registry responds."
+      },
+      {
+        "t": "h",
+        "x": "The remedy, as far as the reports go"
+      },
+      {
+        "t": "p",
+        "x": "Indar's answer was collective. No single state, he said, can end the practice on its own, and the Caribbean must act together. The reports of his remarks do not describe a specific mechanism for doing so, and this feature will not invent one. The question for the region is whether that call to cooperate turns into shared verification, faster action on false claims and a common position in the forums where shipping rules are set. Those are the steps the reports point toward, and they are the ones to watch."
+      },
+      {
+        "t": "p",
+        "x": "The Ledger credits this reporting to the Guyana Chronicle and the Jamaica Observer, which carried Indar's remarks on October 26 and 27, 2026, to Kaieteur News, which reported them on October 27, 2026, and to Guyana's Maritime Administration Department, whose statements on the Majestic X and SKIPPER cases are cited above."
+      },
+      {
+        "t": "p",
+        "x": "Sources: Guyana Chronicle, report on Minister Deodat Indar's remarks at the Caribbean Shipping Association 56th AGM, October 26, 2026, and report on the same remarks, October 27, 2026 (guyanachronicle.com). Jamaica Observer, report on the same remarks, October 27, 2026 (jamaicaobserver.com). Kaieteur News, report on the same remarks, October 27, 2026 (kaieteurnewsonline.com). Guyana Maritime Administration Department, press release on the seizure of the fraudulently registered vessel, April 23, 2026 (dpi.gov.gy). Guyana Chronicle, report on MARAD's statement on the US-seized tanker, April 24, 2026 (guyanachronicle.com). Guyana Chronicle, report on President Irfaan Ali's remarks, April 24, 2026 (guyanachronicle.com)."
+      }
+    ]
+  },
+  {
+    "id": "20261028-nevis-geothermal",
+    "kind": "island",
+    "sec": "Islands",
+    "sub": "Nevis",
+    "eyebrow": "Islands · Nevis",
+    "byline": "The Caribbean Ledger",
+    "filed": "October 28, 2026",
+    "series": null,
+    "seriesKey": null,
+    "headline": "Nevis Geothermal",
+    "stand": "The Nevis Island Administration says its geothermal project is moving toward the drilling phase, with a rig due from Iceland and a 30-megawatt plant planned as the first stage.",
+    "words": "686",
+    "front": true,
+    "img": "news-img/nevis-geothermal-brantley-portrait.png",
+    "blocks": [
+      {
+        "t": "p",
+        "x": "Nevis has spent years trying to replace imported fuel with power from beneath its own ground. The latest official update on that effort came from Premier Mark Brantley at his monthly press conference on July 28, 2026, as published by the Nevis Island Administration (NIA) that day. The Premier's message was that the project is moving, with some delay but without a reversal."
+      },
+      {
+        "t": "p",
+        "x": "\"On the geothermal project we have seen significant progress,\" Brantley said. He acknowledged that the timetable has slipped. \"We are hopeful that after some delays occasioned by some internal matters that had to be resolved,\" he said, \"we are now full steam ahead.\""
+      },
+      {
+        "t": "p",
+        "x": "The next physical step is the drill rig. According to the Premier, the rig is to be inspected in Iceland and then shipped to Nevis. \"We expect that the drill rig is going to be mobilized and be with us in short order,\" he said. \"I'm told the next step is for us to inspect the drill rig in Iceland and then for the drill rig to be shipped to us.\""
+      },
+      {
+        "t": "img",
+        "src": "news-img/nevis-geothermal-brantley-geothermal-site.png",
+        "float": "right",
+        "alt": "Premier Mark Brantley at the geothermal project site",
+        "cap": "Premier Mark Brantley at the geothermal project site."
+      },
+      {
+        "t": "p",
+        "x": "Timing is the question readers will ask first. Brantley said the rig's arrival date had originally been set for August. \"The initial date we had been given was August,\" he said. \"We may have some slight slippage but not much.\" Once the rig is on the island, he expects drilling to start this year. \"Once it is shipped and on island, we would then expect that drilling should commence this year for sure,\" he said."
+      },
+      {
+        "t": "p",
+        "x": "The financing is the reason the project is moving at all. The NIA release says development is being financed through a combination of international sources. These include approximately US$51.6 million from the Green Climate Fund, channeled through the Caribbean Development Bank and the Inter-American Development Bank, and US$20 million from the Saudi Fund for Development. Together, those amounts come to approximately US$71.6 million. The release says the initial phase is expected to support a 30-megawatt geothermal power plant."
+      },
+      {
+        "t": "p",
+        "x": "Brantley said that the funding is now flowing. \"That funding is flowing, we anticipate that full mobilization will occur shortly,\" he said. He also thanked the federal government in St. Kitts and Nevis for its role. \"We are very much looking forward to that and again I go on record to thank Prime Minister Drew and the Federal Government,\" he said. \"It is their cooperation partnership on this that has allowed us to get this far.\""
+      },
+      {
+        "t": "img",
+        "src": "news-img/nevis-geothermal-brantley-desk.png",
+        "float": "right",
+        "alt": "Premier Mark Brantley at his desk",
+        "cap": "Premier Mark Brantley at his desk."
+      },
+      {
+        "t": "p",
+        "x": "Brantley framed the project as a shared one across the two islands. \"I'm thankful to him, grateful for that partnership, and we look forward to working jointly for the people of both islands to have clean, cheap, renewable energy available to them,\" he said. He put the project in terms of the people it is meant to serve. \"I'm grateful for the opportunity to work on delivering such a significant project for the benefit of the people of Nevis and for the people of St. Kitts,\" he said."
+      },
+      {
+        "t": "p",
+        "x": "Readers should keep two dates in view. The July 28 update is the most recent official statement this piece relies on. The NIA release does not name the rig's manufacturer, owner or drilling contractor, so those details are not reported here. Earlier, in April, the Premier told a press conference that a drilling contract had been signed between Iceland Drilling and Nevlec, Nevis Electricity Company Limited. That account comes from press coverage of the April 28 briefing, not from the NIA release, and the contract value has not been published."
+      },
+      {
+        "t": "img",
+        "src": "news-img/nevis-geothermal-brantley-iceland-cowi-meeting.png",
+        "float": "right",
+        "alt": "Premier Mark Brantley meets with Iceland Drilling and COWI representatives",
+        "cap": "Premier Mark Brantley meets with representatives of Iceland Drilling and COWI."
+      },
+      {
+        "t": "p",
+        "x": "What comes next is the test. The rig has to be inspected, shipped and set up, and the first well has to be drilled. Only then will the Premier's central claim, that the resource is there, be shown in the ground."
+      },
+      {
+        "t": "p",
+        "x": "Sources: Nevis Island Administration, \"Premier Brantley: Geothermal Project Advances Toward Drilling Phase,\" July 28, 2026 (nia.gov.kn). Premier Mark Brantley's remarks at the monthly press conference of April 28, 2026, as reported in The St. Kitts and Nevis Observer, May 2, 2026 (thestkittsnevisobserver.com). The contract details in the final paragraph are from that press coverage and are not from an NIA release."
+      }
+    ]
+  },
+  {
+    "id": "20261028-sports-athlete-wealth",
+    "kind": "desk",
+    "sec": "Sport",
+    "sub": "Sports",
+    "eyebrow": "Sport · Sports",
+    "byline": "The Caribbean Ledger",
+    "filed": "October 28, 2026",
+    "series": null,
+    "seriesKey": null,
+    "headline": "The money after the whistle: why athlete wealth management is crowded, and where it still fails",
+    "stand": "Athletes earn more, earlier, than most clients ever will. A courtroom dispute involving former NBA player Paul Pierce shows how quickly those earnings can become a public argument.",
+    "words": "855",
+    "front": true,
+    "img": "news-img/sports-athlete-wealth-pierce-celtics.png",
+    "blocks": [
+      {
+        "t": "p",
+        "x": "Professional athletes earn large sums over a short career, and the industry that wants to manage that money has grown with them. Banks, brokerages, family offices and boutique firms all now run sports divisions. Their pitch is the same: athletes are young, wealthy and short of time, and they need someone to make the money last."
+      },
+      {
+        "t": "p",
+        "x": "Advisers who work with them describe the problem in similar terms. Molly Cloud, a financial adviser and director of sports and entertainment at Morgan Stanley, has said, \"There is so much money that wasn't around 10 years ago.\" Stacie Jacobsen of Bernstein Private Wealth Management has put the risk plainly: athletes are \"earning more at a younger age than they ever will during the rest of their life.\" James Beale of Rockefeller Capital Management has noted that athletes \"put 99% of their time into taking care of their body, managing their health and training,\" which leaves little room for money decisions."
+      },
+      {
+        "t": "p",
+        "x": "The industry's own history shows the gap. A 2015 report on athlete clients cited Mark Castell of HPM Partners, who said, \"Everyone wants to get their hands on athletes' money and sell them something.\" That same report noted that many athletes retire without lasting wealth. It said a US$1 million annual salary over a five-year career may leave about US$1 million after taxes and spending, which an adviser said is generally not enough to live on for life. It also said Jack Nicklaus nearly went bankrupt in the mid-1980s, and that Antoine Walker spent more than US$110 million before filing for bankruptcy in 2012."
+      },
+      {
+        "t": "p",
+        "x": "Fraud is a separate risk. An EY report from 2021, cited in an NBC News feature on the sector, found that professional athletes lost nearly US$600 million to fraud between 2004 and 2019. The same feature described how US$16 million disappeared from Shohei Ohtani's accounts, and that his interpreter later pleaded guilty to stealing the money to cover gambling losses."
+      },
+      {
+        "t": "p",
+        "x": "The Pierce dispute shows how a public record can turn private planning into a headline. In a child support case filed in 2026, former partner Princess Santiago sought US$29,811 a month in child support and US$100,000 for legal fees, according to filings reported by TMZ on July 31, 2026. Pierce proposed paying about US$4,145 a month, according to the same reporting and to Fadeaway World's August 1, 2026 account. He said he has been paying US$5,000 a month voluntarily. He said his 2025 income was US$1.5 million, much of it from Fox Sports payments that end in September 2026. Those income figures come from his court filing, and TMZ reports that they are his own figures. Pierce says Santiago earns more than US$400,000 a year, which contradicts her claim of limited resources."
+      },
+      {
+        "t": "p",
+        "x": "The reporting also includes a claim this piece cannot confirm. A TMZ Sports Instagram post described Pierce as \"drowning financially\" and struggling to pay monthly bills. The court coverage we reviewed does not use those words, and we could not find the reporting behind the post. This piece therefore does not assess Pierce's finances. The dispute is between two parties in a court case, and both sides' figures are contested."
+      },
+      {
+        "t": "img",
+        "src": "news-img/sports-athlete-wealth-pierce-portrait.png",
+        "float": "right",
+        "alt": "Paul Pierce",
+        "cap": "Paul Pierce."
+      },
+      {
+        "t": "p",
+        "x": "What the industry offers in response is a set of practices rather than a product. Advisers describe education as a core service, because many athletes come from families without a background in money. They describe restraint on large purchases, careful checks on investments pitched by friends and relatives, and planning for careers that can end without warning. Several advisers also say athletes overestimate their own investing skill, particularly in real estate."
+      },
+      {
+        "t": "p",
+        "x": "The industry's statistics are older than the current wave of earnings. A 2011 report on the sector cited Sports Illustrated's estimate that nearly 80 percent of former NFL players were under financial stress within two years of retirement, and a figure that about 60 percent of former pro basketball players go bankrupt within five years of retiring. Those figures are widely repeated but predate the current contract and endorsement boom, and the Ledger has not re-verified them against a primary source."
+      },
+      {
+        "t": "p",
+        "x": "For the Ledger's readers, the lesson is that the athletes who need planning most are often the ones the industry courts least. The large, public cases are the ones that make the news. The quieter problem is the athlete with a modest contract who retires into a changed financial life. Whether the sector's new sports divisions serve that athlete, or only the largest contracts, is the question the industry has yet to answer in public."
+      },
+      {
+        "t": "p",
+        "x": "Sources: TMZ, reporting on the child support dispute between Paul Pierce and Princess Santiago, July 31, 2026 (updated September 2, 2026) (tmz.com). Fadeaway World, report on Pierce's response, August 1, 2026 (fadeawayworld.net). TMZ Sports, Instagram post on Pierce, 2026 (not verified; the underlying reporting was not available). Wealth Management, \"Working With Pro Athletes: Dream Clients Can Also Be a Nightmare,\" Charles Paikert, October 4, 2011 (wealthmanagement.com). Wealth Management, Dan Weil, June 17, 2015. NBC News, feature on athlete wealth management and fraud, undated in the text reviewed. Morgan Stanley, Bernstein Private Wealth Management and Rockefeller Capital Management advisers, as quoted in the NBC News feature."
+      }
+    ],
+    "bigRead": true
+  },
+  {
+    "id": "20261028-svg-cruise-port",
+    "kind": "desk",
+    "sec": "Economy",
+    "sub": "Tourism",
+    "eyebrow": "Economy · Tourism",
+    "byline": "The Caribbean Ledger",
+    "filed": "October 28, 2026",
+    "series": null,
+    "seriesKey": null,
+    "headline": "St. Vincent signs its cruise port over to a 30-year operator, and keeps the title",
+    "stand": "The Government of St. Vincent and the Grenadines has signed an agreement with Global Ports Holding to manage, develop and operate the country's cruise port, with the facilities staying under state ownership.",
+    "words": "408",
+    "front": true,
+    "img": "news-img/svg-cruise-port-kingstown-cruise-berth.png",
+    "blocks": [
+      {
+        "t": "p",
+        "x": "Cruise ports are one of the Caribbean's most visible infrastructure bets, and one of the easiest to hand to a private operator. St. Vincent and the Grenadines has now chosen that route, with a deal that its government describes as a development milestone and that keeps ownership of the assets in public hands."
+      },
+      {
+        "t": "p",
+        "x": "The Minister of Tourism, Kishore Shallow, announced the planned signing in Parliament on Thursday, October 22, 2026. He described it as a milestone in the development of the country's cruise sector and the result of extensive legal, technical, commercial and policy work. At that point, the Minister said the government would sign an agreement with Global Ports Holding (GPH) on the Monday that followed."
+      },
+      {
+        "t": "p",
+        "x": "Reports of the signing say it took place on Monday, October 26, 2026. The agreement is for GPH to manage, develop and operate the country's cruise port facilities, while the facilities remain under government ownership."
+      },
+      {
+        "t": "p",
+        "x": "The structure is built in phases. The first phase will expand the existing Kingstown cruise berth. The second will add a new cruise pier west of the existing facility. The agreement requires GPH to invest at least US$20 million in phase one and US$60 million in phase two. Reports of the Minister's remarks describe the wider arrangement as paving the way for a 30-year concession and up to EC$250 million in phased investment. The two sets of figures are in different currencies, and this piece has not seen the signed agreement itself."
+      },
+      {
+        "t": "p",
+        "x": "The agreement also includes exclusivity over the 30-year term, subject to minimum thresholds, and gives the local side the right to acquire up to 30 percent of the company's issued share capital. Existing tenants at the port will continue to operate on their current terms for three years, according to reports of the agreement."
+      },
+      {
+        "t": "p",
+        "x": "For the government, the attraction is capacity and reach. Reports describe GPH as the world's largest cruise port operator. For the country, the test will be whether the phased investment arrives on schedule, whether the local share offer is taken up, and whether the three-year protection for existing tenants gives way to a stable arrangement for the businesses that depend on the port."
+      },
+      {
+        "t": "p",
+        "x": "Sources: Government of St. Vincent and the Grenadines, Minister of Tourism Kishore Shallow's statement in Parliament, October 22, 2026, as reported by iWitness News, October 22, 2026 (iwnsvg.com). Reports of the signing on Monday, October 26, 2026 and the agreement terms, iWitness News, October 27, 2026 (iwnsvg.com)."
+      }
+    ]
+  },
+  {
+    "id": "20261028-bahamas-tbill",
+    "kind": "desk",
+    "sec": "Economy",
+    "sub": "Public Finance",
+    "eyebrow": "Economy · Public Finance",
+    "byline": "The Caribbean Ledger",
+    "filed": "October 28, 2026",
+    "series": null,
+    "seriesKey": null,
+    "headline": "The Bahamas takes tenders today for B$208.4 million in one-year bills",
+    "stand": "The Central Bank of The Bahamas has set October 28 as the tender date for a 364-day Treasury bill, with settlement two days later.",
+    "words": "213",
+    "front": true,
+    "img": "news-img/bahamas-tbill-central-bank-seal.png",
+    "blocks": [
+      {
+        "t": "p",
+        "x": "The Central Bank of The Bahamas set today, October 28, 2026, as the tender date for its October Treasury bill. Customer tenders at the Central Bank are due by 3:00 p.m. The term sheet, published by the bank on October 20, 2026, offers B$208,401,000 of a 364-day Bahamas Government Treasury bill under security identifier BSTB00007764."
+      },
+      {
+        "t": "p",
+        "x": "The bill settles on October 30, 2026 and matures on October 29, 2027. Tenders are submitted as a price, to four decimal places, rather than as a discount rate. The term sheet does not state a minimum tender price."
+      },
+      {
+        "t": "img",
+        "src": "news-img/bahamas-tbill-central-bank-building.png",
+        "float": "right",
+        "alt": "The Central Bank of The Bahamas building",
+        "cap": "The Central Bank of The Bahamas building."
+      },
+      {
+        "t": "p",
+        "x": "The document also says competitive and non-competitive investors may buy 91-day and 182-day bills, but it gives no amounts for those tenors. The offer may grow or shrink, and the issuer may cap it. Competitive tenders must be for a nominal value of B$500,100 or more. Non-competitive tenders must be for less than B$500,000. The term sheet does not say how amounts between those two thresholds are treated."
+      },
+      {
+        "t": "p",
+        "x": "The term sheet does not report results. Those will be needed to show what rate the government actually pays on one-year money, and this piece will be updated if the bank publishes them."
+      },
+      {
+        "t": "p",
+        "x": "Sources: Central Bank of The Bahamas, \"October 2026 Treasury Bill Term Sheet #2,\" published October 20, 2026 (centralbankbahamas.com)."
       }
     ]
   }
