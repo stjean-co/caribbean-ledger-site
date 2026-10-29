@@ -14647,7 +14647,7 @@ function closeDrawer(){document.getElementById('drawer').classList.remove('open'
 function nav(k){closeDrawer();location.href='ledger-home.html#'+k;}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer();});
 <\/script>
-<!-- Uniform panel height: the other weather panels match the hourly forecast panel's height (hourly view is the reference). -->
+<!-- Uniform panel height: the other weather panels match the hourly forecast panel's height, with everything visible (no scrolling). -->
 <script>
 (function(){
   function fit(){
@@ -14656,14 +14656,17 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer(
     var ref=fcH.closest('.block');
     if(!ref) return;
     var H=ref.offsetHeight;
+    if(!H) return;
     var panels=[document.getElementById('cc')];
     var w=document.getElementById('worldRow'); if(w) panels.push(w.closest('.block'));
     var c=document.getElementById('hclock'); if(c) panels.push(c.closest('.block'));
     panels.forEach(function(p){
       if(!p) return;
-      p.style.boxSizing='border-box';
-      p.style.height=H+'px';
-      p.style.overflow='auto';
+      p.style.zoom=''; p.style.minHeight=''; p.style.height=''; p.style.overflow='';
+      var h0=p.offsetHeight;
+      if(!h0) return;
+      if(h0>H){ p.style.zoom=String(H/h0); }
+      else if(h0<H){ p.style.minHeight=H+'px'; }
     });
   }
   function init(){
@@ -14673,7 +14676,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer(
     if(window.ResizeObserver&&ref) new ResizeObserver(fit).observe(ref);
     window.addEventListener('resize',fit);
     var t=document.getElementById('tabHourly'); if(t) t.addEventListener('click',function(){setTimeout(fit,0);});
-    setTimeout(fit,400); setTimeout(fit,1500); setTimeout(fit,4000);
+    setTimeout(fit,400); setTimeout(fit,1500); setTimeout(fit,4000); setTimeout(fit,8000);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();<\/script>
