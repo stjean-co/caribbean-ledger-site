@@ -6406,7 +6406,7 @@ var capStory=take(1)[0]||null;
     +'<p class="stand">'+esc(lead1.stand||'')+'</p>'
     +'<div class="byl">By '+esc(lead1.byline||'The Caribbean Ledger')+(lead1.filed?' &middot; Filed '+esc(lead1.filed):'')+'</div>'
     +'</article>'
-    +(pair.length?'<div class="h3-secpair">'+pair.map(function(a){return cardHTML(a,true);}).join('')+'</div>':'')):'';
+    +(pair.length?'<div class="h3-secpair">'+pair.map(function(a){return spCard(a);}).join('')+'</div>':'')):'';
   var PR_CARD=(ART.filter(function(a){return a&&a.headline&&/Puerto Rico Mourns/.test(a.headline);})[0])||null;var centerMore='<div class="h3-lab" style="margin-top:30px">More in sport</div><div style="display:flex;flex-direction:column;gap:18px">'+centerMore_.map(function(a){return cardHTML(a,true);}).join('')+'</div>';
   var band1='<section class="hero"><div class="hgrid3">'
     +'<div class="h3-left"><div class="h3-lab">Sports stories</div><div class="tstory-wrap">'+leftList.map(ledTstory).join('')+'</div>'
@@ -6572,6 +6572,16 @@ function spsGameCard(s){
 }
 function sportScoreFilter(v){document.querySelectorAll('#spsRow .sps-grp').forEach(function(g){g.style.display=(v==='all'||g.getAttribute('data-sp')===v)?'':'none';});}
 function sportScoreScroll(d){var r=document.getElementById('spsRow');if(r)r.scrollBy({left:d*400,behavior:'smooth'});}
+function spCapSentences(t,n){
+  n=n||3; t=String(t||'').trim(); if(!t) return '';
+  var raw=t.split(/(?<=[.!?])\s+(?=["“(A-Z0-9])/), out=[];
+  raw.forEach(function(x){
+    if(out.length && /\b(St|Dr|Mr|Ms|Mrs|Gov|No|vs|Jr|Sr|Inc|Co|Ltd|Gen|Col|Lt|Sgt|Prof)\.$/.test(out[out.length-1])) out[out.length-1]+=' '+x;
+    else out.push(x);
+  });
+  return out.slice(0,n).join(' ');
+}
+function spCard(a){ return cardHTML(Object.assign({},a,{stand:spCapSentences(a.stand,3)}),true); }
 function spPairMedia(a,label){
   var has=((COVERS[a.id]||{}).img||a.img);
   var ph='<div class="sp-ph"><b>The Caribbean Ledger</b><span>'+esc(label||'Sport')+'</span></div>';
@@ -6581,7 +6591,7 @@ function spPairMedia(a,label){
 function spPairHTML(arr,labels){
   labels=labels||[];
   var cell=function(a,i){ if(!a) return '<div class="sp-pair-c"></div>';
-    return '<div class="sp-pair-c"><div class="sp-pair-k">'+esc(labels[i]||'')+'</div>'+cardHTML(a,true)+'</div>'; };
+    return '<div class="sp-pair-c"><div class="sp-pair-k">'+esc(labels[i]||'')+'</div>'+spCard(a)+'</div>'; };
   return '<div class="sp-pair">'+cell(arr[0],0)+cell(arr[1],1)+'</div>';
 }
 function spFeatured(a){
