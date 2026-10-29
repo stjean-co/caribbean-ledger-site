@@ -5669,6 +5669,7 @@ function bonLeaderboard(){
 /* Mid-day Breaking strip: a thin band under the front-page masthead, newest items first, three at most. */
 function brkStripHTML(){
   var list=(typeof BREAKING!=='undefined'&&BREAKING)?BREAKING:[];
+  list=list.filter(function(b){ var t=Date.parse(b&&b.published); return !isNaN(t) && (Date.now()-t)>=0 && (Date.now()-t)<86400000; });
   if(!list.length)return '';
   var items=list.slice(0,3).map(function(b){
     var inner='<span class="brk-w">'+esc(b.when||b.filed||'')+'</span><span class="brk-h">'+esc(b.headline)+'</span>';

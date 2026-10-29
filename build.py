@@ -73,6 +73,19 @@ _front = sync_art(_front, arts, archive)
 _brk_path = os.path.join(ROOT, "content", "breaking.json")
 _brk = json.load(open(_brk_path, encoding="utf-8")) if os.path.exists(_brk_path) else []
 _brk = [b for b in _brk if isinstance(b, dict) and b.get("headline")]
+# 24-hour rule: an item leaves the strip and the Breaking page 24 hours after its "published" time.
+# Items with no usable "published" time are dropped, since their age cannot be checked.
+_brk_now = datetime.datetime.now(datetime.timezone.utc)
+def _brk_live(b):
+    try:
+        t = datetime.datetime.fromisoformat(str(b.get("published") or ""))
+        if t.tzinfo is None: t = t.replace(tzinfo=datetime.timezone(datetime.timedelta(hours=-4)))
+        return datetime.timedelta(0) <= _brk_now - t < datetime.timedelta(hours=24)
+    except Exception:
+        return False
+_brk = [b for b in _brk if _brk_live(b)]
+for _b in _brk:
+    if len(str(_b.get("headline", ""))) > 63: print("breaking headline over 63 characters:", _b.get("headline"))
 _brk_js = "/*BRK_START*/var BREAKING=" + json.dumps(_brk, ensure_ascii=False) + ";/*BRK_END*/"
 _brk_re = re.compile(r"/\*BRK_START\*/.*?/\*BRK_END\*/", re.S)
 if _brk_re.search(_front):
