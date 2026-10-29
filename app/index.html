@@ -14627,6 +14627,24 @@ if(window.ResizeObserver){var ro=new ResizeObserver(alignAd);[".wxrad",".wxrail"
 var n=0,t=setInterval(function(){alignAd();if(++n>60)clearInterval(t);},250);
 alignAd();
 })();<\/script>
+<!-- Sections drawer for the weather page (the weather page had its menu button but no drawer, so it did nothing) -->
+<style>.drawer-back{position:fixed;inset:0;background:rgba(10,15,25,.55);opacity:0;visibility:hidden;transition:opacity .25s;z-index:880}.drawer-back.on{opacity:1;visibility:visible}.drawer{position:fixed;top:0;left:0;bottom:0;width:330px;max-width:86vw;background:#F9F4E8;color:#1b1a17;z-index:890;transform:translateX(-100%);transition:transform .28s ease;overflow-y:auto;box-shadow:0 0 44px rgba(0,0,0,.25)}.drawer.open{transform:none}.drawer-hd{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid #d8cfba}.drawer-wm{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:18px;color:#1b1a17}.drawer-x{background:none;border:0;font-size:26px;cursor:pointer;color:#1b1a17}.dg{padding:14px 22px}.dg h5{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8F6E2E;margin:0 0 8px}.dg a{display:block;font-size:15px;color:#1b1a17;padding:7px 0;border-bottom:1px solid #e4dac0;cursor:pointer;text-decoration:none}.dg a:hover{color:#8F6E2E}</style>
+<div class="drawer-back" id="drawerBack" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer" aria-label="All sections">
+  <div class="drawer-hd"><span class="drawer-wm">The Caribbean Ledger</span><button class="drawer-x" onclick="closeDrawer()" aria-label="Close">&times;</button></div>
+  <div class="dg"><h5>News</h5>
+    <a onclick="nav('home')">Home</a><a onclick="nav('economy')">Economy</a><a onclick="nav('markets')">Markets</a><a onclick="nav('ec_finance')">Finance</a><a onclick="nav('ec_companies')">Companies</a><a onclick="nav('policy')">Policy</a><a onclick="nav('global')">Global Lens</a><a onclick="nav('sport')">Sport</a></div>
+  <div class="dg"><h5>Life &amp; Arts</h5>
+    <a onclick="nav('lifestyle')">Life &amp; Arts</a><a onclick="location.href='la/ledger-table.html'">The Ledger Table</a><a href="ledger-weather.html">Weather</a></div>
+  <div class="dg"><h5>The Ledger</h5>
+    <a onclick="nav('about')">About Us</a><a onclick="nav('leadership')">Leadership</a><a onclick="nav('careers')">Careers</a><a onclick="nav('myledger')">myLedger</a></div>
+</aside>
+<script>
+function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('drawerBack').classList.add('on');}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('drawerBack').classList.remove('on');}
+function nav(k){closeDrawer();location.href='ledger-home.html#'+k;}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer();});
+<\/script>
 </body></html>
 </script>
 <script type="text/html" id="pg::ledger-store.html"><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%27100%27%20r%3D%2796%27%20fill%3D%27%23000000%27%2F%3E%3Ctext%20x%3D%27100%27%20y%3D%27129%27%20fill%3D%27%23FFFFFF%27%20font-family%3D%27Georgia%2Cserif%27%20font-weight%3D%27900%27%20font-size%3D%2778%27%20text-anchor%3D%27middle%27%20letter-spacing%3D%27-4%27%3ETCL%3C%2Ftext%3E%3C%2Fsvg%3E"><meta name="robots" content="noindex,nofollow"><title>The Ledger Store, The Caribbean Ledger</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=JetBrains+Mono:wght@500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"><style>:root{--paper:#FBF6E9;--panel:#fff;--ink:#17202e;--ink2:#38435a;--mut:#71798a;--rule:#E4DCC6;--rule2:#eee7d3;--gold:#B89849;--gold-d:#8a6c2b;--warm:#B8431A;--cool:#2f6f8f;--navy:#0B2545;--navy2:#1F3A5F;--serif:'Fraunces',Georgia,serif;--body:'Source Serif 4',Georgia,serif;--mono:'JetBrains Mono',monospace;--w:1240px;--g:26px}*{box-sizing:border-box}html,body{margin:0}body{background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.5;overflow-x:hidden}a{color:inherit;text-decoration:none}.wrap{max-width:var(--w);margin:0 auto;padding:0 var(--g)}
