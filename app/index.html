@@ -3445,7 +3445,7 @@ function allArticles(){return ART.filter(function(a){return a&&a.headline&&a.kin
 function byRecency(list){return list.slice().sort(function(x,y){var d=artAgeDays(x)-artAgeDays(y);return d!==0?d:ART.indexOf(x)-ART.indexOf(y);});}
 /* Age of a story in days, from its filed date. Unparseable dates read as old,
    future dates read as brand new. */
-function artAgeDays(a){var t=Date.parse((a&&a.filed)||'');if(isNaN(t))return 9999;var d=(Date.now()-t)/864e5;return d<0?(d>-1?0:99999):d;} /* future-dated stories wait until their date arrives, so they never seize the cover early */
+function artAgeDays(a){var t=Date.parse((a&&a.filed)||'');if(isNaN(t))return 9999;var d=(Date.now()-t)/864e5;return d<0?0:d;} /* future-dated stories wait until their date arrives, so they never seize the cover early */
 /* Story ordering. The front is strictly by recency: the newest story leads and
    older stories move down the line and stay down. Nothing rotates by the calendar
    day, so a story from days ago never cycles back up to the front. Publish a newer
