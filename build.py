@@ -68,6 +68,17 @@ arts = arts["articles"] if isinstance(arts, dict) else arts
 archive = json.load(open(os.path.join(ROOT, "content", "archive.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "content", "archive.json")) else []
 check_manifest(arts, archive, os.path.join(ROOT, "content", "manifest.json"))
 _front = sync_art(_front, arts, archive)
+# Breaking News (mid-day): content/breaking.json feeds the strip under the front-page masthead
+# and the Breaking page. It is separate from articles.json, so the morning-edition QC is unaffected.
+_brk_path = os.path.join(ROOT, "content", "breaking.json")
+_brk = json.load(open(_brk_path, encoding="utf-8")) if os.path.exists(_brk_path) else []
+_brk = [b for b in _brk if isinstance(b, dict) and b.get("headline")]
+_brk_js = "/*BRK_START*/var BREAKING=" + json.dumps(_brk, ensure_ascii=False) + ";/*BRK_END*/"
+_brk_re = re.compile(r"/\*BRK_START\*/.*?/\*BRK_END\*/", re.S)
+if _brk_re.search(_front):
+    _front = _brk_re.sub(lambda m: _brk_js, _front, count=1)
+else:
+    _front = _front.replace("function homeView(scope){", _brk_js + "\nfunction homeView(scope){", 1)
 _front_before = len(_front)
 _ext_map = {"jpeg": "jpg", "jpg": "jpg", "png": "png", "webp": "webp", "gif": "gif", "svg+xml": "svg",
             "mpeg": "mp3", "mp3": "mp3", "wav": "wav", "ogg": "ogg", "mp4": "mp4", "webm": "webm"}
@@ -471,6 +482,36 @@ open(f"{OUT}/404.html","w",encoding="utf-8").write(
     'display:flex;align-items:center;justify-content:center;height:100vh;margin:0}</style>'
     '</head><body>Taking you to The Caribbean Ledger&hellip;</body></html>')
 
+# --- Breaking News page (mid-day items from content/breaking.json, newest first) ---
+_brk_rows = "".join(
+    f'<li class="brk-row"><span class="brk-w">{esc(b.get("when") or b.get("filed") or "")}</span>'
+    + (f'<a href="{esc(b["link"])}">{esc(b["headline"])}</a>' if b.get("link") else f'<span class="brk-h">{esc(b["headline"])}</span>')
+    + (f'<p>{esc(b["stand"])}</p>' if b.get("stand") else "")
+    + "</li>"
+    for b in _brk)
+_brk_empty = '<li class="brk-row"><span class="brk-h">No breaking stories right now.</span></li>'
+open(f"{OUT}/breaking.html", "w", encoding="utf-8").write(
+    '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+    '<meta name="viewport" content="width=device-width,initial-scale=1">'
+    '<title>Breaking News | The Caribbean Ledger</title>'
+    f'<link rel="canonical" href="{BASE}/breaking.html">'
+    '<style>body{margin:0;background:#FBF6E9;color:#0B2545;font-family:Georgia,serif}'
+    '.wrap{max-width:760px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 48px}'
+    '.lab{font-family:Arial,sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8F6E2E;margin:0 0 6px}'
+    'h1{font-size:30px;margin:0 0 6px}.intro{font-family:Arial,sans-serif;font-size:14px;color:#4A4436;margin:0 0 22px}'
+    'ul{list-style:none;margin:0;padding:0;border-top:2px solid #0B2545}'
+    '.brk-row{padding:16px 0;border-bottom:1px solid #E4DAC0}'
+    '.brk-w{display:block;font-family:Arial,sans-serif;font-size:12px;letter-spacing:.06em;color:#8F6E2E;text-transform:uppercase;margin-bottom:4px}'
+    '.brk-row a,.brk-h{font-size:21px;font-weight:bold;color:#0B2545;text-decoration:none;line-height:1.25}'
+    '.brk-row p{font-size:16px;color:#4A4436;margin:6px 0 0;line-height:1.5}'
+    '.back{display:inline-block;margin-top:26px;font-family:Arial,sans-serif;font-size:13px;color:#8F6E2E}</style>'
+    '</head><body><main class="wrap">'
+    '<div class="lab">The Caribbean Ledger</div><h1>Breaking News</h1>'
+    '<p class="intro">Mid-day stories, filed between our morning editions.</p>'
+    f'<ul>{_brk_rows or _brk_empty}</ul>'
+    '<a class="back" href="index.html">Back to the front page</a>'
+    '</main></body></html>')
+
 # --- SEO: give the JavaScript homepage a crawlable headline index ---
 # The front page is an app, so a search engine that does not run the app sees no text
 # and no links. This adds a no-JS section with the latest headlines and every section,
@@ -560,6 +601,11 @@ if ISLAND_PAGES_LIVE and os.path.isdir(_islands):
             open(os.path.join(_iout, _f), "w", encoding="utf-8").write(_s)
         else:
             shutil.copy2(_src, os.path.join(_iout, _f))
+
+# Travel insurance page and its QR code (insurance/): published as dist/insurance/
+_insdir = os.path.join(ROOT, "insurance")
+if os.path.isdir(_insdir):
+    shutil.copytree(_insdir, os.path.join(OUT, "insurance"), dirs_exist_ok=True)
 
 # News and ad images referenced as news-img/... in the app: copied as-is into dist/news-img/
 _newsimg = os.path.join(ROOT, "news-img")
@@ -665,4 +711,39 @@ with open(os.path.join(OUT, "_redirects"), "w", encoding="utf-8") as _r:
     _r.write("https://caribbeanledger.com/* https://www.caribbeanledger.com/:splat 301\n")
     _r.write("http://caribbeanledger.com/* https://www.caribbeanledger.com/:splat 301\n")
 
+# TCL seal before every on-page Caribbean Ledger wordmark (the identity mark). Runs over the finished dist/ HTML.
+import itertools as _it
+_SEAL_TPL = open(os.path.join(ROOT, "assets", "tcl-seal.svg"), encoding="utf-8").read()
+_seal_ids = _it.count(1)
+def _tcl_seal(style):
+    n = next(_seal_ids)
+    s = (_SEAL_TPL.replace('id="st"', 'id="s%d-t"' % n).replace('id="sb"', 'id="s%d-b"' % n)
+         .replace('href="#st"', 'href="#s%d-t"' % n).replace('href="#sb"', 'href="#s%d-b"' % n))
+    return s.replace('class="seal"', 'class="tcl-seal" style="%s" focusable="false"' % style, 1)
+_SEAL_PATS = [
+    (re.compile(r'<a class="brand" href="([^"]*)">The Caribbean Ledger</a>'),
+     lambda m: '<a class="brand" href="%s">%sThe Caribbean Ledger</a>' % (m.group(1), _tcl_seal('width:30px;height:30px;vertical-align:middle;margin-right:8px;display:inline-block'))),
+    (re.compile(r'<p class="lr-fbrand">THE CARIBBEAN'),
+     lambda m: '<p class="lr-fbrand">%sTHE CARIBBEAN' % _tcl_seal('width:34px;height:34px;vertical-align:middle;margin-right:10px;display:inline-block')),
+    (re.compile(r'(<a class="iv-brand"[^>]*>)(?!<svg)(THE CARIBBEAN)'),
+     lambda m: m.group(1) + _tcl_seal('width:34px;height:34px;vertical-align:middle;margin-right:10px;display:inline-block') + m.group(2)),
+]
+_SEAL_PATS.append((re.compile(r'<div class="wm">The Caribbean Ledger</div>'),
+    lambda m: '<div class="wm lfoot-wm">%s<span>The Caribbean Ledger</span></div>' % _tcl_seal('width:34px;height:34px;vertical-align:middle;margin-right:10px;display:inline-block')))
+_SEAL_PATS.append((re.compile(r'(<div class="iv-brand">)(?!<svg)(THE CARIBBEAN)'),
+    lambda m: m.group(1) + _tcl_seal('width:34px;height:34px;vertical-align:middle;margin-right:10px;display:inline-block') + m.group(2)))
+_seal_pages = 0
+for _root, _dirs, _files in os.walk(OUT):
+    for _f in _files:
+        if not _f.endswith(".html"):
+            continue
+        _path = os.path.join(_root, _f)
+        _s = open(_path, encoding="utf-8", errors="ignore").read()
+        _o = _s
+        for _rx, _fn in _SEAL_PATS:
+            _s = _rx.sub(_fn, _s)
+        if _s != _o:
+            open(_path, "w", encoding="utf-8").write(_s)
+            _seal_pages += 1
+print("TCL seal added to", _seal_pages, "pages")
 print("BUILD OK | pages:", len(idx), "images:", len(os.listdir(OUT+'/images')), "news-sitemap:", len(newsitems), "rss:", min(40,len(rssitems)), "domain:", host, "analytics:", (GA_ID or "off"), "pages tagged:", ga_injected)
