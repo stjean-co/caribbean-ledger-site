@@ -6372,10 +6372,10 @@ function sportBodyBannerStart(){
 }
 var SPORT_FIX_CSS='.sp-page .sp-center .spf-vis{flex:none!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1200/630!important}'
 +'.sp-page .spf-panel{background:#F4E3D3!important;padding:30px 32px!important}'
-+'.sp-page .spf-h{font-family:Fraunces,Georgia,serif!important;font-size:clamp(21px,2.05vw,29px)!important;font-weight:600!important;line-height:1.16!important;letter-spacing:-.012em!important;margin:10px 0 0!important}'
++'.sp-page .spf-h{font-family:Fraunces,Georgia,serif!important;font-size:34px!important;font-weight:600!important;line-height:1.16!important;letter-spacing:-.012em!important;margin:10px 0 0!important}'
 +'.sp-page .h3-center h1.lead{font-family:Fraunces,Georgia,serif;font-size:34px;font-weight:600;line-height:1.12;background:#F4E3D3;padding:18px 22px 20px;margin:0 0 4px}'
-+'@media(max-width:760px){.sp-page .h3-center h1.lead{font-size:28px}}'
-+'.sp-page .h3-center .card h3{font-family:Fraunces,Georgia,serif!important;font-size:17px!important;font-weight:600!important;line-height:1.2!important;background:#F4E3D3;padding:14px 16px;margin:0 0 4px}'
++'@media(max-width:760px){.sp-page .h3-center h1.lead,.sp-page .spf-h{font-size:28px!important}}'
++'.sp-page .h3-center .card h3{font-family:Fraunces,Georgia,serif!important;font-size:16px!important;font-weight:800!important;line-height:1.2!important;background:none;padding:0;margin:2px 0 2px}'
 +'body.sp-mode .sp-page .sp-pair-h{font-size:17px!important;font-weight:600;line-height:1.2;background:#F4E3D3;padding:14px 16px;margin:0}'
 +'.sp-page .sp-pair-c{display:flex;flex-direction:column}.sp-page .sp-pair-c>article{display:flex;flex-direction:column;height:100%}.sp-page .sp-pair-h{flex:1 0 auto}.sp-page .sp-pair-c>article>:last-child{min-height:34px}';
 function sportBody(){
@@ -6581,9 +6581,7 @@ function spPairMedia(a,label){
 function spPairHTML(arr,labels){
   labels=labels||[];
   var cell=function(a,i){ if(!a) return '<div class="sp-pair-c"></div>';
-    return '<div class="sp-pair-c"><article onclick="open_(&#39;'+a.id+'&#39;)" style="cursor:pointer"><div class="sp-pair-k">'+esc(labels[i]||'')+'</div>'+spPairMedia(a,labels[i])
-      +'<div class="sp-pair-e">'+esc(a.eyebrow||a.sec||'Sport')+'</div><h3 class="sp-pair-h">'+esc(a.headline)+'</h3>'
-      +'<div class="sp-pair-m">'+esc(a.byline||'The Caribbean Ledger')+'</div></article></div>'; };
+    return '<div class="sp-pair-c"><div class="sp-pair-k">'+esc(labels[i]||'')+'</div>'+cardHTML(a,true)+'</div>'; };
   return '<div class="sp-pair">'+cell(arr[0],0)+cell(arr[1],1)+'</div>';
 }
 function spFeatured(a){
