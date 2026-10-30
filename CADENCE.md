@@ -1,0 +1,11 @@
+# Publishing cadence: pillar and island routing
+
+Every story goes to one pillar (`sec`). A story about an island also carries that island in `sub`, so the island view picks it up.
+
+1. Pillar: `sec` must be one of Economy, Politics, Lifestyle, Global Lens, Sport, Policy, Finance, Companies, Markets, Climate, Work and Careers, Islands, Opinion. Non-Caribbean news goes to Global Lens, Politics, Economy or Finance as fits.
+2. Island: a story with `sec` "Islands" names its island in `sub` (for example "Jamaica", "Saint Lucia"). The eyebrow reads "Islands · <island>". A story that is not about an island must not name one in `sub`.
+3. Island view: `islandArticles(name)` in app/index.html matches headline, eyebrow, sub and standfirst. `route_check.py` runs the same alias test, so a story that would not appear on its island page fails the check.
+4. Style: no em dashes or en dashes. The word "flag" appears only inside a direct quote from a named speaker.
+5. Length: 600 to 800 words for feature pieces. Shorter pieces are allowed but flagged.
+6. Before a push: add the id to content/manifest.json, run `python3 route_check.py content/articles.json <new ids>`, then `python3 build.py`. The build refuses if a manifest id is missing.
+7. Push only when the checks pass. Cloudflare rebuilds from main.
