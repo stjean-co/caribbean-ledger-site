@@ -6399,6 +6399,8 @@ var SPORT_FIX_CSS='.sp-page .sp-center .spf-vis{flex:none!important;height:auto!
 +'.sp-page .sp-pair-c{display:flex;flex-direction:column}.sp-page .sp-pair-c>article{display:flex;flex-direction:column;height:100%}.sp-page .sp-pair-h{flex:1 0 auto}.sp-page .sp-pair-c>article>:last-child{min-height:34px}';
 function sportBody(){
   var SP=byRecency(ART.filter(isSportArticle));
+  var SPORT_PHOTOS={'isl_cay_14':'news-img/sport-cricket-stadium.jpg','isl_slu_14':'news-img/sport-julien-alfred.jpg','isl_svg_16':'news-img/sport-ross-george-squash.jpg','isl_bah_14':'news-img/sport-shaunae-miller-uibo.jpg','isl_hti_13':'news-img/sport-haiti-football.jpg'};
+  ART.forEach(function(a){if(a&&SPORT_PHOTOS[a.id])a.img=SPORT_PHOTOS[a.id];});
   var ISLAND_SPORT_IDS=[['isl_slu_14','Saint Lucia'],['isl_bah_14','Bahamas'],['isl_hti_13','Haiti'],['isl_cay_14','Cayman Islands']];
   var __used={};
   ISLAND_SPORT_IDS.forEach(function(x){__used[x[0]]=1;});
@@ -6431,7 +6433,7 @@ var capStory=take(1)[0]||null;
     +'</div></section>';
   var bandBefore=beforeBoard.length?('<section class="sec"><div class="sec-h"><div class="t">The big stories in sport<span>The game, the money and the region</span></div><a class="all" onclick="go(&#39;latest&#39;)">Latest</a></div><div class="g3">'+beforeBoard.map(function(a){return cardHTML(a,true);}).join('')+'</div></section>'):'';
   var globStory=byRecency(ART.filter(function(a){return a&&a.headline&&a.sec==='Global Lens'&&/sport|football|cricket|basketball|baseball|rugby|league|olymp/i.test((a.sub||'')+' '+(a.eyebrow||'')+' '+(a.headline||''))&&!__used[a.id];}))[0];if(globStory)__used[globStory.id]=1;
-  var ISLAND_PHOTOS={'isl_cay_14':'news-img/sport-cricket-stadium.jpg'};
+  var ISLAND_PHOTOS=SPORT_PHOTOS;
   var islandPick=function(i){var a=ART.filter(function(x){return x&&x.id===ISLAND_SPORT_IDS[i][0];})[0];if(!a)return null;return ISLAND_PHOTOS[a.id]?Object.assign({},a,{img:ISLAND_PHOTOS[a.id]}):a;};
   var islandRows=spPairHTML([islandPick(0),islandPick(1)],['Island sport · '+ISLAND_SPORT_IDS[0][1],'Island sport · '+ISLAND_SPORT_IDS[1][1]])+spPairHTML([islandPick(2),islandPick(3)],['Island sport · '+ISLAND_SPORT_IDS[2][1],'Island sport · '+ISLAND_SPORT_IDS[3][1]]);
   var boardBand='<section class="scoreband"><div class="hgrid3">'
