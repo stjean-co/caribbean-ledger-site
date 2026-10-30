@@ -9989,20 +9989,139 @@ const JOBS=[
   role:'Report your territory across business, policy and public life, and feed the regional desk with the stories only someone local would find. Full-time and regular contributor arrangements are available.',
   need:['You live and work in the market you would cover','Strong sourcing and a nose for the story that matters','Reliable, accurate filing on deadline']}
 ];
+function ledgerJobFilter(f){
+  var q=(f.q.value||'').trim().toLowerCase();
+  var isl=(f.isl.value||'').trim().toLowerCase();
+  var n=0;
+  document.querySelectorAll('#ledger-jobs .job').forEach(function(el){
+    var t=el.getAttribute('data-search')||'';
+    var okQ=!q||t.indexOf(q)>-1;
+    var okI=!isl||isl==='any island'||t.indexOf(isl)>-1;
+    var ok=okQ&&okI;
+    el.style.display=ok?'':'none';
+    if(ok)n++;
+  });
+  var c=document.getElementById('ledger-jobs-count');
+  if(c)c.textContent=n+(n===1?' open role':' open roles')+((q||(isl&&isl!=='any island'))?' matching your search':'');
+  var sec=document.getElementById('ledger-jobs');
+  if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'});
+  return false;
+}
 function careersBody(){
-  const h3='font-size:21px;font-weight:800;letter-spacing:-.01em;margin:34px 0 14px;padding-bottom:7px;border-bottom:1px solid var(--rule)';
-  return `<div style="max-width:820px">
-   <p class="abtlede" style="margin-bottom:14px">Build the region's publication of record with us. The Caribbean Ledger is hiring ahead of its November 20, 2026 launch, starting with the newsroom that will carry it.</p>
-   <p class="ap">If you want to do the most serious work of your career on the region you come from, and you hold yourself to a standard of accuracy and independence, we want to hear from you.</p>
-   <h3 style="${h3}">Open positions</h3>
-   <div class="jobs">${JOBS.map((j,i)=>`<div class="job">
+  var TCL=`<svg class="xa-seal" viewBox="0 0 120 120" width="88"><circle cx="60" cy="60" r="54" fill="none" stroke="#D8BA72" stroke-width="2"/><circle cx="60" cy="60" r="46" fill="none" stroke="#D8BA72" stroke-width="1" opacity=".55"/><text x="60" y="75" text-anchor="middle" font-family="Fraunces,serif" font-weight="900" font-size="40" fill="#D8BA72">TCL</text></svg>`;
+  var h3='font-size:21px;font-weight:800;letter-spacing:-.01em;margin:34px 0 14px;padding-bottom:7px;border-bottom:1px solid var(--rule)';
+  var notify=function(sub){return 'mailto:careers@caribbeanledger.com?subject='+encodeURIComponent(sub);};
+  var stories=(typeof ART!=='undefined'?ART:[]).filter(function(a){return a&&a.sec==='Work and Careers';}).slice(0,3);
+  var islands=['Any island','Jamaica','Trinidad and Tobago','Barbados','Guyana','Saint Lucia','Grenada','St Vincent and the Grenadines','Saint Kitts and Nevis','Nevis','Antigua and Barbuda','Dominica','The Bahamas','Curacao','Remote'];
+  var css=`<style>
+   .cj-hero{background:linear-gradient(180deg,#1B1A17 0%,#2A261E 100%);color:#FBF6E9;border-radius:6px;overflow:hidden;margin:0 0 26px}
+   .cj-bar{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:16px 26px;border-bottom:1px solid rgba(216,186,114,.25)}
+   .cj-brand{display:flex;align-items:center;gap:12px;color:#FBF6E9;text-decoration:none;font-family:'Fraunces',Georgia,serif;font-weight:800;font-size:19px}
+   .cj-brand svg{width:44px;height:44px}
+   .cj-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap;font-size:14px;margin-left:8px}
+   .cj-links a,.cj-links summary{color:#FBF6E9;text-decoration:none;cursor:pointer;list-style:none}
+   .cj-links a:hover,.cj-links summary:hover{color:#D8BA72}
+   .cj-dd{position:relative}
+   .cj-dd[open] .cj-menu{display:block}
+   .cj-menu{display:none;position:absolute;top:28px;left:0;background:#FBF6E9;color:#1B1A17;border-radius:4px;min-width:200px;box-shadow:0 10px 24px rgba(0,0,0,.25);z-index:5}
+   .cj-menu a{display:block;padding:11px 16px;color:#1B1A17;border-bottom:1px solid #E7DCC3}
+   .cj-menu a:last-child{border-bottom:none}
+   .cj-auth{margin-left:auto;display:flex;gap:10px}
+   .cj-btn{display:inline-block;padding:9px 18px;border-radius:4px;font-size:14px;font-weight:700;text-decoration:none;border:1px solid #D8BA72;color:#FBF6E9}
+   .cj-btn.solid{background:#D8BA72;color:#1B1A17}
+   .cj-banner{background:#F4E3D3;color:#1B1A17;padding:10px 26px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+   .cj-banner a{color:#7A5C1E;font-weight:700;text-decoration:none}
+   .cj-body{padding:52px 26px 40px;text-align:center}
+   .cj-eb{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;color:#D8BA72;margin:0 0 16px}
+   .cj-h1{font-family:'Fraunces',Georgia,serif;font-size:clamp(34px,5vw,56px);line-height:1.08;font-weight:800;margin:0 auto 18px;max-width:900px;color:#FBF6E9}
+   .cj-sub{font-size:17px;line-height:1.55;max-width:720px;margin:0 auto 34px;color:#E7DCC3}
+   .cj-floats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:960px;margin:0 auto 36px}
+   .cj-float{display:block;background:rgba(251,246,233,.06);border:1px solid rgba(216,186,114,.28);border-radius:6px;padding:16px 14px;text-align:left;color:#FBF6E9;text-decoration:none}
+   .cj-float svg{width:30px;height:30px;stroke:#D8BA72;fill:none;stroke-width:1.8;margin-bottom:8px}
+   .cj-float b{display:block;font-size:14px;margin-bottom:4px}
+   .cj-float span{font-size:12.5px;line-height:1.4;color:#CFC4A8}
+   .cj-search{background:#FBF6E9;border-radius:8px;padding:14px;max-width:960px;margin:0 auto;display:grid;grid-template-columns:2fr 1.2fr auto;gap:10px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+   .cj-search input,.cj-search select{font:inherit;font-size:15px;padding:13px 14px;border:1px solid #CFC4A8;border-radius:4px;background:#fff;color:#1B1A17;min-width:0}
+   .cj-search button{background:#1B1A17;color:#FBF6E9;border:0;border-radius:4px;padding:0 26px;font-weight:700;font-size:15px;cursor:pointer}
+   .cj-search button:hover{background:#7A5C1E}
+   .cj-count{font-size:14px;color:var(--muted);margin:0 0 14px}
+   .cj-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 6px}
+   .cj-card{background:#fff;border:1px solid #E7DCC3;border-radius:6px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.05);cursor:pointer}
+   .cj-card .k{font-family:'JetBrains Mono',monospace;font-size:11px;color:#7A5C1E;letter-spacing:.08em;margin-bottom:8px}
+   .cj-card h4{font-family:'Fraunces',Georgia,serif;font-size:18px;line-height:1.25;margin:0 0 8px;color:#1B1A17}
+   .cj-card p{font-size:13.5px;line-height:1.5;color:#4A4536;margin:0}
+   .cj-tools{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+   .cj-tool{background:#fff;border:1px solid #E7DCC3;border-radius:6px;padding:18px}
+   .cj-tool h4{margin:0 0 6px;font-size:17px;font-family:'Fraunces',Georgia,serif}
+   .cj-tool p{margin:0 0 10px;font-size:13.5px;color:#4A4536;line-height:1.5}
+   .cj-soon{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;color:#7A5C1E}
+   @media (max-width:820px){.cj-floats{grid-template-columns:repeat(2,1fr)}.cj-search{grid-template-columns:1fr}.cj-cards{grid-template-columns:1fr}.cj-tools{grid-template-columns:1fr}.cj-auth{margin-left:0}}
+  </style>`;
+  var hero=`<section class="cj-hero">
+   <div class="cj-banner">Hiring across the islands? Reach readers who are ready to move. <a href="${notify('Post a role on Ledger Careers')}">Post a role</a></div>
+   <nav class="cj-bar">
+     <a class="cj-brand" href="#" onclick="return false">${TCL}<span>Ledger Careers</span></a>
+     <div class="cj-links">
+       <a href="#ledger-jobs">Find Jobs</a>
+       <details class="cj-dd"><summary>Resume &#9662;</summary>
+         <div class="cj-menu">
+           <a href="#cj-tools">Resume Templates</a>
+           <a href="#cj-tools">Resume Builder</a>
+           <a href="#cj-tools">Resume Checker</a>
+         </div>
+       </details>
+       <a href="#cj-tools">Salary Tools</a>
+       <a href="#cj-center">Career Center</a>
+     </div>
+     <div class="cj-auth">
+       <a class="cj-btn solid" href="${notify('Create a Ledger Careers profile')}">Sign up</a>
+       <a class="cj-btn" href="${notify('Ledger Careers account access')}">Log in</a>
+     </div>
+   </nav>
+   <div class="cj-body">
+     <p class="cj-eb">BUILD YOUR PROFILE AND LET REGIONAL EMPLOYERS FIND YOU</p>
+     <h1 class="cj-h1">Careers that travel across the Caribbean.</h1>
+     <p class="cj-sub">Search roles by island and sector, build a résumé that fits the region's employers, and check pay against the local market before you negotiate.</p>
+     <div class="cj-floats">
+       <a class="cj-float" href="#cj-tools"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5h4.5a1.5 1.5 0 010 3H10.5a1.5 1.5 0 000 3H15"/></svg><b>Salary guide by island</b><span>Pay ranges for common roles, by market.</span></a>
+       <a class="cj-float" href="#cj-tools"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><b>Résumé builder</b><span>A clean format for regional employers.</span></a>
+       <a class="cj-float" href="#cj-center"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><b>Interview notes for regional employers</b><span>What hiring managers in the region ask.</span></a>
+       <a class="cj-float" href="${notify('Job alerts for my island')}"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20a2 2 0 004 0"/></svg><b>Job alerts for your island</b><span>Get new roles for the places you choose.</span></a>
+     </div>
+     <form class="cj-search" onsubmit="return ledgerJobFilter(this)">
+       <input name="q" type="text" placeholder="Search roles, skills or employers" aria-label="Search roles">
+       <input name="isl" type="text" placeholder="Enter an island or 'remote'" aria-label="Island">
+       <button type="submit">Search</button>
+     </form>
+   </div>
+  </section>`;
+  var jobs=`<h3 id="ledger-jobs" style="${h3}">Open roles</h3>
+   <p id="ledger-jobs-count" class="cj-count">${JOBS.length} open roles</p>
+   <div class="jobs" id="ledger-jobs-list">${JOBS.map(function(j){
+     var ds=(j.t+' '+j.tag+' '+j.loc+' '+j.lede).toLowerCase().replace(/"/g,'');
+     return `<div class="job" data-search="${ds}">
      <div class="job-h"><div><div class="job-tag">${j.tag}</div><h4>${j.t}</h4></div><span class="job-type">${j.type}</span></div>
      <div class="job-loc">◍ ${j.loc}</div>
      <p class="job-lede">${j.lede}</p>
      <div class="job-sec"><b>The role.</b> ${j.role}</div>
-     <div class="job-sec"><b>What we look for.</b><ul>${j.need.map(n=>`<li>${n}</li>`).join('')}</ul></div>
+     <div class="job-sec"><b>What we look for.</b><ul>${j.need.map(function(n){return '<li>'+n+'</li>';}).join('')}</ul></div>
      <a class="job-apply" href="mailto:careers@caribbeanledger.com?subject=Application: ${encodeURIComponent(j.t)}">Apply for this role →</a>
-   </div>`).join('')}</div>
+   </div>`;}).join('')}</div>`;
+  var center=`<h3 id="cj-center" style="${h3}">Career Center</h3>
+   <p class="ap" style="margin-bottom:14px">Reporting from the Ledger on the work, pay and labour market across the region.</p>
+   <div class="cj-cards">${stories.length?stories.map(function(a){return '<div class="cj-card" onclick="open_(\''+a.id+'\')"><div class="k">'+esc(a.eyebrow||a.sec||'')+'</div><h4>'+esc(a.headline)+'</h4><p>'+esc(a.stand||'')+'</p></div>';}).join(''):'<p class="ap">Career Center stories will appear here as they are published.</p>'}</div>`;
+  var tools=`<h3 id="cj-tools" style="${h3}">Tools</h3>
+   <div class="cj-tools">
+     <div class="cj-tool"><div class="cj-soon">COMING SOON</div><h4>Résumé templates</h4><p>Simple, tested formats for the region's employers.</p><a class="job-apply" href="${notify('Notify me: Resume Templates')}">Tell me when it opens →</a></div>
+     <div class="cj-tool"><div class="cj-soon">COMING SOON</div><h4>Résumé builder</h4><p>Build a résumé step by step and download it as a file.</p><a class="job-apply" href="${notify('Notify me: Resume Builder')}">Tell me when it opens →</a></div>
+     <div class="cj-tool"><div class="cj-soon">COMING SOON</div><h4>Résumé checker</h4><p>Check length, structure and keywords before you apply.</p><a class="job-apply" href="${notify('Notify me: Resume Checker')}">Tell me when it opens →</a></div>
+     <div class="cj-tool"><div class="cj-soon">COMING SOON</div><h4>Salary tools</h4><p>Pay ranges for common roles, by island and sector, with sources.</p><a class="job-apply" href="${notify('Notify me: Salary Tools')}">Tell me when it opens →</a></div>
+   </div>`;
+  return `${css}<div style="max-width:1080px">
+   ${hero}
+   ${jobs}
+   ${center}
+   ${tools}
    <h3 style="${h3}">How to apply</h3>
    <p class="ap">Send a short note on the role that fits you, why you are right for it, and your best three pieces of work or a portfolio to <b style="color:var(--ink)">careers@caribbeanledger.com</b>. Please put the role title in the subject line. We review applications on a rolling basis ahead of launch.</p>
    <h3 style="${h3}">An equal opportunity across the region</h3>
