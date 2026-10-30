@@ -11574,6 +11574,140 @@ function jobCard(j){
 }
 var CBW_CSS='<style>.cbw{--paper:#ffffff;--panel:#f6f8fb;--deep:#eef1f5;--rule:#e6e9ee;--rule2:#d7dce3;--muted:#7a8593;--ink2:#33445c;width:100vw;margin-left:calc(50% - 50vw);background:#ffffff;padding:0 0 34px}.cbw .wrap{background:transparent}</style>';
 function cbwWrap(h){return '<div class="cbw">'+CBW_CSS+h+'</div>';}
+/* ===== Ledger Caribbean Jobs: logo strip, resume band, trust band, resume builder ===== */
+var CBX_CSS='<style>.cbx-strip{margin:0 0 56px;text-align:center}.cbx-lbl{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7a8593;margin:0 0 22px}.cbx-logos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:36px 56px}.cbx-logo{display:inline-flex;align-items:center;gap:10px;font-family:Fraunces,Georgia,serif;font-weight:900;font-size:24px;color:#1b1a17;letter-spacing:-.01em}.cbx-logo.more{font-family:inherit;font-size:14px;font-weight:700;color:#7a8593;border:1px dashed #d7dce3;border-radius:8px;padding:10px 16px}.cbx-band{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;background:linear-gradient(135deg,#1b1a17 0%,#16293f 55%,#1d3a5a 100%);color:#F9F4E8;border-radius:16px;padding:44px 48px;margin:0 0 56px}.cbx-band h2{font-family:Fraunces,Georgia,serif;font-size:40px;font-weight:900;line-height:1.08;margin:0 0 16px;color:#F9F4E8}.cbx-band h2 span{color:#D8BA72}.cbx-band p{font-size:16px;line-height:1.55;color:#D8E2EE;margin:0 0 24px}.cbx-btns{display:flex;gap:12px;flex-wrap:wrap}.cbx-btn{display:inline-block;font-weight:800;font-size:15px;border-radius:8px;padding:14px 22px;cursor:pointer;border:0;color:#1b1a17;background:#D8BA72;text-decoration:none;font-family:inherit}.cbx-btn.alt{background:transparent;color:#F9F4E8;border:1px solid #D8BA72}.cbx-status{font-size:13px;color:#D8E2EE;margin-top:14px;min-height:18px}.cbx-status a{color:#D8BA72;font-weight:700;cursor:pointer}.cbx-cv{background:#fff;border-radius:10px;padding:26px;max-width:340px;margin:0 auto;box-shadow:0 18px 40px rgba(0,0,0,.35)}.cbx-trust{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin:0 0 56px}.cbx-trust img{width:100%;border-radius:12px;display:block;object-fit:cover;aspect-ratio:1/1}.cbx-trust h2{font-family:Fraunces,Georgia,serif;font-size:36px;font-weight:900;line-height:1.1;margin:0 0 18px;color:#1b1a17}.cbx-trust h2 span{color:#7A5C1E}.cbx-trust li{font-size:16px;line-height:1.5;margin:0 0 14px;color:#33445c;list-style:none;padding-left:26px;position:relative}.cbx-trust li:before{content:"";position:absolute;left:0;top:.55em;width:11px;height:11px;background:#D8BA72;border-radius:50%}@media (max-width:820px){.cbx-band,.cbx-trust{grid-template-columns:1fr;padding:28px 22px;gap:28px}.cbx-band h2{font-size:30px}.cbx-trust h2{font-size:28px}}</style>';
+
+function jobsLogoStrip(){
+  var tcl='<svg viewBox="0 0 120 120" width="40" height="40"><circle cx="60" cy="60" r="56" fill="#1b1a17"/><text x="60" y="72" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="36" fill="#D8BA72">TCL</text></svg>';
+  return CBX_CSS+'<section class="cbx-strip"><div class="cbx-lbl">Hiring now through the Ledger</div><div class="cbx-logos">'
+    +'<span class="cbx-logo">'+tcl+'<span>The Caribbean Ledger</span></span>'
+    +'<span class="cbx-logo">St. Jean &amp; Co</span>'
+    +'<span class="cbx-logo">EZirates</span>'
+    +'<span class="cbx-logo more">Your company here</span>'
+    +'</div></section>';
+}
+
+function rbEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+function jobsResumeBand(){
+  var cv='<svg viewBox="0 0 300 380" width="100%" role="img" aria-label="Example résumé layout">'
+    +'<rect x="0" y="0" width="300" height="380" rx="8" fill="#ffffff"/>'
+    +'<circle cx="46" cy="50" r="26" fill="#eef1f5"/><circle cx="46" cy="42" r="10" fill="#c9d1dc"/><path d="M26 74 Q46 58 66 74" fill="#c9d1dc"/>'
+    +'<rect x="86" y="38" width="150" height="14" rx="3" fill="#1b1a17"/><rect x="86" y="60" width="110" height="8" rx="3" fill="#D8BA72"/><rect x="86" y="76" width="130" height="6" rx="3" fill="#c9d1dc"/>'
+    +'<rect x="22" y="104" width="256" height="2" fill="#D8BA72"/>'
+    +'<rect x="22" y="120" width="70" height="7" rx="2" fill="#7A5C1E"/><rect x="22" y="134" width="256" height="5" rx="2" fill="#e6e9ee"/><rect x="22" y="144" width="230" height="5" rx="2" fill="#e6e9ee"/><rect x="22" y="154" width="200" height="5" rx="2" fill="#e6e9ee"/>'
+    +'<rect x="22" y="180" width="90" height="7" rx="2" fill="#7A5C1E"/>'
+    +'<rect x="22" y="196" width="150" height="6" rx="2" fill="#1b1a17"/><rect x="22" y="208" width="120" height="5" rx="2" fill="#c9d1dc"/><rect x="22" y="220" width="236" height="5" rx="2" fill="#e6e9ee"/><rect x="22" y="230" width="210" height="5" rx="2" fill="#e6e9ee"/>'
+    +'<rect x="22" y="250" width="150" height="6" rx="2" fill="#1b1a17"/><rect x="22" y="262" width="110" height="5" rx="2" fill="#c9d1dc"/><rect x="22" y="274" width="226" height="5" rx="2" fill="#e6e9ee"/>'
+    +'<rect x="22" y="302" width="70" height="7" rx="2" fill="#7A5C1E"/><rect x="22" y="318" width="60" height="16" rx="8" fill="#eef1f5"/><rect x="88" y="318" width="70" height="16" rx="8" fill="#eef1f5"/><rect x="164" y="318" width="80" height="16" rx="8" fill="#eef1f5"/>'
+    +'</svg>';
+  return '<section class="cbx-band"><div><div class="cbx-cv">'+cv+'</div></div>'
+    +'<div><h2><span>Get discovered</span><br>by employers</h2>'
+    +'<p>Upload an existing résumé or build a new one in minutes. Use it to apply to any management or executive role on the board, and keep it up to date as your career moves.</p>'
+    +'<div class="cbx-btns">'
+    +'<label class="cbx-btn" for="rb-file" style="margin:0">Upload my résumé</label>'
+    +'<input id="rb-file" type="file" accept=".pdf,.doc,.docx" onchange="rbUpload(this)" style="display:none">'
+    +'<button type="button" class="cbx-btn alt" onclick="rbOpen()">Build new résumé</button>'
+    +'</div>'
+    +'<div class="cbx-status" id="rb-upload-status"></div>'
+    +'<img src="x" alt="" style="display:none" onerror="rbShowUpload()">'
+    +'</div></section>';
+}
+
+function jobsTrustBand(){
+  return '<section class="cbx-trust"><div><img src="/img/leadership-hero-boardroom.jpg" alt="A boardroom meeting"></div>'
+    +'<div><h2>Built for <span>management and executive</span> careers across the Caribbean</h2>'
+    +'<ul style="padding:0;margin:0">'
+    +'<li>Every listing is reviewed by the Ledger before it goes live.</li>'
+    +'<li>Management and executive roles only, across the islands and the diaspora.</li>'
+    +'<li>Backed by the Ledger newsroom, so you can read the market you are hiring into.</li>'
+    +'</ul></div></section>';
+}
+
+/* ----- Résumé builder: client-side, saves to this browser, prints or saves as PDF ----- */
+var RB_FIELDS=['rbName','rbHead','rbEmail','rbPhone','rbLoc','rbSum','rbE1T','rbE1C','rbE1D','rbE1X','rbE2T','rbE2C','rbE2D','rbE2X','rbEdu','rbDeg','rbYr','rbSkills'];
+function rbVal(id){var e=document.getElementById(id);return e?(e.value||'').trim():'';}
+function rbRender(){
+  var p=document.getElementById('rb-preview'); if(!p) return;
+  var name=rbVal('rbName')||'Your name', head=rbVal('rbHead'), contact=[rbVal('rbEmail'),rbVal('rbPhone'),rbVal('rbLoc')].filter(Boolean).join('  |  ');
+  var sec=function(t,body){return '<div style="margin:18px 0 6px;font-family:JetBrains Mono,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#7A5C1E;border-bottom:1px solid #D8BA72;padding-bottom:4px">'+t+'</div>'+body;};
+  var jobs='';
+  [[rbVal('rbE1T'),rbVal('rbE1C'),rbVal('rbE1D'),rbVal('rbE1X')],[rbVal('rbE2T'),rbVal('rbE2C'),rbVal('rbE2D'),rbVal('rbE2X')]].forEach(function(j){
+    if(!j[0]&&!j[1]) return;
+    jobs+='<div style="margin:0 0 12px"><div style="font-weight:700;font-size:14px">'+rbEsc(j[0])+(j[1]?' <span style="font-weight:400;color:#33445c">· '+rbEsc(j[1])+'</span>':'')+'</div><div style="font-size:12px;color:#7a8593">'+rbEsc(j[2])+'</div><div style="font-size:13px;color:#33445c;line-height:1.5;white-space:pre-line;margin-top:4px">'+rbEsc(j[3])+'</div></div>';
+  });
+  var html='<div style="font-family:Fraunces,Georgia,serif;font-size:26px;font-weight:900;color:#1b1a17">'+rbEsc(name)+'</div>'
+    +(head?'<div style="font-size:14px;color:#7A5C1E;font-weight:700;margin-top:2px">'+rbEsc(head)+'</div>':'')
+    +(contact?'<div style="font-size:12px;color:#7a8593;margin-top:4px">'+rbEsc(contact)+'</div>':'')
+    +(rbVal('rbSum')?sec('Profile','<div style="font-size:13px;color:#33445c;line-height:1.5;white-space:pre-line">'+rbEsc(rbVal('rbSum'))+'</div>'):'')
+    +(jobs?sec('Experience',jobs):'')
+    +((rbVal('rbEdu')||rbVal('rbDeg'))?sec('Education','<div style="font-size:13px;color:#33445c"><b>'+rbEsc(rbVal('rbDeg'))+'</b> '+rbEsc(rbVal('rbEdu'))+' '+rbEsc(rbVal('rbYr'))+'</div>'):'')
+    +(rbVal('rbSkills')?sec('Skills','<div style="font-size:13px;color:#33445c;line-height:1.6">'+rbEsc(rbVal('rbSkills'))+'</div>'):'');
+  p.innerHTML=html;
+}
+function rbSaveDraft(){
+  var d={}; RB_FIELDS.forEach(function(id){d[id]=rbVal(id);});
+  var msg='Draft saved in this browser.';
+  try{localStorage.setItem('ledgerResumeDraft',JSON.stringify(d));}catch(e){msg='Could not save the draft in this browser.';}
+  var st=document.getElementById('rb-msg'); if(st) st.textContent=msg;
+}
+function rbLoadDraft(){
+  try{var d=JSON.parse(localStorage.getItem('ledgerResumeDraft')||'null'); if(!d) return;
+    RB_FIELDS.forEach(function(id){var e=document.getElementById(id); if(e&&d[id]!=null) e.value=d[id];});
+  }catch(e){}
+}
+function rbField(id,label,type){return '<label style="display:block;font-size:12px;font-weight:700;color:#33445c;margin:0 0 10px">'+label+'<input id="'+id+'" type="'+(type||'text')+'" oninput="rbRender()" style="display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px 11px;border:1px solid #d7dce3;border-radius:7px;font:inherit;font-size:14px;font-weight:400"></label>';}
+function rbArea(id,label,rows){return '<label style="display:block;font-size:12px;font-weight:700;color:#33445c;margin:0 0 10px">'+label+'<textarea id="'+id+'" rows="'+(rows||3)+'" oninput="rbRender()" style="display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px 11px;border:1px solid #d7dce3;border-radius:7px;font:inherit;font-size:14px;font-weight:400"></textarea></label>';}
+function rbSection(t){return '<div style="margin:16px 0 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7A5C1E">'+t+'</div>';}
+function rbModalHTML(){
+  return '<style>@media print{body *{visibility:hidden!important}#rb-preview,#rb-preview *{visibility:visible!important}#rb-preview{position:absolute;left:0;top:0;width:100%;border:0!important;padding:24px!important}}</style>'
+  +'<div style="position:fixed;inset:0;background:rgba(10,12,16,.72);z-index:9999;overflow:auto;padding:24px">'
+  +'<div style="max-width:1120px;margin:0 auto;background:#fff;border-radius:12px;padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:22px;box-sizing:border-box">'
+  +'<div>'
+  +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b style="font-family:Fraunces,Georgia,serif;font-size:22px;color:#1b1a17">Build your résumé</b><a onclick="rbClose()" style="cursor:pointer;font-weight:700;color:#7A5C1E">Close &times;</a></div>'
+  +rbSection('Contact')+rbField('rbName','Full name')+rbField('rbHead','Headline, for example Head of Finance')
+  +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'+rbField('rbEmail','Email','email')+rbField('rbPhone','Phone','tel')+'</div>'+rbField('rbLoc','Island or city')
+  +rbSection('Profile')+rbArea('rbSum','Summary of your leadership experience',4)
+  +rbSection('Experience')
+  +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'+rbField('rbE1T','Role')+rbField('rbE1C','Employer')+'</div>'+rbField('rbE1D','Dates, for example 2019 to 2024')+rbArea('rbE1X','What you led and delivered',3)
+  +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'+rbField('rbE2T','Role')+rbField('rbE2C','Employer')+'</div>'+rbField('rbE2D','Dates')+rbArea('rbE2X','What you led and delivered',3)
+  +rbSection('Education')+'<div style="display:grid;grid-template-columns:2fr 1fr;gap:10px">'+rbField('rbDeg','Degree')+rbField('rbYr','Year')+'</div>'+rbField('rbEdu','Institution')
+  +rbSection('Skills')+rbArea('rbSkills','Skills, separated by commas',2)
+  +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center">'
+  +'<button type="button" onclick="rbSaveDraft()" style="background:#1b1a17;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-weight:700;cursor:pointer;font-family:inherit">Save draft</button>'
+  +'<button type="button" onclick="rbPrint()" style="background:#D8BA72;color:#1b1a17;border:0;border-radius:8px;padding:12px 18px;font-weight:800;cursor:pointer;font-family:inherit">Print or save as PDF</button>'
+  +'<span id="rb-msg" style="font-size:12px;color:#7a8593"></span></div>'
+  +'</div>'
+  +'<div><div style="font-size:12px;font-weight:700;color:#7a8593;margin-bottom:8px">Preview</div><div id="rb-preview" style="background:#fff;border:1px solid #e6e9ee;border-radius:8px;padding:28px;min-height:600px;box-sizing:border-box"></div></div>'
+  +'</div></div>';
+}
+function rbOpen(){
+  var m=document.getElementById('rb-modal');
+  if(!m){ m=document.createElement('div'); m.id='rb-modal'; m.innerHTML=rbModalHTML(); document.body.appendChild(m); rbLoadDraft(); }
+  m.style.display='block'; rbRender();
+}
+function rbClose(){var m=document.getElementById('rb-modal'); if(m) m.style.display='none';}
+function rbPrint(){rbRender(); window.print();}
+
+/* ----- Uploaded résumé: kept in this browser (IndexedDB) ----- */
+function rbDb(){return new Promise(function(res,rej){var r=indexedDB.open('ledger-careers',1);r.onupgradeneeded=function(){r.result.createObjectStore('files');};r.onsuccess=function(){res(r.result);};r.onerror=function(){rej(r.error);};});}
+function rbPut(rec){return rbDb().then(function(db){return new Promise(function(res,rej){var t=db.transaction('files','readwrite');t.objectStore('files').put(rec,'latest');t.oncomplete=function(){res();};t.onerror=function(){rej(t.error);};});});}
+function rbGet(){return rbDb().then(function(db){return new Promise(function(res,rej){var q=db.transaction('files').objectStore('files').get('latest');q.onsuccess=function(){res(q.result||null);};q.onerror=function(){rej(q.error);};});});}
+function rbDel(){return rbDb().then(function(db){return new Promise(function(res){var t=db.transaction('files','readwrite');t.objectStore('files').delete('latest');t.oncomplete=function(){res();};});});}
+function rbUpload(inp){
+  var f=inp&&inp.files&&inp.files[0]; if(!f) return;
+  rbPut({name:f.name,type:f.type,blob:f,at:Date.now()}).then(rbShowUpload).catch(function(){var el=document.getElementById('rb-upload-status'); if(el) el.textContent='Could not store the file in this browser.';});
+}
+function rbShowUpload(){
+  var el=document.getElementById('rb-upload-status'); if(!el) return;
+  rbGet().then(function(r){
+    if(!r){el.innerHTML='';return;}
+    var url=URL.createObjectURL(r.blob);
+    el.innerHTML='Uploaded: <b>'+rbEsc(r.name)+'</b> &middot; <a href="'+url+'" download="'+rbEsc(r.name)+'">Download</a> &middot; <a onclick="rbRemoveUpload()">Remove</a>';
+  }).catch(function(){el.innerHTML='';});
+}
+function rbRemoveUpload(){rbDel().then(rbShowUpload);}
+
 function jobsSearchHero(){
   return `<style>
    .cj-hero{background:linear-gradient(180deg,#1B1A17 0%,#2A261E 100%);color:#FBF6E9;border-radius:6px;overflow:hidden;margin:0 0 26px}
@@ -11732,6 +11866,9 @@ function jobsView(){
   return '<div class="wrap">'
     +'<div style="margin:4px 0 12px"><a class="all" onclick="go(&#39;home&#39;)" style="cursor:pointer">&larr; Back to the front page</a></div>'
     +jobsSearchHero()
+    +jobsLogoStrip()
+    +jobsResumeBand()
+    +jobsTrustBand()
     +jobsEmailStrip()
     +jobsSeekerStrip()
     +jobsFilterBar()
