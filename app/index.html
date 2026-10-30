@@ -10057,9 +10057,7 @@ function careersBody(){
    .cj-soon{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;color:#7A5C1E}
    @media (max-width:820px){.cj-floats{grid-template-columns:repeat(2,1fr)}.cj-search{grid-template-columns:1fr}.cj-cards{grid-template-columns:1fr}.cj-tools{grid-template-columns:1fr}.cj-auth{margin-left:0}}
   </style>`;
-  var hero=`<section class="cj-hero">
-   <div class="cj-banner">Hiring across the islands? Reach readers who are ready to move. <a href="${notify('Post a role on Ledger Careers')}">Post a role</a></div>
-   <nav class="cj-bar">
+  var hero=`<nav class="cj-bar" style="background:#1B1A17;border-radius:10px;margin:0 0 14px">
      <a class="cj-brand" href="#" onclick="return false">${TCL}<span>Ledger Careers</span></a>
      <div class="cj-links">
        <a href="#ledger-jobs">Find Jobs</a>
@@ -10078,23 +10076,23 @@ function careersBody(){
        <a class="cj-btn" href="${notify('Ledger Careers account access')}">Log in</a>
      </div>
    </nav>
-   <div class="cj-body">
-     <p class="cj-eb">BUILD YOUR PROFILE AND LET REGIONAL EMPLOYERS FIND YOU</p>
-     <h1 class="cj-h1">Careers that travel across the Caribbean.</h1>
-     <p class="cj-sub">Search roles by island and sector, build a résumé that fits the region's employers, and check pay against the local market before you negotiate.</p>
-     <div class="cj-floats">
-       <a class="cj-float" href="#cj-tools"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5h4.5a1.5 1.5 0 010 3H10.5a1.5 1.5 0 000 3H15"/></svg><b>Salary guide by island</b><span>Pay ranges for common roles, by market.</span></a>
-       <a class="cj-float" href="#cj-tools"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><b>Résumé builder</b><span>A clean format for regional employers.</span></a>
-       <a class="cj-float" href="#cj-center"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><b>Interview notes for regional employers</b><span>What hiring managers in the region ask.</span></a>
-       <a class="cj-float" href="${notify('Job alerts for my island')}"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20a2 2 0 004 0"/></svg><b>Job alerts for your island</b><span>Get new roles for the places you choose.</span></a>
-     </div>
-     <form class="cj-search" onsubmit="return ledgerJobFilter(this)">
+   <section class="isl-hero" style="background:linear-gradient(135deg,#1b1a17 0%,#16293f 55%,#1d3a5a 100%)">
+     <div class="reg">Caribbean Careers &middot; Professional &amp; management</div>
+     <div class="nm">Careers that travel across the Caribbean.</div>
+     <div class="idl">Build your profile and let regional employers find you. Search roles by island and sector, build a résumé that fits the region's employers, and check pay against the local market before you negotiate.</div>
+     <form class="cj-search" style="margin-top:20px" onsubmit="return ledgerJobFilter(this)">
        <input name="q" type="text" placeholder="Search roles, skills or employers" aria-label="Search roles">
        <input name="isl" type="text" placeholder="Enter an island or 'remote'" aria-label="Island">
        <button type="submit">Search</button>
      </form>
-   </div>
-  </section>`;
+     <div class="isl-facts">
+       <div class="isl-fact"><div class="k">Salary guide</div><div class="v">By island, coming soon</div></div>
+       <div class="isl-fact"><div class="k">Résumé builder</div><div class="v">Coming soon</div></div>
+       <div class="isl-fact"><div class="k">Interview notes</div><div class="v"><a href="#cj-center" style="color:#F9F4E8">Career Center</a></div></div>
+       <div class="isl-fact"><div class="k">Job alerts</div><div class="v"><a href="${notify('Job alerts for my island')}" style="color:#F9F4E8">Set up for your island</a></div></div>
+     </div>
+     <div style="margin-top:14px;font-size:13px;color:#D8E2EE">Hiring across the islands? <a href="${notify('Submit a role for review on Ledger Careers')}" style="color:#D8BA72;font-weight:700">Submit a role for review</a>. The Ledger reviews and publishes every listing.</div>
+   </section>`;
   var jobs=`<h3 id="ledger-jobs" style="${h3}">Open roles</h3>
    <p id="ledger-jobs-count" class="cj-count">${JOBS.length} open roles</p>
    <div class="jobs" id="ledger-jobs-list">${JOBS.map(function(j){
