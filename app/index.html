@@ -1289,7 +1289,7 @@ body.sp-mode .sp-pair-k{font-family:Inter,sans-serif;font-size:9.5px;font-weight
 .h3-secpair .card,.sp-pair-c>.card{display:flex;flex-direction:column;height:100%}
 .h3-secpair .card .e,.sp-pair-c .card .e{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.12em}
 .h3-secpair .card h3,.sp-pair-c .card h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.h3-secpair .card p,.sp-pair-c .card p{display:block;overflow:visible;text-align:justify;hyphens:auto;font-family:Georgia,serif;font-size:15px;line-height:1.45}
+.h3-secpair .card p,.sp-pair-c .card p{display:block;overflow:visible;text-align:justify;hyphens:manual;font-family:Georgia,serif;font-size:15px;line-height:1.45}
 .h3-secpair .card .m,.sp-pair-c .card .m{margin-top:auto}
 body.sp-mode .sp-center .spf-slot{height:367px;margin-top:22px}
 body.sp-mode .ft-nav{overflow:visible}
@@ -6578,16 +6578,27 @@ function spsGameCard(s){
 }
 function sportScoreFilter(v){document.querySelectorAll('#spsRow .sps-grp').forEach(function(g){g.style.display=(v==='all'||g.getAttribute('data-sp')===v)?'':'none';});}
 function sportScoreScroll(d){var r=document.getElementById('spsRow');if(r)r.scrollBy({left:d*400,behavior:'smooth'});}
-function spCapSentences(t,n){
-  n=n||3; t=String(t||'').trim(); if(!t) return '';
+function spSentences(t){
+  t=String(t||'').replace(/<[^>]+>/g,'').trim(); if(!t) return [];
   var raw=t.split(/(?<=[.!?])\s+(?=["“(A-Z0-9])/), out=[];
   raw.forEach(function(x){
     if(out.length && /\b(St|Dr|Mr|Ms|Mrs|Gov|No|vs|Jr|Sr|Inc|Co|Ltd|Gen|Col|Lt|Sgt|Prof)\.$/.test(out[out.length-1])) out[out.length-1]+=' '+x;
     else out.push(x);
   });
-  return out.slice(0,n).join(' ');
+  return out;
 }
-function spCard(a){ return cardHTML(Object.assign({},a,{stand:spCapSentences(a.stand,3)}),true); }
+/* Every small two-column card gets exactly three sentences: the standfirst first, then the opening of the article body if it has fewer. */
+function spStand3(a){
+  var out=spSentences(a.stand);
+  if(out.length<3 && a.blocks){
+    a.blocks.forEach(function(b){
+      if(out.length>=3||!b||b.t!=='p'||!b.x) return;
+      spSentences(b.x).forEach(function(x){ if(out.length<3 && out.indexOf(x)<0) out.push(x); });
+    });
+  }
+  return out.slice(0,3).join(' ');
+}
+function spCard(a){ return cardHTML(Object.assign({},a,{stand:spStand3(a)}),true); }
 function spPairMedia(a,label){
   var has=((COVERS[a.id]||{}).img||a.img);
   var ph='<div class="sp-ph"><b>The Caribbean Ledger</b><span>'+esc(label||'Sport')+'</span></div>';
