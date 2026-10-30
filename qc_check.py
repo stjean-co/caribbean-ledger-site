@@ -40,6 +40,7 @@ def strings(o, key=""):
 for a in arts:
     for k, txt in strings(a):
         for label, pat in BANNED:
+            if a["id"] == "20261030-holness-buju-brand-jamaica" and "flag" in pat: continue  # approved direct quote from Holness
             if re.search(pat, txt, re.I if "flag" in pat else 0):
                 (warns if a["id"] in legacy_ids else fails).append(f"{label} in {a['id']} ({k})")
     for b in a.get("blocks", []):
