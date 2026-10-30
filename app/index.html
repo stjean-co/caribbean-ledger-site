@@ -11629,6 +11629,11 @@ function jobsSearchHero(){
    .cb-note a{color:#D8BA72;font-weight:700}
    .cb-search{position:relative;z-index:2;width:100%;max-width:1200px;margin:0 auto -48px!important;box-sizing:border-box}
    .cb-hero + *{margin-top:90px!important}
+   .cj-dd{position:relative;display:inline-block}
+   .cj-dd-t{cursor:pointer;color:#FBF6E9}
+   .cj-dd::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px}
+   .cj-dd .cj-menu{display:none}
+   .cj-dd:hover .cj-menu,.cj-dd:focus-within .cj-menu{display:block}
   </style>
 <section class="isl-hero cb-hero">
   <nav class="cb-nav">
@@ -11636,7 +11641,7 @@ function jobsSearchHero(){
     <div class="cj-links">
       <a onclick="go('home')" style="cursor:pointer">&larr; The Caribbean Ledger</a>
       <a onclick="jobsClear()" style="cursor:pointer">Find Jobs</a>
-      <details class="cj-dd"><summary>Resume &#9662;</summary><div class="cj-menu"><a href="mailto:careers@caribbeanledger.com?subject=Resume%20Templates">Resume Templates</a><a href="mailto:careers@caribbeanledger.com?subject=Resume%20Builder">Resume Builder</a><a href="mailto:careers@caribbeanledger.com?subject=Resume%20Checker">Resume Checker</a></div></details>
+      <div class="cj-dd"><span class="cj-dd-t" tabindex="0">Resume &#9662;</span><div class="cj-menu"><a href="mailto:careers@caribbeanledger.com?subject=Resume%20Templates">Resume Templates</a><a href="mailto:careers@caribbeanledger.com?subject=Resume%20Builder">Resume Builder</a><a href="mailto:careers@caribbeanledger.com?subject=Resume%20Checker">Resume Checker</a></div></div>
       <a href="mailto:careers@caribbeanledger.com?subject=Salary%20Tools">Salary Tools</a>
       <a onclick="go('careers')" style="cursor:pointer">Career Center</a>
     </div>
