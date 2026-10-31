@@ -66,7 +66,7 @@ if __name__ == '__main__':
     bad = 0
     for a in arts:
         if a.get('id') in new_ids:
-            e, w = check(a, allowed_flag_ids={'20261030-holness-buju-brand-jamaica'})
+            e, w = check(a, allowed_flag_ids={'20261030-holness-buju-brand-jamaica', '20261031-buju-holness-brand-jamaica'})
             print(a['id'], 'ERRORS' if e else 'OK', e, w)
             bad += bool(e)
     sys.exit(1 if bad else 0)
