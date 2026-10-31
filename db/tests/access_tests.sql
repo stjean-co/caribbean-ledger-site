@@ -78,9 +78,9 @@ select pg_temp.try('T26 seeker A cannot withdraw to shortlisted','authenticated'
  $s$update job_applications set status='shortlisted' where user_id='11111111-1111-1111-1111-111111111111'$s$, false);
 select pg_temp.try('T27 seeker A can withdraw own application','authenticated','{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated"}',
  $s$update job_applications set status='withdrawn' where user_id='11111111-1111-1111-1111-111111111111'$s$, true);
-select pg_temp.try('T28 seeker A cannot read employers','authenticated','{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated"}', $s$select 1 from employers$s$, false);
+do $$ declare n int; begin perform set_config('request.jwt.claims','{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated"}',false); set role authenticated; select count(*) into n from employers; reset role; if n=0 then raise notice 'PASS T28 seeker sees no employers'; else raise notice 'FAIL T28 %', n; end if; end $$;
 select pg_temp.try('T29 seeker A cannot read the outbox','authenticated','{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated"}', $s$select 1 from notification_outbox$s$, false);
-select pg_temp.try('T30 seeker A cannot read the raw jobs table','authenticated','{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated"}', $s$select 1 from jobs$s$, false);
+do $$ declare n int; begin perform set_config('request.jwt.claims','{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated"}',false); set role authenticated; select count(*) into n from jobs; reset role; if n=0 then raise notice 'PASS T30 seeker sees no roles directly'; else raise notice 'FAIL T30 %', n; end if; end $$;
 
 -- owner-side checks
 do $$

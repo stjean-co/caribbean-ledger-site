@@ -8,11 +8,16 @@ This folder holds everything the database needs to run the careers site, the job
 |---|---|
 | `001_schema.sql` | Tables, checks, generated reference numbers, triggers, the review email queue, and the audit trail. Safe to run more than once. |
 | `002_access.sql` | Who can read and write what. Visitors can submit a role and join a list. Seekers see and change only their own profile, saved roles, alerts, applications, and messages. Nothing public can read employers, the email queue, or the audit log. |
+| `003_portal.sql` | The employer inbox and reviewer screens: employer membership, reviewer role, applicant profiles, employer and Ledger messages, and the profile fields the careers form collects. |
+| `004_notifications.sql` | Email for job alerts (instant and daily or weekly digests), messages, and application status. Message text is never put in an email. |
+| `supabase/005_resume_storage.sql` | Résumé file storage on Supabase. Supabase only. Other hosts use their own object storage with the same folder rule. |
 | `worker/send-outbox.mjs` | Sends the queued emails. Plain Node 18 or later with the `pg` driver. |
 | `worker/package.json` | Declares the one dependency. |
-| `tests/` | Behaviour tests that run against any PostgreSQL 14+ database. |
+| `tests/` | Behaviour tests. `access_tests.sql` and `portal_tests.sql` each run on their own scratch database. |
 
-Run the two SQL files in order. The site's older schema files (`careers/jobs_schema.sql`, `careers/jobs_migration_v2.sql`) are superseded by these and can be ignored.
+Also in the repository: `.github/workflows/send-outbox.yml` runs the worker every five minutes.
+
+Run the SQL files in order: `001_schema.sql`, `002_access.sql`, `003_portal.sql`, `004_notifications.sql`, and on Supabase `supabase/005_resume_storage.sql`. The site's older schema files (`careers/jobs_schema.sql`, `careers/jobs_migration_v2.sql`) are superseded by these and can be ignored.
 
 ## The tables
 
@@ -25,11 +30,22 @@ Capture and operations: `subscribers` (newsletter and list signups), `notificati
 ## Running it on Supabase
 
 1. Open the SQL editor for project fxiwvlnjbccmqjcnjvlh and run `001_schema.sql`, then `002_access.sql`. Both can be run again without harm.
-2. Check the result with one test submission from the employer form. A new row should appear in `jobs` as pending, a row should appear in `notification_outbox`, and the role should not appear on the public board until it is approved.
-3. Schedule the worker. On a small server or any host with Node 18, set `DATABASE_URL`, `RESEND_API_KEY`, and `FROM_ADDRESS`, then run `node worker/send-outbox.mjs` every five minutes. The worker reads the connection string from `DATABASE_URL`, so it does not care where the database lives.
-4. Verify the sending domain in Resend, or no email will be delivered.
+2. Run `supabase/005_resume_storage.sql` in the same editor.
+3. Check the result with one test submission from the employer form. A new row should appear in `jobs` as pending, a row should appear in `notification_outbox`, and the role should not appear on the public board until it is approved.
+4. Set the worker's secrets in GitHub (Settings, Secrets and variables, Actions): the secret `DATABASE_URL` (the connection string from Supabase, Settings, Database), the secret `RESEND_API_KEY`, and the variable `FROM_ADDRESS`. The workflow then sends queued email every five minutes. You can also run it once from the Actions tab with "Run workflow."
+5. Verify the sending domain in Resend, or no email will be delivered.
 
-To approve a role, set its status in the `jobs` table to `approved` and fill `reviewed_by` and `posted_at`. The audit log records the change. Reviewer tooling can come later.
+## Setting up people
+
+Nothing in the public site can grant access. The Ledger does it, in the Supabase table editor or the SQL editor, using the user's id from Supabase Auth.
+
+To link an employer's account to its organisation, add a row to `employer_members` with the employer's id from `employers`, the user's id, and a role of owner, editor, or viewer. Members see their organisation's roles, including pending ones, and the applications and messages for them. They can progress applications and reply to candidates. They cannot approve roles.
+
+To give a reviewer access, add the user's id to `app_admins`. Reviewers see the role review page at the address `careers_review` and can approve or decline roles, post as the Ledger in an application thread, and see every application.
+
+To create an employer organisation, add a row to `employers` first, then link jobs to it by setting `jobs.employer_id`.
+
+To approve a role by hand instead, set its status to `approved` and fill `reviewed_by` and `posted_at`. The audit log records the change.
 
 ## Keeping the move to another host easy
 
@@ -52,6 +68,16 @@ Fourth, email is written to `notification_outbox` by the database, and a separat
 5. Point the worker's `DATABASE_URL` at the new host and redeploy it.
 6. Move the résumé files from Supabase Storage (or wherever they sit) to the new object store. The database keeps only the `resume_key` of the current file.
 
-## Still to wire up in the site
+## What the site does with the database
 
-The schema supports these features now. The site writes to the database for applications and for employer submissions, and reads approved roles from `jobs_public`. Saved roles, job alerts, seeker profiles, and messages are still held in the browser for the moment. They can be connected to the tables above one at a time, through `TCLDB`, when each feature is ready to go live.
+Signed-in seekers save their profile, save roles, set job alerts, apply to roles, and message employers, all stored in the database. Their résumé file goes to Supabase Storage in their own folder, and the profile keeps the pointer. Signed-out visitors can still browse and submit roles as before.
+
+Email goes out for a matching new role (instant alerts), a daily or weekly digest of new matching roles, a message on either side of an application thread, and a shortlisting or decline decision. The emails name the role and its reference and ask the reader to sign in. They never quote a message. The worker queues digests itself, and each alert is processed once per period.
+
+Employers use the employer inbox (`employer_inbox`) to see applications to their roles, move them through viewed, shortlisted, or declined, and message candidates. The Ledger uses the role review page (`careers_review`) to approve or decline roles, which publishes them on the board and records the decision in the audit log.
+
+The page code calls the database only through `TCLDB` in the portal module. Changing hosts means changing that module, not every screen.
+
+## Tests
+
+Run `access_tests.sql`, `portal_tests.sql`, and `notify_tests.sql` on separate scratch databases, each after `001` through `004`. Each prints a PASS or FAIL line per check. The test roles file creates `anon` and `authenticated` only if they do not already exist.

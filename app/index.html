@@ -9363,6 +9363,7 @@ function sbHandleAuthRedirect(){
 }
 sbHandleAuthRedirect();
 function renderAuthState(){
+  try{ dbSyncSeeker(); }catch(e){}
   var a=document.getElementById('authLink'); if(!a)return;
   if(CURRENT_USER){var fn=CURRENT_USER.name.split(' ')[0];a.innerHTML='Hi, '+esc(fn)+' <span onclick="signOut()" style="cursor:pointer;color:var(--muted);text-decoration:underline">Sign out</span>';a.onclick=null;a.style.cursor='default';}
   else {a.innerHTML='Sign in';a.onclick=function(){openAuth('in');};a.style.cursor='pointer';}
@@ -9416,7 +9417,7 @@ function submitAuth(){
   }).catch(function(err){if(!msg)return;msg.textContent=err.message;if(err.code==="unconfirmed"){var ra=document.createElement("a");ra.href="#";ra.textContent="Resend the confirmation link";ra.style.cssText="display:inline-block;margin-top:10px;color:#0B2545;font-weight:700;text-decoration:underline;cursor:pointer";ra.onclick=function(e){e.preventDefault();resendConfirm();};msg.appendChild(document.createElement("br"));msg.appendChild(ra);}})
   .then(function(){if(btn){btn.disabled=false;btn.textContent='Sign in';}});
 }
-function signOut(){sbSignOut();CURRENT_USER=null;try{TCLstate().user=null;}catch(e){}renderAuthState();if(document.querySelector('.gate')||document.querySelector('.budwrap')||document.querySelector('.uhero'))go('university');}
+function signOut(){sbSignOut();CURRENT_USER=null;JOBS_SAVED=[];JOBS_APP_IDS={};JOBS_APPS=[];DBSTATE.synced=null;try{TCLstate().user=null;}catch(e){}renderAuthState();if(document.querySelector('.gate')||document.querySelector('.budwrap')||document.querySelector('.uhero'))go('university');}
 var PENDING_GATE=null;
 function isMember(){return !!(CURRENT_USER&&CURRENT_USER.member);}
 function requireMember(target,mode){PENDING_GATE=target||'university';openAuth(mode||'up');}
@@ -11805,7 +11806,7 @@ function jobsEmployerBand(){
     +'<p>Post your role on the Caribbean Ledger Jobs Board. The Ledger reviews every submission before it goes live, so job seekers see verified listings from employers across the region.</p></div>'
     +'<div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">'
     +'<button type="button" class="cbx-btn" onclick="jobsSubmitForm()">Post a role for review</button>'
-    +'<a class="rbp-link" href="mailto:careers@caribbeanledger.com?subject=Hiring%20on%20the%20Ledger%20Jobs%20Board">Talk to the careers desk</a></div></section>';
+    +'<a class="rbp-link" href="mailto:careers@caribbeanledger.com?subject=Hiring%20on%20the%20Ledger%20Jobs%20Board">Talk to the careers desk</a><a class="rbp-link" onclick="go(&#39;employer_inbox&#39;)" style="cursor:pointer">Employer inbox</a></div></section>';
 }
 
 /* ===== Caribbean Ledger Jobs Board v3: résumé layouts, templates, checker, salary tools, employer form v2 ===== */
@@ -12087,22 +12088,478 @@ function jobsSubmitForm(){
     +'<button type="submit" class="bs-btn" id="jsub-btn">Submit for review &rarr;</button></form>');
 }
 
-/* Data access. The site reads and writes the database only through TCLDB, so the
-   backend can change in one place. Each call sends the signed-in token when there is one. */
+/* ===== Careers portal: database-backed seeker, employer and reviewer screens =====
+   Every database call goes through TCLDB. Changing hosts means changing TCLDB only.
+   Signed-out visitors see the same pages as before; nothing here is needed to browse. */
+
+var JOBS_SAVED=[];
+var JOBS_APP_IDS={};
+var DBSTATE={synced:null,names:{}};
+
 var TCLDB={
   base:function(){return SB_URL+'/rest/v1/';},
   token:function(){try{var s=sbLoadSession();return s&&s.access_token?s.access_token:null;}catch(e){return null;}},
-  insert:function(table,row){
-    var tok=TCLDB.token();
-    return fetch(TCLDB.base()+table,{method:'POST',headers:Object.assign(sbHeaders(tok||undefined),{'Prefer':'return=minimal'}),body:JSON.stringify(row)})
-      .then(function(r){ if(r.ok||r.status===409) return true; throw new Error(table+' '+r.status); });
+  userId:function(){try{return sbUserFromSession(sbLoadSession()).id||null;}catch(e){return null;}},
+  email:function(){try{return sbUserFromSession(sbLoadSession()).email||null;}catch(e){return null;}},
+  headers:function(extra){return Object.assign(sbHeaders(TCLDB.token()||undefined),extra||{});},
+  _ok:function(r,what){
+    if(r.ok) return r;
+    var e=new Error(what+' '+r.status); e.status=r.status; throw e;
   },
+  _json:function(r){
+    if(r.status===204) return null;
+    return r.text().then(function(t){ return t?JSON.parse(t):null; });
+  },
+  /* Read rows. q is a PostgREST query string, for example 'select=*&user_id=eq.X' */
+  select:function(table,q){
+    return fetch(TCLDB.base()+table+(q?'?'+q:''),{headers:TCLDB.headers()})
+      .then(function(r){ return TCLDB._ok(r,table); })
+      .then(TCLDB._json);
+  },
+  /* Insert one row. Returns true, or the new row when opts.returnRow is set.
+     A duplicate (409) resolves to {duplicate:true}, which callers treat as already done. */
+  insert:function(table,row,opts){
+    opts=opts||{};
+    var prefer=opts.returnRow?'return=representation':'return=minimal';
+    return fetch(TCLDB.base()+table,{method:'POST',headers:TCLDB.headers({'Prefer':prefer}),body:JSON.stringify(row)})
+      .then(function(r){
+        if(r.status===409) return {duplicate:true};
+        TCLDB._ok(r,table);
+        if(!opts.returnRow) return true;
+        return r.json().then(function(a){ return (a&&a[0])||null; });
+      });
+  },
+  /* Insert or update on a unique column */
+  upsert:function(table,row,conflict){
+    var q=conflict?'?on_conflict='+encodeURIComponent(conflict):'';
+    return fetch(TCLDB.base()+table+q,{method:'POST',headers:TCLDB.headers({'Prefer':'resolution=merge-duplicates,return=minimal'}),body:JSON.stringify(row)})
+      .then(function(r){ TCLDB._ok(r,table); return true; });
+  },
+  patch:function(table,q,body){
+    return fetch(TCLDB.base()+table+'?'+q,{method:'PATCH',headers:TCLDB.headers({'Prefer':'return=minimal'}),body:JSON.stringify(body)})
+      .then(function(r){ TCLDB._ok(r,table); return true; });
+  },
+  remove:function(table,q){
+    return fetch(TCLDB.base()+table+'?'+q,{method:'DELETE',headers:TCLDB.headers({'Prefer':'return=minimal'})})
+      .then(function(r){ TCLDB._ok(r,table); return true; });
+  },
+  rpc:function(fn,args){
+    return fetch(TCLDB.base()+'rpc/'+fn,{method:'POST',headers:TCLDB.headers(),body:JSON.stringify(args||{})})
+      .then(function(r){ TCLDB._ok(r,fn); return r; })
+      .then(TCLDB._json);
+  },
+
+  /* ---- Seeker ---- */
+  loadSeeker:function(){
+    var uid=TCLDB.userId(); if(!uid) return Promise.resolve(null);
+    return Promise.all([
+      TCLDB.select('profiles','select=*&user_id=eq.'+uid),
+      TCLDB.select('saved_jobs','select=job_id&user_id=eq.'+uid),
+      TCLDB.select('job_applications','select=id,job_id,status&user_id=eq.'+uid)
+    ]).then(function(a){
+      var apps={};
+      (a[2]||[]).forEach(function(r){ apps[r.job_id]={id:r.id,status:r.status}; });
+      return {
+        profile:(a[0]&&a[0][0])||null,
+        saved:(a[1]||[]).map(function(r){ return r.job_id; }),
+        apps:apps
+      };
+    });
+  },
+  saveProfile:function(p){
+    var uid=TCLDB.userId(); if(!uid) return Promise.reject(new Error('not signed in'));
+    return TCLDB.upsert('profiles',Object.assign({user_id:uid},p),'user_id');
+  },
+  saveRole:function(jobId){
+    return TCLDB.insert('saved_jobs',{user_id:TCLDB.userId(),job_id:jobId});
+  },
+  unsaveRole:function(jobId){
+    return TCLDB.remove('saved_jobs','user_id=eq.'+TCLDB.userId()+'&job_id=eq.'+jobId);
+  },
+  createAlert:function(a){
+    return TCLDB.insert('job_alerts',Object.assign({user_id:TCLDB.userId(),email:TCLDB.email()},a));
+  },
+  /* Apply to a role. Resolves to the application id (the existing one if already applied). */
   apply:function(jobId){
-    var u=sbUserFromSession(sbLoadSession());
-    if(!u.id) return Promise.resolve(false);
-    return TCLDB.insert('job_applications',{job_id:jobId,user_id:u.id,status:'submitted'}).catch(function(){ return false; });
+    var uid=TCLDB.userId(); if(!uid) return Promise.resolve(null);
+    return TCLDB.insert('job_applications',{job_id:jobId,user_id:uid,status:'submitted'},{returnRow:true})
+      .then(function(row){
+        if(row&&!row.duplicate) return row.id;
+        return TCLDB.select('job_applications','select=id&job_id=eq.'+jobId+'&user_id=eq.'+uid)
+          .then(function(a){ return a&&a[0]?a[0].id:null; });
+      });
+  },
+  messages:function(appId){
+    return TCLDB.select('messages','select=id,sender_role,body,created_at&application_id=eq.'+appId+'&order=created_at.asc');
+  },
+  sendMessage:function(appId,body){
+    return TCLDB.insert('messages',{application_id:appId,sender_role:'seeker',sender_id:TCLDB.userId(),body:body});
+  },
+  uploadResume:function(file){
+    var uid=TCLDB.userId(), tok=TCLDB.token();
+    if(!uid||!tok) return Promise.reject(new Error('not signed in'));
+    var safe=String(file.name||'cv').replace(/[^A-Za-z0-9._-]+/g,'_').slice(0,120);
+    var path=uid+'/'+Date.now()+'-'+safe;
+    return fetch(SB_URL+'/storage/v1/object/resumes/'+path,{
+        method:'POST',
+        headers:{'apikey':SB_KEY,'Authorization':'Bearer '+tok,'Content-Type':file.type||'application/octet-stream','x-upsert':'true'},
+        body:file})
+      .then(function(r){ TCLDB._ok(r,'storage'); return path; });
+  },
+
+  /* ---- Employer ---- */
+  employerLinks:function(){
+    return TCLDB.select('employer_members','select=employer_id,role&user_id=eq.'+TCLDB.userId());
+  },
+  employerJobs:function(){
+    return TCLDB.select('jobs','select=id,reference,title,loc,sector,status,employer_id,submitted_at,posted_at&order=submitted_at.desc');
+  },
+  jobApplications:function(jobIds){
+    if(!jobIds.length) return Promise.resolve([]);
+    return TCLDB.select('job_applications','select=id,job_id,user_id,status,cover_note,created_at&job_id=in.('+jobIds.join(',')+')&order=created_at.desc');
+  },
+  applicantProfiles:function(userIds){
+    if(!userIds.length) return Promise.resolve([]);
+    return TCLDB.select('profiles','select=user_id,full_name,headline,island,years,sectors,summary,link,resume_name&user_id=in.('+userIds.join(',')+')');
+  },
+  setApplicationStatus:function(appId,status){
+    return TCLDB.patch('job_applications','id=eq.'+appId,{status:status});
+  },
+  employerMessage:function(appId,body){
+    return TCLDB.insert('messages',{application_id:appId,sender_role:'employer',sender_id:TCLDB.userId(),body:body});
+  },
+
+  /* ---- Ledger reviewers ---- */
+  isAdmin:function(){
+    return TCLDB.rpc('app_is_admin',{}).then(function(v){ return v===true; }).catch(function(){ return false; });
+  },
+  pendingRoles:function(){
+    return TCLDB.select('jobs','select=id,reference,title,employer,loc,sector,tier,job_type,salary,summary,submitted_by,submitted_at,status&status=eq.pending&order=submitted_at.asc');
+  },
+  reviewRole:function(id,status,reviewer){
+    var now=new Date().toISOString();
+    return TCLDB.patch('jobs','id=eq.'+id,{
+      status:status,
+      reviewed_by:reviewer,
+      reviewed_at:now,
+      posted_at:status==='approved'?now:null
+    });
+  },
+  ledgerMessage:function(appId,body){
+    return TCLDB.insert('messages',{application_id:appId,sender_role:'ledger',sender_id:TCLDB.userId(),body:body});
   }
 };
+
+/* Short notice that appears at the foot of the page */
+function dbNotice(msg){
+  try{
+    var old=document.getElementById('dbnotice'); if(old) old.parentNode.removeChild(old);
+    var n=document.createElement('div');
+    n.id='dbnotice';
+    n.setAttribute('role','status');
+    n.style.cssText='position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:3000;background:#16293F;color:#F9F4E8;border-radius:10px;padding:12px 18px;font-size:13px;box-shadow:0 12px 28px rgba(15,29,46,.3);max-width:90vw';
+    n.textContent=msg;
+    document.body.appendChild(n);
+    setTimeout(function(){ if(n.parentNode) n.parentNode.removeChild(n); },4500);
+  }catch(e){}
+}
+
+/* Map a stored profile row to the shape the profile form uses */
+function dbProfileToSeeker(p){
+  return {
+    name:p.full_name||'',
+    headline:p.headline||'',
+    loc:p.island||'',
+    years:p.years||'',
+    sectors:String(p.sectors||'').split(',').map(function(x){return x.trim();}).filter(Boolean),
+    summary:p.summary||'',
+    resume:p.cv_text||'',
+    link:p.link||'',
+    updated:Date.now()
+  };
+}
+
+/* Load the signed-in seeker's saved roles, applications and profile. Runs once per session. */
+function dbSyncSeeker(){
+  if(!(CURRENT_USER&&CURRENT_USER.member)) return;
+  var uid=TCLDB.userId(); if(!uid||DBSTATE.synced===uid) return;
+  DBSTATE.synced=uid;
+  TCLDB.loadSeeker().then(function(d){
+    if(!d) return;
+    JOBS_SAVED=d.saved;
+    JOBS_APP_IDS={};
+    Object.keys(d.apps).forEach(function(jobId){ JOBS_APP_IDS[jobId]=d.apps[jobId].id; });
+    JOBS_APPS=Object.keys(d.apps);
+    if(d.profile){
+      CURRENT_USER.seeker=dbProfileToSeeker(d.profile);
+      try{ if(typeof TCLstate==='function'&&TCLstate().user){ TCLstate().user.seeker=CURRENT_USER.seeker; } }catch(e){}
+    }
+  }).catch(function(){ DBSTATE.synced=null; });
+}
+
+/* Save the profile form to the database */
+function dbSaveSeeker(s){
+  if(!isMember()) return;
+  TCLDB.saveProfile({
+    email:TCLDB.email(),
+    full_name:s.name||null,
+    headline:s.headline||null,
+    island:s.loc||null,
+    years:s.years||null,
+    sectors:(s.sectors&&s.sectors.length)?s.sectors.join(', '):null,
+    summary:s.summary||null,
+    cv_text:s.resume||null,
+    link:s.link||null
+  }).then(function(){ dbNotice('Your careers profile is saved.'); })
+    .catch(function(){ dbNotice('Your profile is kept in this browser. We could not save it just now.'); });
+}
+
+/* Apply to a role and record it in the database */
+function dbApplyRole(jobId){
+  if(!isMember()) return;
+  TCLDB.apply(jobId).then(function(appId){
+    if(appId) JOBS_APP_IDS[jobId]=appId;
+  }).catch(function(){ dbNotice('Your application could not be sent. Please try again.'); });
+}
+
+/* Save or unsave a role from its page */
+function dbToggleSave(id){
+  if(!isMember()){ openReg(); return; }
+  var saved=JOBS_SAVED.indexOf(id)>=0;
+  var op=saved?TCLDB.unsaveRole(id):TCLDB.saveRole(id);
+  op.then(function(){
+    JOBS_SAVED=saved?JOBS_SAVED.filter(function(x){return x!==id;}):JOBS_SAVED.concat([id]);
+    var v=document.getElementById('view'); if(v) v.innerHTML=cbwWrap(jobDetailView(id));
+  }).catch(function(){ dbNotice('We could not update your saved roles. Please try again.'); });
+}
+
+function dbSaveButton(id){
+  var saved=isMember()&&JOBS_SAVED.indexOf(id)>=0;
+  var label=!isMember()?'Save this role':(saved?'Saved. Remove':'Save this role');
+  return '<div style="margin-top:14px"><a onclick="dbToggleSave(&#39;'+id+'&#39;)" style="font-family:JetBrains Mono,monospace;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#16293F;cursor:pointer">'+label+'</a></div>';
+}
+
+/* Message thread: loads the messages for this application from the database */
+function dbOpenThread(id){
+  var v=document.getElementById('view');
+  if(v) v.innerHTML=cbwWrap(jobsThreadView(id));
+  var appId=JOBS_APP_IDS[id];
+  if(!appId||!isMember()) return;
+  TCLDB.messages(appId).then(function(rows){
+    JOBS_MSGS[id]=rows.map(function(r){
+      var body=r.sender_role==='ledger'?'The Ledger: '+r.body:r.body;
+      return {from:r.sender_role==='seeker'?'seeker':'employer',body:body,when:r.created_at};
+    });
+    var cur=document.getElementById('view');
+    if(cur&&cur.innerHTML.indexOf('msgInput')>=0) cur.innerHTML=cbwWrap(jobsThreadView(id));
+  }).catch(function(){});
+}
+
+function jobsSendMsg(id){
+  var t=document.getElementById('msgInput');
+  var v=t?(t.value||'').trim():'';
+  if(!v) return;
+  var appId=JOBS_APP_IDS[id];
+  jobMsgThread(id).push({from:'seeker',body:v,when:'now'});
+  var vw=document.getElementById('view'); if(vw) vw.innerHTML=jobsThreadView(id);
+  if(!appId){ dbNotice('Apply to this role first, then your messages will reach the employer.'); return; }
+  TCLDB.sendMessage(appId,v).catch(function(){ dbNotice('Your message could not be sent. Please try again.'); });
+}
+
+/* Saved roles and job alerts, added to the careers profile */
+function dbCreateAlert(){
+  if(!isMember()) return;
+  var g=function(id){var e=document.getElementById(id);return e?(e.value||'').trim():'';};
+  var row={
+    keywords:g('alertKw')||null,
+    island:g('alertIsl')||null,
+    sector:g('alertSec')||null,
+    frequency:g('alertFreq')||'daily',
+    active:true
+  };
+  if(!row.keywords&&!row.island&&!row.sector){ dbNotice('Choose a keyword, island or sector for your alert.'); return; }
+  TCLDB.createAlert(row)
+    .then(function(){ dbNotice('Job alert saved. We will email you when a matching role is approved.'); })
+    .catch(function(){ dbNotice('We could not save your alert. Please try again.'); });
+}
+
+function dbProfileExtras(){
+  if(!isMember()) return '';
+  var fld='width:100%;box-sizing:border-box;padding:11px 13px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);font-family:inherit;font-size:13px;color:var(--ink)';
+  var lab='font-family:JetBrains Mono,monospace;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:14px 0 6px';
+  var saved=JOBS_SAVED.map(function(id){
+    var j=LJOBS.filter(function(x){return x.id===id;})[0];
+    return '<div style="border:1px solid var(--rule);background:var(--paper);border-radius:10px;padding:12px 14px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">'
+      +'<div><div style="font-family:Fraunces,Georgia,serif;font-weight:800;color:var(--ink)">'+esc(j?j.title:'Role no longer listed')+'</div><div style="font-size:12px;color:var(--ink2)">'+esc(j?(j.employer+' · '+j.loc):'')+'</div></div>'
+      +(j?'<a onclick="go(&#39;job_'+id+'&#39;)" style="font-family:JetBrains Mono,monospace;font-size:11px;font-weight:700;color:#16293F;cursor:pointer;text-transform:uppercase">View &rarr;</a>':'')+'</div>';
+  }).join('');
+  var islOpts='<option value="">Any island</option>'+CARIB_TERRITORIES.map(function(t){return '<option value="'+esc(t)+'">'+esc(t)+'</option>';}).join('');
+  var secOpts='<option value="">Any sector</option>'+jobsSectors().map(function(s){return '<option value="'+esc(s)+'">'+esc(s)+'</option>';}).join('');
+  return '<div style="margin-top:34px;border-top:3px solid var(--ink);padding-top:18px">'
+    +'<h2 style="font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:900;color:var(--ink);margin:0 0 6px">Saved roles</h2>'
+    +(saved||'<p style="font-size:13px;color:var(--ink2);margin:0 0 6px">Roles you save from their page appear here.</p>')
+    +'<h2 style="font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:900;color:var(--ink);margin:26px 0 6px">Job alerts</h2>'
+    +'<p style="font-size:13px;color:var(--ink2);line-height:1.55;margin:0 0 4px">Choose what you are looking for. We email you when a matching role is approved on the board.</p>'
+    +'<label style="'+lab+'">Keywords</label><input id="alertKw" style="'+fld+'" placeholder="e.g. treasury, operations, hotel">'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'
+    +'<div><label style="'+lab+'">Island</label><select id="alertIsl" style="'+fld+'">'+islOpts+'</select></div>'
+    +'<div><label style="'+lab+'">Sector</label><select id="alertSec" style="'+fld+'">'+secOpts+'</select></div></div>'
+    +'<label style="'+lab+'">How often</label><select id="alertFreq" style="'+fld+'"><option value="instant">As roles are approved</option><option value="daily" selected>Daily</option><option value="weekly">Weekly</option></select>'
+    +'<div style="margin-top:16px"><a onclick="dbCreateAlert()" style="font-family:JetBrains Mono,monospace;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:8px;padding:11px 18px;cursor:pointer;display:inline-block">Save job alert</a></div>'
+    +'</div>';
+}
+
+/* The profile page, with saved roles and alerts added before its closing tags */
+function jobsProfileView(){
+  var h=jobsProfileViewBase();
+  var i=h.lastIndexOf('</div></div>');
+  if(i<0) return h;
+  return h.slice(0,i)+dbProfileExtras()+h.slice(i);
+}
+
+/* ---------- Employer inbox ---------- */
+function employerInboxView(){
+  var body=!isMember()
+    ? '<div style="border:1px solid var(--rule);border-radius:12px;padding:24px;background:var(--paper);color:var(--ink2);font-size:13px;line-height:1.6">Sign in with the account your organisation uses on the Ledger to open the employer inbox. <a onclick="openReg()" style="cursor:pointer;font-weight:700;color:#16293F">Sign in</a></div>'
+    : '<div class="dbnote" style="font-size:13px;color:var(--muted)">Loading your roles and applications...</div>';
+  return cbwWrap('<div class="wrap"><div style="max-width:1040px;margin:0 auto">'
+    +'<a class="all" onclick="go(&#39;jobs&#39;)" style="cursor:pointer">&larr; Back to Careers</a>'
+    +'<h1 style="font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:900;color:var(--ink);margin:12px 0 6px">Employer inbox</h1>'
+    +'<p style="font-size:13px;color:var(--ink2);line-height:1.6;margin:0 0 18px">Applications to your roles and your messages with candidates. You see only the organisations your account is linked to.</p>'
+    +'<div id="emp-body">'+body+'</div>'
+    +'<div id="emp-thread"></div>'
+    +'</div></div>');
+}
+
+function dbLoadEmployerInbox(){
+  if(!isMember()) return;
+  var box=document.getElementById('emp-body'); if(!box) return;
+  TCLDB.employerLinks().then(function(links){
+    if(!links||!links.length){
+      box.innerHTML='<div style="border:1px dashed var(--rule);border-radius:12px;padding:24px;color:var(--ink2);font-size:13px;line-height:1.6">This account is not linked to an employer yet. The careers desk links accounts after it checks the organisation. <a href="mailto:careers@caribbeanledger.com?subject=Employer%20account" style="color:#16293F;font-weight:700">Contact the careers desk</a>.</div>';
+      return;
+    }
+    return TCLDB.employerJobs().then(function(jobs){
+      var ids=jobs.map(function(j){return j.id;});
+      return TCLDB.jobApplications(ids).then(function(apps){
+        var uids=[];
+        apps.forEach(function(a){ if(uids.indexOf(a.user_id)<0) uids.push(a.user_id); });
+        return TCLDB.applicantProfiles(uids).then(function(profiles){
+          dbRenderEmployerInbox(box,jobs,apps,profiles);
+        });
+      });
+    });
+  }).catch(function(){
+    box.innerHTML='<div style="font-size:13px;color:var(--ink2)">We could not load your inbox just now. Please refresh the page.</div>';
+  });
+}
+
+function dbRenderEmployerInbox(box,jobs,apps,profiles){
+  var pmap={}; profiles.forEach(function(p){ pmap[p.user_id]=p; });
+  var sel='font-family:inherit;font-size:12.5px;padding:7px 9px;border:1px solid var(--rule);border-radius:7px;background:#fff;color:var(--ink)';
+  if(!jobs.length){ box.innerHTML='<div style="font-size:13px;color:var(--ink2)">No roles are linked to your account yet.</div>'; return; }
+  box.innerHTML=jobs.map(function(j){
+    var mine=apps.filter(function(a){return a.job_id===j.id;});
+    var rows=mine.length?mine.map(function(a){
+      var p=pmap[a.user_id]||{};
+      DBSTATE.names[a.id]=p.full_name||'Candidate';
+      var opts=['submitted','viewed','shortlisted','declined'].map(function(s){return '<option value="'+s+'"'+(a.status===s?' selected':'')+'>'+s.charAt(0).toUpperCase()+s.slice(1)+'</option>';}).join('');
+      return '<div style="border-top:1px solid var(--rule);padding:12px 0;display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center">'
+        +'<div><div style="font-weight:700;color:var(--ink)">'+esc(p.full_name||'Candidate')+'</div>'
+        +'<div style="font-size:12px;color:var(--ink2)">'+esc(p.headline||'')+(p.island?' · '+esc(p.island):'')+(p.years?' · '+esc(p.years):'')+'</div>'
+        +(a.cover_note?'<div style="font-size:12px;color:var(--ink2);margin-top:4px;font-style:italic">'+esc(a.cover_note)+'</div>':'')+'</div>'
+        +'<select style="'+sel+'" onchange="dbSetStatus(&#39;'+a.id+'&#39;,this.value)">'+opts+'</select>'
+        +'<a onclick="dbOpenEmployerThread(&#39;'+a.id+'&#39;)" style="font-family:JetBrains Mono,monospace;font-size:11px;font-weight:700;color:#16293F;cursor:pointer;text-transform:uppercase;white-space:nowrap">Messages &rarr;</a></div>'
+        ;
+    }).join('') : '<div style="font-size:12.5px;color:var(--muted);padding:8px 0">No applications yet.</div>';
+    return '<section style="border:1px solid var(--rule);background:var(--paper);border-radius:12px;padding:18px 20px;margin-bottom:16px">'
+      +'<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><div style="font-family:Fraunces,Georgia,serif;font-size:18px;font-weight:800;color:var(--ink)">'+esc(j.title)+'</div>'
+      +'<div style="font-size:12px;color:var(--ink2)">'+esc(j.loc)+' · '+esc(j.reference||'')+'</div></div>'
+      +'<span style="font-family:JetBrains Mono,monospace;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:'+(j.status==='approved'?'#1a7f4b':'#8E6F2E')+'">'+esc(j.status)+' · '+mine.length+' application'+(mine.length===1?'':'s')+'</span></div>'
+      +rows+'</section>';
+  }).join('');
+}
+
+function dbSetStatus(appId,status){
+  TCLDB.setApplicationStatus(appId,status)
+    .then(function(){ dbNotice('Application marked as '+status+'.'); })
+    .catch(function(){ dbNotice('We could not update that application. Please try again.'); });
+}
+
+function dbOpenEmployerThread(appId){
+  var t=document.getElementById('emp-thread'); if(!t) return;
+  var name=DBSTATE.names[appId]||'Candidate';
+  t.innerHTML='<div style="margin-top:8px;border:1px solid var(--rule);border-radius:12px;background:#fff;padding:18px 20px">'
+    +'<div style="font-family:Fraunces,Georgia,serif;font-size:17px;font-weight:800;color:var(--ink);margin-bottom:10px">Messages with '+esc(name)+'</div>'
+    +'<div id="emp-msgs" style="font-size:13px;color:var(--muted)">Loading...</div>'
+    +'<div style="display:flex;gap:8px;margin-top:14px;align-items:flex-end"><textarea id="empMsgInput" rows="2" style="flex:1;border:1px solid var(--rule);border-radius:8px;padding:9px 11px;font-family:inherit;font-size:13px"></textarea>'
+    +'<a onclick="dbSendEmployerMsg(&#39;'+appId+'&#39;)" style="font-family:JetBrains Mono,monospace;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:8px;padding:11px 16px;cursor:pointer">Send</a></div></div>';
+  dbPaintMessages(appId);
+}
+
+function dbPaintMessages(appId){
+  TCLDB.messages(appId).then(function(rows){
+    var m=document.getElementById('emp-msgs'); if(!m) return;
+    m.innerHTML=rows.length?rows.map(function(r){
+      var who=r.sender_role==='seeker'?'Candidate':(r.sender_role==='ledger'?'The Ledger':'Your team');
+      return '<div style="margin-bottom:10px"><div style="font-family:JetBrains Mono,monospace;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">'+who+'</div><div style="color:var(--ink);line-height:1.55">'+esc(r.body)+'</div></div>';
+    }).join(''):'<div>No messages yet.</div>';
+  }).catch(function(){ var m=document.getElementById('emp-msgs'); if(m) m.textContent='Messages could not be loaded.'; });
+}
+
+function dbSendEmployerMsg(appId){
+  var t=document.getElementById('empMsgInput'); var v=t?(t.value||'').trim():''; if(!v) return;
+  TCLDB.employerMessage(appId,v).then(function(){ t.value=''; dbPaintMessages(appId); })
+    .catch(function(){ dbNotice('Your message could not be sent. Please try again.'); });
+}
+
+/* ---------- Ledger review (reviewers only) ---------- */
+function reviewView(){
+  return cbwWrap('<div class="wrap"><div style="max-width:980px;margin:0 auto">'
+    +'<h1 style="font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:900;color:var(--ink);margin:12px 0 6px">Role review</h1>'
+    +'<p style="font-size:13px;color:var(--ink2);line-height:1.6;margin:0 0 18px">Roles waiting for approval. Approving a role publishes it on the board. Every decision is recorded in the audit log.</p>'
+    +'<div id="rev-body"><div style="font-size:13px;color:var(--muted)">Checking your access...</div></div>'
+    +'</div></div>');
+}
+
+function dbLoadReview(){
+  var box=document.getElementById('rev-body'); if(!box) return;
+  if(!isMember()){ box.innerHTML='<div style="font-size:13px;color:var(--ink2)">Sign in with a reviewer account to see this page.</div>'; return; }
+  TCLDB.isAdmin().then(function(ok){
+    if(!ok){ box.innerHTML='<div style="font-size:13px;color:var(--ink2)">This page is for Ledger reviewers.</div>'; return; }
+    return TCLDB.pendingRoles().then(function(rows){ dbRenderReview(box,rows); });
+  }).catch(function(){ box.innerHTML='<div style="font-size:13px;color:var(--ink2)">We could not load the review queue.</div>'; });
+}
+
+function dbRenderReview(box,rows){
+  if(!rows.length){ box.innerHTML='<div style="font-size:13px;color:var(--ink2)">No roles are waiting for review.</div>'; return; }
+  box.innerHTML=rows.map(function(r){
+    return '<section style="border:1px solid var(--rule);background:var(--paper);border-radius:12px;padding:18px 20px;margin-bottom:14px">'
+      +'<div style="font-family:Fraunces,Georgia,serif;font-size:18px;font-weight:800;color:var(--ink)">'+esc(r.title)+'</div>'
+      +'<div style="font-size:12.5px;color:var(--ink2);margin-bottom:8px">'+esc(r.employer)+' · '+esc(r.loc)+' · '+esc(r.sector)+' · '+esc(r.reference)+'</div>'
+      +'<div style="font-size:13px;color:var(--ink);line-height:1.55;margin-bottom:8px">'+esc(r.summary)+'</div>'
+      +'<div style="font-size:12px;color:var(--muted);margin-bottom:12px">Submitted by '+esc(r.submitted_by)+(r.salary?' · Pay: '+esc(r.salary):'')+'</div>'
+      +'<div style="display:flex;gap:10px"><a onclick="dbReview(&#39;'+r.id+'&#39;,&#39;approved&#39;)" style="font-family:JetBrains Mono,monospace;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#1a7f4b;color:#fff;border-radius:8px;padding:10px 16px;cursor:pointer">Approve and publish</a>'
+      +'<a onclick="dbReview(&#39;'+r.id+'&#39;,&#39;rejected&#39;)" style="font-family:JetBrains Mono,monospace;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--rule);color:var(--ink);border-radius:8px;padding:10px 16px;cursor:pointer">Decline</a></div></section>';
+  }).join('');
+}
+
+function dbReview(id,status){
+  var reviewer=(CURRENT_USER&&CURRENT_USER.email)||'reviewer';
+  TCLDB.reviewRole(id,status,reviewer)
+    .then(function(){ dbNotice(status==='approved'?'Role approved and published.':'Role declined.'); dbLoadReview(); })
+    .catch(function(){ dbNotice('We could not record that decision. Please try again.'); });
+}
+
+/* ---------- Résumé upload to the signed-in profile ---------- */
+function dbUploadResume(f){
+  if(!isMember()||!f) return;
+  if(f.size>5242880){ dbNotice('Résumé files must be 5 MB or smaller to save to your profile.'); return; }
+  TCLDB.uploadResume(f).then(function(path){
+    return TCLDB.saveProfile({resume_key:path,resume_name:String(f.name||'').slice(0,200),resume_bytes:f.size,resume_updated_at:new Date().toISOString()});
+  }).then(function(){ dbNotice('Your résumé is saved to your Ledger profile.'); })
+    .catch(function(){ dbNotice('Your résumé is kept in this browser. We could not save it to your profile just now.'); });
+}
 
 function jobsNewRef(){
   try{ if(window.crypto&&crypto.randomUUID) return crypto.randomUUID(); }catch(e){}
@@ -12146,7 +12603,7 @@ function rbGet(){return rbDb().then(function(db){return new Promise(function(res
 function rbDel(){return rbDb().then(function(db){return new Promise(function(res){var t=db.transaction('files','readwrite');t.objectStore('files').delete('latest');t.oncomplete=function(){res();};});});}
 function rbUpload(inp){
   var f=inp&&inp.files&&inp.files[0]; if(!f) return;
-  rbPut({name:f.name,type:f.type,blob:f,at:Date.now()}).then(rbShowUpload).catch(function(){var el=document.getElementById('rb-upload-status'); if(el) el.textContent='Could not store the file in this browser.';});
+  rbPut({name:f.name,type:f.type,blob:f,at:Date.now()}).then(rbShowUpload).then(function(){ dbUploadResume(f); }).catch(function(){var el=document.getElementById('rb-upload-status'); if(el) el.textContent='Could not store the file in this browser.';});
 }
 function rbShowUpload(){
   var el=document.getElementById('rb-upload-status'); if(!el) return;
@@ -13271,7 +13728,7 @@ function jobApply(id){
   if(!isMember()){ openReg(); return; }
   if(!seekerHasProfile()){ go('jobs_profile'); return; }
   if(JOBS_APPS.indexOf(id)<0) JOBS_APPS.push(id);
-  TCLDB.apply(id);
+  dbApplyRole(id);
   var v=document.getElementById('view'); if(v) v.innerHTML=cbwWrap(jobDetailView(id));
   try{window.scrollTo({top:0,behavior:'instant'});}catch(e){}
 }
@@ -13308,9 +13765,10 @@ function seekerSave(){
   var secs=[]; document.querySelectorAll('[data-secpick]').forEach(function(a){ if(a.classList.contains('on')) secs.push(a.getAttribute('data-secpick')); });
   CURRENT_USER.seeker={ name:g('spName')||CURRENT_USER.name, headline:g('spHead'), loc:g('spLoc'), years:g('spYears'), sectors:secs, summary:g('spSum'), resume:g('spResume'), link:g('spLink'), updated:Date.now() };
   try{ if(typeof TCLstate==='function'&&TCLstate().user){ TCLstate().user.seeker=CURRENT_USER.seeker; } }catch(e){}
+  dbSaveSeeker(CURRENT_USER.seeker);
   go('jobs_profile');
 }
-function jobsProfileView(){
+function jobsProfileViewBase(){
   var back='<div style="margin:4px 0 12px"><a class="all" onclick="go(&#39;jobs&#39;)" style="cursor:pointer">&larr; Back to Careers</a></div>';
   if(!isMember()){
     return '<div class="wrap">'+back
@@ -13349,7 +13807,6 @@ function jobsProfileView(){
 var JOBS_MSGS={};
 function jobMsgThread(id){return JOBS_MSGS[id]||(JOBS_MSGS[id]=[]);}
 function jobFor(id){return LJOBS.filter(function(x){return x.id===id;})[0];}
-function jobsSendMsg(id){var t=document.getElementById('msgInput');var v=t?(t.value||'').trim():'';if(!v)return;jobMsgThread(id).push({from:'seeker',body:v,when:'now'});var vw=document.getElementById('view');if(vw)vw.innerHTML=jobsThreadView(id);}
 function jobsMessagesView(){
   var back='<div style="margin:4px 0 12px"><a class="all" onclick="go(&#39;jobs&#39;)" style="cursor:pointer">&larr; Back to Careers</a></div>';
   if(!isMember()) return '<div class="wrap">'+back+'<div style="max-width:620px;margin:0 auto;border:1px solid var(--rule);border-radius:12px;padding:26px;background:var(--paper);color:var(--ink2);font-size:13px">Sign in to see your messages. <a onclick="openReg()" style="color:var(--gold-d);cursor:pointer;font-weight:700">Create a free profile &rarr;</a></div></div>';
@@ -13395,7 +13852,7 @@ function jobDetailView(id){
     +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:22px">'+fact('Sector',j.sector)+fact('Type',j.type)+fact('Compensation',j.salary)+fact('Posted',j.posted)+'</div>'
     +'<div style="font-size:15px;line-height:1.7;color:var(--ink)"><p style="margin:0 0 14px"><b>The role.</b> '+esc(j.summary)+'</p>'
     +(j.live?'<p style="margin:0 0 14px">This role was posted by '+esc(j.employer)+' and runs live on the board. Applications are handled by the employer through the Ledger.</p>':'<p style="margin:0 0 14px">This is a sample listing shown in the launch preview of the Ledger jobs board. It illustrates how a '+esc(m.label.toLowerCase())+' role appears to the Ledger’s readership. From launch, the full description, requirements and the employer’s own application link appear here, posted by the employer.</p>')+'</div>'
-    +jobMatchPanel(j)+jobApplyPanel(j)
+    +dbSaveButton(j.id)+jobMatchPanel(j)+jobApplyPanel(j)
     +'<div style="margin-top:22px"><a class="all" onclick="go(&#39;jobs&#39;)" style="cursor:pointer">&larr; Back to all roles</a></div>'
     +'</div></div>';
 }
@@ -13732,7 +14189,7 @@ function go(key){
   try{__ltChrome(key==='ledgertable');}catch(e){}
   try{if(typeof lplayStop==='function')lplayStop();}catch(e){}
   const v=document.getElementById('view');
-  try{document.documentElement.classList.toggle('np-solo',key==='jobs'||key==='jobs_search'||key==='resume_builder'||key==='resume_builder_edit'||key==='search'||key==='resume_templates'||key==='resume_checker'||key==='salary_tools');}catch(e){}
+  try{document.documentElement.classList.toggle('np-solo',key==='jobs'||key==='jobs_search'||key==='resume_builder'||key==='resume_builder_edit'||key==='search'||key==='resume_templates'||key==='resume_checker'||key==='salary_tools'||key==='employer_inbox'||key==='careers_review');}catch(e){}
   if(key==='home'||(typeof LAND!=='undefined'&&LAND[key])) LAST_SECTION=key;
   if(key==='home'){v.innerHTML=homeView();try{tvStart();}catch(e){}try{sjFilmMount();}catch(e){}try{requestAnimationFrame(sjFilmMount);}catch(e){}}
   else if(key==='global'){v.innerHTML=homeView('global');try{window.scrollTo(0,0);}catch(e){}}
@@ -13803,7 +14260,9 @@ function go(key){
   else if(key==='search'||key==='execsearch'||key==='es_roles'||key==='es_employers'||key==='es_register'){ var _u='https://www.stjeanco.com/#/search'; try{var _w=window.open(_u,'_blank','noopener'); if(!_w) location.href=_u;}catch(e){location.href=_u;} return; }
   else if(key==='jobs_profile') v.innerHTML=cbwWrap(jobsProfileView());
   else if(key==='jobs_messages') v.innerHTML=cbwWrap(jobsMessagesView());
-  else if(key.indexOf('jmsg_')===0) v.innerHTML=cbwWrap(jobsThreadView(key.slice(5)));
+  else if(key.indexOf('jmsg_')===0) dbOpenThread(key.slice(5));
+  else if(key==='employer_inbox'){ v.innerHTML=employerInboxView(); window.scrollTo(0,0); dbLoadEmployerInbox(); return; }
+  else if(key==='careers_review'){ v.innerHTML=reviewView(); window.scrollTo(0,0); dbLoadReview(); return; }
   else if(key==='jobs_rates') v.innerHTML=cbwWrap(jobsRatesView());
   else if(key.indexOf('job_')===0) v.innerHTML=cbwWrap(jobDetailView(key.slice(4)));
   else if(key==='employers') v.innerHTML=cbwWrap(employersView());

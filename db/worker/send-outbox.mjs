@@ -62,6 +62,8 @@ export async function drainOutbox({ client, limit = Number(BATCH_SIZE), send = s
   let sent = 0;
   let failed = 0;
   try {
+    // Queue due daily and weekly job alert digests. Safe on every run: each alert is handled once per period.
+    await db.query('select public.queue_alert_digests()');
     // Claim a batch. SKIP LOCKED lets two workers run at once without sending twice.
     await db.query('begin');
     const { rows } = await db.query(
