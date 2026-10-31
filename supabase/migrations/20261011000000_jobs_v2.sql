@@ -1,0 +1,2 @@
+-- Superseded. The job board schema now lives in db/001_schema.sql and db/002_access.sql.
+-- This file is kept as an empty placeholder so the history stays readable. Safe to delete in GitHub Desktop.
