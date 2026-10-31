@@ -11575,7 +11575,7 @@ function jobCard(j){
 var CBW_CSS='<style>.cbw{--paper:#ffffff;--panel:#f6f8fb;--deep:#eef1f5;--rule:#e6e9ee;--rule2:#d7dce3;--muted:#7a8593;--ink2:#33445c;width:100vw;margin-left:calc(50% - 50vw);background:#ffffff;padding:0 0 34px}.cbw .wrap{background:transparent}</style>';
 function cbwWrap(h){return '<div class="cbw">'+CBW_CSS+h+'</div>';}
 /* ===== Ledger Caribbean Jobs: logo strip, resume band, trust band, resume builder ===== */
-var CBX_CSS='<style>.cbx-strip{margin:72px auto 56px;max-width:920px;text-align:center}.cbx-lbl{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7a8593;margin:0 0 22px}.cbx-marq{overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}.cbx-track{display:flex;align-items:center;width:max-content;animation:cbxScroll 56s linear infinite}.cbx-marq:hover .cbx-track{animation-play-state:paused}@keyframes cbxScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}.cbx-item{flex:0 0 auto;display:flex;align-items:center;justify-content:center;height:88px;padding:0 44px}.cbx-item img{height:72px;width:auto;max-width:220px;object-fit:contain;display:block}.cbx-logo{display:inline-flex;align-items:center;gap:10px;font-family:Fraunces,Georgia,serif;font-weight:900;font-size:24px;color:#1b1a17;letter-spacing:-.01em;white-space:nowrap}.cbx-logo.more{font-family:inherit;font-size:14px;font-weight:700;color:#7a8593;border:1px dashed #d7dce3;border-radius:8px;padding:12px 18px}.cbx-band{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;align-items:center;max-width:920px;margin:0 auto 56px;background:linear-gradient(135deg,#1b1a17 0%,#16293f 55%,#1d3a5a 100%);color:#F9F4E8;border-radius:14px;padding:36px 40px;box-sizing:border-box}.cbx-band h2{font-family:Fraunces,Georgia,serif;font-size:32px;font-weight:900;line-height:1.1;margin:0 0 14px;color:#F9F4E8}.cbx-band h2 span{color:#F9F4E8}.cbx-band p{font-size:15px;line-height:1.55;color:#D8E2EE;margin:0 0 22px}.cbx-btns{display:flex;gap:10px;flex-wrap:wrap}.cbx-btn{display:inline-block;font-weight:800;font-size:14px;line-height:1.2;border-radius:7px;padding:12px 18px;cursor:pointer;border:0;color:#1b1a17;background:#F9F4E8;text-decoration:none;font-family:inherit}.cbx-btn.alt{background:transparent;color:#F9F4E8;border:1px solid #F9F4E8}.cbx-status{font-size:13px;color:#D8E2EE;margin-top:14px;min-height:18px}.cbx-status a{color:#F9F4E8;font-weight:700;cursor:pointer}.cbx-cv{position:relative;background:#fff;color:#1b1a17;border-radius:10px;padding:20px 20px 18px;width:100%;max-width:300px;margin:0 auto;box-sizing:border-box;box-shadow:0 18px 40px rgba(0,0,0,.35);font-size:11px;line-height:1.45;text-align:left}.cbx-cv .tag{position:absolute;top:10px;right:10px;font-family:"JetBrains Mono",monospace;font-size:8px;letter-spacing:.12em;text-transform:uppercase;background:#E6ECF3;color:#16293F;border-radius:4px;padding:3px 6px}.cbx-cv .nm{font-family:Fraunces,Georgia,serif;font-size:18px;font-weight:900;margin:0;padding-right:70px;color:#1b1a17}.cbx-cv .hd{color:#16293F;font-weight:700;font-size:11.5px;margin-top:2px}.cbx-cv .ct{color:#7a8593;font-size:9.5px;margin-top:3px}.cbx-cv h4{font-family:"JetBrains Mono",monospace;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:#16293F;border-bottom:1px solid #16293F;padding-bottom:3px;margin:12px 0 6px;font-weight:700}.cbx-cv .pf{margin:0;color:#33445c;font-size:10.5px}.cbx-cv .r{margin:0 0 8px}.cbx-cv .r b{font-size:11px}.cbx-cv .r .o{display:block;color:#7a8593;font-size:9.5px}.cbx-cv .r .d{display:block;color:#33445c;font-size:10px;margin-top:2px}.cbx-cv .chips{display:flex;flex-wrap:wrap;gap:4px}.cbx-cv .chips i{font-style:normal;background:#eef1f5;border-radius:10px;padding:2px 7px;font-size:9px}.cbx-trust{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;max-width:920px;margin:0 auto 56px}.cbx-trust img{width:100%;border-radius:12px;display:block;object-fit:cover;aspect-ratio:1/1}.cbx-trust h2{font-family:Fraunces,Georgia,serif;font-size:36px;font-weight:900;line-height:1.1;margin:0 0 18px;color:#1b1a17}.cbx-trust h2 span{color:#16293F}.cbx-trust li{font-size:16px;line-height:1.5;margin:0 0 14px;color:#33445c;list-style:none;padding-left:26px;position:relative}.cbx-trust li:before{content:"";position:absolute;left:0;top:.55em;width:11px;height:11px;background:#16293F;border-radius:50%}@media (prefers-reduced-motion:reduce){.cbx-track{animation:none}}@media (max-width:820px){.cbx-item{padding:0 26px}.cbx-item img{height:56px}.cbx-band,.cbx-trust{grid-template-columns:1fr;padding:26px 22px;gap:26px}.cbx-band h2{font-size:26px}.cbx-trust h2{font-size:28px}.cbx-cv{max-width:260px}}</style>';
+var CBX_CSS='<style>.cbx-strip{margin:56px auto 56px;max-width:920px;text-align:center}.cbx-lbl{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7a8593;margin:0 0 22px}.cbx-marq{overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}.cbx-track{display:flex;align-items:center;width:max-content;animation:cbxScroll 56s linear infinite}.cbx-marq:hover .cbx-track{animation-play-state:paused}@keyframes cbxScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}.cbx-item{flex:0 0 auto;display:flex;align-items:center;justify-content:center;height:88px;padding:0 44px}.cbx-item img{height:72px;width:auto;max-width:220px;object-fit:contain;display:block}.cbx-logo{display:inline-flex;align-items:center;gap:10px;font-family:Fraunces,Georgia,serif;font-weight:900;font-size:24px;color:#1b1a17;letter-spacing:-.01em;white-space:nowrap}.cbx-logo.more{font-family:inherit;font-size:14px;font-weight:700;color:#7a8593;border:1px dashed #d7dce3;border-radius:8px;padding:12px 18px}.cbx-band{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;align-items:center;max-width:920px;margin:0 auto 56px;background:linear-gradient(135deg,#1b1a17 0%,#16293f 55%,#1d3a5a 100%);color:#F9F4E8;border-radius:14px;padding:36px 40px;box-sizing:border-box}.cbx-band h2{font-family:Fraunces,Georgia,serif;font-size:32px;font-weight:900;line-height:1.1;margin:0 0 14px;color:#F9F4E8}.cbx-band h2 span{color:#F9F4E8}.cbx-band p{font-size:15px;line-height:1.55;color:#D8E2EE;margin:0 0 22px}.cbx-btns{display:flex;gap:10px;flex-wrap:wrap}.cbx-btn{display:inline-block;font-weight:800;font-size:14px;line-height:1.2;border-radius:7px;padding:12px 18px;cursor:pointer;border:0;color:#1b1a17;background:#F9F4E8;text-decoration:none;font-family:inherit}.cbx-btn.alt{background:transparent;color:#F9F4E8;border:1px solid #F9F4E8}.cbx-status{font-size:13px;color:#D8E2EE;margin-top:14px;min-height:18px}.cbx-status a{color:#F9F4E8;font-weight:700;cursor:pointer}.cbx-cv{position:relative;background:#fff;color:#1b1a17;border-radius:10px;padding:20px 20px 18px;width:100%;max-width:300px;margin:0 auto;box-sizing:border-box;box-shadow:0 18px 40px rgba(0,0,0,.35);font-size:11px;line-height:1.45;text-align:left}.cbx-cv .tag{position:absolute;top:10px;right:10px;font-family:"JetBrains Mono",monospace;font-size:8px;letter-spacing:.12em;text-transform:uppercase;background:#E6ECF3;color:#16293F;border-radius:4px;padding:3px 6px}.cbx-cv .nm{font-family:Fraunces,Georgia,serif;font-size:18px;font-weight:900;margin:0;padding-right:70px;color:#1b1a17}.cbx-cv .hd{color:#16293F;font-weight:700;font-size:11.5px;margin-top:2px}.cbx-cv .ct{color:#7a8593;font-size:9.5px;margin-top:3px}.cbx-cv h4{font-family:"JetBrains Mono",monospace;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:#16293F;border-bottom:1px solid #16293F;padding-bottom:3px;margin:12px 0 6px;font-weight:700}.cbx-cv .pf{margin:0;color:#33445c;font-size:10.5px}.cbx-cv .r{margin:0 0 8px}.cbx-cv .r b{font-size:11px}.cbx-cv .r .o{display:block;color:#7a8593;font-size:9.5px}.cbx-cv .r .d{display:block;color:#33445c;font-size:10px;margin-top:2px}.cbx-cv .chips{display:flex;flex-wrap:wrap;gap:4px}.cbx-cv .chips i{font-style:normal;background:#eef1f5;border-radius:10px;padding:2px 7px;font-size:9px}.cbx-trust{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;max-width:920px;margin:0 auto 56px}.cbx-trust img{width:100%;border-radius:12px;display:block;object-fit:cover;aspect-ratio:1/1}.cbx-trust h2{font-family:Fraunces,Georgia,serif;font-size:36px;font-weight:900;line-height:1.1;margin:0 0 18px;color:#1b1a17}.cbx-trust h2 span{color:#16293F}.cbx-trust li{font-size:16px;line-height:1.5;margin:0 0 14px;color:#33445c;list-style:none;padding-left:26px;position:relative}.cbx-trust li:before{content:"";position:absolute;left:0;top:.55em;width:11px;height:11px;background:#16293F;border-radius:50%}@media (prefers-reduced-motion:reduce){.cbx-track{animation:none}}@media (max-width:820px){.cbx-item{padding:0 26px}.cbx-item img{height:56px}.cbx-band,.cbx-trust{grid-template-columns:1fr;padding:26px 22px;gap:26px}.cbx-band h2{font-size:26px}.cbx-trust h2{font-size:28px}.cbx-cv{max-width:260px}}</style>';
 
 function rbEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 
@@ -11693,11 +11693,140 @@ function rbModalHTML(){
   +'<div><div style="font-size:12px;font-weight:700;color:#7a8593;margin-bottom:8px">Preview</div><div id="rb-preview" style="background:#fff;border:1px solid #e6e9ee;border-radius:8px;padding:28px;min-height:600px;box-sizing:border-box"></div></div>'
   +'</div></div>';
 }
-function rbOpen(){
-  var m=document.getElementById('rb-modal');
-  if(!m){ m=document.createElement('div'); m.id='rb-modal'; m.innerHTML=rbModalHTML(); document.body.appendChild(m); rbLoadDraft(); }
-  m.style.display='block'; rbRender();
+/* ===== Résumé builder page: Monster-style layout, Ledger content ===== */
+var RBP_CSS='<style>'
++'.rbp-wrap{color:#1b1a17;font-family:Inter,Arial,sans-serif}'
++'.rbp-nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:14px clamp(16px,4vw,48px);background:#16293F;color:#F9F4E8}'
++'.rbp-brand{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:18px;margin-right:auto;cursor:pointer}'
++'.rbp-nav a{color:#F9F4E8;cursor:pointer;font-size:14px;text-decoration:none}'
++'.rbp-nav a:hover{text-decoration:underline}'
++'.rbp-hero{background:linear-gradient(135deg,#1b1a17 0%,#16293f 55%,#1d3a5a 100%);color:#F9F4E8;padding:64px clamp(16px,4vw,48px)}'
++'.rbp-hero-in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}'
++'.rbp-kicker{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#D9E3EF;margin:0 0 14px}'
++'.rbp-hero h1{font-family:Fraunces,Georgia,serif;font-size:clamp(34px,4.4vw,52px);line-height:1.06;font-weight:900;letter-spacing:-.02em;margin:0 0 18px;color:#F9F4E8}'
++'.rbp-hero h1 span{color:#D9E3EF}'
++'.rbp-hero p{font-size:17px;line-height:1.55;color:#D8E2EE;margin:0 0 26px;max-width:560px}'
++'.rbp-btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center}'
++'.rbp-status{margin-top:18px}'
++'.rbp-status a{color:#F9F4E8;font-weight:700;cursor:pointer}'
++'.rbp-card{display:flex;justify-content:center}'
++'.rbp-sec{max-width:1120px;margin:0 auto;padding:64px clamp(16px,4vw,48px)}'
++'.rbp-h2{font-family:Fraunces,Georgia,serif;font-size:clamp(28px,3.4vw,38px);font-weight:900;line-height:1.1;letter-spacing:-.01em;text-align:center;margin:0 0 12px;color:#16293F}'
++'.rbp-lede{font-size:16px;line-height:1.55;color:#33445c;text-align:center;max-width:680px;margin:0 auto 36px}'
++'.rbp-steps,.rbp-grid{display:grid;gap:20px}'
++'.rbp-steps{grid-template-columns:repeat(3,minmax(0,1fr))}'
++'.rbp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}'
++'.rbp-item{background:#fff;border:1px solid #e6e9ee;border-radius:12px;padding:24px}'
++'.rbp-item.warm{background:#F9F4E8;border-color:#E7DCC3}'
++'.rbp-num{width:34px;height:34px;border-radius:50%;background:#16293F;color:#F9F4E8;display:flex;align-items:center;justify-content:center;font-weight:800;font-family:Fraunces,Georgia,serif;margin-bottom:14px}'
++'.rbp-item h3{font-family:Fraunces,Georgia,serif;font-size:19px;margin:0 0 8px;color:#16293F}'
++'.rbp-item p{font-size:14.5px;line-height:1.55;color:#33445c;margin:0}'
++'.rbp-band{background:linear-gradient(135deg,#1b1a17 0%,#16293f 55%,#1d3a5a 100%);color:#F9F4E8;padding:56px clamp(16px,4vw,48px);text-align:center}'
++'.rbp-band h2{font-family:Fraunces,Georgia,serif;font-size:clamp(26px,3vw,34px);font-weight:900;margin:0 0 12px;color:#F9F4E8}'
++'.rbp-band p{color:#D8E2EE;font-size:16px;line-height:1.55;max-width:600px;margin:0 auto 24px}'
++'.rbp-band .rbp-btns{justify-content:center}'
++'.rbp-next{margin-top:14px;padding:16px 18px;background:rgba(249,244,232,.08);border:1px solid rgba(249,244,232,.28);border-radius:10px;max-width:520px}'
++'.rbp-next-t{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#D9E3EF;margin:0 0 6px}'
++'.rbp-next-s{font-size:14px;line-height:1.5;color:#D8E2EE;margin:0 0 12px}'
++'.rbp-emp{background:#F9F4E8;border:1px solid #E7DCC3;border-radius:14px;max-width:1120px;margin:0 auto 56px;padding:34px 36px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;box-sizing:border-box}'
++'.rbp-emp .k{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#16293F;margin:0 0 8px}'
++'.rbp-emp h2{font-family:Fraunces,Georgia,serif;font-size:clamp(24px,2.6vw,30px);font-weight:900;line-height:1.15;margin:0 0 10px;color:#16293F}'
++'.rbp-emp p{font-size:15px;line-height:1.55;color:#33445c;margin:0;max-width:640px}'
++'.rbp-emp .cbx-btn{background:#16293F;color:#F9F4E8}'
++'.rbp-link{color:#16293F;font-weight:700;font-size:14px;cursor:pointer;text-decoration:underline}'
++'@media(max-width:820px){.rbp-hero-in,.rbp-emp{grid-template-columns:1fr;gap:28px}.rbp-steps,.rbp-grid{grid-template-columns:1fr}.rbp-egrid{grid-template-columns:1fr!important}.rbp-hero{padding:40px 16px}.rbp-emp{padding:26px 22px}}'
++'body:has(.rbp-wrap) .ft-hd,body:has(.rbp-wrap) #topticker,body:has(.rbp-wrap) .ticker,body:has(.rbp-wrap) .adslot,body:has(.rbp-wrap) #headerAd{display:none!important}'
++'</style>';
+
+function rbCvCard(){
+  return '<div class="cbx-cv" role="img" aria-label="Sample resume for a fictional candidate">'
+    +'<span class="tag">Sample, fictional</span>'
+    +'<p class="nm">Dara Whitfield-Mora</p>'
+    +'<div class="hd">Regional Finance Director</div>'
+    +'<div class="ct">dara.sample@example.com | Bridgetown, Barbados</div>'
+    +'<h4>Profile</h4>'
+    +'<p class="pf">Finance leader with 14 years across hospitality and logistics in the eastern Caribbean. Builds cash controls and board reporting that hold up across several islands.</p>'
+    +'<h4>Experience</h4>'
+    +'<div class="r"><b>Regional Finance Director</b><span class="o">Kestrel Bay Hotels | 2019 to present</span><span class="d">Leads finance for 30 properties across five islands. Cut month-end close from 14 days to 5.</span></div>'
+    +'<div class="r"><b>Finance Manager</b><span class="o">Saltmarsh Freight Partners | 2014 to 2019</span><span class="d">Set up treasury and FX hedging. Managed a team of six.</span></div>'
+    +'<h4>Skills</h4>'
+    +'<div class="chips"><i>IFRS</i><i>Treasury</i><i>Budgeting</i><i>Board reporting</i><i>Team leadership</i></div>'
+    +'</div>';
 }
+
+function rbNavBar(){
+  return '<div class="rbp-nav"><span class="rbp-brand" onclick="go(&#39;jobs&#39;)">Ledger Caribbean Jobs</span>'
+    +'<a onclick="go(&#39;jobs_search&#39;)">Find jobs</a>'
+    +'<a onclick="go(&#39;resume_builder&#39;)">Résumé builder</a>'
+    +'<a onclick="jobsSubmitForm()">Post a job</a>'
+    +'<a onclick="go(&#39;home&#39;)">The Caribbean Ledger</a></div>';
+}
+
+/* Shown after an upload: one clear next step, based on where the reader is in the process. */
+function rbNext(){
+  var mem=isMember(), hasP=seekerHasProfile(), s;
+  if(!mem) s={t:'Create a free account to apply',a:'openReg()',d:'Your résumé is saved in this browser. Create a free account, then apply to any management or executive role on the board.'};
+  else if(!hasP) s={t:'Complete your job profile',a:"go('jobs_profile')",d:'Add your details once, so every application starts from your profile.'};
+  else s={t:'Browse roles and apply',a:"go('jobs_search')",d:'Your profile is ready. Find a management or executive role and apply.'};
+  return '<div class="rbp-next"><div class="rbp-next-t">Next step</div><p class="rbp-next-s">'+s.d+'</p>'
+    +'<button type="button" class="cbx-btn" onclick="'+s.a+'">'+s.t+'</button></div>';
+}
+
+function rbPageView(){
+  var step=function(n,t,d){return '<div class="rbp-item"><div class="rbp-num">'+n+'</div><h3>'+t+'</h3><p>'+d+'</p></div>';};
+  return CBX_CSS+RBP_CSS+'<div class="rbp-wrap">'+rbNavBar()
+   +'<section class="rbp-hero"><div class="rbp-hero-in"><div>'
+   +'<div class="rbp-kicker">Résumé builder</div>'
+   +'<h1>Build a résumé that gets you <span>noticed</span> by Caribbean employers</h1>'
+   +'<p>Write a clear, one-column résumé in minutes. Print it, save it as a PDF, or upload a file you already have and move straight to applying for management and executive roles.</p>'
+   +'<div class="rbp-btns"><button type="button" class="cbx-btn" onclick="go(&#39;resume_builder_edit&#39;)">Build new résumé</button>'
+   +'<label class="cbx-btn alt" for="rb-file" style="margin:0">Upload my résumé</label>'
+   +'<input id="rb-file" type="file" accept=".pdf,.doc,.docx" onchange="rbUpload(this)" style="display:none"></div>'
+   +'<div class="rbp-status" id="rb-upload-status"></div>'
+   +'</div><div class="rbp-card">'+rbCvCard()+'</div></div></section>'
+   +'<section class="rbp-sec"><h2 class="rbp-h2">How to use our résumé builder</h2>'
+   +'<p class="rbp-lede">Three steps from a blank page to a résumé you can send.</p>'
+   +'<div class="rbp-steps">'
+   +step(1,'Add your details','Enter your contact details, a short summary and your most recent roles. Your draft stays in this browser until you choose to upload or apply.')
+   +step(2,'Check the preview','The page updates as you type, so you see the finished résumé before you print it.')
+   +step(3,'Print, save or upload','Save the résumé as a PDF from your browser, or upload a file you already have. Then apply to roles on the Ledger.')
+   +'</div></section>'
+   +'<section class="rbp-sec" style="padding-top:0"><h2 class="rbp-h2">What a strong résumé includes</h2>'
+   +'<p class="rbp-lede">Employers read management and executive résumés quickly. These four parts carry the most weight.</p>'
+   +'<div class="rbp-grid">'
+   +'<div class="rbp-item warm"><h3>A summary that leads</h3><p>Three or four lines on the scope you have led, the markets you know and the results you delivered.</p></div>'
+   +'<div class="rbp-item warm"><h3>Experience with results</h3><p>Each role with employer, dates and what changed because you were in the seat. Numbers help wherever you can show them.</p></div>'
+   +'<div class="rbp-item warm"><h3>Education and certifications</h3><p>Degrees, institutions and years, plus professional designations such as CPA, CFA or chartered memberships.</p></div>'
+   +'<div class="rbp-item warm"><h3>Skills employers search for</h3><p>The tools, regulatory regimes and disciplines you can deliver on, listed plainly so screening software finds them.</p></div>'
+   +'</div></section>'
+   +'<section class="rbp-band"><h2>Your résumé is ready. Now find the role.</h2>'
+   +'<p>Browse management and executive roles across the islands and the diaspora. Create a free account to apply with your profile.</p>'
+   +'<div class="rbp-btns"><button type="button" class="cbx-btn" onclick="go(&#39;jobs_search&#39;)">Browse roles</button>'
+   +'<button type="button" class="cbx-btn alt" onclick="openReg()">Create a free account</button></div></section>'
+   +'</div>';
+}
+
+/* The full editor (fields, live preview, print), shown as a page instead of an overlay. */
+function rbEditView(){
+  var inner=rbModalHTML()
+    .replace('position:fixed;inset:0;background:rgba(10,12,16,.72);z-index:9999;overflow:auto;padding:24px','position:relative;padding:0')
+    .replace('padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:22px;box-sizing:border-box">','padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:22px;box-sizing:border-box" class="rbp-egrid">')
+    .replace('onclick="rbClose()"','onclick="go(&#39;resume_builder&#39;)"')
+    .replace('Close &times;','&larr; Back to the résumé builder');
+  return cbwWrap(RBP_CSS+'<div class="rbp-wrap">'+rbNavBar()+'<div style="max-width:1200px;margin:0 auto;padding:24px clamp(16px,4vw,48px) 56px">'+inner+'</div></div>');
+}
+
+/* Employer call to action, shown high on the landing page. Submissions are saved as pending. */
+function jobsEmployerBand(){
+  return RBP_CSS+'<section class="rbp-emp"><div><div class="k">For employers</div>'
+    +'<h2>Hiring management or executive talent?</h2>'
+    +'<p>Post your role on the Caribbean Ledger Jobs Board. The Ledger reviews every submission before it goes live, so job seekers see verified listings from employers across the region.</p></div>'
+    +'<div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">'
+    +'<button type="button" class="cbx-btn" onclick="jobsSubmitForm()">Post a role for review</button>'
+    +'<a class="rbp-link" href="mailto:careers@caribbeanledger.com?subject=Hiring%20on%20the%20Ledger%20Jobs%20Board">Talk to the careers desk</a></div></section>';
+}
+
+function rbOpen(){ go('resume_builder_edit'); }
 function rbClose(){var m=document.getElementById('rb-modal'); if(m) m.style.display='none';}
 function rbPrint(){rbRender(); window.print();}
 
@@ -11715,7 +11844,7 @@ function rbShowUpload(){
   rbGet().then(function(r){
     if(!r){el.innerHTML='';return;}
     var url=URL.createObjectURL(r.blob);
-    el.innerHTML='Uploaded: <b>'+rbEsc(r.name)+'</b> &middot; <a href="'+url+'" download="'+rbEsc(r.name)+'">Download</a> &middot; <a onclick="rbRemoveUpload()">Remove</a>';
+    el.innerHTML='Uploaded: <b>'+rbEsc(r.name)+'</b> &middot; <a href="'+url+'" download="'+rbEsc(r.name)+'">Download</a> &middot; <a onclick="rbRemoveUpload()">Remove</a>'+rbNext();
   }).catch(function(){el.innerHTML='';});
 }
 function rbRemoveUpload(){rbDel().then(rbShowUpload);}
@@ -11787,11 +11916,12 @@ ${JB_CSS}
     <div class="cj-links">
       <a onclick="go('home')" style="cursor:pointer">&larr; The Caribbean Ledger</a>
       <a onclick="jobsClear()" style="cursor:pointer">Find Jobs</a>
-      <div class="cj-dd"><span class="cj-dd-t" tabindex="0">Resume &#9662;</span><div class="cj-menu"><a href="mailto:careers@caribbeanledger.com?subject=Resume%20Templates">Resume Templates</a><a onclick="rbOpen()" style="cursor:pointer">Resume Builder</a><a href="mailto:careers@caribbeanledger.com?subject=Resume%20Checker">Resume Checker</a></div></div>
+      <div class="cj-dd"><span class="cj-dd-t" tabindex="0">Resume &#9662;</span><div class="cj-menu"><a href="mailto:careers@caribbeanledger.com?subject=Resume%20Templates">Resume Templates</a><a onclick="go(&#39;resume_builder&#39;)" style="cursor:pointer">Resume Builder</a><a href="mailto:careers@caribbeanledger.com?subject=Resume%20Checker">Resume Checker</a></div></div>
       <a href="mailto:careers@caribbeanledger.com?subject=Salary%20Tools">Salary Tools</a>
       <a onclick="go('careers')" style="cursor:pointer">Career Center</a>
     </div>
     <div class="cj-auth">
+      <a class="cj-btn" onclick="jobsSubmitForm()" style="cursor:pointer">Post a job</a>
       <a class="cj-btn solid" onclick="openReg()" style="cursor:pointer">Sign up</a>
       <a class="cj-btn" onclick="openAuth(&#39;in&#39;)" style="cursor:pointer">Log in</a>
     </div>
@@ -11808,7 +11938,6 @@ ${JB_CSS}
     <datalist id="jobisl-list">${jobsIslandOptions()}</datalist>
     <button type="submit">Search</button>
   </form>
-  ${jobsPopular()}
 </section>`;
 }
 function jobsSearch(){var q=document.getElementById('jobq');if(q)JOBS_Q=q.value;var s=document.getElementById('jobsec');if(s)JOBS_SECTOR=s.value;var l=document.getElementById('jobisl');if(l)JOBS_LOC=l.value;jobsRenderList();}
@@ -12159,7 +12288,7 @@ function jobsBoardFooter(){
     +'<div><h4>For job seekers</h4>'
     +'<a onclick="go(&#39;jobs_search&#39;)">Browse roles</a>'
     +'<a onclick="go(&#39;jobs_profile&#39;)">Build your profile</a>'
-    +'<a onclick="rbOpen()">Résumé builder</a>'
+    +'<a onclick="go(&#39;resume_builder&#39;)">Résumé builder</a>'
     +'<a onclick="bsScroll(&#39;bs-tips&#39;)">Career tips</a>'
     +'<a onclick="openNewsletter(&#39;The Careers Email&#39;,&#39;Caribbean roles, professional and management, in one free email each week.&#39;)">The Careers Email</a></div>'
     +'<div><h4>For employers</h4>'
@@ -12347,7 +12476,7 @@ function jresView(){
       +'<datalist id="jobisl-list">'+jobsIslandOptions()+'</datalist>'
       +'<button type="submit">Search</button>'
     +'</form>'
-    +'<div class="jres-links"><a onclick="go(&#39;jobs_profile&#39;)">My profile</a><a onclick="rbOpen()">Résumé builder</a><a onclick="openAuth(&#39;up&#39;)">Sign up</a><a onclick="openAuth(&#39;in&#39;)">Log in</a></div>'
+    +'<div class="jres-links"><a onclick="go(&#39;jobs_profile&#39;)">My profile</a><a onclick="go(&#39;resume_builder&#39;)">Résumé builder</a><a onclick="openAuth(&#39;up&#39;)">Sign up</a><a onclick="openAuth(&#39;in&#39;)">Log in</a></div>'
     +'</div></div>'
     +'<div class="jres-wrap">'
       +'<div class="jres-filters">'+jresFilters()+'</div>'
@@ -12412,7 +12541,7 @@ function jresPaneHTML(){
     return '<div class="jres-cv"><div class="jres-cvk">Get discovered</div>'
       +'<h2>Get noticed by top employers!</h2>'
       +'<p>Upload your résumé to let employers know you are open to management and executive roles. Build one in minutes if you do not have one ready.</p>'
-      +'<a class="jres-btn" onclick="rbOpen()">Send us your résumé</a>'
+      +'<a class="jres-btn" onclick="go(&#39;resume_builder&#39;)">Send us your résumé</a>'
       +'<a class="jres-btn ghost" onclick="rbOpen()">Build new résumé</a>'
       +'<div><a class="jres-link" onclick="openAuth(&#39;up&#39;)">Create a free account &rarr;</a></div></div>';
   }
@@ -12475,6 +12604,7 @@ function jobsView(){
     +'<div style="margin:4px 0 12px"><a class="all" onclick="go(&#39;home&#39;)" style="cursor:pointer">&larr; Back to the front page</a></div>'
     +jobsSearchHero()
     +jobsLogoStrip()
+    +jobsEmployerBand()
     +jobsResumeBand()
     +jobsTrustBand()
     +jobsFeatureSection()
@@ -13320,7 +13450,7 @@ function go(key){
   try{__ltChrome(key==='ledgertable');}catch(e){}
   try{if(typeof lplayStop==='function')lplayStop();}catch(e){}
   const v=document.getElementById('view');
-  try{document.documentElement.classList.toggle('np-solo',key==='jobs'||key==='jobs_search'||key==='search');}catch(e){}
+  try{document.documentElement.classList.toggle('np-solo',key==='jobs'||key==='jobs_search'||key==='resume_builder'||key==='resume_builder_edit'||key==='search');}catch(e){}
   if(key==='home'||(typeof LAND!=='undefined'&&LAND[key])) LAST_SECTION=key;
   if(key==='home'){v.innerHTML=homeView();try{tvStart();}catch(e){}try{sjFilmMount();}catch(e){}try{requestAnimationFrame(sjFilmMount);}catch(e){}}
   else if(key==='global'){v.innerHTML=homeView('global');try{window.scrollTo(0,0);}catch(e){}}
@@ -13383,6 +13513,8 @@ function go(key){
   else if(key==='life_travel'||key==='life_food'||key==='life_arts'||key==='life_lime') v.innerHTML=lifePillarView(key.slice(5));
   else if(key==='jobs'){ v.innerHTML=cbwWrap(jobsView()); window.scrollTo(0,0); return; }
   else if(key==='jobs_search'){ v.innerHTML=cbwWrap(jresView()); window.scrollTo(0,0); jobsLoad(); return; }
+  else if(key==='resume_builder'){ v.innerHTML=cbwWrap(rbPageView()); window.scrollTo(0,0); rbShowUpload(); return; }
+  else if(key==='resume_builder_edit'){ v.innerHTML=rbEditView(); window.scrollTo(0,0); rbLoadDraft(); rbRender(); return; }
   else if(key==='search'||key==='execsearch'||key==='es_roles'||key==='es_employers'||key==='es_register'){ var _u='https://www.stjeanco.com/#/search'; try{var _w=window.open(_u,'_blank','noopener'); if(!_w) location.href=_u;}catch(e){location.href=_u;} return; }
   else if(key==='jobs_profile') v.innerHTML=cbwWrap(jobsProfileView());
   else if(key==='jobs_messages') v.innerHTML=cbwWrap(jobsMessagesView());
