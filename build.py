@@ -727,9 +727,12 @@ with open(os.path.join(OUT, "_redirects"), "w", encoding="utf-8") as _r:
 # TCL seal before every on-page Caribbean Ledger wordmark (the identity mark). Runs over the finished dist/ HTML.
 import itertools as _it
 _SEAL_TPL = open(os.path.join(ROOT, "assets", "tcl-seal.svg"), encoding="utf-8").read()
+_SEAL_TPL_COMPACT = open(os.path.join(ROOT, "assets", "tcl-seal-compact.svg"), encoding="utf-8").read()
 _seal_ids = _it.count(1)
 def _tcl_seal(style):
     n = next(_seal_ids)
+    # 30-34px brand positions: ring wording is too small to read, so the compact mark is used
+    return _SEAL_TPL_COMPACT.replace('class="seal"', 'class="tcl-seal" style="%s" focusable="false"' % style, 1)
     s = (_SEAL_TPL.replace('id="st"', 'id="s%d-t"' % n).replace('id="sb"', 'id="s%d-b"' % n)
          .replace('href="#st"', 'href="#s%d-t"' % n).replace('href="#sb"', 'href="#s%d-b"' % n))
     return s.replace('class="seal"', 'class="tcl-seal" style="%s" focusable="false"' % style, 1)
