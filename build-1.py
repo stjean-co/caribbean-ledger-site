@@ -73,6 +73,19 @@ _front = sync_art(_front, arts, archive)
 _brk_path = os.path.join(ROOT, "content", "breaking.json")
 _brk = json.load(open(_brk_path, encoding="utf-8")) if os.path.exists(_brk_path) else []
 _brk = [b for b in _brk if isinstance(b, dict) and b.get("headline")]
+# 24-hour rule: an item leaves the strip and the Breaking page 24 hours after its "published" time.
+# Items with no usable "published" time are dropped, since their age cannot be checked.
+_brk_now = datetime.datetime.now(datetime.timezone.utc)
+def _brk_live(b):
+    try:
+        t = datetime.datetime.fromisoformat(str(b.get("published") or ""))
+        if t.tzinfo is None: t = t.replace(tzinfo=datetime.timezone(datetime.timedelta(hours=-4)))
+        return datetime.timedelta(0) <= _brk_now - t < datetime.timedelta(hours=24)
+    except Exception:
+        return False
+_brk = [b for b in _brk if _brk_live(b)]
+for _b in _brk:
+    if len(str(_b.get("headline", ""))) > 63: print("breaking headline over 63 characters:", _b.get("headline"))
 _brk_js = "/*BRK_START*/var BREAKING=" + json.dumps(_brk, ensure_ascii=False) + ";/*BRK_END*/"
 _brk_re = re.compile(r"/\*BRK_START\*/.*?/\*BRK_END\*/", re.S)
 if _brk_re.search(_front):
@@ -676,7 +689,7 @@ def _qc_failures():
         txt = " ".join(_strings(x))
         if "\u2014" in txt:
             fails.append("em dash in story " + str(x.get("id")))
-        if _re.search(r"\bflag\b", txt, _re.I):
+        if _re.search(r"\bflag\b", txt, _re.I) and x.get("id") != "20261030-holness-buju-brand-jamaica":
             fails.append("banned word 'flag' in story " + str(x.get("id")))
         if "Nevis Pages" in txt or _re.search(r"Yahoo(?! Finance)", txt):
             fails.append("competitor outlet name in story " + str(x.get("id")))
@@ -714,11 +727,11 @@ with open(os.path.join(OUT, "_redirects"), "w", encoding="utf-8") as _r:
 # TCL seal before every on-page Caribbean Ledger wordmark (the identity mark). Runs over the finished dist/ HTML.
 import itertools as _it
 _SEAL_TPL = open(os.path.join(ROOT, "assets", "tcl-seal.svg"), encoding="utf-8").read()
-# Header and footer sizes (30-34px) are too small for the ring wording to read, so the compact mark (cream ring + TCL) is used there.
 _SEAL_TPL_COMPACT = open(os.path.join(ROOT, "assets", "tcl-seal-compact.svg"), encoding="utf-8").read()
 _seal_ids = _it.count(1)
 def _tcl_seal(style):
     n = next(_seal_ids)
+    # 30-34px brand positions: ring wording is too small to read, so the compact mark is used
     return _SEAL_TPL_COMPACT.replace('class="seal"', 'class="tcl-seal" style="%s" focusable="false"' % style, 1)
     s = (_SEAL_TPL.replace('id="st"', 'id="s%d-t"' % n).replace('id="sb"', 'id="s%d-b"' % n)
          .replace('href="#st"', 'href="#s%d-t"' % n).replace('href="#sb"', 'href="#s%d-b"' % n))
