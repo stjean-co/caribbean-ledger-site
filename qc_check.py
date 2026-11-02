@@ -59,7 +59,15 @@ for a in arts:
             if not os.path.isfile(p): (fails if new else warns).append(f"missing photo {b.get('src')} in {a['id']}")
 
 # 4. Big Read: one story, desk kind, from the newest edition date, and listed in homepage data
-br = re.findall(r'"id": "([^"]+)", "bigRead": true', html)
+# Read the Big Read from the ART list the build publishes (sync_art output), not from the stale authoring copy on disk.
+import sys as _sys
+_sys.path.insert(0, ROOT)
+from sync_art import sync_art as _sync_art
+_arch = json.load(open(os.path.join(ROOT, "content", "archive.json"), encoding="utf-8"))
+_syn = _sync_art(html, arts, _arch)
+_i = _syn.index("const ART = ") + len("const ART = ")
+_j = _syn.index(";\n", _i)
+br = [r["id"] for r in json.loads(_syn[_i:_j]) if r.get("bigRead") is True]
 if len(br) != 1: fail(f"expected exactly one Big Read in homepage data, found {len(br)}")
 for i in br:
     s = next((a for a in arts if a["id"] == i), None)
