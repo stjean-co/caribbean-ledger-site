@@ -366,7 +366,7 @@ nav{background:var(--paper);border-bottom:1px solid var(--rule)}
 .drawer-wm{font-weight:800;font-size:17px;letter-spacing:-.01em;color:#fff}
 .drawer-x{background:none;border:0;color:#B8C9DD;font-size:28px;line-height:1;cursor:pointer;padding:0 4px}
 .drawer-x:hover{color:#fff}
-.drawer-body{padding:16px 22px 34px}
+.drawer-search{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 18px;padding:11px 14px;border:1px solid var(--rule);border-radius:4px;background:none;color:var(--ink);font:inherit;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}.drawer-search svg{width:16px;height:16px;flex:none}.drawer-search:hover{border-color:var(--gold);color:var(--gold-d)}.drawer-body{padding:16px 22px 34px}
 .dg{margin-bottom:22px}
 .dg h5{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
 .dg a{display:block;font-size:14px;font-weight:500;letter-spacing:.003em;color:var(--paper);padding:8px 2px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.05);line-height:1.25}
@@ -3131,7 +3131,6 @@ footer{background:var(--ink);color:var(--paper);padding:44px 0 26px}
       <nav class="ft-nav nav-row"><div class="nav-i" data-nav="home"><a onclick="go('home')">Home</a></div><div class="nav-i" data-nav="markets"><a onclick="go('markets')">Markets</a></div><div class="nav-i" data-nav="economy"><a onclick="go('economy')">Economy</a></div><div class="nav-i" data-nav="policy"><a onclick="go('policy')">Policy</a></div><div class="nav-i" data-nav="global"><a onclick="go('global')">Global Lens</a></div><div class="nav-i" data-nav="sport"><a onclick="go('sport')">Sport</a></div></nav>
     </div>
     <div class="ft-hd-r">
-      <button class="ft-search" onclick="openSearch()" aria-label="Search the Ledger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
       <a class="myl" onclick="go('myledger')">myLedger</a>
       <a class="signin" id="authLink" onclick="openAuth('in')">Sign in</a>
       <a class="ft-sub-btn" onclick="go('subscribe')">Subscribe</a>
@@ -3197,6 +3196,7 @@ footer{background:var(--ink);color:var(--paper);padding:44px 0 26px}
 <aside class="drawer" id="drawer" aria-label="All sections">
   <div class="drawer-hd"><span class="drawer-wm">The Caribbean Ledger</span><button class="drawer-x" onclick="closeDrawer()" aria-label="Close">&times;</button></div>
   <div class="drawer-body">
+    <button class="drawer-search" onclick="closeDrawer();openSearch()" aria-label="Search the Ledger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Search the Ledger</button>
     <div class="dg"><h5>News</h5>
       <a onclick="nav('home')">Home</a><a onclick="nav('economy')">Economy</a><a onclick="nav('markets')">Markets</a><a onclick="nav('ec_finance')">Finance</a><a onclick="nav('ec_companies')">Companies</a><a onclick="nav('policy')">Policy</a><a onclick="nav('politics')">Politics</a><a onclick="nav('global')">Global Lens</a><a onclick="nav('climate')">Climate</a><a onclick="nav('opinion')">Opinion</a></div>
     <details class="dw-acc dg"><summary><h5 style="margin:0">Sport<span class="caret" style="float:right">&#9656;</span></h5></summary><div class="dw-isles" id="dwSports"></div></details>
