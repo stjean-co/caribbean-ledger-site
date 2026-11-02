@@ -184,7 +184,7 @@ CSS=""":root{--paper:#FBF6E9;--ink:#211E17;--ink2:#4A4436;--muted:#7C7460;--navy
 .mast a.brand{font-weight:bold;font-size:22px;color:var(--navy);text-decoration:none}.mast .tag{font-family:Arial,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
 .eyebrow{font-family:Arial,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
 h1{font-size:34px;line-height:1.15;margin:0 0 14px;color:var(--navy)}.stand{font-size:19px;color:var(--ink2);margin:0 0 16px}
-.byline{font-family:Arial,sans-serif;font-size:13px;color:var(--muted);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 0;margin-bottom:22px}
+.byline img.auth{width:44px;height:44px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:10px}.byline{font-family:Arial,sans-serif;font-size:13px;color:var(--muted);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 0;margin-bottom:22px}
 .hero{width:100%;border-radius:4px;margin-bottom:22px}article p{font-size:18px;margin:0 0 18px}article h2{font-size:23px;color:var(--navy);margin:28px 0 12px}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:22px 0;padding:18px;background:#fff;border:1px solid var(--rule);border-radius:4px}
 .stat .n{display:block;font-size:26px;font-weight:bold;color:var(--gold)}.stat .l{display:block;font-family:Arial,sans-serif;font-size:12px;color:var(--muted);line-height:1.4}
@@ -272,7 +272,7 @@ for a in arts:
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script><style>{CSS}</style></head><body>
 <header class="mast"><div class="wrap"><a class="brand" href="{BASE}/">The Caribbean Ledger</a><span class="tag">Every island · One Caribbean</span></div></header>
 <div class="wrap"><style>.back{{display:inline-block;margin:18px 0 6px;padding:8px 14px;border:1px solid #1d1b16;font:600 12px Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#1d1b16;text-decoration:none}}.back:hover{{background:#1d1b16;color:#fff}}</style><a class="back" href="{BASE}/" onclick="if(history.length>1&&document.referrer){{history.back();return false}}">&lsaquo; Back</a><article><div class="eyebrow">{esc(eye)}</div><h1>{esc(hd)}</h1>{f'<p class="stand">{esc(stand)}</p>' if stand else ''}
-<div class="byline">{esc(by)}{(' · '+esc(filed)) if filed else ''}</div>{hero}{blocks(a.get('blocks'))}
+<div class="byline">{('<img class="auth" src="'+a.get('authorImg')+'" alt="" width="44" height="44">') if a.get('authorImg') else ''}{esc(by)}{(' · '+esc(filed)) if filed else ''}</div>{hero}{blocks(a.get('blocks'))}
 <a class="readapp" href="{BASE}/">Read more at The Caribbean Ledger &rsaquo;</a></article>
 <footer><div>The Caribbean Ledger · Published by St. Jean &amp; Co.</div><div><a href="{BASE}/">Home</a> · <a href="{BASE}/stories/">All stories</a></div></footer></div>{SPORT_POP_HTML if sec=='Sports' else ''}</body></html>"""
     open(f"{OUT}/stories/{slug}.html","w",encoding="utf-8").write(doc)
