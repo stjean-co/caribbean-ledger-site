@@ -6938,15 +6938,28 @@ function marketsDataBandLive(){
     +'<div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:15px;padding-top:13px;border-top:1px solid var(--rule)"><span style="font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-d)">Dollar pegs</span>'+pegrow+'</div>'
     +'</div></section>';
 }
-function marketsAwaitTile(n){return '<div style="flex:1 1 128px;min-width:0;border:1px dashed var(--rule);border-radius:9px;padding:10px 12px;background:var(--paper)"><div style="font-family:JetBrains Mono,monospace;font-size:10px;font-weight:700;color:var(--ink)">'+n+'</div><div style="font-family:JetBrains Mono,monospace;font-size:11px;color:var(--muted);margin-top:6px;letter-spacing:.04em">Awaiting feed</div></div>';}
-function marketsAwaitBand(){
-  var names=['JSE','TTSE','BSE','GASCI','ECSE'];
-  return '<section class="sec" style="margin-bottom:22px"><div style="border:1px solid var(--rule);border-radius:14px;background:var(--panel);padding:20px 22px">'
-    +'<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px"><span style="font-family:JetBrains Mono,monospace;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d)">Caribbean markets, at a glance</span><span style="font-family:JetBrains Mono,monospace;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)">Awaiting SJMM feed</span></div>'
-    +'<p style="font-size:13px;color:var(--ink2);line-height:1.55;margin:0 0 14px">No figures appear until the St. Jean Money &amp; Markets daily export is ingested. Every number on this page will come from that export and name its source.</p>'
-    +'<div style="display:flex;flex-wrap:wrap;gap:9px">'+names.map(marketsAwaitTile).join('')+'</div></div></section>';
+var MK_UP='#1F7A3A', MK_DN='#B3261E';
+var _mkSparkId=0;
+function mkIsNum(v){return v!==null&&v!==undefined&&!isNaN(v);}
+function mkSignCol(v){return mkIsNum(v)?(v>=0?MK_UP:MK_DN):'var(--ink2)';}
+function mkArrow(v){return mkIsNum(v)?(v>=0?'&#9650;':'&#9660;'):'';}
+function mkNum(v,d){return mkIsNum(v)?v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'-';}
+function mkPct(v){return mkIsNum(v)?((v>=0?'+':'-')+Math.abs(v).toFixed(2)+'%'):'-';}
+function mkMetrics(s){
+  if(!s||s.length<2) return null;
+  var n=s.length,last=s[n-1],prev=s[n-2];
+  return {last:last,chg:last-prev,pct:prev?((last/prev)-1)*100:null,m1:n>21?((last/s[n-22])-1)*100:null,y1:n>=253?((last/s[n-253])-1)*100:null};
 }
-function mkCardSeries(k){
+function mkSpark(vals,h){
+  if(!vals||vals.length<2) return '<div style="height:'+h+'px;border:1px dashed var(--rule);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:JetBrains Mono,monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Awaiting feed</div>';
+  var v=vals.slice(-120),n=v.length,mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),rg=(mx-mn)||1,W=200;
+  var col=(v[n-1]>=v[0])?MK_UP:MK_DN,id='mks'+(++_mkSparkId);
+  var pts=v.map(function(x,i){return (i/(n-1)*W).toFixed(1)+','+(h-4-((x-mn)/rg)*(h-8)).toFixed(1);});
+  var d='M'+pts.join(' L');
+  var area=d+' L'+W+','+h+' L0,'+h+' Z';
+  return '<svg viewBox="0 0 '+W+' '+h+'" preserveAspectRatio="none" width="100%" height="'+h+'" style="display:block"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+col+'" stop-opacity=".30"/><stop offset="1" stop-color="'+col+'" stop-opacity="0"/></linearGradient></defs><path d="'+area+'" fill="url(#'+id+')"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="1.7" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';
+}
+function mkSeriesFor(k){
   try{
     if(k==='sectors') return MD_DATA.sector&&MD_DATA.sector.fin;
     if(k==='world') return MD_DATA.global&&MD_DATA.global.sp500;
@@ -6956,17 +6969,68 @@ function mkCardSeries(k){
   }catch(e){}
   return null;
 }
-var MK_CARDS=[{k:'sectors',t:'Sectors',src:'SJMM sector export'},{k:'econ',t:'Real Economy',src:'economic indicators, not yet in the feed'},{k:'world',t:'World',src:'world index export, not yet in the feed'},{k:'commod',t:'Commodities',src:'SJMM commodity export'},{k:'ccy',t:'Currencies',src:'SJMM FX export'},{k:'bonds',t:'Bonds',src:'SJMM bond export, weekly'}];
-function marketsCardGrid(live){
-  var cards=MK_CARDS.map(function(c){
-    var s=live?mkCardSeries(c.k):null;
-    var body=(s&&s.length)?mdChartSVG([{name:c.t,vals:rngV(s)}],rngLabels(),c.t,c.src):'<div style="height:130px;border:1px dashed var(--rule);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:JetBrains Mono,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Awaiting SJMM feed</div>';
-    return '<div style="border:1px solid var(--rule);border-radius:10px;background:var(--panel);padding:14px 16px;min-width:0"><div style="font-family:JetBrains Mono,monospace;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d);margin-bottom:8px">'+esc(c.t)+'</div>'+body+'<div style="font-size:11px;color:var(--ink2);margin-top:8px">Source: '+esc(c.src)+'</div></div>';
-  }).join('');
-  return '<section class="sec"><div class="sec-h"><div class="t">Market data by desk<span>Sectors, real economy, world, commodities, currencies and bonds</span></div><a class="all" onclick="go(&#39;mk_terminal&#39;)">Full market data</a></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">'+cards+'</div></section>';
+function mkBox(title,src,s){
+  var m=mkMetrics(s),has=!!m;
+  var val=has?'<div style="font-family:JetBrains Mono,monospace;font-size:20px;font-weight:700;color:var(--ink);margin-top:4px">'+mkNum(m.last,2)+'</div>':'<div style="font-family:JetBrains Mono,monospace;font-size:12px;color:var(--muted);margin-top:6px">Awaiting feed</div>';
+  var chg=has?'<div style="font-family:JetBrains Mono,monospace;font-size:11px;font-weight:700;color:'+mkSignCol(m.chg)+';margin-top:2px">'+mkArrow(m.chg)+' '+mkNum(Math.abs(m.chg),2)+' &nbsp;'+mkArrow(m.pct)+' '+mkNum(Math.abs(m.pct),2)+'%</div>':'';
+  return '<div style="border:1px solid var(--rule);border-radius:10px;background:var(--panel);padding:12px 14px;min-width:0"><div style="font-family:JetBrains Mono,monospace;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)">'+esc(title)+'</div>'+val+chg+'<div style="margin-top:8px">'+mkSpark(has?s:null,52)+'</div><div style="font-size:10px;color:var(--ink2);margin-top:6px">'+esc(src)+'</div></div>';
+}
+function mkCenter(live){
+  var comp=live?sjmmComposite():null,inner;
+  if(comp&&comp.length>1){
+    var base0=comp[0]||1;
+    inner=mdChartSVG([{name:'SJMM 100',vals:rngV(comp)}],rngLabels(),'SJMM 100','Caribbean composite, daily close',{fmt:function(x){return fmtLvl(SJMM_BASE*x/base0);},hero:true});
+  } else {
+    inner='<div style="height:340px;border:1px dashed var(--rule);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:JetBrains Mono,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)">SJMM 100 &middot; Awaiting SJMM feed</div>';
+  }
+  return '<div style="border:1px solid var(--rule);border-radius:12px;background:var(--panel);padding:16px 18px;min-width:0;height:100%;box-sizing:border-box">'+inner+'</div>';
+}
+var MK_ROWS=[['JSE','Jamaica Stock Exchange','jse'],['TTSE','Trinidad & Tobago Stock Exchange','ttse'],['BSE','Barbados Stock Exchange','bse'],['BISX','Bahamas International Securities Exchange','bisx'],['ECSE','Eastern Caribbean Securities Exchange','ecse'],['GASCI','Guyana Stock Exchange','gasci'],['BSX','Bermuda Stock Exchange','bsx'],['CSX','Cayman Islands Stock Exchange','csx'],['SPX:IND','S&P 500 Index (external reference)','sp500']];
+function mkShortTime(){
+  try{
+    var d=new Date(SJ_FEED.asOf);
+    return d.toLocaleDateString('en-US',{month:'2-digit',day:'2-digit',year:'numeric'})+' '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'});
+  }catch(e){return '-';}
+}
+function mkTableRow(r,live){
+  var s=null;
+  if(live){ s=(r[2]==='sp500')?(MD_DATA.global&&MD_DATA.global.sp500):(MD_DATA.exch&&MD_DATA.exch[r[2]]); }
+  var m=mkMetrics(s);
+  var cell=function(t,col){return '<td style="padding:11px 12px;text-align:right;font-family:JetBrains Mono,monospace;font-size:13px;font-weight:700;white-space:nowrap;'+(col?'color:'+col+';':'color:var(--ink);')+'border-bottom:1px solid var(--rule)">'+t+'</td>';};
+  var name='<td style="padding:10px 12px;border-bottom:1px solid var(--rule);white-space:nowrap"><span style="display:inline-flex;align-items:center;gap:10px"><span style="display:inline-flex;width:18px;height:18px;border:1.5px solid var(--ink);border-radius:50%;align-items:center;justify-content:center;font-size:13px;line-height:1;font-weight:700;color:var(--ink)">+</span><span><span style="display:block;font-family:JetBrains Mono,monospace;font-size:13px;font-weight:700;color:var(--ink)">'+esc(r[0])+'</span><span style="display:block;font-size:11px;color:var(--ink2)">'+esc(r[1])+'</span></span></span></td>';
+  if(!m){
+    return '<tr>'+name+cell('Awaiting feed')+cell('-')+cell('-')+cell('-')+cell('-')+cell('-')+'</tr>';
+  }
+  return '<tr>'+name
+    +cell(mkNum(m.last,2))
+    +cell(mkArrow(m.chg)+' '+mkNum(Math.abs(m.chg),2),mkSignCol(m.chg))
+    +cell(mkArrow(m.pct)+' '+mkNum(Math.abs(m.pct),2)+'%',mkSignCol(m.pct))
+    +cell(mkIsNum(m.m1)?(mkArrow(m.m1)+' '+mkNum(Math.abs(m.m1),2)+'%'):'-',mkSignCol(m.m1))
+    +cell(mkIsNum(m.y1)?(mkArrow(m.y1)+' '+mkNum(Math.abs(m.y1),2)+'%'):'-',mkSignCol(m.y1))
+    +cell(mkShortTime())+'</tr>';
+}
+function mkTable(live){
+  var heads=['Name','Value','Change','% Change','1 Month','1 Year','Time (EDT)'];
+  var th=heads.map(function(h,i){return '<th style="padding:10px 12px;text-align:'+(i?'right':'left')+';font-family:Inter,Arial,sans-serif;font-size:12px;font-weight:600;color:var(--ink2);white-space:nowrap;border-bottom:2px solid var(--ink)"><span style="color:var(--muted);font-size:10px;margin-right:5px">&#9660;</span>'+h+'</th>';}).join('');
+  return '<div style="overflow-x:auto;border:1px solid var(--rule);border-radius:10px;background:var(--panel)"><table style="width:100%;border-collapse:collapse"><thead><tr>'+th+'</tr></thead><tbody>'+MK_ROWS.map(function(r){return mkTableRow(r,live);}).join('')+'</tbody></table></div>';
 }
 function marketsDataBand(){
-  return SJ_FEED.live ? (marketsDataBandLive()+marketsCardGrid(true)) : (marketsAwaitBand()+marketsCardGrid(false));
+  var live=!!SJ_FEED.live;
+  var L=[['Sectors','SJMM sector export','sectors'],['Currencies','SJMM FX export','ccy'],['Bonds','SJMM bond export, weekly','bonds']];
+  var R=[['Commodities','SJMM commodity export','commod'],['World','world index export, not yet in the feed','world'],['Real Economy','economic indicators, not yet in the feed','econ']];
+  var box=function(c){return mkBox(c[0],c[1],live?mkSeriesFor(c[2]):null);};
+  var css='<style>@media(max-width:900px){.mk3grid{grid-template-columns:1fr !important}}</style>';
+  return css+'<section class="sec" style="margin-bottom:22px">'
+    +'<div class="sec-h"><div class="t">Market data<span>Caribbean markets and the world, from the SJMM daily export</span></div><a class="all" onclick="go(&#39;mk_terminal&#39;)">Full market data</a></div>'
+    +'<div style="display:flex;justify-content:flex-end;margin:-6px 0 10px"><span style="font-family:JetBrains Mono,monospace;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)">'+(live?'Daily close':'Awaiting SJMM feed')+'</span></div>'
+    +'<div class="mk3grid" style="display:grid;grid-template-columns:minmax(190px,1fr) minmax(0,2.4fr) minmax(190px,1fr);gap:14px;align-items:stretch">'
+      +'<div style="display:flex;flex-direction:column;gap:12px">'+L.map(box).join('')+'</div>'
+      +'<div style="min-width:0">'+mkCenter(live)+'</div>'
+      +'<div style="display:flex;flex-direction:column;gap:12px">'+R.map(box).join('')+'</div>'
+    +'</div>'
+    +'<div style="margin-top:18px">'+mkTable(live)+'</div>'
+    +'<div style="font-size:11px;color:var(--ink2);margin-top:8px">Source: SJMM daily export. 1 Month and 1 Year are trading-day changes. Green is up, red is down.</div>'
+    +'</section>';
 }
 function marketsDataBandDraw(){
   try{
