@@ -4048,7 +4048,7 @@ rbStart();
 /* animated market ticker */
 const TICKS=[['CXNI','1,005.27','-0.22%','dn'],['JSE','371,390','+0.60%','up'],['TTSE','1,006.36','+0.25%','up'],['BSE','2,847.1','+0.30%','up'],['GASCI','2,140.5','+1.10%','up'],['DSE','131.20','-0.15%','dn'],['ECSE','189.44','+0.08%','up'],['USD/JMD','158.42','-0.05%','dn'],['USD/TTD','6.79','+0.01%','up'],['USD/BBD','2.00','0.00%','up'],['USD/GYD','209.10','-0.02%','dn'],['Brent','$82.10','+0.90%','up'],['Gold','$2,412','+0.40%','up'],['Sugar','21.4c','-0.60%','dn'],['NCBFG','88.10','+2.60%','up'],['RFHL','132.00','-0.80%','dn'],['MASSY','4.85','+0.40%','up'],['GK','102.80','-2.10%','dn']];
 function tickerBar(){
-  const cell=t=>`<span class="tick"><b>${t[0]}</b><span class="${t[3]}">${t[1]} ${t[3]==='up'?'&#9650;':'&#9660;'}${t[2].replace(/^[+-]/,'')}</span></span>`;
+  const cell=t=>`<span class="tick"><b>${t[0]}</b><span>Awaiting feed</span></span>`;
   const run=TICKS.map(cell).join('');
   const dstr=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
   return `<div class="ticker"><span class="tdate">${dstr}</span><div class="tlbl"><b></b>Markets · SJMM</div>
@@ -6908,7 +6908,7 @@ function marketsTerminalPromo(){
     +'<span style="font-family:JetBrains Mono,monospace;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1b1a17">Open the Terminal &#8599;</span></div>'
     +'<div style="position:relative;min-height:200px;background:linear-gradient(135deg,#0b1220,#111a2b 60%,#0a1120)"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#233047;font-family:JetBrains Mono,monospace;font-size:13px;letter-spacing:.34em">MARKETS</div></div></a></section>';
 }
-function marketsDataBand(){
+function marketsDataBandLive(){
   var comp=sjmmComposite(), lvl=sjLevel(comp), c60=chg60(comp), cd=chgDay(comp);
   var keys=Object.keys(MD_DATA.sjmmW||{}).sort(function(a,b){return (MD_DATA.sjmmW[b]||0)-(MD_DATA.sjmmW[a]||0);});
   var tiles=keys.map(function(k){var s=MD_DATA.exch[k];var l=sjLevel(s),p=chg60(s);
@@ -6937,6 +6937,36 @@ function marketsDataBand(){
     +'<div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:16px;padding-top:15px;border-top:1px solid var(--rule)">'+tiles+'</div>'
     +'<div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:15px;padding-top:13px;border-top:1px solid var(--rule)"><span style="font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-d)">Dollar pegs</span>'+pegrow+'</div>'
     +'</div></section>';
+}
+function marketsAwaitTile(n){return '<div style="flex:1 1 128px;min-width:0;border:1px dashed var(--rule);border-radius:9px;padding:10px 12px;background:var(--paper)"><div style="font-family:JetBrains Mono,monospace;font-size:10px;font-weight:700;color:var(--ink)">'+n+'</div><div style="font-family:JetBrains Mono,monospace;font-size:11px;color:var(--muted);margin-top:6px;letter-spacing:.04em">Awaiting feed</div></div>';}
+function marketsAwaitBand(){
+  var names=['JSE','TTSE','BSE','GASCI','ECSE'];
+  return '<section class="sec" style="margin-bottom:22px"><div style="border:1px solid var(--rule);border-radius:14px;background:var(--panel);padding:20px 22px">'
+    +'<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px"><span style="font-family:JetBrains Mono,monospace;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d)">Caribbean markets, at a glance</span><span style="font-family:JetBrains Mono,monospace;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)">Awaiting SJMM feed</span></div>'
+    +'<p style="font-size:13px;color:var(--ink2);line-height:1.55;margin:0 0 14px">No figures appear until the St. Jean Money &amp; Markets daily export is ingested. Every number on this page will come from that export and name its source.</p>'
+    +'<div style="display:flex;flex-wrap:wrap;gap:9px">'+names.map(marketsAwaitTile).join('')+'</div></div></section>';
+}
+function mkCardSeries(k){
+  try{
+    if(k==='sectors') return MD_DATA.sector&&MD_DATA.sector.fin;
+    if(k==='world') return MD_DATA.global&&MD_DATA.global.sp500;
+    if(k==='econ') return MD_DATA.econ&&MD_DATA.econ.tourism;
+    var g=(k==='commod')?MD_DATA.commod:(k==='bonds')?MD_DATA.bonds:(k==='ccy')?MD_DATA.fx:null;
+    if(g&&Object.keys(g).length) return g[Object.keys(g)[0]];
+  }catch(e){}
+  return null;
+}
+var MK_CARDS=[{k:'sectors',t:'Sectors',src:'SJMM sector export'},{k:'econ',t:'Real Economy',src:'economic indicators, not yet in the feed'},{k:'world',t:'World',src:'world index export, not yet in the feed'},{k:'commod',t:'Commodities',src:'SJMM commodity export'},{k:'ccy',t:'Currencies',src:'SJMM FX export'},{k:'bonds',t:'Bonds',src:'SJMM bond export, weekly'}];
+function marketsCardGrid(live){
+  var cards=MK_CARDS.map(function(c){
+    var s=live?mkCardSeries(c.k):null;
+    var body=(s&&s.length)?mdChartSVG([{name:c.t,vals:rngV(s)}],rngLabels(),c.t,c.src):'<div style="height:130px;border:1px dashed var(--rule);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:JetBrains Mono,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Awaiting SJMM feed</div>';
+    return '<div style="border:1px solid var(--rule);border-radius:10px;background:var(--panel);padding:14px 16px;min-width:0"><div style="font-family:JetBrains Mono,monospace;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d);margin-bottom:8px">'+esc(c.t)+'</div>'+body+'<div style="font-size:11px;color:var(--ink2);margin-top:8px">Source: '+esc(c.src)+'</div></div>';
+  }).join('');
+  return '<section class="sec"><div class="sec-h"><div class="t">Market data by desk<span>Sectors, real economy, world, commodities, currencies and bonds</span></div><a class="all" onclick="go(&#39;mk_terminal&#39;)">Full market data</a></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">'+cards+'</div></section>';
+}
+function marketsDataBand(){
+  return SJ_FEED.live ? (marketsDataBandLive()+marketsCardGrid(true)) : (marketsAwaitBand()+marketsCardGrid(false));
 }
 function marketsDataBandDraw(){
   try{
@@ -7332,6 +7362,7 @@ function mdSeriesFor(){
 function rngSeries(series){return series.map(function(s){return {name:s.name, vals:rngV(s.vals)};});}
 function fmtIdx(x){return (x==null)?'':x.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});}
 function mdDrawAll(){
+  if(!SJ_FEED.live) return;
   var spec=mdSeriesFor();
   var el=document.getElementById('md-chart'); if(el) el.innerHTML=mdChartSVG(rngSeries(spec.series),rngLabels(),spec.title,spec.sub);
   spec.cards.forEach(function(c){var vals=rngV(c[2]); var p=pctOf(vals); var last=p[p.length-1];
@@ -7433,7 +7464,11 @@ function sjExchangeBand(k){
     +'<div style="text-align:right"><div style="font-family:JetBrains Mono,monospace;font-size:28px;font-weight:700;color:var(--ink)">'+fmtLvl(lvl)+'</div><div style="font-family:JetBrains Mono,monospace;font-size:13px">'+pctSpan(cd,'today')+' &nbsp; '+pctSpan(c60,rangeShort())+'</div></div>'
     +'</div>';
 }
+function marketDataAwaitingView(){
+  return '<div class="wrap" style="padding-top:22px"><div style="font-family:JetBrains Mono,monospace;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-d)">Markets &rsaquo; Market Data</div>'+'<h1 style="font-family:Fraunces,Georgia,serif;font-size:34px;font-weight:900;color:var(--ink);margin:6px 0 8px">Caribbean Markets</h1>'+'<p style="font-size:14px;color:var(--ink2);line-height:1.6;max-width:640px">Awaiting SJMM feed. This page shows only figures from the St. Jean Money &amp; Markets daily export. Until the first export is ingested, no prices, levels or charts appear here.</p>'+'<a onclick="go(&#39;markets&#39;)" style="cursor:pointer;font-family:JetBrains Mono,monospace;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--gold-d)">&larr; Back to Markets</a></div>';
+}
 function marketDataView(){
+  if(!SJ_FEED.live) return marketDataAwaitingView();
   var head='<div style="display:flex;align-items:baseline;gap:10px;margin-bottom:4px"><span style="font-family:JetBrains Mono,monospace;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-d)">Markets</span><span style="color:var(--ink2)">&rsaquo;</span><span style="font-family:JetBrains Mono,monospace;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)">Market Data</span></div>'
     +'<div style="border-bottom:3px solid var(--ink);padding-bottom:8px;margin-bottom:18px"><h1 style="font-family:Fraunces,Georgia,serif;font-size:34px;font-weight:900;color:var(--ink);margin:0">Caribbean Markets</h1><p style="font-size:13px;color:var(--ink2);margin:5px 0 0">The SJMM 100 and every Caribbean exchange in one clean view, alongside world indices, currencies, commodities and rates. The deep data is a click into the terminal.</p></div>';
   var search='<div style="border:1px solid var(--rule);border-radius:8px;background:var(--panel);display:flex;align-items:center;gap:8px;padding:10px 13px;margin-bottom:16px"><svg viewBox="0 0 24 24" width="15" height="15"><path fill="var(--ink2)" d="M10 2a8 8 0 105.29 14.02l4.34 4.35 1.41-1.41-4.35-4.34A8 8 0 0010 2zm0 2a6 6 0 110 12 6 6 0 010-12z"/></svg><span style="font-size:13px;color:var(--ink2)">Search securities</span></div>';
