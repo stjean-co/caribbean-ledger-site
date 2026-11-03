@@ -10787,24 +10787,75 @@ function checkoutBody(){
   var plan=TIER_DEF[SELECTED_PLAN]?SELECTED_PLAN:'plus';
   var T=TIER_DEF[plan];
   var annual=SELECTED_PERIOD==='annual';
-  var price=annual?T.y:T.m;
   var unit=T.seat?' per seat':'';
-  var ckPolicy=annual?('One payment for the year'+unit+', two months free. No refunds on annual plans.'):(T.seat?'Billed monthly per seat, with a minimum of five seats. Invoiced to your organization.':'Billed monthly. First month free, and you can cancel anytime.');
-  var freeRow=T.seat?'':'<div class="cko-row"><span>First month</span><span class="cko-free">Free</span></div>';
-  var dueRow=T.seat?'<div class="cko-row cko-due"><span>Due today</span><span>Invoiced at launch</span></div>':'<div class="cko-row cko-due"><span>Due today</span><span>US$0.00</span></div>';
-  return '<div class="wrap"><div class="cko"><a class="all" onclick="go(\'subscribe\')">&larr; Back to plans</a>'
-   +'<div class="cko-grid"><div class="cko-main"><div class="cko-eb">Checkout</div><h1 class="cko-h">Confirm your membership</h1>'
-    +'<p class="cko-s">You are joining as '+esc(T.name)+'. '+ckPolicy+'</p>'
-    +'<div class="cko-plan"><div><div class="cko-pn">'+esc(T.name)+'</div><div class="cko-pd">'+(annual?(price+' for the year'+unit+', two months free'):('First month free, then '+price+unit+' a month'))+', one price worldwide</div></div><div class="cko-pp">'+price+'<small>/'+(annual?'yr':'mo')+'</small></div></div>'
-    +'<ul class="cko-list">'+T.incl.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'
-    +'<button class="cko-pay" onclick="payGo()">Continue to secure payment &rarr;</button>'
-    +'<div id="ckoMsg" class="cko-msg"></div>'
-    +'<div class="cko-sec"><span>&#128274;</span> Payment is handled by a secure processor and settles to The Caribbean Ledger. Your card details never touch our servers.</div></div>'
-   +'<div class="cko-side"><div class="cko-sh">Order summary</div>'
-    +'<div class="cko-row"><span>'+esc(T.name)+'</span><span>'+price+unit+'/'+(annual?'yr':'mo')+'</span></div>'
-    +freeRow+dueRow
-    +'<div class="cko-side-note">One price for every reader, everywhere. Cancel in one tap, no penalty.</div></div>'
-   +'</div></div></div>';
+  var price=annual?T.y:T.m;
+  var period=annual?'yr':'mo';
+  var detail=annual?(price+' for the year'+unit+', two months free'):(price+unit+' a month, first month free');
+  var dueVal=T.seat?'Invoiced at launch':(annual?(price+unit):'US$0.00');
+  var dueNote=T.seat?'Ledger Pro is invoiced to your organization at launch.':(annual?'Charged once for the year when payments open at launch. No refunds on annual plans.':'Your first month is free. Cancel anytime before it renews.');
+  var btnLabel=T.seat?'Continue to secure payment':(annual?('Pay '+price+' securely'):'Start my free month securely');
+  var steps=['Plan','Account','Payment','Confirm'];
+  var stepsHTML='<div class="ck-steps">'+steps.map(function(x,i){var c=i<2?'done':(i===2?'now':'');return '<div class="ck-st '+c+'"><span class="ck-dot">'+(i<2?'&#10003;':String(i+1))+'</span><span class="ck-lab">'+x+'</span></div>';}).join('')+'</div>';
+  var band='<div class="ck-band"><div><div class="ck-k">You have chosen</div><div class="ck-pn">'+esc(T.name)+'</div><div class="ck-pd">'+detail+'</div></div><button class="ck-chg" onclick="go(\'subscribe\')">Change</button></div>';
+  var card='<div class="ck-card"><div class="ck-eb">Payment</div><h2 class="ck-h">Pay by card</h2>'
+   +'<p class="ck-s">Credit and debit cards only. Your payment settles directly to The Caribbean Ledger.</p>'
+   +'<div class="ck-field"><span class="ck-lb">Card number</span><div class="ck-mount">Secure card field loads here at launch</div></div>'
+   +'<div class="ck-row2"><div class="ck-field"><span class="ck-lb">Expiry</span><div class="ck-mount">MM / YY</div></div><div class="ck-field"><span class="ck-lb">Security code</span><div class="ck-mount">CVC</div></div></div>'
+   +'<div class="ck-field"><span class="ck-lb">Name on card</span><div class="ck-mount">As it appears on the card</div></div>'
+   +'<button class="ck-pay" onclick="payGo()">'+btnLabel+'</button>'
+   +'<div id="ckoMsg" class="cko-msg"></div>'
+   +'<p class="ck-sec">Card details are entered only in a secure window run by our payment processor. They never pass through our own servers.</p></div>';
+  var side='<aside class="ck-side"><div class="ck-sh">Order summary</div>'
+   +'<div class="ck-row"><span>'+esc(T.name)+'</span><span>'+price+unit+' / '+period+'</span></div>'
+   +(annual?'':'<div class="ck-row"><span>First month</span><span class="ck-free">Free</span></div>')
+   +'<div class="ck-row ck-due"><span>Due today</span><span>'+dueVal+'</span></div>'
+   +'<p class="ck-note">'+dueNote+'</p>'
+   +'<div class="ck-sh ck-sh2">What is included</div><ul class="ck-list">'+T.incl.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'
+   +'<p class="ck-note">One price for every reader, everywhere. Monthly plans cancel in one tap.</p></aside>';
+  var css=''
+   +'.ck{max-width:1040px;margin:0 auto;padding:18px 0 56px;color:var(--ink);font-family:Georgia,"Times New Roman",serif}'
+   +'.ck-back{display:inline-block;margin-bottom:18px;font:700 12px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);cursor:pointer;text-decoration:underline;background:none;border:0;padding:0}'
+   +'.ck-steps{display:flex;align-items:flex-start;justify-content:space-between;max-width:640px;margin:0 auto 28px;position:relative}'
+   +'.ck-steps:before{content:"";position:absolute;left:15px;right:15px;top:14px;height:2px;background:var(--rule)}'
+   +'.ck-st{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--paper);padding:0 6px}'
+   +'.ck-dot{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);display:flex;align-items:center;justify-content:center;font:700 13px "JetBrains Mono",monospace}'
+   +'.ck-st.done .ck-dot{background:var(--ink);color:var(--paper)}'
+   +'.ck-st.now .ck-dot{background:var(--gold);border-color:var(--gold);color:var(--ink);box-shadow:0 0 0 5px rgba(184,152,73,.25)}'
+   +'.ck-lab{font:700 11px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}'
+   +'.ck-st:not(.done):not(.now) .ck-lab{color:var(--mut)}'
+   +'.ck-band{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#EFE3C4;border-radius:6px;padding:20px 24px;margin-bottom:24px;border-top:4px solid var(--gold)}'
+   +'.ck-k{font:700 11px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-d)}'
+   +'.ck-pn{font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:800;margin:4px 0}'
+   +'.ck-pd{font-size:15px;color:var(--ink2)}'
+   +'.ck-chg{background:#FBF6E9;border:1px solid var(--ink);padding:10px 16px;font:700 12px "JetBrains Mono",monospace;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;color:var(--ink);white-space:nowrap}'
+   +'.ck-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}'
+   +'.ck-card{background:#fff;border:1px solid rgba(27,26,23,.12);border-radius:8px;padding:30px 30px 26px;box-shadow:0 1px 2px rgba(27,26,23,.05)}'
+   +'.ck-eb{font:700 11px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-d)}'
+   +'.ck-h{font-family:Fraunces,Georgia,serif;font-size:28px;font-weight:800;margin:8px 0 8px}'
+   +'.ck-s{font-size:15px;line-height:1.55;color:var(--ink2);margin:0 0 22px}'
+   +'.ck-field{margin-bottom:16px}'
+   +'.ck-lb{display:block;font:700 11px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:6px}'
+   +'.ck-mount{border:1px dashed rgba(27,26,23,.35);border-radius:4px;padding:13px 14px;font-size:14px;color:var(--mut);background:#FBF6E9;min-height:20px}'
+   +'.ck-row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}'
+   +'.ck-pay{width:100%;margin-top:6px;padding:15px 12px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);font:700 13px "JetBrains Mono",monospace;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}'
+   +'.ck-pay:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}'
+   +'.ck-sec{font-size:13px;line-height:1.5;color:var(--mut);margin:16px 0 0}'
+   +'.ck-side{background:#EFE3C4;border-radius:8px;padding:24px 22px;position:sticky;top:90px}'
+   +'.ck-sh{font:700 11px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-d);margin-bottom:12px}'
+   +'.ck-sh2{margin-top:20px}'
+   +'.ck-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(27,26,23,.12);font-size:15px}'
+   +'.ck-due{font-weight:700;font-size:16px;border-bottom:0}'
+   +'.ck-free{color:#2F7A4B;font-weight:700}'
+   +'.ck-note{font-size:13px;line-height:1.5;color:var(--ink2);margin:10px 0 0}'
+   +'.ck-list{list-style:none;margin:0;padding:0}'
+   +'.ck-list li{font-size:14px;line-height:1.45;padding:8px 0 8px 22px;border-top:1px solid rgba(27,26,23,.12);position:relative}'
+   +'.ck-list li:before{content:"";position:absolute;left:2px;top:14px;width:6px;height:6px;background:var(--gold)}'
+   +'@media (max-width:860px){.ck-grid{grid-template-columns:1fr}.ck-side{position:static}}'
+   +'@media (max-width:560px){.ck-card{padding:22px 18px}.ck-row2{grid-template-columns:1fr}.ck-band{padding:16px}.ck-lab{font-size:9px}}';
+  return '<style>'+css+'</style>'
+   +'<div class="ck"><button class="ck-back" onclick="go(\'subscribe\')">&larr; Back to plans</button>'
+   +stepsHTML+band
+   +'<div class="ck-grid"><div>'+card+'</div>'+side+'</div></div>';
 }
 function payGo(){
   var url=(SELECTED_PLAN==='pro')?CHECKOUT.pro:(SELECTED_PLAN==='premium'?CHECKOUT.premium:CHECKOUT.member);
