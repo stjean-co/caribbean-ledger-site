@@ -6927,7 +6927,7 @@ function marketsDataBandLive(){
     +'</div>'
     +'<div style="display:grid;grid-template-columns:minmax(200px,270px) 1fr;gap:26px;align-items:center">'
     +'<div>'
-    +'<div style="font-family:Fraunces,Georgia,serif;font-size:28px;font-weight:900;color:var(--ink);line-height:1">SJMM 100</div>'
+    +'<div style="font-family:Fraunces,Georgia,serif;font-size:28px;font-weight:900;color:var(--ink);line-height:1">SJMM 50</div>'
     +'<div style="font-family:JetBrains Mono,monospace;font-size:34px;font-weight:700;color:var(--ink);margin:7px 0 2px;letter-spacing:-.01em">'+fmtLvl(lvl)+'</div>'
     +'<div style="font-family:JetBrains Mono,monospace;font-size:13px">'+pctSpan(cd,'today')+' &nbsp; '+pctSpan(c60,rangeShort())+'</div>'
     +'<p style="font-size:11px;color:var(--ink2);line-height:1.5;margin:11px 0 0">The Caribbean Composite, the 100 largest Caribbean-listed companies weighted by market value. Base '+SJMM_BASE.toLocaleString('en-US')+'.00, indicative.</p>'
@@ -6979,13 +6979,13 @@ function mkCenter(live){
   var comp=live?sjmmComposite():null,inner;
   if(comp&&comp.length>1){
     var base0=comp[0]||1;
-    inner=mdChartSVG([{name:'SJMM 100',vals:rngV(comp)}],rngLabels(),'SJMM 100','Caribbean composite, daily close',{fmt:function(x){return fmtLvl(SJMM_BASE*x/base0);},hero:true});
+    inner=mdChartSVG([{name:'SJMM 50',vals:rngV(comp)}],rngLabels(),'SJMM 50','Caribbean composite, daily close',{fmt:function(x){return fmtLvl(SJMM_BASE*x/base0);},hero:true});
   } else {
-    inner='<div style="height:340px;border:1px dashed var(--rule);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:JetBrains Mono,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)">SJMM 100 &middot; Awaiting SJMM feed</div>';
+    inner='<div style="height:340px;border:1px dashed var(--rule);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:JetBrains Mono,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)">SJMM 50 &middot; Awaiting SJMM feed</div>';
   }
   return '<div style="border:1px solid var(--rule);border-radius:12px;background:var(--panel);padding:16px 18px;min-width:0;height:100%;box-sizing:border-box">'+inner+'</div>';
 }
-var MK_ROWS=[['JSE','Jamaica Stock Exchange','jse'],['TTSE','Trinidad & Tobago Stock Exchange','ttse'],['BSE','Barbados Stock Exchange','bse'],['BISX','Bahamas International Securities Exchange','bisx'],['ECSE','Eastern Caribbean Securities Exchange','ecse'],['GASCI','Guyana Stock Exchange','gasci'],['BSX','Bermuda Stock Exchange','bsx'],['CSX','Cayman Islands Stock Exchange','csx'],['SPX:IND','S&P 500 Index (external reference)','sp500']];
+var MK_ROWS=[['JSE','Jamaica Stock Exchange','jse'],['TTSE','Trinidad & Tobago Stock Exchange','ttse'],['BSE','Barbados Stock Exchange','bse'],['BISX','Bahamas International Securities Exchange','bisx'],['ECSE','Eastern Caribbean Securities Exchange','ecse'],['GASCI','Guyana Stock Exchange','gasci'],['BSX','Bermuda Stock Exchange','bsx'],['CSX','Cayman Islands Stock Exchange','csx'],['SPX:IND','S&P 500 Index (external reference)','sp500'],['SJMM 50','SJMM 50 Caribbean Composite','composite']];
 function mkShortTime(){
   try{
     var d=new Date(SJ_FEED.asOf);
@@ -6994,7 +6994,10 @@ function mkShortTime(){
 }
 function mkTableRow(r,live){
   var s=null;
-  if(live){ s=(r[2]==='sp500')?(MD_DATA.global&&MD_DATA.global.sp500):(MD_DATA.exch&&MD_DATA.exch[r[2]]); }
+  if(live){
+    if(r[2]==='composite'){ var c=sjmmComposite(); s=(c&&c.length>1)?c.map(function(x){return SJMM_BASE*x/(c[0]||1);}):null; }
+    else { s=(r[2]==='sp500')?(MD_DATA.global&&MD_DATA.global.sp500):(MD_DATA.exch&&MD_DATA.exch[r[2]]); }
+  }
   var m=mkMetrics(s);
   var cell=function(t,col){return '<td style="padding:11px 12px;text-align:right;font-family:JetBrains Mono,monospace;font-size:13px;font-weight:700;white-space:nowrap;'+(col?'color:'+col+';':'color:var(--ink);')+'border-bottom:1px solid var(--rule)">'+t+'</td>';};
   var name='<td style="padding:10px 12px;border-bottom:1px solid var(--rule);white-space:nowrap"><span style="display:inline-flex;align-items:center;gap:10px"><span style="display:inline-flex;width:18px;height:18px;border:1.5px solid var(--ink);border-radius:50%;align-items:center;justify-content:center;font-size:13px;line-height:1;font-weight:700;color:var(--ink)">+</span><span><span style="display:block;font-family:JetBrains Mono,monospace;font-size:13px;font-weight:700;color:var(--ink)">'+esc(r[0])+'</span><span style="display:block;font-size:11px;color:var(--ink2)">'+esc(r[1])+'</span></span></span></td>';
@@ -7036,7 +7039,7 @@ function marketsDataBandDraw(){
   try{
     var comp=sjmmComposite(), base0=comp[0]||1;
     var el=document.getElementById('mkband-chart');
-    if(el) el.innerHTML=mdChartSVG([{name:'SJMM 100',vals:rngV(comp)}],rngLabels(),'SJMM 100 over '+rangeWords(),'The Caribbean Composite, indicative',{fmt:function(x){return fmtLvl(SJMM_BASE*x/base0);},hero:true});
+    if(el) el.innerHTML=mdChartSVG([{name:'SJMM 50',vals:rngV(comp)}],rngLabels(),'SJMM 50 over '+rangeWords(),'The Caribbean Composite, indicative',{fmt:function(x){return fmtLvl(SJMM_BASE*x/base0);},hero:true});
     Object.keys(MD_DATA.sjmmW||{}).forEach(function(k){var sp=document.getElementById('mkb_spk_'+k); if(sp) sp.innerHTML=mdSparkSVG(rngV(MD_DATA.exch[k]));});
     if(typeof mdBindCharts==='function') mdBindCharts();
   }catch(e){}
@@ -7098,7 +7101,7 @@ var EXNAME={jse:'Jamaica (JSE)',ttse:'Trinidad (TTSE)',bse:'Barbados (BSE)',ecse
    surface (validated: CVD deltaE and contrast all pass). Gold, teal, terracotta,
    muted indigo, green, plum. Assigned in fixed order, never cycled by rank. */
 var CHART_COLS=['#a9790f','#0c9083','#c24a2c','#3f5aa6','#2f8f57','#7a4a86'];
-var CHART_HERO='#1b1a17'; /* single hero line (the SJMM 100 composite): brand navy */
+var CHART_HERO='#1b1a17'; /* single hero line (the SJMM 50 composite): brand navy */
 function mdSetEx(k){MD_EX=k; var v=document.getElementById('view'); if(v){v.innerHTML=marketDataView(); mdDrawAll();}}
 function pctOf(vals){var b=vals[0]||1; return vals.map(function(x){return (x/b-1)*100;});}
 /* ---- Time range (the standard 5D / 1M / 3M selector) ---- */
@@ -7230,7 +7233,7 @@ function sjLoadFeed(cb){
   }catch(e){ if(cb)cb(false); }
 }
 /* ---- SJMM index family (indicative composite of the regional exchanges) ----
-   SJMM 100 is the market-cap weighted blend of every Caribbean exchange, the
+   SJMM 50 is the market-cap weighted blend of every Caribbean exchange, the
    flagship number for the region. Each SJMM exchange index is that market's own
    blended level. Values are indicative on the published base until the St. Jean
    feed carries live constituent market caps. */
@@ -7259,7 +7262,7 @@ function sjmmHero(){
     +'<div style="display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:26px;align-items:center">'
     +'<div>'
     +'<div style="display:flex;align-items:center;gap:9px;margin-bottom:6px"><span style="font-family:JetBrains Mono,monospace;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d)">The Caribbean Composite</span>'+sjStatusPill('8.5px')+'</div>'
-    +'<div style="font-family:Fraunces,Georgia,serif;font-size:32px;font-weight:900;color:var(--ink);line-height:1">SJMM 100</div>'
+    +'<div style="font-family:Fraunces,Georgia,serif;font-size:32px;font-weight:900;color:var(--ink);line-height:1">SJMM 50</div>'
     +'<div style="font-family:JetBrains Mono,monospace;font-size:38px;font-weight:700;color:var(--ink);margin:8px 0 2px;letter-spacing:-.01em">'+fmtLvl(lvl)+'</div>'
     +'<div style="font-family:JetBrains Mono,monospace;font-size:14px">'+pctSpan(cd,'today')+' &nbsp; '+pctSpan(c60,rangeShort())+'</div>'
     +'<p style="font-size:11.5px;color:var(--ink2);line-height:1.5;margin:12px 0 0">The 100 largest Caribbean-listed companies, weighted by market value. Base '+SJMM_BASE.toLocaleString('en-US')+'.00.</p>'
@@ -7274,7 +7277,7 @@ function mdDrawHero(){
     var comp=sjmmComposite();
     var el=document.getElementById('sjmm-hero-chart');
     var base0=comp[0]||1;
-    if(el) el.innerHTML=mdChartSVG([{name:'SJMM 100',vals:rngV(comp)}],rngLabels(),'SJMM 100 over '+rangeWords(),'The Caribbean Composite · indicative',{fmt:function(x){return fmtLvl(SJMM_BASE*x/base0);},hero:true});
+    if(el) el.innerHTML=mdChartSVG([{name:'SJMM 50',vals:rngV(comp)}],rngLabels(),'SJMM 50 over '+rangeWords(),'The Caribbean Composite · indicative',{fmt:function(x){return fmtLvl(SJMM_BASE*x/base0);},hero:true});
     Object.keys(MD_DATA.sjmmW||{}).forEach(function(k){var sp=document.getElementById('hspk_'+k); if(sp) sp.innerHTML=mdSparkSVG(rngV(MD_DATA.exch[k]));});
   }catch(e){}
 }
@@ -7517,7 +7520,7 @@ function mdMain(){
 function sjIndexTable(order){
   var comp=sjmmComposite();
   var head='<tr>'+['Market','SJMM Index','Level (indic.)','Today',rangeLong()].map(function(c,i){return '<th style="text-align:'+(i<2?'left':'right')+';font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);padding:8px 10px;border-bottom:1px solid var(--rule)">'+c+'</th>';}).join('')+'</tr>';
-  var compRow='<tr style="background:rgba(198,162,74,.10)"><td style="text-align:left;font-size:13px;padding:11px 10px;border-bottom:1px solid var(--rule)"><span style="font-weight:800;color:var(--ink)">The Caribbean</span></td><td style="text-align:left;font-size:13px;padding:11px 10px;border-bottom:1px solid var(--rule)"><span style="font-family:Fraunces,Georgia,serif;font-weight:800;color:var(--ink)">SJMM 100</span></td><td style="text-align:right;font-family:JetBrains Mono,monospace;font-size:13px;font-weight:700;color:var(--ink);padding:11px 10px;border-bottom:1px solid var(--rule)">'+fmtLvl(sjLevel(comp))+'</td><td style="text-align:right;font-size:13px;padding:11px 10px;border-bottom:1px solid var(--rule)">'+pctSpan(chgDay(comp))+'</td><td style="text-align:right;font-size:13px;padding:11px 10px;border-bottom:1px solid var(--rule)">'+pctSpan(chg60(comp))+'</td></tr>';
+  var compRow='<tr style="background:rgba(198,162,74,.10)"><td style="text-align:left;font-size:13px;padding:11px 10px;border-bottom:1px solid var(--rule)"><span style="font-weight:800;color:var(--ink)">The Caribbean</span></td><td style="text-align:left;font-size:13px;padding:11px 10px;border-bottom:1px solid var(--rule)"><span style="font-family:Fraunces,Georgia,serif;font-weight:800;color:var(--ink)">SJMM 50</span></td><td style="text-align:right;font-family:JetBrains Mono,monospace;font-size:13px;font-weight:700;color:var(--ink);padding:11px 10px;border-bottom:1px solid var(--rule)">'+fmtLvl(sjLevel(comp))+'</td><td style="text-align:right;font-size:13px;padding:11px 10px;border-bottom:1px solid var(--rule)">'+pctSpan(chgDay(comp))+'</td><td style="text-align:right;font-size:13px;padding:11px 10px;border-bottom:1px solid var(--rule)">'+pctSpan(chg60(comp))+'</td></tr>';
   var rows=order.map(function(k){var s=MD_DATA.exch[k]||[];return '<tr onclick="mdSetEx(&#39;'+k+'&#39;)" style="cursor:pointer"><td style="text-align:left;font-size:13px;padding:10px;border-bottom:1px solid rgba(120,92,30,.06)"><span style="font-weight:600;color:var(--ink)">'+esc(EXNAME[k]||k)+'</span></td><td style="text-align:left;font-size:13px;padding:10px;border-bottom:1px solid rgba(120,92,30,.06)"><span style="font-weight:600;color:var(--gold-d)">'+esc(SJMM_EXNAME[k]||k)+'</span></td><td style="text-align:right;font-family:JetBrains Mono,monospace;font-size:13px;color:var(--ink);padding:10px;border-bottom:1px solid rgba(120,92,30,.06)">'+fmtLvl(sjLevel(s))+'</td><td style="text-align:right;font-size:13px;padding:10px;border-bottom:1px solid rgba(120,92,30,.06)">'+pctSpan(chgDay(s))+'</td><td style="text-align:right;font-size:13px;padding:10px;border-bottom:1px solid rgba(120,92,30,.06)">'+pctSpan(chg60(s))+'</td></tr>';}).join('');
   return '<table style="width:100%;border-collapse:collapse">'+head+compRow+rows+'</table>';
 }
@@ -7534,11 +7537,11 @@ function marketDataAwaitingView(){
 function marketDataView(){
   if(!SJ_FEED.live) return marketDataAwaitingView();
   var head='<div style="display:flex;align-items:baseline;gap:10px;margin-bottom:4px"><span style="font-family:JetBrains Mono,monospace;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-d)">Markets</span><span style="color:var(--ink2)">&rsaquo;</span><span style="font-family:JetBrains Mono,monospace;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)">Market Data</span></div>'
-    +'<div style="border-bottom:3px solid var(--ink);padding-bottom:8px;margin-bottom:18px"><h1 style="font-family:Fraunces,Georgia,serif;font-size:34px;font-weight:900;color:var(--ink);margin:0">Caribbean Markets</h1><p style="font-size:13px;color:var(--ink2);margin:5px 0 0">The SJMM 100 and every Caribbean exchange in one clean view, alongside world indices, currencies, commodities and rates. The deep data is a click into the terminal.</p></div>';
+    +'<div style="border-bottom:3px solid var(--ink);padding-bottom:8px;margin-bottom:18px"><h1 style="font-family:Fraunces,Georgia,serif;font-size:34px;font-weight:900;color:var(--ink);margin:0">Caribbean Markets</h1><p style="font-size:13px;color:var(--ink2);margin:5px 0 0">The SJMM 50 and every Caribbean exchange in one clean view, alongside world indices, currencies, commodities and rates. The deep data is a click into the terminal.</p></div>';
   var search='<div style="border:1px solid var(--rule);border-radius:8px;background:var(--panel);display:flex;align-items:center;gap:8px;padding:10px 13px;margin-bottom:16px"><svg viewBox="0 0 24 24" width="15" height="15"><path fill="var(--ink2)" d="M10 2a8 8 0 105.29 14.02l4.34 4.35 1.41-1.41-4.35-4.34A8 8 0 0010 2zm0 2a6 6 0 110 12 6 6 0 010-12z"/></svg><span style="font-size:13px;color:var(--ink2)">Search securities</span></div>';
   var rail=search+mdToolsRail()+'<a onclick="terminalFlashUnlock()" style="display:block;text-align:center;margin-top:16px;font-family:JetBrains Mono,monospace;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:8px;padding:14px;text-decoration:none;cursor:pointer">Open the St. Jean terminal &rarr;</a>';
   var disc='<div style="border-top:2px solid var(--ink);margin-top:26px;padding-top:14px;display:flex;align-items:center;gap:11px;flex-wrap:wrap"><div style="font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)">Powered by</div><div style="font-family:Fraunces,Georgia,serif;font-size:18px;font-weight:800;color:var(--ink)">St. Jean Money <span style="color:var(--gold-d)">&amp;</span> Markets</div></div>'
-    +'<div style="margin-top:12px;font-size:11px;color:var(--ink2);line-height:1.5"><b style="color:var(--ink)">About the SJMM index family.</b> The SJMM 100 is the St. Jean Money &amp; Markets Caribbean Composite, the 100 largest Caribbean-listed companies weighted by market value, with a companion index for each regional exchange. Levels shown are indicative on a base of '+SJMM_BASE.toLocaleString('en-US')+' to illustrate the methodology. Live index, commodity, currency and bond values stream inside the St. Jean terminal from the St. Jean Money &amp; Markets feed. News is the Ledger&rsquo;s own. For information only, not investment advice.</div>';
+    +'<div style="margin-top:12px;font-size:11px;color:var(--ink2);line-height:1.5"><b style="color:var(--ink)">About the SJMM index family.</b> The SJMM 50 is the St. Jean Money &amp; Markets Caribbean Composite, the 50 most actively traded Caribbean-listed companies weighted by market value, with a companion index for each regional exchange. Levels are shown on a base of '+SJMM_BASE.toLocaleString('en-US')+' and update from the daily export. Live index, commodity, currency and bond values stream inside the St. Jean terminal from the St. Jean Money &amp; Markets feed. News is the Ledger&rsquo;s own. For information only, not investment advice.</div>';
   var heroViews={all:1,jse:1,ttse:1,bse:1,ecse:1,gasci:1};
   var hero=heroViews[MD_EX]?sjmmHero():'';
   return '<div class="wrap">'+backHome()+marketsTabs('mk_terminal')+head+mdStatusStrip()+mdSubtabs()+mdRangeBar()+hero+'<div style="display:grid;grid-template-columns:1fr 290px;gap:32px;align-items:start"><div style="min-width:0">'+mdMain()+disc+'</div><div>'+rail+'</div></div></div>';
