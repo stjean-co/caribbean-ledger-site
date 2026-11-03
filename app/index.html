@@ -10612,61 +10612,75 @@ function mwCloseDetail(){var o=document.getElementById('mwOv');if(o)o.classList.
    will settle into the Ledger's bank account. Nothing else needs to change. */
 var CHECKOUT={ live:false, member:'', premium:'', pro:'', support:'' };
 var SELECTED_PLAN='member', PENDING_CHECKOUT=false;
-var SUB_BILLING='monthly',SELECTED_PERIOD='monthly';
+var SUB_BILLING='annual',SELECTED_PERIOD='annual';
 var TIER_DEF={
+  free:{name:'Ledger Free',m:'US$0',y:'US$0',seat:false,about:'Every story on the Ledger, free with a free account.',incl:['Read every news story','Breaking-story alerts','The Morning Brief, weekdays','The Weather Cast and every sports score']},
   plus:{name:'Ledger Plus',m:'US$3',y:'US$30',seat:false,
     about:'For people learning to grow their money. Ledger University, the Budget Builder, the Money Tools and the weekly briefing from the Publisher.',
     incl:['Everything in Ledger Free','Ledger University: eleven courses and short lessons','The Budget Builder and the Money Tools','The weekly briefing from the Publisher','Ledger Perks and member events, as partners launch']},
   premium:{name:'Ledger Premium Digital',m:'US$9.99',y:'US$99',seat:false,
     about:'For people who invest and track markets. Everything in Ledger Plus, plus the Market Data pillars: Rates and Bonds, Currencies, Commodities, Sectors and Energy, with charts across the Caribbean.',
     incl:['Everything in Ledger Plus','Market Data: Rates and Bonds, Currencies, Commodities, Sectors and Energy','Market charts for the Caribbean and the benchmarks','Portfolio tracker and saved market models','The weekly Market Watch note']},
-  pro:{name:'Ledger Pro',m:'US$25',y:'US$250',seat:true,
-    about:'For firms, advisers and teams. Ledger Premium Digital for every seat, plus full navigation into the SJMM Terminal, invoicing, team admin and the monthly and quarterly analysis. Minimum five seats.',
+  pro:{name:'Ledger Pro',m:'US$15',y:'US$150',seat:true,
+    about:'For firms, advisers and teams. Ledger Premium Digital for every seat, plus full navigation into the SJMM Terminal, invoicing, team admin and the monthly and quarterly analysis. A seat is one named person with their own login, billed separately. Minimum five seats.',
     incl:['Ledger Premium Digital for every seat','Full navigation into the SJMM Terminal','Minimum five seats, invoiced to your organization','The Monthly Market Analysis','The Quarterly Company and Sector Analysis','Team administration, and site licenses on request']}
+};
+var BUYER={free:'For readers',plus:'For learners',premium:'For investors',pro:'For companies'};
+var REASONS={
+ free:[['Read every story.','Every news story on the Ledger, free with a free account.'],['Breaking news first.','Breaking-story alerts, plus the Morning Brief on weekdays.'],['Keep the newsroom open.','Ads help fund the reporting, so the Ledger stays free to read.']],
+ plus:[['Learn to manage money.','Ledger University, with eleven courses and short lessons.'],['Plan with real tools.','The Budget Builder and the Money Tools, in one place.'],['A weekly briefing.','The weekly briefing from the Publisher, every week.']],
+ premium:[['Follow the markets.','Market Data on Rates and Bonds, Currencies, Commodities, Sectors and Energy.'],['Track what you hold.','A portfolio tracker and saved market models.'],['Read the Market Watch.','The weekly Market Watch note, with charts for the Caribbean and the benchmarks.']],
+ pro:[['One plan for the team.','Each person gets a seat with their own login. Team administration and invoicing included.'],['Premium for every seat.','Ledger Premium Digital for every seat, plus full navigation into the SJMM Terminal.'],['Analysis for the whole team.','The Monthly Market Analysis and the Quarterly Company and Sector Analysis.']]
 };
 function tierInfo(k){
   var T=TIER_DEF[k]; if(!T) return;
+  var annual=(SUB_BILLING==='annual');
+  var price=annual?(T.y+'<small> per year'+(T.seat?' per seat':'')+'</small>'):(T.m+'<small> per month'+(T.seat?' per seat':'')+'</small>');
+  var sel=(k==='free')
+    ?'<button class="fp-sel" onclick="tierClose();openAuth(\'up\')">Create free account</button>'
+    :'<button class="fp-sel" onclick="tierClose();startCheckout(\''+k+'\',\''+(annual?'annual':'monthly')+'\')">Select '+esc(T.name)+'</button>';
   var box=document.getElementById('tierModal');
   if(!box){box=document.createElement('div');box.id='tierModal';document.body.appendChild(box);}
-  box.innerHTML='<div onclick="tierClose()" style="position:fixed;inset:0;background:rgba(23,32,46,.55);z-index:100000"></div>'
-   +'<div role="dialog" aria-label="'+esc(T.name)+'" style="position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:100001;width:min(520px,calc(100% - 32px));max-height:86vh;overflow:auto;background:var(--paper);border-top:4px solid var(--ink);padding:26px 28px;color:var(--ink)">'
-   +'<div style="font-family:\'JetBrains Mono\',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-d)">'+(T.seat?'Per seat':'Membership')+'</div>'
-   +'<h3 style="font-family:Fraunces,Georgia,serif;font-size:26px;font-weight:800;margin:8px 0 10px">'+esc(T.name)+'</h3>'
-   +'<p style="font-size:15px;line-height:1.55;color:var(--ink2);margin:0 0 14px">'+esc(T.about)+'</p>'
-   +'<ul style="margin:0 0 20px;padding:0 0 0 18px;font-size:14px;line-height:1.7;color:var(--ink)">'+T.incl.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'
-   +'<button onclick="tierClose()" style="background:var(--ink);color:var(--paper);border:0;padding:11px 18px;font:700 12px \'JetBrains Mono\',monospace;letter-spacing:.04em;text-transform:uppercase;cursor:pointer">Close</button>'
-   +'</div>';
+  box.innerHTML='<div class="fp-bg" onclick="tierClose()"></div>'
+   +'<div class="fp-dlg" role="dialog" aria-modal="true" aria-label="'+esc(T.name)+'">'
+   +'<button class="fp-x" onclick="tierClose()" aria-label="Close">&times;</button>'
+   +'<div class="fp-kick">'+BUYER[k]+'</div>'
+   +'<h3 class="fp-name">'+esc(T.name)+'</h3>'
+   +'<div class="fp-price">'+price+'</div>'
+   +(T.seat?'<p class="fp-note">Minimum five seats, invoiced to your organization.</p>':'')
+   +sel
+   +'<div class="fp-tri"></div>'
+   +'<div class="fp-panel"><div class="fp-ph">Why choose this plan?</div>'
+   +REASONS[k].map(function(r,i){return '<div class="fp-row"><span class="fp-n">'+(i+1)+'</span><div><b>'+esc(r[0])+'</b> '+esc(r[1])+'</div></div>';}).join('')
+   +'</div></div>';
 }
 function tierClose(){var b=document.getElementById('tierModal');if(b)b.innerHTML='';}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')tierClose();});
 function subscribeBody(){
   var annual=(SUB_BILLING==='annual');
   function pr(k){var T=TIER_DEF[k];return annual?(T.y+'<small> per year'+(T.seat?' per seat':'')+'</small>'):(T.m+'<small> per month'+(T.seat?' per seat':'')+'</small>');}
-  function col(cls,head,price,desc,feats,btn){
-    return '<div class="ft-col'+cls+'">'+(head.badge?'<span class="ft-badge">'+head.badge+'</span>':'')
-      +'<div class="ft-kicker">'+head.kicker+'</div>'
-      +'<h2 class="ft-name">'+head.name+'</h2>'
+  function col(k,kick,name,price,desc,btn,badge){
+    return '<div class="ft-col">'+(badge?'<span class="ft-badge">'+badge+'</span>':'')
+      +'<div class="ft-kicker">'+kick+'</div>'
+      +'<h2 class="ft-name">'+name+'</h2>'
       +'<div class="ft-price">'+price+'</div>'
       +'<p class="ft-desc">'+desc+'</p>'
-      +'<ul class="ft-list">'+feats.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'
-      +'<div class="ft-foot">'+btn+'<button class="ft-more" onclick="tierInfo(\''+head.k+'\')">About this plan</button></div>'
+      +'<div class="ft-foot">'+btn+'<button class="ft-more" onclick="tierInfo(\''+k+'\')">View details</button></div>'
       +'</div>';
   }
-  var freeCol=col('',{k:'free',kicker:'Free account',name:'Ledger Free'},'US$0<small> always free</small>',
-    'Read every story on the Ledger, with a free account. Ads keep the newsroom open.',
-    ['Read every news story','Breaking-story alerts','The Morning Brief, weekdays','The Weather Cast and every sports score'],
-    '<button class="ft-btn alt" onclick="openAuth(\'up\')">Create free account</button>');
-  var plusCol=col('',{k:'plus',kicker:'Learn and plan',name:'Ledger Plus'},pr('plus'),
-    'Ledger University, the Budget Builder and the Money Tools, with the weekly briefing from the Publisher.',
-    TIER_DEF.plus.incl,
-    '<button class="ft-btn" onclick="startCheckout(\'plus\',\''+(annual?'annual':'monthly')+'\')">Choose Ledger Plus</button>');
-  var premCol=col(' ft-hot',{k:'premium',kicker:'Invest and track',name:'Ledger Premium Digital',badge:'Market Data'},pr('premium'),
-    'Everything in Plus, plus the Market Data pillars that drive our charts, from Rates and Bonds to Energy.',
-    TIER_DEF.premium.incl,
-    '<button class="ft-btn" onclick="startCheckout(\'premium\',\''+(annual?'annual':'monthly')+'\')">Choose Premium Digital</button>');
-  var proCol=col('',{k:'pro',kicker:'Firms and teams',name:'Ledger Pro'},pr('pro'),
-    'Premium Digital for every seat, plus full navigation into the SJMM Terminal.',
-    TIER_DEF.pro.incl,
-    '<button class="ft-btn alt" onclick="startCheckout(\'pro\',\''+(annual?'annual':'monthly')+'\')">Choose Ledger Pro</button>');
+  var freeCol=col('free',BUYER.free,'Ledger Free','US$0<small> always free</small>',
+    'Every story on the Ledger, free with a free account.',
+    '<button class="ft-btn" onclick="openAuth(\'up\')">Create free account</button>');
+  var plusCol=col('plus',BUYER.plus,'Ledger Plus',pr('plus'),
+    'For anyone learning to manage money. University courses and budgeting tools.',
+    '<button class="ft-btn" onclick="startCheckout(\'plus\',\''+(annual?'annual':'monthly')+'\')">Select</button>');
+  var premCol=col('premium',BUYER.premium,'Ledger Premium Digital',pr('premium'),
+    'For anyone who invests or follows markets. Market Data behind our charts.',
+    '<button class="ft-btn" onclick="startCheckout(\'premium\',\''+(annual?'annual':'monthly')+'\')">Select</button>',
+    'Market Data');
+  var proCol=col('pro',BUYER.pro,'Ledger Pro',pr('pro'),
+    'For a company with a team. Premium Digital for every seat, billed per seat.',
+    '<button class="ft-btn" onclick="startCheckout(\'pro\',\''+(annual?'annual':'monthly')+'\')">Select</button>');
   var faqs=[
     ['Is the Ledger free to read?','Yes. Create a free account and read every news story. Ads keep the newsroom open.'],
     ['Is the price the same everywhere?','Yes. One price for every reader, whether you read from Kingston, Port of Spain or New York.'],
@@ -10719,12 +10733,32 @@ function subscribeBody(){
    +'.ft-faq-a{font-size:15px;line-height:1.55;color:var(--ink2)}'
    +'@media (max-width:900px){.ft-grid{grid-template-columns:1fr 1fr;gap:20px}.ft-col.ft-hot{--lift:-8px}.ft-desc{min-height:0}}'
    +'@media (max-width:560px){.ft-grid{grid-template-columns:1fr;gap:20px;padding:14px 2px 26px}.ft-col{padding:26px 22px}.ft-col.ft-hot{--lift:0px}}'
-   +'</style>'
+   +'.ft-grid{gap:18px;padding:14px 0 30px}'
+   +'.ft-col,.ft-col:hover,.ft-col.ft-hot{transform:none;animation:none;background:#fff;border:1px solid rgba(27,26,23,.12);border-radius:6px;box-shadow:0 1px 2px rgba(27,26,23,.05);padding:24px 20px 20px;--lift:0px}'
+   +'.ft-col .ft-desc{min-height:0;margin:10px 0 20px;font-size:14px}'
+   +'.ft-col .ft-foot{margin-top:auto}'
+   +'.ft-col .ft-btn{padding:12px 10px}'
+   +'.ft-col .ft-more{margin-top:10px;border:1px solid var(--ink);padding:11px 10px;text-decoration:none;text-align:center;background:transparent}'
+   +'.fp-bg{position:fixed;inset:0;background:rgba(23,32,46,.55);z-index:100000}'
+   +'.fp-dlg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:100001;width:min(360px,calc(100% - 32px));max-height:88vh;overflow:auto;box-sizing:border-box;background:var(--paper);border-radius:8px;padding:26px 24px 22px;color:var(--ink);box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}'
+   +'.fp-x{position:absolute;right:10px;top:8px;background:none;border:0;font-size:26px;line-height:1;cursor:pointer;color:var(--ink);padding:6px}'
+   +'.fp-kick{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-d)}'
+   +'.fp-name{font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:800;margin:6px 0 10px}'
+   +'.fp-price{font-family:Fraunces,Georgia,serif;font-size:32px;font-weight:800;line-height:1;margin:0 0 6px}'
+   +'.fp-price small{font-family:Georgia,serif;font-size:13px;font-weight:400;color:var(--mut)}'
+   +'.fp-note{font-size:13px;color:var(--mut);margin:8px 0 0}'
+   +'.fp-sel{width:100%;margin-top:18px;padding:13px 10px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);font:700 12px "JetBrains Mono",monospace;letter-spacing:.03em;text-transform:uppercase;cursor:pointer}'
+   +'.fp-tri{width:0;height:0;margin:14px auto 0;border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:11px solid #E6D3A3}'
+   +'.fp-panel{background:#E6D3A3;border-radius:6px;padding:18px 18px 6px}'
+   +'.fp-ph{font-family:Fraunces,Georgia,serif;font-size:17px;font-weight:800;margin-bottom:12px}'
+   +'.fp-row{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;font-size:14px;line-height:1.5;color:var(--ink)}'
+   +'.fp-n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;font:700 13px "JetBrains Mono",monospace;display:flex;align-items:center;justify-content:center}'
+ +'</style>'
    +'<div class="ft">'
    +'<div class="ft-top"><div class="ft-kicker">Membership</div>'
    +'<h1 class="ft-h">Read free. Pay for the tools.</h1>'
-   +'<p class="ft-deck">Every news story on the Ledger is free with a free account. Plans are for the learning and the market tools, at one price for every reader, wherever you live.</p>'
-   +'<div class="ft-bill"><button class="'+(annual?'':'on')+'" onclick="setBilling(\'monthly\')">Monthly</button><button class="'+(annual?'on':'')+'" onclick="setBilling(\'annual\')">Annual, two months free</button></div></div>'
+   +'<p class="ft-deck">Every story on the Ledger is free to read with a free account. You pay only for the extra tools and data behind the reporting, at one price for every reader, wherever you live.</p>'
+   +'<div class="ft-bill"><button class="'+(annual?'on':'')+'" onclick="setBilling(\'annual\')">Annual, two months free</button><button class="'+(annual?'':'on')+'" onclick="setBilling(\'monthly\')">Monthly</button></div></div>'
    +'<div class="ft-grid">'+freeCol+plusCol+premCol+proCol+'</div>'
    +'<div class="ft-sec"><h2>Questions</h2>'+faqHTML+'</div>'
    +'<p class="ft-deck" style="font-size:14px;margin-top:26px;color:var(--mut)">Billing starts at launch on November 20, 2026. Students and newsrooms, talk to us about group rates.</p>'
