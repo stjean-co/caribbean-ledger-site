@@ -12596,28 +12596,27 @@ function dbCreateAlert(){
 
 function dbProfileExtras(){
   if(!isMember()) return '';
-  var fld='width:100%;box-sizing:border-box;padding:11px 13px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);font-family:inherit;font-size:13px;color:var(--ink)';
-  var lab='font-family:JetBrains Mono,monospace;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:14px 0 6px';
+  var css='<style>.spf-role{border:1px solid var(--rule);background:#fff;border-radius:10px;padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.spf-role-t{font-family:Fraunces,Georgia,serif;font-size:16px;font-weight:800;color:var(--ink)}.spf-role-s{font-size:12.5px;color:var(--ink2);margin-top:2px}.spf-empty{border:1px dashed var(--rule2);border-radius:10px;padding:18px;font-size:13px;color:var(--muted);background:var(--panel)}</style>';
   var saved=JOBS_SAVED.map(function(id){
     var j=LJOBS.filter(function(x){return x.id===id;})[0];
-    return '<div style="border:1px solid var(--rule);background:var(--paper);border-radius:10px;padding:12px 14px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">'
-      +'<div><div style="font-family:Fraunces,Georgia,serif;font-weight:800;color:var(--ink)">'+esc(j?j.title:'Role no longer listed')+'</div><div style="font-size:12px;color:var(--ink2)">'+esc(j?(j.employer+' · '+j.loc):'')+'</div></div>'
-      +(j?'<a onclick="go(&#39;job_'+id+'&#39;)" style="font-family:JetBrains Mono,monospace;font-size:11px;font-weight:700;color:#16293F;cursor:pointer;text-transform:uppercase">View &rarr;</a>':'')+'</div>';
+    return '<div class="spf-role"><div><div class="spf-role-t">'+esc(j?j.title:'Role no longer listed')+'</div><div class="spf-role-s">'+esc(j?(j.employer+' · '+j.loc):'')+'</div></div>'
+      +(j?'<a class="spf-link" onclick="go(&#39;job_'+id+'&#39;)">View role &rarr;</a>':'')+'</div>';
   }).join('');
   var islOpts='<option value="">Any island</option>'+CARIB_TERRITORIES.map(function(t){return '<option value="'+esc(t)+'">'+esc(t)+'</option>';}).join('');
   var secOpts='<option value="">Any sector</option>'+jobsSectors().map(function(s){return '<option value="'+esc(s)+'">'+esc(s)+'</option>';}).join('');
-  return '<div style="margin-top:34px;border-top:3px solid var(--ink);padding-top:18px">'
-    +'<h2 style="font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:900;color:var(--ink);margin:0 0 6px">Saved roles</h2>'
-    +(saved||'<p style="font-size:13px;color:var(--ink2);margin:0 0 6px">Roles you save from their page appear here.</p>')
-    +'<h2 style="font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:900;color:var(--ink);margin:26px 0 6px">Job alerts</h2>'
-    +'<p style="font-size:13px;color:var(--ink2);line-height:1.55;margin:0 0 4px">Choose what you are looking for. We email you when a matching role is approved on the board.</p>'
-    +'<label style="'+lab+'">Keywords</label><input id="alertKw" style="'+fld+'" placeholder="e.g. treasury, operations, hotel">'
-    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'
-    +'<div><label style="'+lab+'">Island</label><select id="alertIsl" style="'+fld+'">'+islOpts+'</select></div>'
-    +'<div><label style="'+lab+'">Sector</label><select id="alertSec" style="'+fld+'">'+secOpts+'</select></div></div>'
-    +'<label style="'+lab+'">How often</label><select id="alertFreq" style="'+fld+'"><option value="instant">As roles are approved</option><option value="daily" selected>Daily</option><option value="weekly">Weekly</option></select>'
-    +'<div style="margin-top:16px"><a onclick="dbCreateAlert()" style="font-family:JetBrains Mono,monospace;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:8px;padding:11px 18px;cursor:pointer;display:inline-block">Save job alert</a></div>'
-    +'</div>';
+  return css+'<section class="spf-extras">'
+    +'<div class="spf-card" id="spfSaved"><h2>Saved roles</h2><p class="spf-sub">Roles you save from their page appear here.</p>'
+    +(saved||'<div class="spf-empty">No saved roles yet. Browse the board and save the ones that fit.</div>')
+    +'</div>'
+    +'<div class="spf-card" id="spfAlerts"><h2>Job alerts</h2><p class="spf-sub">Choose what you are looking for. We email you when a matching role is approved on the board.</p>'
+    +'<div class="spf-fields">'
+    +'<div class="spf-full"><label class="spf-lab" for="alertKw">Keywords</label><input id="alertKw" class="spf-in" placeholder="e.g. treasury, operations, hotel"></div>'
+    +'<div><label class="spf-lab" for="alertIsl">Island</label><select id="alertIsl" class="spf-in">'+islOpts+'</select></div>'
+    +'<div><label class="spf-lab" for="alertSec">Sector</label><select id="alertSec" class="spf-in">'+secOpts+'</select></div>'
+    +'<div class="spf-full"><label class="spf-lab" for="alertFreq">How often</label><select id="alertFreq" class="spf-in"><option value="instant">As roles are approved</option><option value="daily" selected>Daily</option><option value="weekly">Weekly</option></select></div>'
+    +'</div>'
+    +'<div class="spf-actions" style="margin-top:16px"><button type="button" class="spf-btn" onclick="dbCreateAlert()">Save job alert</button></div>'
+    +'</div></section>';
 }
 
 /* The profile page, with saved roles and alerts added before its closing tags */
