@@ -86,7 +86,7 @@ if "allArticles().filter(function(a){return a&&a.headline&&!a.bigRead;})" not in
 pool_line = next((ln for ln in html.splitlines() if ln.lstrip().startswith("var pool = GS")), "")
 if "!a.bigRead" not in pool_line: fail("homepage story pool includes the Big Read; it would repeat in the left column and rails")
 # The lead cannot silently replace the Big Read: the center cover and Big Read block must both point at the flagged id.
-if len(br) == 1 and "_bigCov = (bigRead || lead)" not in html: fail("homepage center cover no longer uses the Big Read, so the center would show the lead or a fallback")
+if len(br) == 1 and "_bigCov = GS ? lead : (bigRead || lead)" not in html: fail("homepage center cover no longer uses the Big Read (expected GS ? lead : (bigRead || lead)), so the center would show the lead or a fallback")
 
 # 5. Newest edition: each story has a headline, byline, cover, body, and cadence rules
 for i in today_ids:
