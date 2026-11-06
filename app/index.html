@@ -13622,7 +13622,22 @@ function jobsSeekerStrip(){
     +'<span style="font-size:12px;color:var(--ink2);line-height:1.4"><b style="color:var(--ink)">Looking for a role?</b> Create a free profile to apply, and get a private match score on every listing.</span>'
     +'<a onclick="go(&#39;jobs_profile&#39;)" style="font-family:JetBrains Mono,monospace;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#16293F;cursor:pointer;white-space:nowrap">'+(has?'Your profile &rarr;':'Create your profile &rarr;')+'</a></div>';
 }
-function seekerToggleSec(a){ var on=a.classList.toggle('on'); a.style.background=on?'#16293F':'transparent'; a.style.color=on?'#1b1a17':'var(--ink2)'; a.style.borderColor=on?'#16293F':'var(--rule)'; }
+function seekerToggleSec(a){ a.classList.toggle('on'); cpPreview(); }
+function cpSecFilter(q){ q=(q||'').toLowerCase(); document.querySelectorAll('#cpSecList [data-secpick]').forEach(function(a){ a.style.display=(a.getAttribute('data-secpick')||'').toLowerCase().indexOf(q)>=0?'':'none'; }); }
+function cpPreview(){
+  var v=function(id){var e=document.getElementById(id);return e?(e.value||'').trim():'';};
+  var secs=[]; document.querySelectorAll('[data-secpick].on').forEach(function(a){secs.push(a.getAttribute('data-secpick'));});
+  var set=function(id,t){var e=document.getElementById(id); if(e) e.textContent=t;};
+  set('cpNm', v('spName')||'Your name');
+  set('cpHd', v('spHead')||'Add a headline');
+  set('cpMeta', (v('spLoc')||'Location not set')+' · '+(v('spYears')||'Experience not set'));
+  var t=document.getElementById('cpTags'); if(t) t.innerHTML=secs.map(function(x){return '<span class="cp-tag">'+esc(x)+'</span>';}).join('');
+  var fields=[v('spName'),v('spHead'),v('spLoc'),v('spYears'),secs.length?'1':'',v('spSum'),v('spResume')];
+  var pct=Math.round(100*fields.filter(Boolean).length/fields.length);
+  var b=document.getElementById('cpBar'); if(b) b.style.width=pct+'%';
+  set('cpPct', pct+'% complete');
+  set('cpSecCount', secs.length+' selected');
+}
 function seekerSave(){
   if(!isMember())return;
   var g=function(id){var e=document.getElementById(id);return e?(e.value||'').trim():'';};
@@ -13646,26 +13661,75 @@ function jobsProfileViewBase(){
   var s=seekerProfile()||{};
   var comp=seekerComplete(s);
   var chosen=s.sectors||[];
-  var secChips=jobsSectors().map(function(x){var on=chosen.indexOf(x)>=0;return '<a data-secpick="'+esc(x)+'" onclick="seekerToggleSec(this)" class="secpick'+(on?' on':'')+'" style="cursor:pointer;font-family:JetBrains Mono,monospace;font-size:10.5px;font-weight:700;padding:6px 12px;border-radius:20px;background:'+(on?'#16293F':'transparent')+';color:'+(on?'#1b1a17':'var(--ink2)')+';border:1px solid '+(on?'#16293F':'var(--rule)')+'">'+esc(x)+'</a>';}).join('');
+  var secRows=jobsSectors().map(function(x){var on=chosen.indexOf(x)>=0;return '<a data-secpick="'+esc(x)+'" class="cp-sec'+(on?' on':'')+'" onclick="seekerToggleSec(this)"><span class="cp-box"></span><span>'+esc(x)+'</span></a>';}).join('');
+  var tagsHTML=chosen.map(function(x){return '<span class="cp-tag">'+esc(x)+'</span>';}).join('');
   var yearsOpts=['','0-2 years','3-5 years','6-10 years','11-15 years','15+ years'].map(function(y){return '<option value="'+esc(y)+'"'+(s.years===y?' selected':'')+'>'+(y||'Select experience')+'</option>';}).join('');
-  var fld='width:100%;box-sizing:border-box;padding:11px 13px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);font-family:inherit;font-size:13px;color:var(--ink)';
-  var lab='font-family:JetBrains Mono,monospace;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:14px 0 6px';
   var applied=JOBS_APPS.length;
-  return '<div class="wrap"><div style="max-width:760px;margin:0 auto">'+back
-    +'<div style="border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:8px"><h1 style="font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:900;color:var(--ink);margin:0">Your careers profile</h1><p style="font-size:13px;color:var(--ink2);margin:6px 0 0">This is what you apply with, and what powers your private match score. '+comp+'% complete.</p></div>'
-    +'<div style="height:6px;background:var(--rule);border-radius:20px;overflow:hidden;margin:10px 0 20px"><div style="height:100%;width:'+comp+'%;background:#16293F"></div></div>'
-    +'<label style="'+lab+'">Full name</label><input id="spName" style="'+fld+'" value="'+esc(s.name||CURRENT_USER.name||'')+'">'
-    +'<label style="'+lab+'">Professional headline</label><input id="spHead" style="'+fld+'" placeholder="e.g. Financial Controller, hospitality" value="'+esc(s.headline||'')+'">'
-    +'<label style="'+lab+'">Location</label><input id="spLoc" style="'+fld+'" placeholder="Island or city" value="'+esc(s.loc||'')+'">'
-    +'<label style="'+lab+'">Years of experience</label><select id="spYears" style="'+fld+'">'+yearsOpts+'</select>'
-    +'<label style="'+lab+'">Sectors of interest</label><div style="display:flex;gap:7px;flex-wrap:wrap">'+secChips+'</div>'
-    +'<label style="'+lab+'">Professional summary</label><textarea id="spSum" rows="4" style="'+fld+';resize:vertical" placeholder="A few lines on who you are and what you are looking for.">'+esc(s.summary||'')+'</textarea>'
-    +'<label style="'+lab+'">Your CV, pasted as text</label><textarea id="spResume" rows="7" style="'+fld+';resize:vertical" placeholder="Paste your CV here. It stays private to you and powers your match score. Secure file upload connects at launch.">'+esc(s.resume||'')+'</textarea>'
-    +'<label style="'+lab+'">Link, LinkedIn or portfolio, optional</label><input id="spLink" style="'+fld+'" placeholder="https://" value="'+esc(s.link||'')+'">'
-    +'<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px"><a onclick="seekerSave()" style="font-family:JetBrains Mono,monospace;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#F9F4E8;color:#1b1a17;border-radius:8px;padding:12px 22px;cursor:pointer">Save profile</a><a onclick="go(&#39;jobs&#39;)" style="font-family:JetBrains Mono,monospace;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--panel);border:1px solid var(--rule);color:var(--ink);border-radius:8px;padding:12px 22px;cursor:pointer">Browse roles</a>'
-      +(applied?'<a onclick="go(&#39;jobs_messages&#39;)" style="font-family:JetBrains Mono,monospace;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#16293F;cursor:pointer">Your messages ('+applied+') &rarr;</a>':'')+'</div>'
-    +'<div style="font-size:11px;color:var(--muted);margin-top:16px;line-height:1.5">Your profile and CV are private to your Ledger account, and are shared with an employer only when you apply to their role. Full accounts, secure storage and file upload connect at launch.</div>'
-    +'</div></div>';
+  var css='<style>'
+    +'.cp-wrap{max-width:1060px;margin:0 auto}'
+    +'.cp-grid{display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:start}'
+    +'.cp-card{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:22px 24px;margin-bottom:18px}'
+    +'.cp-card h2{font-family:Fraunces,Georgia,serif;font-size:20px;font-weight:800;margin:0 0 4px;color:var(--ink)}'
+    +'.cp-sub{font-size:13px;color:var(--ink2);margin:0 0 14px;line-height:1.5}'
+    +'.cp-k{font-family:JetBrains Mono,monospace;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin:16px 0 6px}'
+    +'.cp-in{width:100%;box-sizing:border-box;padding:11px 13px;border:1px solid var(--rule);border-radius:8px;background:#fff;font:inherit;font-size:14px;color:var(--ink)}'
+    +'.cp-in:focus{outline:2px solid var(--gold);outline-offset:1px}'
+    +'.cp-bar{height:8px;background:var(--rule);border-radius:20px;overflow:hidden;margin:10px 0 6px}'
+    +'.cp-bar i{display:block;height:100%;background:var(--gold);transition:width .3s}'
+    +'.cp-seclist{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;max-height:340px;overflow:auto;border:1px solid var(--rule);border-radius:8px;padding:10px;background:#fff;margin-top:12px}'
+    +'.cp-sec{display:flex;align-items:center;gap:10px;padding:7px 6px;border-radius:6px;cursor:pointer;font-size:13.5px;color:var(--ink);text-decoration:none;line-height:1.3}'
+    +'.cp-sec:hover{background:var(--panel)}'
+    +'.cp-box{width:16px;height:16px;border:1.5px solid var(--ink2);border-radius:3px;flex:none;position:relative}'
+    +'.cp-sec.on .cp-box{background:var(--ink);border-color:var(--ink)}'
+    +'.cp-sec.on .cp-box:after{content:"";position:absolute;left:4px;top:1px;width:4px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}'
+    +'.cp-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;min-height:24px}'
+    +'.cp-tag{font-size:12px;padding:4px 10px;border-radius:14px;background:#fff;border:1px solid var(--rule);color:var(--ink)}'
+    +'.cp-meta{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.6}'
+    +'.cp-nm{font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:900;color:var(--ink);line-height:1.15}'
+    +'.cp-hd{font-size:14px;color:var(--ink2);margin-top:4px;line-height:1.4}'
+    +'.cp-prev{position:sticky;top:110px}'
+    +'.cp-btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px}'
+    +'.cp-btn{font-family:JetBrains Mono,monospace;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:8px;padding:12px 22px;cursor:pointer;background:var(--ink);color:var(--paper);border:1px solid var(--ink)}'
+    +'.cp-btn.alt{background:transparent;color:var(--ink);border-color:var(--rule)}'
+    +'@media(max-width:860px){.cp-grid{grid-template-columns:1fr}.cp-prev{position:static}.cp-seclist{grid-template-columns:1fr}}'
+    +'</style>';
+  var fieldIn='class="cp-in" oninput="cpPreview()"';
+  return css+'<div class="wrap"><div class="cp-wrap">'+back
+    +'<div style="border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:22px"><h1 style="font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:900;color:var(--ink);margin:0">Your careers profile</h1><p style="font-size:13.5px;color:var(--ink2);margin:6px 0 0">This is what you apply with, and what powers your private match score.</p></div>'
+    +'<div class="cp-grid">'
+    +'<aside class="cp-prev">'
+      +'<div class="cp-card"><div class="cp-k" style="margin-top:0">At a glance</div>'
+        +'<div class="cp-nm" id="cpNm">'+esc(s.name||CURRENT_USER.name||'Your name')+'</div>'
+        +'<div class="cp-hd" id="cpHd">'+esc(s.headline||'Add a headline')+'</div>'
+        +'<div class="cp-meta" id="cpMeta">'+esc(s.loc||'Location not set')+' &middot; '+esc(s.years||'Experience not set')+'</div>'
+        +'<div class="cp-tags" id="cpTags">'+tagsHTML+'</div>'
+        +'<div class="cp-k">Profile complete</div>'
+        +'<div class="cp-bar"><i id="cpBar" style="width:'+comp+'%"></i></div>'
+        +'<div class="cp-meta" id="cpPct">'+comp+'% complete</div>'
+      +'</div>'
+      +'<div class="cp-card" style="font-size:12.5px;color:var(--ink2);line-height:1.6;margin-bottom:0">Your profile and CV are private to your Ledger account. Employers see them only when you apply to their role.</div>'
+    +'</aside>'
+    +'<div>'
+      +'<div class="cp-card"><h2>Basics</h2><p class="cp-sub">How employers will find and address you.</p>'
+        +'<label class="cp-k" for="spName">Full name</label><input id="spName" '+fieldIn+' value="'+esc(s.name||CURRENT_USER.name||'')+'">'
+        +'<label class="cp-k" for="spHead">Professional headline</label><input id="spHead" '+fieldIn+' placeholder="e.g. Financial Controller, hospitality" value="'+esc(s.headline||'')+'">'
+        +'<label class="cp-k" for="spLoc">Location</label><input id="spLoc" '+fieldIn+' placeholder="Island or city" value="'+esc(s.loc||'')+'">'
+        +'<label class="cp-k" for="spYears">Years of experience</label><select id="spYears" class="cp-in" onchange="cpPreview()">'+yearsOpts+'</select>'
+      +'</div>'
+      +'<div class="cp-card"><h2>Sectors of interest</h2><p class="cp-sub">Search, then tick every sector you would work in. <span id="cpSecCount">'+chosen.length+' selected</span>.</p>'
+        +'<input id="cpSecQ" class="cp-in" placeholder="Search sectors, e.g. legal, hotel, treasury" oninput="cpSecFilter(this.value)">'
+        +'<div class="cp-seclist" id="cpSecList">'+secRows+'</div>'
+      +'</div>'
+      +'<div class="cp-card"><h2>Summary and CV</h2><p class="cp-sub">Your summary and CV power your private match score. Only you see them until you apply.</p>'
+        +'<label class="cp-k" for="spSum">Professional summary</label><textarea id="spSum" rows="4" class="cp-in" style="resize:vertical" oninput="cpPreview()" placeholder="A few lines on who you are and what you are looking for.">'+esc(s.summary||'')+'</textarea>'
+        +'<label class="cp-k" for="spResume">Your CV, pasted as text</label><textarea id="spResume" rows="7" class="cp-in" style="resize:vertical" oninput="cpPreview()" placeholder="Paste your CV here. Secure file upload connects at launch.">'+esc(s.resume||'')+'</textarea>'
+        +'<label class="cp-k" for="spLink">Link, LinkedIn or portfolio, optional</label><input id="spLink" '+fieldIn+' placeholder="https://" value="'+esc(s.link||'')+'">'
+      +'</div>'
+      +'<div class="cp-btns"><a class="cp-btn" onclick="seekerSave()">Save profile</a><a class="cp-btn alt" onclick="go(&#39;jobs&#39;)">Browse roles</a>'
+        +(applied?'<a onclick="go(&#39;jobs_messages&#39;)" style="font-family:JetBrains Mono,monospace;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);cursor:pointer">Your messages ('+applied+') &rarr;</a>':'')
+      +'</div>'
+    +'</div>'
+    +'</div></div></div>';
 }
 /* ===== Messaging (front-end experience; real delivery and email mirroring via the backend at launch) ===== */
 var JOBS_MSGS={};
