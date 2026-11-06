@@ -374,41 +374,71 @@ for hslug,hname,hdesc,pat in HUBS:
 MARKET_SECS={"markets","economy","policy","politics and policy","politics","finance","companies"}
 SPORTLIFE_SECS={"sport","sports","lifestyle"}
 ISLAND_PAGE_KEYS={_ff:(_fs,_fn) for _fs,_fn,_ff,_fp in ISLAND_FEEDS}
-ISLAND_ROW_CSS=""".irow .iv2-bh{align-items:center;gap:16px;flex-wrap:wrap}
-.irow .iv2-bh .t{font-size:22px;line-height:1.25;font-weight:700}
-.irow-tools{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-left:auto}
-.irow-q{font:inherit;font-size:13px;padding:7px 10px;border:1px solid #1d1b16;background:#fff;border-radius:0;width:260px;max-width:100%;box-sizing:border-box}
-.irail-ctl{display:inline-flex;gap:8px}
-.irail-ctl button{font:inherit;width:34px;height:34px;border:1px solid #1d1b16;background:#fff;color:#1d1b16;cursor:pointer;font-size:18px;line-height:1;padding:0}
-.irail-ctl button:hover{background:#1d1b16;color:#fff}
-.irow .irail{display:flex!important;flex-wrap:nowrap!important;grid-template-columns:none!important;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin-top:22px;padding:0;scrollbar-width:none;-ms-overflow-style:none}
+_ICON_SEARCH="<svg viewBox='0 0 24 24' aria-hidden='true' focusable='false'><circle cx='11' cy='11' r='6.5'/><path d='M20 20l-4.2-4.2'/></svg>"
+_ICON_LEFT="<svg viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path d='M15 5l-7 7 7 7'/></svg>"
+_ICON_RIGHT="<svg viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path d='M9 5l7 7-7 7'/></svg>"
+ISLAND_ROW_CSS=""".irow{border-bottom:1px solid #d8cfba;padding-bottom:0!important;margin-bottom:0!important}
+.irow .iv2-bh{align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:0}
+.irow .iv2-bh .t{font-family:Fraunces,Georgia,serif;font-size:22px;line-height:1.25;font-weight:700;color:#1d1b16}
+.irow-tools{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-left:auto}
+.irow-search{position:relative;display:flex;align-items:center;width:300px;max-width:100%;height:44px;box-sizing:border-box;padding:0 8px 0 16px;background:#fff;border:1px solid #d8cfba;border-radius:999px;box-shadow:0 1px 2px rgba(40,30,10,.05);transition:border-color .2s ease,box-shadow .2s ease;cursor:text}
+.irow-search:hover{border-color:#c9bd9d}
+.irow-search:focus-within{border-color:#B89849;box-shadow:0 0 0 4px rgba(184,152,73,.16)}
+.irow-search svg{flex:0 0 auto;width:16px;height:16px;margin-right:10px;color:#8a8273;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.irow-q{flex:1 1 auto;min-width:0;height:100%;border:0;outline:0;background:transparent;font-family:Inter,sans-serif;font-size:14px;color:#1d1b16;padding:0;margin:0;-webkit-appearance:none;appearance:none}
+.irow-q::placeholder{color:#8a8273;opacity:1}
+.irow-q::-webkit-search-cancel-button,.irow-q::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.irow-clear{flex:0 0 auto;width:26px;height:26px;margin-left:6px;border:0;border-radius:50%;background:#f1ebdc;color:#6f6656;font-size:16px;line-height:1;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.irow-clear[hidden]{display:none}
+.irow-clear:hover{background:#e7dfd0;color:#1d1b16}
+.irow-count{font-family:Inter,sans-serif;font-size:12px;letter-spacing:.04em;color:#6f6656;white-space:nowrap}
+.irow-count[hidden]{display:none}
+.irail-ctl{display:inline-flex;align-items:center;gap:12px}
+.irail-ctl button{width:40px;height:40px;border-radius:50%;border:1px solid #d8cfba;background:#fff;color:#1d1b16;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;margin:0;box-shadow:0 1px 2px rgba(40,30,10,.05);transition:background .2s ease,border-color .2s ease,color .2s ease,opacity .2s ease}
+.irail-ctl button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.irail-ctl button:hover:not(:disabled){background:#1d1b16;border-color:#1d1b16;color:#F9F4E8}
+.irail-ctl button:focus-visible,.irow-clear:focus-visible{outline:2px solid #B89849;outline-offset:2px}
+.irail-ctl button:disabled{opacity:.35;cursor:default}
+.irail-bar{position:relative;width:72px;height:2px;border-radius:2px;background:#e4dccb;overflow:hidden}
+.irail-bar i{position:absolute;left:0;top:0;bottom:0;width:30%;background:#B89849;border-radius:2px;transition:left .3s ease,width .3s ease}
+.irow .irail{display:flex!important;flex-wrap:nowrap!important;grid-template-columns:none!important;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin:24px 0 0;padding:0;scrollbar-width:none;-ms-overflow-style:none}
 .irow .irail::-webkit-scrollbar{display:none}
-.irow .irail .iv2-c{flex:0 0 calc((100% - 72px)/4);width:calc((100% - 72px)/4);min-width:0;padding:0;border-left:none;scroll-snap-align:start;display:block;color:inherit;text-decoration:none;cursor:pointer}
+.irow .irail .iv2-c{flex:0 0 calc((100% - 72px)/4);width:calc((100% - 72px)/4);min-width:0;padding:0;border:0;scroll-snap-align:start;display:flex;flex-direction:column;align-items:stretch;color:inherit;text-decoration:none!important;cursor:pointer}
 .irow .irail .iv2-c[hidden]{display:none!important}
 .irow .irail .iv2-cov{aspect-ratio:16/9;overflow:hidden;background:#e7dfd0}
-.irow .irail .iv2-cov img{width:100%;height:100%;object-fit:cover;display:block}
-.irow .irail .iv2-c h3{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:20px;line-height:1.2;margin:10px 0 8px;color:#1d1b16}
-.irow .irail .iv2-c p{font-family:Georgia,serif;font-size:15px;line-height:1.45;margin:0 0 8px;color:#3a372f;text-align:left;hyphens:manual}
+.irow .irail .iv2-cov img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.irow .irail .iv2-c:hover .iv2-cov img{transform:scale(1.03)}
+.irow .irail .iv2-eb{display:block;margin-top:14px;font-family:Inter,sans-serif;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6f6656;line-height:1.4}
+.irow .irail .iv2-c h3{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:21px;line-height:1.18;margin:8px 0 0;color:#1d1b16}
+.irow .irail .iv2-c p{font-family:Georgia,serif;font-size:15px;line-height:1.5;margin:10px 0 0;color:#3a372f;text-align:left;hyphens:manual;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .irow,.irow *{text-align:left!important}
-.irow .irail .iv2-by{font-family:Inter,sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6b6457}
 .irow .irail .iv2-c,.irow .irail .iv2-c *{text-decoration:none!important}
-.irow .irail .iv2-c{position:relative}
-.irow .irail .iv2-c+.iv2-c::before{content:"";position:absolute;left:-12px;top:0;bottom:0;width:1px;background:#d8cfba}
-.irow .irail .iv2-c p,.irow .irail .iv2-c .iv2-eb,.irow .irail .iv2-c .iv2-by{color:#3a372f}
+.irow-none{font-family:Georgia,serif;font-style:italic;color:#6f6656;margin:24px 0 0;font-size:15px}
+.irow-none[hidden]{display:none}
 .irow-empty{font-family:Georgia,serif;color:#6b6457;margin:14px 0}
 @media (max-width:900px){.irow .irail .iv2-c{flex-basis:calc((100% - 24px)/2);width:calc((100% - 24px)/2)}}
-@media (max-width:520px){.irow .irail .iv2-c{flex-basis:100%;width:100%}}"""
+@media (max-width:520px){.irow .irail .iv2-c{flex-basis:100%;width:100%}.irow-search{width:100%}.irow-tools{width:100%;margin-left:0}}"""
 ISLAND_ROW_JS="""(function(){
 var reduce=false;try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
 document.querySelectorAll('.irow').forEach(function(row){
   var rail=row.querySelector('.irail'); if(!rail) return;
-  function vis(){return Array.prototype.filter.call(rail.querySelectorAll('.iv2-c'),function(c){return !c.hidden;});}
+  var prev=row.querySelector('.irail-prev'),next=row.querySelector('.irail-next'),bar=row.querySelector('.irail-bar i');
+  var q=row.querySelector('.irow-q'),clr=row.querySelector('.irow-clear'),cnt=row.querySelector('.irow-count'),none=row.querySelector('.irow-none');
+  function all(){return Array.prototype.slice.call(rail.querySelectorAll('.iv2-c'));}
+  function vis(){return all().filter(function(c){return !c.hidden;});}
   function gap(){return parseFloat(getComputedStyle(rail).columnGap)||24;}
   function page(){var cs=vis(); if(cs.length<2) return rail.clientWidth; var g=gap(); var cw=cs[0].offsetWidth+g; var n=Math.max(1,Math.round((rail.clientWidth+g)/cw)); return n*cw;}
   function step(d){rail.scrollBy({left:d*page(),behavior:reduce?'auto':'smooth'});}
-  var prev=row.querySelector('.irail-prev'),next=row.querySelector('.irail-next');
+  function state(){
+    var max=rail.scrollWidth-rail.clientWidth, x=rail.scrollLeft, scrollable=max>4;
+    if(prev) prev.disabled=!scrollable||x<=4;
+    if(next) next.disabled=!scrollable||x>=max-4;
+    if(bar){var w=Math.max(rail.clientWidth/Math.max(rail.scrollWidth,1)*100,18); var left=scrollable?(x/max)*(100-w):0; bar.style.width=(scrollable?w:100)+'%'; bar.style.left=left+'%';}
+  }
   if(prev) prev.addEventListener('click',function(){step(-1)});
   if(next) next.addEventListener('click',function(){step(1)});
+  rail.addEventListener('scroll',state,{passive:true});
+  window.addEventListener('resize',state);
   var paused=false;
   row.addEventListener('mouseenter',function(){paused=true});
   row.addEventListener('mouseleave',function(){paused=false});
@@ -416,12 +446,43 @@ document.querySelectorAll('.irow').forEach(function(row){
     if(paused||document.hidden||rail.scrollWidth<=rail.clientWidth+4) return;
     if(rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-4){rail.scrollTo({left:0,behavior:'smooth'});}else{step(1);}
   },6000);}
-  var q=row.querySelector('.irow-q');
-  if(q){q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();
-    rail.querySelectorAll('.iv2-c').forEach(function(c){c.hidden=!!v&&(c.getAttribute('data-text')||'').indexOf(v)<0;});
-    rail.scrollTo({left:0});});}
+  function apply(){
+    var v=q?q.value.trim().toLowerCase():'';
+    all().forEach(function(c){c.hidden=!!v&&(c.getAttribute('data-text')||'').indexOf(v)<0;});
+    var n=vis().length, t=all().length;
+    if(clr) clr.hidden=!v;
+    if(cnt){cnt.hidden=!v; cnt.textContent=n===1?'1 story':n+' of '+t+' stories';}
+    if(none) none.hidden=!(v&&n===0);
+    rail.scrollTo({left:0});
+    state();
+  }
+  if(q){
+    q.addEventListener('input',apply);
+    q.addEventListener('keydown',function(e){if(e.key==='Escape'&&q.value){q.value='';apply();}});
+  }
+  if(clr) clr.addEventListener('click',function(){q.value='';apply();q.focus();});
+  state();
 });
 })();"""
+def _row_cards(items):
+    out=[]
+    for p in items:
+        cov=f"<div class='iv2-cov'><img src='{esc(p['img'])}' alt='' loading='lazy'></div>"
+        txt=(p["hd"]+" "+p["stand"]+" "+p["sec"]+" "+p["by"]).lower()
+        out.append(f"<a class='iv2-c' href='{esc(p['url'])}' data-text=\"{esc(txt)}\">"
+                   f"{cov}<span class='iv2-eb'>{esc(p['eye'])}</span><h3>{esc(p['hd'])}</h3><p>{esc(p['stand'])}</p></a>")
+    return "".join(out)
+def _row_band(kind, iname, title, items, search=False):
+    q=(f"<label class='irow-search'>{_ICON_SEARCH}<input class='irow-q' type='search' placeholder='Search {esc(iname)} articles' aria-label='Search {esc(iname)} articles' autocomplete='off'>"
+       f"<button type='button' class='irow-clear' aria-label='Clear search' hidden>&times;</button></label>"
+       f"<span class='irow-count' aria-live='polite' hidden></span>") if search else ""
+    ctl=(f"<span class='irail-ctl'><button type='button' class='irail-prev' aria-label='Previous stories'>{_ICON_LEFT}</button>"
+         f"<span class='irail-bar' aria-hidden='true'><i></i></span>"
+         f"<button type='button' class='irail-next' aria-label='Next stories'>{_ICON_RIGHT}</button></span>")
+    body=(f"<div class='iv2-g irail'>{_row_cards(items)}</div>"
+          f"<p class='irow-none' hidden>No {esc(iname)} stories match that search. Try a name, a sector or a country.</p>") if items \
+         else f"<p class='irow-empty'>{esc(iname)} stories will appear here as they are published.</p>"
+    return f"<section class='iv2-band irow irow-{kind}'><div class='iv2-bh'><span class='t'>{esc(title)}</span><span class='irow-tools'>{q}{ctl}</span></div>{body}</section>"
 def _band_items(primary, cap=12, floor=5, filler=None):
     # Only stories with a cover photo enter a row (FT card standard). Up to 12 island items; if fewer than 8,
     # the row is filled from the whole Ledger so every row scrolls in the same four-column structure.
