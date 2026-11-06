@@ -2,7 +2,7 @@
 
 Every story goes to one pillar (`sec`). A story about an island also carries that island in `sub`, so the island view picks it up.
 
-1. Pillar: `sec` must be one of Economy, Politics, Lifestyle, Global Lens, Sport, Policy, Finance, Companies, Markets, Climate, Work and Careers, Islands, Opinion. Non-Caribbean news goes to Global Lens, Politics, Economy or Finance as fits.
+1. Pillar: `sec` must be one of Economy, Politics, Lifestyle, Global Lens, Sport, Policy, Finance, Companies, Markets, Climate, Work and Careers, Islands, Opinion, Ledger Investigations. A Ledger Investigations item is a report: it carries `format` set to "report" and is listed on the Investigations page only. Non-Caribbean news goes to Global Lens, Politics, Economy or Finance as fits.
 2. Island: a story with `sec` "Islands" names its island in `sub` (for example "Jamaica", "Saint Lucia"). The eyebrow reads "Islands · <island>". A story that is not about an island must not name one in `sub`.
 3. Island view: `islandArticles(name)` in app/index.html matches headline, eyebrow, sub and standfirst. `route_check.py` runs the same alias test, so a story that would not appear on its island page fails the check.
 4. Style: no em dashes or en dashes. The word "flag" appears only inside a direct quote from a named speaker.

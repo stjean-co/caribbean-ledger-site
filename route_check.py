@@ -10,7 +10,8 @@ from a named speaker (house rule for this publication).
 import json, re, sys
 
 PILLARS = {'Economy','Politics','Lifestyle','Global Lens','Sport','Policy','Finance',
-           'Companies','Markets','Climate','Work and Careers','Islands','Opinion'}
+           'Companies','Markets','Climate','Work and Careers','Islands','Opinion',
+           'Ledger Investigations'}
 # Same aliases as islandArticles(name) in app/index.html
 ALIASES = {
  'Trinidad and Tobago':['Trinidad','Tobago','T&T','Port of Spain'],
