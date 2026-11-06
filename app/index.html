@@ -5920,13 +5920,18 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
       + '<div style="height:30px"></div>'
       + '</div>';
   }
+  var HERO_EXCL = ['20261104-gl-italy-exit-tax-proposal','20261104-islands-eccb-antoine-third-term','20261104-spt-jesus-de-miguel-death','20261104-islands-stlucia-ebola-advisory','20261104-islands-anguilla-fort-lauderdale-boat-show'];
+  var _heroSkip = [bigRead&&bigRead.id, _bigCov&&_bigCov.id, 'lebron'].concat(HERO_EXCL);
+  var _heroPool = byRecency(allArticles().filter(function(a){return a&&a.headline&&!a.bigRead&&_heroSkip.indexOf(a.id)<0;}));
+  var heroLeftArts = _heroPool.slice(0,4);
+  var heroRightArts = _heroPool.slice(4).slice(0,2);
   var _epArt = ART.filter(function(a){return a&&a.id==='lebron';})[0] || null;
   var editorsPicksHTML = '<style>.fth-ep-cov{position:relative;aspect-ratio:4/3;overflow:hidden;background:#e7dfd0;cursor:pointer;margin-top:12px}.fth-ep-cov>*{position:absolute;inset:0;width:100%;height:100%}.fth-ep-cov img{object-fit:cover}.fth-ep h3{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:19px;line-height:1.16;color:var(--ink);margin:10px 0 0;cursor:pointer}.fth-ep .fth-eb{margin-top:12px}.fth-inchair{margin:26px 0 8px}</style>'
     + (_epArt?'<div class="fth-h">Editor\'s picks</div><div class="fth-ep-cov" onclick="open_(\''+_epArt.id+'\')">'+coverArt(_epArt)+'</div><span class="fth-eb">Opinion · '+esc2(_epArt.byline||'The Caribbean Ledger')+'</span><h3 onclick="open_(\''+_epArt.id+'\')">'+esc2(_epArt.headline)+'</h3>':'')
-    + '<div class="fth-h" style="margin-top:26px">Most read</div>' + mostRead.map(mrRow).join('');
+    + '<div class="fth-h" style="margin-top:26px">Most read</div>' + heroRightArts.map(mrRow).join('');
   return CSS + extraCSS + '<style>.fthome .fth-hero .fth-ltext .fth-subpair{display:block!important}.fthome .fth-hero .fth-lead .fth-bigread{margin-top:22px!important}.fthome .fth-hero .fth-lead .fth-lead-cov{flex:0 0 auto!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important}</style><div class="fthome">'
     + '<section class="fth-hero">'
-    +   '<div class="fth-col fth-ltext"><div class="fth-h">Top stories</div>'+heroLeftHTML+'</div>'
+    +   '<div class="fth-col fth-ltext"><div class="fth-h">Top stories</div>'+heroLeftArts.map(tstory).join('')+'</div>'
     +   '<div class="fth-col fth-lead">'+leadMediaHTML+'</div>'
     +   '<div class="fth-col fth-ep">'+editorsPicksHTML+'</div>'
     + '</section>'
