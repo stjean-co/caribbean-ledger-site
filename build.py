@@ -212,7 +212,7 @@ ISLAND_FEEDS=[
  ("guyana","Guyana","guyana-island-page.html", r"guyan|georgetown|stabroek"),
  ("trinidad-and-tobago","Trinidad and Tobago","trinidad-and-tobago-island-page.html", r"trinidad|tobago|port of spain|\bttse\b|point lisas"),
  ("haiti","Haiti","haiti-island-page.html", r"\bhaiti\b|haitian|port-au-prince"),
- ("curacao","Curacao","curacao-island-page.html", r"cura[cç]ao|willemstad"),
+ ("curacao","Curaçao","curacao-island-page.html", r"cura[cç]ao|willemstad"),
  ("sint-maarten","Sint Maarten","sint-maarten-island-page.html", r"sint maarten|st\.? maarten|philipsburg|\bsxm\b"),
  ("bonaire","Bonaire","bonaire-island-page.html", r"bonaire|kralendijk"),
  ("saba","Saba","saba-island-page.html", r"\bsaba\b"),
@@ -228,7 +228,7 @@ ISLAND_FEEDS=[
  ("aruba","Aruba","aruba-island-page.html", r"\baruba\b|oranjestad"),
  ("guadeloupe","Guadeloupe","guadeloupe-island-page.html", r"guadeloupe|pointe-a-pitre|pointe-à-pitre"),
  ("martinique","Martinique","martinique-island-page.html", r"martinique|fort-de-france"),
- ("saint-barthelemy","Saint Barthelemy","saint-barthelemy-island-page.html", r"saint-barth|st\.? barth|gustavia|st\.? barts"),
+ ("saint-barthelemy","Saint Barthélemy","saint-barthelemy-island-page.html", r"saint-barth|st\.? barth|gustavia|st\.? barts"),
  ("saint-martin","Saint Martin","saint-martin-island-page.html", r"french st\.? martin|saint-martin|marigot"),
 ]
 ISLAND_FEED_RX={_fs:re.compile(_fp,re.I) for _fs,_fn,_ff,_fp in ISLAND_FEEDS}
@@ -380,8 +380,8 @@ _ICON_RIGHT="<svg viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path
 ISLAND_ROW_CSS=""".irow{border-bottom:1px solid #d8cfba;padding-bottom:0!important;margin-bottom:0!important}
 .irow .iv2-bh{align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:0}
 .irow .iv2-bh .t{font-family:Fraunces,Georgia,serif;font-size:22px;line-height:1.25;font-weight:700;color:#1d1b16}
-.irow-tools{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-left:auto}
-.irow-search{position:relative;display:flex;align-items:center;width:300px;max-width:100%;height:44px;box-sizing:border-box;padding:0 8px 0 16px;background:#fff;border:1px solid #d8cfba;border-radius:999px;box-shadow:0 1px 2px rgba(40,30,10,.05);transition:border-color .2s ease,box-shadow .2s ease;cursor:text}
+.irow-tools{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-left:auto;min-width:0}
+.irow-search{position:relative;display:flex;align-items:center;flex:0 1 340px;width:340px;min-width:240px;max-width:100%;height:44px;box-sizing:border-box;padding:0 8px 0 16px;background:#fff;border:1px solid #d8cfba;border-radius:999px;box-shadow:0 1px 2px rgba(40,30,10,.05);transition:border-color .2s ease,box-shadow .2s ease;cursor:text}
 .irow-search:hover{border-color:#c9bd9d}
 .irow-search:focus-within{border-color:#B89849;box-shadow:0 0 0 4px rgba(184,152,73,.16)}
 .irow-search svg{flex:0 0 auto;width:16px;height:16px;margin-right:10px;color:#8a8273;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -403,8 +403,9 @@ ISLAND_ROW_CSS=""".irow{border-bottom:1px solid #d8cfba;padding-bottom:0!importa
 .irail-bar i{position:absolute;left:0;top:0;bottom:0;width:30%;background:#B89849;border-radius:2px;transition:left .3s ease,width .3s ease}
 .irow .irail{display:flex!important;flex-wrap:nowrap!important;grid-template-columns:none!important;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin:24px 0 0;padding:0;scrollbar-width:none;-ms-overflow-style:none}
 .irow .irail::-webkit-scrollbar{display:none}
-.irow .irail .iv2-c{flex:0 0 calc((100% - 72px)/4);width:calc((100% - 72px)/4);min-width:0;padding:0;border:0;scroll-snap-align:start;display:flex;flex-direction:column;align-items:stretch;color:inherit;text-decoration:none!important;cursor:pointer}
+.irow .irail .iv2-c{flex:0 0 calc((100% - 72px)/4);width:calc((100% - 72px)/4);min-width:0;padding:0;border:0;scroll-snap-align:start;display:flex;flex-direction:column;align-items:stretch;color:inherit;text-decoration:none!important;cursor:pointer;position:relative}
 .irow .irail .iv2-c[hidden]{display:none!important}
+.irow .irail .iv2-c+.iv2-c::before{content:"";position:absolute;left:-12px;top:0;bottom:0;width:1px;background:#d8cfba}
 .irow .irail .iv2-cov{aspect-ratio:16/9;overflow:hidden;background:#e7dfd0}
 .irow .irail .iv2-cov img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
 .irow .irail .iv2-c:hover .iv2-cov img{transform:scale(1.03)}
@@ -473,7 +474,7 @@ def _row_cards(items):
                    f"{cov}<span class='iv2-eb'>{esc(p['eye'])}</span><h3>{esc(p['hd'])}</h3><p>{esc(p['stand'])}</p></a>")
     return "".join(out)
 def _row_band(kind, iname, title, items, search=False):
-    q=(f"<label class='irow-search'>{_ICON_SEARCH}<input class='irow-q' type='search' placeholder='Search {esc(iname)} articles' aria-label='Search {esc(iname)} articles' autocomplete='off'>"
+    q=(f"<label class='irow-search'>{_ICON_SEARCH}<input class='irow-q' type='search' placeholder='Search {esc(iname)}' aria-label='Search {esc(iname)} articles' autocomplete='off'>"
        f"<button type='button' class='irow-clear' aria-label='Clear search' hidden>&times;</button></label>"
        f"<span class='irow-count' aria-live='polite' hidden></span>") if search else ""
     ctl=(f"<span class='irail-ctl'><button type='button' class='irail-prev' aria-label='Previous stories'>{_ICON_LEFT}</button>"
