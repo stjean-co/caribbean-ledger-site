@@ -5519,11 +5519,12 @@ function _isFeature(a){return /Weekend Analysis|Series/i.test(a.eyebrow||'')?1:0
 function rotateDay(list,seed){if(!list||!list.length)return list||[];var n=list.length;var day=Math.floor(Date.now()/86400000)+(seed||0);var k=((day%n)+n)%n;return list.slice(k).concat(list.slice(0,k));}
 var LEAD_FRESH_DAYS=2;  /* a story this new or newer always leads */
 var LEAD_ROTATE_N=6;    /* once news has aged, the lead rotates daily through the top this-many stories */
+var HOME_HOLD={'20261107-policy-barbados-eccu-cbi':1,'20261106-markets-bahamas-suspicious-transactions':1};  /* stories placed by hand on the homepage: Editor's pick and the Top Stories lead slot */
 function pickFrontLead(){
   var PIN_LEAD="";  /* leave empty so the front leads by recency; set an id here only to pin a specific story */
 if(PIN_LEAD){var _pp=(typeof allArticles==="function"?allArticles():ART).filter(function(a){return a&&a.id===PIN_LEAD;})[0]; if(_pp)return _pp;}
   /* The Big Read never leads: it already holds the center cover, so the left lead must be a different story. */
-  var all=allArticles().filter(function(a){return a&&a.headline&&!a.bigRead;});
+  var all=allArticles().filter(function(a){return a&&a.headline&&!a.bigRead;}).filter(function(a){return !HOME_HOLD[a.id];});
   if(!all.length)return null;
   var _pin=all.filter(function(a){return a.pinLead;})[0]; if(_pin) return _pin;
   /* The front leads by RECENCY. Publish a real story and it takes the cover.
@@ -5745,13 +5746,14 @@ function homeView(scope){
    + '.fth-hero .fth-lead{display:flex;flex-direction:column}.fth-hero .fth-lead .fth-lead-cov{flex:1 1 auto!important;min-height:261px!important;aspect-ratio:auto!important;height:auto}.fth-hero .fth-lead .fth-bigread{flex:0 0 auto!important}@media(max-width:1000px){.fth-hero{grid-template-columns:1fr}.fth-hero .fth-col{border:none!important;padding:0;border-top:1px solid var(--rule)!important;margin-top:16px;padding-top:16px}.fth-hero .fth-col:first-child{border-top:none!important;margin-top:0}.fth-g4{grid-template-columns:1fr 1fr}.fth-op{grid-template-columns:1fr}}'
    + '.fthome .fth-hero{border-bottom:1px solid #DDD5C4!important;padding-bottom:24px!important}.fthome .fth-hero .fth-rcol{display:flex!important;flex-direction:column!important}.fthome .fth-hero .fth-rcol .fth-rail-foot{margin-top:auto!important}'+'.fthome .fth-hero .fth-lead{display:flex!important;flex-direction:column!important}'+'.fthome .fth-hero .fth-lead .fth-lead-cov{flex:0 0 auto!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important;width:100%!important;background:#e7dfd0!important}'+'@media(max-width:1000px){.fthome .fth-hero .fth-lead .fth-lead-cov{flex:0 0 auto!important;aspect-ratio:3/2!important;min-height:0!important}}'+'.fthome .fth-hero .fth-lead .fth-cov-credit{margin:6px 0 0!important;text-align:right!important}'+'.fthome .fth-hero .fth-lead .fth-bigread{flex:0 0 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;background:#EDE0C4!important;padding:clamp(22px,2.4vw,34px) clamp(18px,2vw,30px)!important;margin:14px 0 0!important;text-align:left!important;cursor:pointer}'+'.fthome .fth-g3{grid-template-columns:repeat(3,minmax(0,1fr))!important}'+'.fthome .fth-g3 .it{padding:0 20px!important;border-left:1px solid var(--rule)!important}'+'.fthome .fth-g3 .it:nth-child(3n+1){padding-left:0!important;border-left:none!important}'+'.fthome .fth-g3 .it:nth-child(3n){padding-right:0!important}'+'@media(max-width:1000px){.fthome .fth-g3{grid-template-columns:1fr 1fr!important}}'+'.fthome .fth-bl-list{margin-top:18px;border-top:1px solid #DDD5C4}'+'.fthome .fth-bl{display:block;padding:12px 0;border-bottom:1px solid #DDD5C4;cursor:pointer}'+'.fthome .fth-bl .fth-eb{font-size:10px;color:#9E1B32}'+'.fthome .fth-bl h4{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:17px;line-height:1.2;color:var(--ink);margin:4px 0 0}'+'</style>';
 
-  var pool = GS ? byRecency(bySec('Global Lens').filter(function(a){return a&&a.headline;})) : byRecency(allArticles().filter(function(a){return a&&a.headline&&!a.bigRead;}));
+  var pool = GS ? byRecency(bySec('Global Lens').filter(function(a){return a&&a.headline;})) : byRecency(allArticles().filter(function(a){return a&&a.headline&&!a.bigRead;}).filter(function(a){return !HOME_HOLD[a.id];}));
   var lead = GS ? pool[0] : ((typeof pickFrontLead==='function' && pickFrontLead()) || pool[0]);
   var used = {}; if(lead) used[lead.id]=1;
   function take(list,n){var out=[];for(var j=0;j<list.length&&out.length<n;j++){var a=list[j];if(a&&!used[a.id]){used[a.id]=1;out.push(a);}}return out;}
   var rest = pool.filter(function(a){return !lead||a.id!==lead.id;});
   var global = take(byRecency(bySec('Global Lens')),4);
-  var topStories = GS ? [] : take(rest,8);
+  var _bahArt = ART.filter(function(a){return a&&a.id==='20261106-markets-bahamas-suspicious-transactions';})[0]; if(_bahArt&&!_bahArt.headline) _bahArt=null;
+  var topStories = GS ? [] : (_bahArt?[_bahArt]:[]).concat(take(rest,_bahArt?7:8));
   var subPair = GS ? take(byRecency(ART.filter(function(a){return a&&a.headline&&a.sec!=='Global Lens'&&(!lead||a.id!==lead.id);})),1) : take(byRecency(ART.filter(function(a){return a&&a.headline&&a.sec==='Global Lens'&&(!lead||a.id!==lead.id);})),1);
   var latestPick = [];
   var mostRead = take(rest, GS ? 8 : 5);
@@ -5921,11 +5923,11 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
       + '</div>';
   }
   var HERO_EXCL = ['20261104-gl-italy-exit-tax-proposal','20261104-islands-eccb-antoine-third-term','20261104-spt-jesus-de-miguel-death','20261104-islands-stlucia-ebola-advisory','20261104-islands-anguilla-fort-lauderdale-boat-show'];
-  var _heroSkip = [bigRead&&bigRead.id, _bigCov&&_bigCov.id, '20261106-markets-bahamas-suspicious-transactions'].concat(HERO_EXCL);
+  var _heroSkip = [bigRead&&bigRead.id, _bigCov&&_bigCov.id, '20261106-markets-bahamas-suspicious-transactions', '20261107-policy-barbados-eccu-cbi'].concat(HERO_EXCL);
   var _heroPool = byRecency(allArticles().filter(function(a){return a&&a.headline&&!a.bigRead&&_heroSkip.indexOf(a.id)<0;}));
   var heroLeftArts = _heroPool.slice(0,4);
   var heroRightArts = _heroPool.slice(4).slice(0,2);
-  var _epArt = ART.filter(function(a){return a&&a.id==='20261106-markets-bahamas-suspicious-transactions';})[0] || null;
+  var _epArt = ART.filter(function(a){return a&&a.id==='20261107-policy-barbados-eccu-cbi';})[0] || null;
   var editorsPicksHTML = '<style>.fth-ep-cov{position:relative;aspect-ratio:4/3;overflow:hidden;background:#e7dfd0;cursor:pointer;margin-top:12px}.fth-ep-cov>*{position:absolute;inset:0;width:100%;height:100%}.fth-ep-cov img{object-fit:cover}.fth-ep h3{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:19px;line-height:1.16;color:var(--ink);margin:10px 0 0;cursor:pointer}.fth-ep .fth-eb{margin-top:12px}.fth-inchair{margin:26px 0 8px}</style>'
     + (_epArt?'<div class="fth-h">Editor\'s picks</div><div class="fth-ep-cov" onclick="open_(\''+_epArt.id+'\')">'+coverArt(_epArt)+'</div><span class="fth-eb">'+esc2(_epArt.sec||'Opinion')+' · '+esc2(_epArt.byline||'The Caribbean Ledger')+'</span><h3 onclick="open_(\''+_epArt.id+'\')">'+esc2(_epArt.headline)+'</h3>':'')
     + '<div class="fth-h" style="margin-top:26px">Most read</div>' + heroRightArts.map(mrRow).join('');
@@ -11533,7 +11535,6 @@ function rbModalHTML(){
   +rbSection('Education')+'<div style="display:grid;grid-template-columns:2fr 1fr;gap:10px">'+rbField('rbDeg','Degree')+rbField('rbYr','Year')+'</div>'+rbField('rbEdu','Institution')
   +rbSection('Skills')+rbArea('rbSkills','Skills, separated by commas',2)
   +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center">'
-  +'<button type="button" onclick="cvFromBuilder()" style="background:#B89849;color:#1b1a17;border:0;border-radius:8px;padding:12px 18px;font-weight:800;cursor:pointer;font-family:inherit">Use this résumé to fill my profile</button>'
   +'<button type="button" onclick="rbSaveDraft()" style="background:#1b1a17;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-weight:700;cursor:pointer;font-family:inherit">Save draft</button>'
   +'<button type="button" onclick="rbPrint()" style="background:#F9F4E8;color:#1b1a17;border:0;border-radius:8px;padding:12px 18px;font-weight:800;cursor:pointer;font-family:inherit">Print or save as PDF</button>'
   +'<span id="rb-msg" style="font-size:12px;color:#7a8593"></span></div>'
@@ -12468,7 +12469,7 @@ function rbGet(){return rbDb().then(function(db){return new Promise(function(res
 function rbDel(){return rbDb().then(function(db){return new Promise(function(res){var t=db.transaction('files','readwrite');t.objectStore('files').delete('latest');t.oncomplete=function(){res();};});});}
 function rbUpload(inp){
   var f=inp&&inp.files&&inp.files[0]; if(!f) return;
-  rbPut({name:f.name,type:f.type,blob:f,at:Date.now()}).then(rbShowUpload).then(function(){ dbUploadResume(f); cvFromFile(f).then(function(d){ cvApply(d,'upload'); }).catch(function(e){ var el=document.getElementById('rb-upload-status'); if(el) el.insertAdjacentHTML('beforeend','<div style="margin-top:6px;font-size:12px;color:#8a3b12">'+rbEsc(e.message||'Could not read this file.')+'</div>'); }); }).catch(function(){var el=document.getElementById('rb-upload-status'); if(el) el.textContent='Could not store the file in this browser.';});
+  rbPut({name:f.name,type:f.type,blob:f,at:Date.now()}).then(rbShowUpload).then(function(){ dbUploadResume(f); }).catch(function(){var el=document.getElementById('rb-upload-status'); if(el) el.textContent='Could not store the file in this browser.';});
 }
 function rbShowUpload(){
   var el=document.getElementById('rb-upload-status'); if(!el) return;
@@ -13624,238 +13625,10 @@ function jobsSeekerStrip(){
     +'<a onclick="go(&#39;jobs_profile&#39;)" style="font-family:JetBrains Mono,monospace;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#16293F;cursor:pointer;white-space:nowrap">'+(has?'Your profile &rarr;':'Create your profile &rarr;')+'</a></div>';
 }
 function seekerToggleSec(a){ a.classList.toggle('on'); cpPreview(); }
-function cpRenderChips(){ var el=document.getElementById('cpChips'); var sel=window.cpSel||[]; if(el) el.innerHTML=sel.map(function(x,i){return '<span class="cp-chip">'+esc(x)+'<button type="button" onmousedown="event.preventDefault();cpSecRemoveAt('+i+')" aria-label="Remove '+esc(x)+'">&times;</button></span>';}).join(''); var c=document.getElementById('cpSecCount'); if(c) c.textContent=sel.length+' selected'; }
-function cpSecRemoveAt(i){ (window.cpSel=window.cpSel||[]).splice(i,1); cpRenderChips(); var q=document.getElementById('cpSecQ'); cpSecSuggest(q?q.value:''); cpPreview(); }
-function cpSecAdd(x){ window.cpSel=window.cpSel||[]; if(window.cpSel.indexOf(x)<0) window.cpSel.push(x); var q=document.getElementById('cpSecQ'); if(q) q.value=''; cpRenderChips(); cpSecSuggest(''); cpPreview(); }
-function cpSecSuggest(q){ var dd=document.getElementById('cpSecDD'); if(!dd) return; q=(q||'').toLowerCase().trim(); var sel=window.cpSel||[]; window.cpList=jobsSectors().filter(function(x){ return sel.indexOf(x)<0 && (!q || x.toLowerCase().indexOf(q)>=0); }); window.cpHi=0; dd.innerHTML=window.cpList.length ? window.cpList.map(function(x,i){return '<div class="cp-opt'+(i===0?' hi':'')+'" onmousedown="event.preventDefault();cpSecAdd(window.cpList['+i+'])">'+esc(x)+'</div>';}).join('') : '<div class="cp-opt cp-none">No sector matches. Try another word.</div>'; dd.style.display='block'; }
-function cpSecHide(){ var dd=document.getElementById('cpSecDD'); if(dd) dd.style.display='none'; }
-function cpSecKey(e){ var dd=document.getElementById('cpSecDD'); if(!dd) return; var n=(window.cpList||[]).length; if(e.key==='ArrowDown'){ e.preventDefault(); window.cpHi=Math.min(n-1,(window.cpHi||0)+1); } else if(e.key==='ArrowUp'){ e.preventDefault(); window.cpHi=Math.max(0,(window.cpHi||0)-1); } else if(e.key==='Enter'){ e.preventDefault(); if(n) cpSecAdd(window.cpList[window.cpHi||0]); return; } else if(e.key==='Escape'){ cpSecHide(); return; } else return; dd.querySelectorAll('.cp-opt').forEach(function(o,i){o.classList.toggle('hi',i===window.cpHi);}); }
-
-/* ===== CV intake: read a résumé and fill the careers profile ===== */
-var CV_SECTOR_KEYS={
- 'Accounting & Finance':['accounting','finance','financial','audit','treasury','ifrs','budget','controller','bookkeep','tax','month-end'],
- 'Banking & Insurance':['bank','banking','insurance','underwriting','lending','credit union','actuar','loan'],
- 'Legal':['legal','lawyer','attorney','counsel','litigation','solicitor','barrister','paralegal'],
- 'Engineering & Utilities':['engineer','engineering','utility','utilities','electrical','mechanical','power plant','substation'],
- 'Construction, Architecture & Property':['construction','architect','property','real estate','quantity surveyor','building contractor'],
- 'Healthcare & Medical':['healthcare','hospital','clinic','nurse','nursing','medical','physician','patient care'],
- 'Hospitality, Tourism & Travel':['hotel','hospitality','tourism','resort','restaurant','travel','cruise','guest experience','front office'],
- 'Information Technology':['software','developer','it support','network','cloud','cybersecurity','systems administrator','data analyst','database','programmer'],
- 'Sales & Marketing':['sales','marketing','brand','advertising','business development','account executive','commercial'],
- 'Human Resources':['human resources','hr ','recruit','talent acquisition','payroll','people operations','employee relations'],
- 'Education & Training':['teacher','school','education','training','lecturer','tutor','curriculum'],
- 'Energy, Oil & Gas':['oil','gas','energy','petroleum','offshore','solar','renewable','upstream','downstream'],
- 'Procurement & Supply Chain':['procurement','supply chain','purchasing','sourcing','inventory','vendor management'],
- 'Manufacturing & Production':['manufactur','production','plant manager','factory','quality control'],
- 'Science & Pharmaceuticals':['pharmaceutical','laboratory','chemist','biotech','research scientist','clinical trial'],
- 'Public Sector & Policy':['government','ministry','public sector','policy','parliament','civil service'],
- 'Development & Nonprofit':['nonprofit','non-profit','ngo','donor','grant','development programme','development program'],
- 'Media, Publishing & Creative':['journalist','editor','media','publishing','creative','broadcast','reporter','graphic design'],
- 'Executive & General Management':['general manager','managing director','chief executive','ceo','executive director','board of directors','president','chief operating'],
- 'Project Management':['project manager','project management','pmp','program manager','scrum','prince2'],
- 'Agriculture & Environment':['agricultur','farm','environment','fisheries','conservation','sustainab'],
- 'Transport, Shipping & Logistics':['logistics','shipping','freight','transport','warehouse','port operations','fleet'],
- 'Customer Service & Admin':['customer service','administrative','receptionist','office manager','call centre','call center','executive assistant'],
- 'Skilled Trades & Technical':['electrician','plumber','technician','mechanic','welder','carpenter','trades','hvac']
-};
-var CV_SKILLS=['IFRS','GAAP','Excel','QuickBooks','SAP','Oracle','Sage','Xero','Power BI','Tableau','SQL','Python','AutoCAD','Revit','Treasury','Budgeting','Forecasting','Board reporting','Project management','Stakeholder management','Team leadership','Customer service','Negotiation','Procurement','Logistics','Payroll','Compliance','Risk management','Microsoft Office','Salesforce','Spanish','French'];
-var CV_PLACES=(typeof CARIB_TERRITORIES!=='undefined'?CARIB_TERRITORIES:[]).concat(['Bridgetown','Kingston','Nassau','Port of Spain','Port-au-Prince','Philipsburg','Charlotte Amalie','Basseterre','Castries','Kingstown','George Town','Road Town',"St. George's",'Roseau','Oranjestad','Willemstad','Paramaribo','Georgetown','Fort-de-France','Pointe-a-Pitre','Santo Domingo','Montego Bay','Port Antonio','Cap-Haitien','San Juan','Gros Islet','Crown Point','Nevis','Anguilla','Barbados','Jamaica','Bahamas','Trinidad','Grenada','Dominica','Antigua','Guyana','Suriname','Belize','Bermuda','Cayman','Haiti','Martinique','Guadeloupe','Curacao','Aruba','Bonaire','Cuba']);
-var CV_HEAD=/^(professional\s+summary|summary|profile|about( me)?|objective|career summary|work experience|professional experience|experience|employment( history)?|career history|education|academic( background)?|qualifications|skills|core skills|key skills|competencies|certifications?|languages|references|interests|projects)\s*:?$/i;
-var CV_DR=/((?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+)?((?:19|20)\d{2}))\s*(?:-|–|—|to|until|through)\s*((?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+)?(?:19|20)\d{2}|present|current|now|today)/i;
-var CV_DEG=/\b(bsc|b\.sc|ba|b\.a|msc|m\.sc|ma|m\.a|mba|phd|llb|llm|diploma|bachelor|master|certificate|associate|degree|cpa|cfa|acca)\b/i;
-var CV_INST=/(universit|college|institute|school|academy|polytechnic)/i;
-var CV_TITLE=/(director|manager|controller|officer|engineer|analyst|lead|head|chief|founder|consultant|accountant|attorney|lawyer|nurse|teacher|specialist|coordinator|supervisor|administrator|executive|partner|principal|architect|developer|assistant|advisor|adviser)/i;
-
-function cvLines(t){ return String(t||'').replace(/\r/g,'').split('\n').map(function(x){ return x.replace(/\s+/g,' ').trim(); }).filter(Boolean); }
-function cvSectionOf(line){
-  var l=line.replace(/[:\s]+$/,'').trim(); if(!CV_HEAD.test(l)) return null; l=l.toLowerCase();
-  if(/summary|profile|about|objective/.test(l)) return 'sum';
-  if(/experience|employment|career/.test(l)) return 'exp';
-  if(/education|academic|qualification/.test(l)) return 'edu';
-  if(/skill|competenc/.test(l)) return 'skills';
-  return 'other';
-}
-function cvDateRange(line){
-  var m=String(line||'').match(CV_DR); if(!m) return null;
-  var from=parseInt(m[2],10); var tt=m[3]||''; var y=tt.match(/(19|20)\d{2}/);
-  return {text:m[0], from:from, to:y?parseInt(y[0],10):new Date().getFullYear()};
-}
-function cvFindPlace(lines){
-  var lower=CV_PLACES.map(function(p){return p.toLowerCase();});
-  for(var i=0;i<Math.min(8,lines.length);i++){
-    var line=lines[i], ll=line.toLowerCase();
-    for(var k=0;k<CV_PLACES.length;k++){
-      var idx=ll.indexOf(lower[k]); if(idx<0) continue;
-      var rest=line.slice(idx+CV_PLACES[k].length), m2=rest.match(/^,\s*([A-Za-z' .-]{3,30})/), loc=CV_PLACES[k];
-      if(m2 && lower.indexOf(m2[1].trim().toLowerCase())>=0) loc=CV_PLACES[k]+', '+m2[1].trim();
-      return loc;
-    }
-  }
-  return '';
-}
-function cvYearsBucket(n){ if(n<=2) return '0-2 years'; if(n<=5) return '3-5 years'; if(n<=10) return '6-10 years'; if(n<=15) return '11-15 years'; return '15+ years'; }
-function cvCount(text,key){
-  var esc1=key.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); var re=new RegExp('\\b'+esc1,'gi'); return (text.match(re)||[]).length;
-}
-
-function cvParse(text){
-  var raw=String(text||''); var L=cvLines(raw);
-  var d={raw:raw,name:'',head:'',email:'',phone:'',loc:'',link:'',years:'',sectors:[],skills:[],sum:'',exp:[],edu:{deg:'',edu:'',yr:''}};
-  var em=raw.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/); if(em) d.email=em[0];
-  var pm=raw.match(/\+?\d[\d\s().-]{6,}\d/g)||[]; for(var p=0;p<pm.length;p++){ if(pm[p].replace(/\D/g,'').length>=8){ d.phone=pm[p].trim(); break; } }
-  var lm=raw.match(/(?:https?:\/\/)?(?:www\.)?linkedin\.com\/[^\s|,;]+/i); if(lm) d.link=/^https?:/i.test(lm[0])?lm[0]:'https://'+lm[0];
-  for(var n=0;n<Math.min(6,L.length);n++){
-    var c=L[n];
-    if(/^[A-Z][A-Za-z'’.-]+(?:\s+[A-Z][A-Za-z'’.-]+){1,3}$/.test(c) && !/resume|curriculum|vitae|profile|summary|experience|email|phone|@|\d/i.test(c)){ d.name=c; break; }
-  }
-  d.loc=cvFindPlace(L);
-  // sections
-  var sec='top', B={top:[],sum:[],exp:[],edu:[],skills:[],other:[]};
-  L.forEach(function(line){ var h=cvSectionOf(line); if(h){ sec=h; return; } B[sec]=B[sec]||[]; B[sec].push(line); });
-  if(B.sum.length) d.sum=B.sum.join(' ').slice(0,700);
-  else { var longest=B.top.filter(function(x){return x.length>=80 && !/@|\d{4}/.test(x);})[0]; if(longest) d.sum=longest.slice(0,700); }
-  // experience
-  var E=B.exp, starts=[];
-  for(var i=0;i<E.length;i++){
-    var dr=cvDateRange(E[i]); if(!dr) continue;
-    starts.push(dr.from);
-    var rest=E[i].replace(dr.text,'').replace(/^[\s|,•·–—-]+|[\s|,•·–—-]+$/g,'').trim();
-    var prev=(i>0 && !cvDateRange(E[i-1]) && !cvSectionOf(E[i-1]))?E[i-1]:'';
-    var title='', company='';
-    if(prev && rest){ title=prev; company=rest; }
-    else if(rest){ var parts=rest.split(/\s+at\s+|\s+\|\s+|\s+-\s+/); title=parts[0]; company=parts[1]||''; }
-    else if(prev){ title=prev; }
-    var bullets=[];
-    for(var j=i+1;j<E.length && bullets.length<4;j++){
-      if(cvDateRange(E[j])) break;
-      if(j+1<E.length && cvDateRange(E[j+1])) break;
-      bullets.push(E[j].replace(/^[•·*-]\s*/,''));
-    }
-    d.exp.push({t:title,c:company,d:dr.text,x:bullets.join('\n')});
-  }
-  // education
-  var EDU=B.edu||[], degL=EDU.filter(function(x){return CV_DEG.test(x);})[0]||'', instL=EDU.filter(function(x){return CV_INST.test(x);})[0]||'';
-  var yr=(EDU.join(' ').match(/(19|20)\d{2}/g)||[]).pop()||'';
-  d.edu={deg:degL,edu:instL,yr:yr};
-  // skills
-  var sk=[]; (B.skills||[]).join(',').split(/[,•·|;]/).forEach(function(x){ x=x.trim(); if(x.length>=2 && x.length<=40) sk.push(x); });
-  CV_SKILLS.forEach(function(k){ if(new RegExp('(^|[^A-Za-z])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^A-Za-z])','i').test(raw)) sk.push(k); });
-  var seen={}; d.skills=sk.filter(function(x){ var k=x.toLowerCase(); if(seen[k]) return false; seen[k]=1; return true; }).slice(0,15);
-  // headline
-  if(d.exp.length && d.exp[0].t) d.head=d.exp[0].t;
-  else { var hl=L.slice(0,8).filter(function(x){ return CV_TITLE.test(x) && x.length<70 && x!==d.name; })[0]; if(hl) d.head=hl; }
-  // years
-  var yrs=0; if(starts.length) yrs=new Date().getFullYear()-Math.min.apply(null,starts);
-  var ym=raw.match(/(\d{1,2})\+?\s+years?\s+(?:of\s+)?(?:experience|in\b)/i); if(ym && parseInt(ym[1],10)>yrs) yrs=parseInt(ym[1],10);
-  d.years = yrs?cvYearsBucket(yrs):'';
-  // sectors
-  var low=raw.toLowerCase(), scored=[];
-  jobsSectors().forEach(function(name){
-    var keys=CV_SECTOR_KEYS[name]||[], score=0; keys.forEach(function(k){ score+=cvCount(low,k); });
-    if(score>0) scored.push({name:name,score:score});
-  });
-  scored.sort(function(a,b){return b.score-a.score;});
-  if(scored.length){ var top=scored[0].score; d.sectors=scored.filter(function(x){return x.score>=Math.max(2,top*0.4);}).slice(0,4).map(function(x){return x.name;}); }
-  return d;
-}
-
-function cvReadFile(file){
-  var n=(file.name||'').toLowerCase();
-  if(/\.txt$|\.md$/.test(n)) return file.text();
-  if(/\.pdf$/.test(n)) return cvLib('https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js','pdfjsLib').then(function(){
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
-      return file.arrayBuffer();
-    }).then(function(buf){ return window.pdfjsLib.getDocument({data:new Uint8Array(buf)}).promise; })
-    .then(function(pdf){
-      var out=Promise.resolve(''), pages=[]; for(var p=1;p<=pdf.numPages;p++) pages.push(p);
-      pages.forEach(function(p){ out=out.then(function(acc){ return pdf.getPage(p).then(function(pg){ return pg.getTextContent(); }).then(function(tc){ var t=''; tc.items.forEach(function(it){ t+=it.str+(it.hasEOL?'\n':' '); }); return acc+t+'\n'; }); }); });
-      return out;
-    });
-  if(/\.docx$/.test(n)) return cvLib('https://unpkg.com/mammoth@1.6.0/mammoth.browser.min.js','mammoth').then(function(){ return file.arrayBuffer(); })
-    .then(function(buf){ return window.mammoth.extractRawText({arrayBuffer:buf}); }).then(function(r){ return r.value; });
-  return Promise.reject(new Error('Upload a PDF, Word (.docx) or text file. Older .doc files need to be saved as .docx first.'));
-}
-function cvLib(src,g){
-  if(window[g]) return Promise.resolve();
-  return new Promise(function(res,rej){
-    var sc=document.createElement('script'); sc.src=src;
-    sc.onload=function(){ window[g]?res():rej(new Error('The file reader did not load.')); };
-    sc.onerror=function(){ rej(new Error('The file reader could not be loaded. Check your connection and try again.')); };
-    document.head.appendChild(sc);
-  });
-}
-function cvFromFile(file){
-  return cvReadFile(file).then(function(t){
-    if(!t || t.replace(/\s/g,'').length<60) throw new Error('This file has no readable text. If it is a scan, paste the text or build your résumé instead.');
-    return cvParse(t);
-  });
-}
-function cvStatus(msg){ var el=document.getElementById('cvStatus'); if(el) el.textContent=msg; }
-function cvUploadFromProfile(inp){
-  var f=inp&&inp.files&&inp.files[0]; if(!f) return;
-  cvStatus('Reading '+f.name+' ...');
-  cvFromFile(f).then(function(d){ cvApply(d,'upload'); }).catch(function(e){ cvStatus(e.message||'Could not read this file.'); });
-}
-function cvFromPaste(){
-  var el=document.getElementById('spResume'); var t=el?(el.value||''):'';
-  if(t.replace(/\s/g,'').length<60){ cvStatus('Paste the full text of your CV into the box below, then the profile fills in.'); return; }
-  cvApply(cvParse(t),'paste');
-}
-function cvBuilderText(d){
-  var nm=(d.name&&d.name!=='Your name')?d.name:'';
-  var lines=[]; if(nm) lines.push(nm); if(d.head) lines.push(d.head);
-  var contact=[d.email,d.phone,d.loc].filter(Boolean).join(' | '); if(contact) lines.push(contact);
-  lines.push('', 'PROFILE', d.sum||'', '', 'EXPERIENCE');
-  d.exp.forEach(function(e){ lines.push(e.t||''); lines.push([e.c,e.d].filter(Boolean).join(' | ')); if(e.x) lines.push(e.x); lines.push(''); });
-  lines.push('EDUCATION', [d.edu.deg,d.edu.edu,d.edu.yr].filter(Boolean).join(', '), '', 'SKILLS', (d.skills||[]).join(', '));
-  return lines.join('\n');
-}
-function cvFromBuilder(){
-  var d=rbData(); var p=cvParse(cvBuilderText(d));
-  if(d.name && d.name!=='Your name') p.name=d.name;
-  if(d.head) p.head=d.head; if(d.loc) p.loc=d.loc; if(d.email) p.email=d.email; if(d.phone) p.phone=d.phone;
-  if(d.sum) p.sum=d.sum; if(d.exp.length) p.exp=d.exp; if(d.skills.length) p.skills=d.skills;
-  p.edu=d.edu;
-  cvApply(p,'builder');
-}
-function cvApply(d,source){
-  if(!isMember()){
-    window.cvPending=d;
-    dbNotice('Create your free careers profile and we will fill it in from your CV.');
-    openReg(); return;
-  }
-  var s=seekerProfile()||{};
-  var sectors=(d.sectors&&d.sectors.length)?d.sectors:(s.sectors||[]);
-  var seeker={ name:d.name||s.name||CURRENT_USER.name||'', headline:d.head||s.headline||'', loc:d.loc||s.loc||'', years:d.years||s.years||'', sectors:sectors, summary:d.sum||s.summary||'', resume:d.raw||s.resume||'', link:d.link||s.link||'', updated:Date.now() };
-  CURRENT_USER.seeker=seeker;
-  try{ if(typeof TCLstate==='function'&&TCLstate().user){ TCLstate().user.seeker=seeker; } }catch(e){}
-  window.cpSel=sectors.slice();
-  window.cvFlash='Your profile was filled from your CV. Check each field, then save.';
-  dbSaveSeeker(seeker);
-  go('jobs_profile');
-}
-function cvProfileCardHTML(s){
-  var flash=window.cvFlash; window.cvFlash=null;
-  var p=(s&&s.resume)?cvParse(s.resume):null;
-  var fileBtn='<label class="cp-btn alt" for="cvFileIn" style="display:inline-block;cursor:pointer">Upload your CV</label><input id="cvFileIn" type="file" accept=".pdf,.docx,.txt,.md" onchange="cvUploadFromProfile(this)" style="display:none">';
-  var pasteBtn='<a class="cp-btn alt" onclick="cvFromPaste()">Fill from pasted text</a>';
-  var buildBtn='<a class="cp-btn alt" onclick="rbOpen()">Build a résumé</a>';
-  var found='';
-  if(p && (p.name||p.exp.length||p.skills.length||p.email)){
-    var contact=[p.email,p.phone].filter(Boolean).map(esc).join(' &middot; ');
-    found=(contact?'<div class="cp-meta" style="margin-top:12px">'+contact+'</div>':'')
-      +(p.exp.length?'<div class="cp-k">Roles found in your CV</div>'+p.exp.map(function(e){return '<div class="cp-role"><b>'+esc(e.t||'Role')+'</b>'+(e.c?' at '+esc(e.c):'')+'<span class="cp-meta" style="display:block;margin:0">'+esc(e.d)+'</span></div>';}).join(''):'')
-      +(p.skills.length?'<div class="cp-k">Skills found in your CV</div><div class="cp-tags">'+p.skills.map(function(x){return '<span class="cp-tag">'+esc(x)+'</span>';}).join('')+'</div>':'');
-  }
-  return '<div class="cp-card"><h2>Fill from your CV</h2><p class="cp-sub">Upload a file, paste your CV, or build one. We read it and fill in your name, headline, location, experience, sectors and summary. You check each field and save.</p>'
-    +(flash?'<div style="font-size:13px;color:var(--ink);background:#fff;border:1px solid var(--gold);border-radius:8px;padding:10px 12px;margin-bottom:12px">'+esc(flash)+'</div>':'')
-    +'<div class="cp-btns" style="margin-top:0">'+fileBtn+pasteBtn+buildBtn+'</div>'
-    +'<div id="cvStatus" class="cp-meta" style="margin-top:10px"></div>'
-    +found+'</div>';
-}
+function cpSecFilter(q){ q=(q||'').toLowerCase(); document.querySelectorAll('#cpSecList [data-secpick]').forEach(function(a){ a.style.display=(a.getAttribute('data-secpick')||'').toLowerCase().indexOf(q)>=0?'':'none'; }); }
 function cpPreview(){
   var v=function(id){var e=document.getElementById(id);return e?(e.value||'').trim():'';};
-  var secs=(window.cpSel||[]).slice();
+  var secs=[]; document.querySelectorAll('[data-secpick].on').forEach(function(a){secs.push(a.getAttribute('data-secpick'));});
   var set=function(id,t){var e=document.getElementById(id); if(e) e.textContent=t;};
   set('cpNm', v('spName')||'Your name');
   set('cpHd', v('spHead')||'Add a headline');
@@ -13870,7 +13643,7 @@ function cpPreview(){
 function seekerSave(){
   if(!isMember())return;
   var g=function(id){var e=document.getElementById(id);return e?(e.value||'').trim():'';};
-  var secs=(window.cpSel||[]).slice();
+  var secs=[]; document.querySelectorAll('[data-secpick]').forEach(function(a){ if(a.classList.contains('on')) secs.push(a.getAttribute('data-secpick')); });
   CURRENT_USER.seeker={ name:g('spName')||CURRENT_USER.name, headline:g('spHead'), loc:g('spLoc'), years:g('spYears'), sectors:secs, summary:g('spSum'), resume:g('spResume'), link:g('spLink'), updated:Date.now() };
   try{ if(typeof TCLstate==='function'&&TCLstate().user){ TCLstate().user.seeker=CURRENT_USER.seeker; } }catch(e){}
   dbSaveSeeker(CURRENT_USER.seeker);
@@ -13887,12 +13660,10 @@ function jobsProfileViewBase(){
       +'<div style="display:flex;gap:10px;flex-wrap:wrap"><a onclick="openReg()" style="font-family:JetBrains Mono,monospace;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#F9F4E8;color:#1b1a17;border-radius:8px;padding:12px 20px;cursor:pointer">Create account</a><a onclick="openAuth(&#39;in&#39;)" style="font-family:JetBrains Mono,monospace;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;padding:12px 20px;cursor:pointer">Sign in</a></div>'
       +'</div></div>';
   }
-  if(window.cvPending){ var pend=window.cvPending; window.cvPending=null; setTimeout(function(){ cvApply(pend,'pending'); },0); }
   var s=seekerProfile()||{};
   var comp=seekerComplete(s);
   var chosen=s.sectors||[];
-  var chosenChipsHTML=chosen.map(function(x,i){return '<span class="cp-chip">'+esc(x)+'<button type="button" onmousedown="event.preventDefault();cpSecRemoveAt('+i+')" aria-label="Remove '+esc(x)+'">&times;</button></span>';}).join('');
-  window.cpSel=chosen.slice(); window.cpList=[]; window.cpHi=0;
+  var secRows=jobsSectors().map(function(x){var on=chosen.indexOf(x)>=0;return '<a data-secpick="'+esc(x)+'" class="cp-sec'+(on?' on':'')+'" onclick="seekerToggleSec(this)"><span class="cp-box"></span><span>'+esc(x)+'</span></a>';}).join('');
   var tagsHTML=chosen.map(function(x){return '<span class="cp-tag">'+esc(x)+'</span>';}).join('');
   var yearsOpts=['','0-2 years','3-5 years','6-10 years','11-15 years','15+ years'].map(function(y){return '<option value="'+esc(y)+'"'+(s.years===y?' selected':'')+'>'+(y||'Select experience')+'</option>';}).join('');
   var applied=JOBS_APPS.length;
@@ -13922,14 +13693,6 @@ function jobsProfileViewBase(){
     +'.cp-btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px}'
     +'.cp-btn{font-family:JetBrains Mono,monospace;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:8px;padding:12px 22px;cursor:pointer;background:var(--ink);color:var(--paper);border:1px solid var(--ink)}'
     +'.cp-btn.alt{background:transparent;color:var(--ink);border-color:var(--rule)}'
-    +'.cp-role{font-size:14px;margin-top:8px;color:var(--ink)}'
-    +'.cp-combo{position:relative}'
-    +'.cp-dd{display:none;position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#fff;border:1px solid var(--rule);border-radius:8px;max-height:280px;overflow:auto;z-index:20;box-shadow:0 8px 20px rgba(27,26,23,.10)}'
-    +'.cp-opt{padding:10px 13px;font-size:14px;color:var(--ink);cursor:pointer}'
-    +'.cp-opt.hi,.cp-opt:hover{background:var(--panel)}'
-    +'.cp-none{color:var(--muted);cursor:default}'
-    +'.cp-chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:5px 6px 5px 12px;border-radius:16px;background:var(--ink);color:var(--paper)}'
-    +'.cp-chip button{background:none;border:0;color:var(--paper);font-size:16px;line-height:1;cursor:pointer;padding:0 4px}'
     +'@media(max-width:860px){.cp-grid{grid-template-columns:1fr}.cp-prev{position:static}.cp-seclist{grid-template-columns:1fr}}'
     +'</style>';
   var fieldIn='class="cp-in" oninput="cpPreview()"';
@@ -13948,20 +13711,20 @@ function jobsProfileViewBase(){
       +'</div>'
       +'<div class="cp-card" style="font-size:12.5px;color:var(--ink2);line-height:1.6;margin-bottom:0">Your profile and CV are private to your Ledger account. Employers see them only when you apply to their role.</div>'
     +'</aside>'
-    +'<div>'+cvProfileCardHTML(s)
+    +'<div>'
       +'<div class="cp-card"><h2>Basics</h2><p class="cp-sub">How employers will find and address you.</p>'
         +'<label class="cp-k" for="spName">Full name</label><input id="spName" '+fieldIn+' value="'+esc(s.name||CURRENT_USER.name||'')+'">'
         +'<label class="cp-k" for="spHead">Professional headline</label><input id="spHead" '+fieldIn+' placeholder="e.g. Financial Controller, hospitality" value="'+esc(s.headline||'')+'">'
         +'<label class="cp-k" for="spLoc">Location</label><input id="spLoc" '+fieldIn+' placeholder="Island or city" value="'+esc(s.loc||'')+'">'
         +'<label class="cp-k" for="spYears">Years of experience</label><select id="spYears" class="cp-in" onchange="cpPreview()">'+yearsOpts+'</select>'
       +'</div>'
-      +'<div class="cp-card"><h2>Sectors of interest</h2><p class="cp-sub">Start typing to search the list and pick the sectors you would work in. Remove any with the ×. <span id="cpSecCount">'+chosen.length+' selected</span></p>'
-        +'<div class="cp-tags" id="cpChips" style="margin:0 0 12px">'+chosenChipsHTML+'</div>'
-        +'<div class="cp-combo"><input id="cpSecQ" class="cp-in" autocomplete="off" placeholder="Search sectors, e.g. legal, hotel, treasury" oninput="cpSecSuggest(this.value)" onfocus="cpSecSuggest(this.value)" onblur="cpSecHide()" onkeydown="cpSecKey(event)"><div class="cp-dd" id="cpSecDD"></div></div>'
-        +'</div>'
+      +'<div class="cp-card"><h2>Sectors of interest</h2><p class="cp-sub">Search, then tick every sector you would work in. <span id="cpSecCount">'+chosen.length+' selected</span>.</p>'
+        +'<input id="cpSecQ" class="cp-in" placeholder="Search sectors, e.g. legal, hotel, treasury" oninput="cpSecFilter(this.value)">'
+        +'<div class="cp-seclist" id="cpSecList">'+secRows+'</div>'
+      +'</div>'
       +'<div class="cp-card"><h2>Summary and CV</h2><p class="cp-sub">Your summary and CV power your private match score. Only you see them until you apply.</p>'
         +'<label class="cp-k" for="spSum">Professional summary</label><textarea id="spSum" rows="4" class="cp-in" style="resize:vertical" oninput="cpPreview()" placeholder="A few lines on who you are and what you are looking for.">'+esc(s.summary||'')+'</textarea>'
-        +'<label class="cp-k" for="spResume">Your CV, pasted as text</label><textarea id="spResume" rows="7" class="cp-in" style="resize:vertical" oninput="cpPreview()" onpaste="setTimeout(cvFromPaste,80)" placeholder="Paste your CV here. Secure file upload connects at launch.">'+esc(s.resume||'')+'</textarea>'
+        +'<label class="cp-k" for="spResume">Your CV, pasted as text</label><textarea id="spResume" rows="7" class="cp-in" style="resize:vertical" oninput="cpPreview()" placeholder="Paste your CV here. Secure file upload connects at launch.">'+esc(s.resume||'')+'</textarea>'
         +'<label class="cp-k" for="spLink">Link, LinkedIn or portfolio, optional</label><input id="spLink" '+fieldIn+' placeholder="https://" value="'+esc(s.link||'')+'">'
       +'</div>'
       +'<div class="cp-btns"><a class="cp-btn" onclick="seekerSave()">Save profile</a><a class="cp-btn alt" onclick="go(&#39;jobs&#39;)">Browse roles</a>'
