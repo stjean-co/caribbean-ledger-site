@@ -5949,8 +5949,8 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
   var HERO_EXCL = ['20261104-gl-italy-exit-tax-proposal','20261104-islands-eccb-antoine-third-term','20261104-spt-jesus-de-miguel-death','20261104-islands-stlucia-ebola-advisory','20261104-islands-anguilla-fort-lauderdale-boat-show'];
   var _heroSkip = [bigRead&&bigRead.id, _bigCov&&_bigCov.id, '20261106-markets-bahamas-suspicious-transactions', '20261107-policy-barbados-eccu-cbi'].concat(HERO_EXCL);
   var _heroPool = byRecency(allArticles().filter(function(a){return a&&a.headline&&!a.bigRead&&_heroSkip.indexOf(a.id)<0;}));
-  var heroLeftArts = _heroPool.slice(0,3);
-  var heroRightArts = _heroPool.slice(3).slice(0,2);
+  var heroLeftArts = _heroPool.slice(0,2);
+  var heroRightArts = _heroPool.slice(2).slice(0,2);
   var _epArt = ART.filter(function(a){return a&&a.id==='20261107-policy-barbados-eccu-cbi';})[0] || null;
   var editorsPicksHTML = '<style>.fth-ep-cov{position:relative;aspect-ratio:4/3;overflow:hidden;background:#e7dfd0;cursor:pointer;margin-top:12px}.fth-ep-cov>*{position:absolute;inset:0;width:100%;height:100%}.fth-ep-cov img{object-fit:cover}.fth-ep h3{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:19px;line-height:1.16;color:var(--ink);margin:10px 0 0;cursor:pointer}.fth-ep .fth-eb{margin-top:12px}.fth-inchair{margin:26px 0 8px}</style>'
     + (_epArt?'<div class="fth-h">Editor\'s picks</div><div class="fth-ep-cov" onclick="open_(\''+_epArt.id+'\')">'+coverArt(_epArt)+'</div><span class="fth-eb">'+esc2(_epArt.sec||'Opinion')+' · '+esc2(_epArt.byline||'The Caribbean Ledger')+'</span><h3 onclick="open_(\''+_epArt.id+'\')">'+esc2(_epArt.headline)+'</h3>':'')
