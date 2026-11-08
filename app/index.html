@@ -6588,8 +6588,8 @@ var BRK_SETS=[
   src:'Dunkest: 2026-27 NBA key dates',srcUrl:'https://www.dunkest.com/en/nba/news/244243/nba-schedule-opening-night-key-dates'}
 ];
 var BRK_BRACKET={
-  mm:{kind:'regions',rounds:['First round','Second round','Sweet 16','Elite Eight'],pairs:[[1,16],[8,9],[5,12],[4,13],[6,11],[3,14],[7,10],[2,15]]},
-  mmw:{kind:'regions',rounds:['First round','Second round','Sweet 16','Elite Eight'],pairs:[[1,16],[8,9],[5,12],[4,13],[6,11],[3,14],[7,10],[2,15]]},
+  mm:{kind:'regions',rounds:['Round 1','Round 2','Sweet 16','Elite 8'],pairs:[[1,16],[8,9],[5,12],[4,13],[6,11],[3,14],[7,10],[2,15]]},
+  mmw:{kind:'regions',rounds:['Round 1','Round 2','Sweet 16','Elite 8'],pairs:[[1,16],[8,9],[5,12],[4,13],[6,11],[3,14],[7,10],[2,15]]},
   cfb:{kind:'single',rounds:[{t:'First round',pairs:[[5,12],[6,11],[7,10],[8,9]],bye:'Seeds 1 to 4 receive byes'},{t:'Quarterfinals',n:4},{t:'Semifinals',n:2},{t:'Championship',n:1}]},
   nfl:{kind:'conf',rounds:[{t:'Wild Card',pairs:[[2,7],[3,6],[4,5]],bye:'Seed 1 receives a bye'},{t:'Divisional',n:2},{t:'Conference Championship',n:1}],final:'Super Bowl LXI'},
   nba:{kind:'conf',rounds:[{t:'First round',pairs:[[1,8],[4,5],[3,6],[2,7]]},{t:'Conference semifinals',n:2},{t:'Conference finals',n:1}],final:'NBA Finals'}
@@ -6635,33 +6635,48 @@ function bkRegion(name,rounds){
   var bye=rounds[0].bye?'<div class="bk-byes" style="padding:0 12px">'+esc(rounds[0].bye)+'.</div>':'';
   return '<div class="bk-reg"><div class="bk-rh"><span>'+esc(name)+'</span></div><div class="bk-cols">'+cols.join('')+'</div>'+bye+'</div>';
 }
+function bkCol(title,items){
+  return '<div class="bk-col"><div class="bk-ch">'+esc(title)+'</div><div class="bk-stack">'+items.join('')+'</div></div>';
+}
+function bkItems(R){
+  var out=[];
+  if(R.pairs) R.pairs.forEach(function(p){out.push(bkMatch(p));});
+  else for(var i=0;i<R.n;i++) out.push(bkMatch(null));
+  return out;
+}
+function bkTreeRegion(name,rounds,mirror){
+  var cols=rounds.map(function(R){return bkCol(R.t,bkItems(R));});
+  if(mirror) cols.reverse();
+  var bye=rounds[0].bye?'<div class="bk-byes">'+esc(rounds[0].bye)+'.</div>':'';
+  return '<div class="bk-reg"><div class="bk-rh"><span>'+esc(name)+'</span><em>'+(mirror?'':'')+'</em></div><div class="bk-rc'+(mirror?' mir':'')+'">'+cols.join('')+'</div>'+bye+'</div>';
+}
+function bkCenter(title,cards){
+  return '<div class="bk-center"><div class="bk-ch bk-ch-c">'+esc(title)+'</div>'+cards+'</div>';
+}
 function bkBoard(k){
   var B=BRK_BRACKET[k];
   if(k==='mm'||k==='mmw'){
-    var rounds=B.rounds.map(function(t,i){
-      var n=[8,4,2,1][i];
-      return i===0?{t:t,pairs:B.pairs}:{t:t,n:n};
-    });
     var S=BRK_SETS.filter(function(x){return x.k===k;})[0];
-    var regs=S.regions.map(function(r){return bkRegion(r,rounds);}).join('');
-    var ff='<div class="bk-final"><div class="bk-rh"><span>Final Four and championship</span></div><div class="bk-cols">'
-      +bkRoundCol('Final Four',[bkMatch(null,0),bkMatch(null,1)],true)
-      +bkRoundCol('Championship',[bkMatch(null,0)],false)+'</div></div>';
-    return '<div class="bk-regions">'+regs+'</div>'+ff;
+    var rounds=B.rounds.map(function(t,i){return i===0?{t:t,pairs:B.pairs}:{t:t,n:[8,4,2,1][i]};});
+    var R=S.regions;
+    var left=bkTreeRegion(R[0],rounds,false)+bkTreeRegion(R[1],rounds,false);
+    var right=bkTreeRegion(R[2],rounds,true)+bkTreeRegion(R[3],rounds,true);
+    var center=bkCenter('Final Four',bkMatch(null)+bkMatch(null)+'<div class="bk-champ"><div class="bk-ch">Championship</div>'+bkMatch(null)+'</div>');
+    return '<div class="bk-tree"><div class="bk-half">'+left+'</div>'+center+'<div class="bk-half">'+right+'</div></div>';
   }
   if(B.kind==='single'){
-    var cols=B.rounds.map(function(R,ri){var items=R.pairs?R.pairs.map(function(p){return bkMatch(p);}):Array.apply(null,{length:R.n}).map(function(){return bkMatch(null);});return bkRoundCol(R.t,items,ri===0);});
-    return '<div class="bk-regions bk-one"><div class="bk-reg bk-wide"><div class="bk-rh"><span>College Football Playoff</span></div><div class="bk-cols">'+cols.join('')+'</div></div></div>'
-      +'<div class="bk-byes">'+B.rounds[0].bye+'.</div>';
+    var cols=B.rounds.map(function(R){return bkCol(R.t,bkItems(R));});
+    return '<div class="bk-tree bk-single"><div class="bk-reg bk-wide"><div class="bk-rh"><span>College Football Playoff</span></div><div class="bk-rc bk-rc5">'+cols.join('')+'</div><div class="bk-byes">'+esc(B.rounds[0].bye)+'.</div></div></div>';
   }
-  var confs=['AFC','NFC'];
-  if(k==='nba'){confs=['Eastern Conference','Western Conference'];}
-  var regs=confs.map(function(c){return bkRegion(c,B.rounds);}).join('');
-  return '<div class="bk-regions">'+regs+'</div>'
-    +'<div class="bk-final"><div class="bk-rh"><span>'+esc(B.final)+'</span></div><div class="bk-cols">'+bkRoundCol(B.final,[bkMatch(null,0)],true)+'</div></div>';
+  var confs=(k==='nba')?['Eastern Conference','Western Conference']:['AFC','NFC'];
+  var left=bkTreeRegion(confs[0],B.rounds,false);
+  var right=bkTreeRegion(confs[1],B.rounds,true);
+  var center=bkCenter(B.final,bkMatch(null));
+  return '<div class="bk-tree"><div class="bk-half">'+left+'</div>'+center+'<div class="bk-half">'+right+'</div></div>';
 }
+var BK_TREE_CSS=".bk-tree{display:grid;grid-template-columns:minmax(0,1fr) 130px minmax(0,1fr);gap:14px;align-items:start;overflow-x:auto;padding-bottom:4px}.bk-half{display:flex;flex-direction:column;gap:18px;min-width:0}.bk-reg{background:#fff;border:1px solid #e6dfcd;border-radius:6px;padding:0 0 10px;min-width:0}.bk-rh{display:flex;align-items:center;justify-content:space-between;font-family:JetBrains Mono,ui-monospace,monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--ink);padding:10px 12px;border-bottom:2px solid #B89849;background:#FBF6E9;border-radius:6px 6px 0 0}.bk-rc{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:0;padding:12px 8px 0}.bk-rc.mir{grid-template-columns:1fr 1fr 1fr 1.6fr}.bk-col{display:flex;flex-direction:column;min-width:0;padding:0 4px;position:relative}.bk-col+.bk-col{border-left:1px solid #efe8d7}.bk-ch{font-family:JetBrains Mono,ui-monospace,monospace;font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bk-stack{display:flex;flex-direction:column;justify-content:space-around;flex:1 1 auto;gap:6px;min-height:460px}.bk-col:last-child .bk-stack{min-height:0}.bk-mt{border:1px solid #e4dccb;border-radius:3px;background:#fff;overflow:hidden;transition:border-color .15s}.bk-mt:hover{border-color:#B89849}.bk-later{background:#FBF6E9}.bk-tm{display:flex;align-items:center;gap:5px;padding:5px 6px;font-size:11.5px;color:var(--ink2);min-height:24px;box-sizing:border-box}.bk-tm+.bk-tm{border-top:1px solid #efe8d7}.bk-sd{flex:none;min-width:16px;font-family:JetBrains Mono,ui-monospace,monospace;font-size:10px;color:var(--gold-d);font-weight:700}.bk-nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bk-later .bk-nm{color:var(--muted);font-style:italic}.bk-byes{font-size:12px;color:var(--ink2);padding:4px 12px 2px}.bk-center{display:flex;flex-direction:column;justify-content:center;gap:14px;padding-top:10px;min-width:0}.bk-ch-c{text-align:center}.bk-center .bk-mt{width:100%}.bk-champ{margin-top:14px;border-top:2px solid #B89849;padding-top:10px}.bk-tree.bk-single{grid-template-columns:minmax(0,1fr)}.bk-tree.bk-single .bk-reg{min-width:0}.bk-rc5{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1000px){.bk-tree{grid-template-columns:minmax(0,1fr)}.bk-center{order:-1}.bk-half{overflow-x:auto;padding-bottom:6px}.bk-reg{min-width:520px}}";
 function bkCss(){
-return '.bk-cd-band{max-width:none;margin:0 0 26px;background:#fff;border:1px solid var(--rule);border-radius:6px;padding:0;overflow:hidden}'
+return BK_TREE_CSS+'.bk-cd-band{max-width:none;margin:0 0 26px;background:#fff;border:1px solid var(--rule);border-radius:6px;padding:0;overflow:hidden}'
 +'.bkc-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid #efe8d7;background:#FBF6E9}'
 +'.bkc-kick{font-family:JetBrains Mono,ui-monospace,monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);font-weight:700}'
 +'.bkc-all{font-family:JetBrains Mono,ui-monospace,monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--ink);cursor:pointer;border-bottom:1px solid var(--gold);padding-bottom:2px;background:none;border-top:0;border-left:0;border-right:0}'
@@ -6714,11 +6729,11 @@ return '.bk-cd-band{max-width:none;margin:0 0 26px;background:#fff;border:1px so
 +'.bk-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:12px 8px 0;min-width:0}'
 +'.bk-col{display:flex;flex-direction:column;min-width:0;padding:0 6px}'
 +'.bk-col+.bk-col{border-left:1px dashed #e0d7c2}'
-+'.bk-ch{font-family:JetBrains Mono,ui-monospace,monospace;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px;white-space:nowrap}'
++'.bk-ch{font-family:JetBrains Mono,ui-monospace,monospace;font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
 +'.bk-stack{display:flex;flex-direction:column;justify-content:space-around;flex:1 1 auto;gap:8px}'
 +'.bk-mt{border:1px solid #e4dccb;border-radius:3px;background:#fff;overflow:hidden}'
 +'.bk-later{background:#FBF6E9}'
-+'.bk-tm{display:flex;align-items:center;gap:7px;padding:5px 8px;font-size:12px;color:var(--ink2);min-height:24px;box-sizing:border-box}'
++'.bk-tm{display:flex;align-items:center;gap:5px;padding:5px 6px;font-size:11.5px;color:var(--ink2);min-height:24px;box-sizing:border-box}'
 +'.bk-tm+.bk-tm{border-top:1px solid #efe8d7}'
 +'.bk-sd{flex:none;min-width:16px;font-family:JetBrains Mono,ui-monospace,monospace;font-size:10px;color:var(--gold-d);font-weight:700}'
 +'.bk-nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-style:normal}'
