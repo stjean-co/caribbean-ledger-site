@@ -7146,6 +7146,14 @@ var BK11_CSS='.bkp-h{font-size:27px !important;line-height:1.15 !important}'
 +'.bkp-rail li{margin:0 0 8px}'
 +'.bkp-rail-st{font-family:JetBrains Mono,ui-monospace,monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#1F6F73;border-top:1px solid #e6dcc2;padding-top:10px;margin-top:6px}';
 
+var BK12_CSS='.bkp-ad:not(.bkp-ad-here){min-height:0 !important;height:auto !important;flex:0 0 auto !important;padding:0 !important;background:none !important;border:0 !important;box-shadow:none !important;overflow:visible !important;width:100% !important}'
++'.bkp-ad:not(.bkp-ad-here) img{position:static !important;display:block !important;width:100% !important;height:auto !important;object-fit:contain !important;border-radius:10px !important;box-shadow:0 12px 26px rgba(15,61,68,.24) !important;filter:saturate(1.08) contrast(1.05) !important}'
++'.bkp-adcol{align-self:start !important}'
++'.bkp-fit{margin-left:auto;font-family:JetBrains Mono,ui-monospace,monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#fff;background:#0F3D44;border:0;border-radius:999px;padding:9px 14px;cursor:pointer;white-space:nowrap}'
++'.bkp-fit[aria-pressed=true]{background:#A4553F}'
++'@media(min-width:900px){.bkp-grid{display:grid !important;grid-template-columns:150px minmax(0,1fr) 150px !important;gap:14px !important}.bkp-rail{display:block !important}.bkp-main{grid-column:2 !important;grid-row:1 !important}.bkp-rail.l{grid-column:1 !important;grid-row:1 !important}.bkp-rail.r{grid-column:3 !important;grid-row:1 !important}.bkp-foot{display:grid !important;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.9fr) !important;gap:12px !important;align-items:center !important}}'
++'@media(min-width:1100px){.bkp-grid{grid-template-columns:200px minmax(0,1fr) 200px !important;gap:18px !important}}'
++'@media(min-width:1280px){.bkp-grid{grid-template-columns:220px minmax(0,1fr) 220px !important;gap:20px !important}}';
 var BK_ROT_MS=10000;
 var SPBK_CSS='@keyframes spbkfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}'
 +'.spbk{margin:0 0 18px;padding:0 0 16px;border-bottom:1px solid var(--rule)}'
@@ -7272,18 +7280,31 @@ function bracketLandingView(){
       +'<div class="bkp-hr"><div class="bkp-cdk">'+esc(cd.label)+'</div>'+brkClock(cd.iso)+'<div class="bkp-cdn">'+esc(cd.note)+'</div></div></div>'
       +'<div class="bkp-facts">'+facts+'</div>'
       +'<p class="bkp-field">'+esc(B.field)+'</p>'
-      +'<div class="bkp-boardtop">'+bkLegend(B.k)+'</div><div class="bkp-bw'+((B.k==='mm'||B.k==='mmw')?' bkp-bw-mm':'')+'">'+bkAdLeftHTML((B.k==='mm'||B.k==='mmw'))+(((B.k==='mm'||B.k==='mmw')?'':'<div class="bk-c-all">')+bkBoard(B.k)+((B.k==='mm'||B.k==='mmw')?'':'</div>'))+bkAdRightHTML((B.k==='mm'||B.k==='mmw'))+'</div>'+bkSimHTML(B.k)
+      +'<div class="bkp-boardtop">'+bkLegend(B.k)+'<button class="bkp-fit" type="button" aria-pressed="false" onclick="bkFit(this)">Fit to screen</button></div><div class="bkp-bw'+((B.k==='mm'||B.k==='mmw')?' bkp-bw-mm':'')+'">'+bkAdLeftHTML((B.k==='mm'||B.k==='mmw'))+(((B.k==='mm'||B.k==='mmw')?'':'<div class="bk-c-all">')+bkBoard(B.k)+((B.k==='mm'||B.k==='mmw')?'':'</div>'))+bkAdRightHTML((B.k==='mm'||B.k==='mmw'))+'</div>'+bkSimHTML(B.k)
       +'<div class="bkp-foot"><button class="bkp-cta" onclick="go(&#39;subscribe&#39;)">Subscribe to enter<small>Entries are for Ledger subscribers. Subscribing is free.</small></button>'
       +'<div class="bkp-lb"><b>Leaderboard</b>Opens when entries are live. Points are awarded after each game, using the official scores.</div>'
       +'<div class="bkp-src">Source: <a href="'+B.srcUrl+'" target="_blank" rel="noopener">'+esc(B.src)+'</a></div></div>'
       +'</div>';
   }).join('');
-  return '<div class="bkp-wrap"><style>'+bkCss()+BK2_CSS+BK3_CSS+BK4_CSS+BK5_CSS+BK6_CSS+BK7_CSS+BK8_CSS+BK9_CSS+BK10_CSS+BK11_CSS+LG_CSS+'</style>'
+  return '<div class="bkp-wrap"><style>'+bkCss()+BK2_CSS+BK3_CSS+BK4_CSS+BK5_CSS+BK6_CSS+BK7_CSS+BK8_CSS+BK9_CSS+BK10_CSS+BK11_CSS+BK12_CSS+LG_CSS+'</style>'
     +'<div class="bkp-top"><a class="bkp-back" onclick="go(&#39;sport&#39;)">&larr; Back to Sports</a><span class="bkp-crumb">Sports &middot; Brackets</span></div>'
     +'<h1 class="bkp-h">Build your bracket</h1><img alt="" width="1" height="1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onload="bkRestore()" style="position:absolute;width:1px;height:1px;opacity:0">'
     +'<p class="bkp-deck">Pick every game, follow the Ledger&rsquo;s picks, and compare your bracket with other members.</p>'
     +bkTicker()+'<div class="bkp-grid"><aside class="bkp-rail l" aria-label="How to play"><h3>How to play</h3><ol><li>Pick a winner in each game.</li><li>Winners move on to the next round.</li><li>Subscribe to enter. Subscribing is free.</li></ol></aside><div class="bkp-main"><div class="bkp-tabs" role="tablist">'+tabs+'</div>'+panels+'</div><aside class="bkp-rail r" aria-label="Leaderboard"><h3>Leaderboard</h3><p>Standings reorder after each game, using the official scores.</p><div class="bkp-rail-st">Opens when entries go live</div></aside></div>'
     +'</div>';
+}
+function bkFit(btn){
+  var panel=btn.closest('.bkp-p'); if(!panel) return;
+  var bw=panel.querySelector('.bkp-bw'); if(!bw) return;
+  var on=!panel._fit; panel._fit=on;
+  btn.textContent=on?'Full size':'Fit to screen';
+  btn.setAttribute('aria-pressed',on?'true':'false');
+  bw.style.zoom='';
+  if(!on) return;
+  var top=bw.getBoundingClientRect().top+window.scrollY;
+  var z=Math.max(0.3,Math.min(1,(window.innerHeight-120)/bw.offsetHeight));
+  bw.style.zoom=String(z);
+  window.scrollTo(0,top-96);
 }
 function brkSwitch(k){
   document.querySelectorAll('.bkp-p').forEach(function(p){p.classList.toggle('on',p.id==='bkp-'+k);});
