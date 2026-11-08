@@ -385,7 +385,8 @@ nav{background:var(--paper);border-bottom:1px solid var(--rule)}
 .drop a{white-space:nowrap}
 .ft-nav .nav-i{display:flex;align-items:center}
 /* one row: pillars sit beside the masthead; sizes scale with the window so nothing collides with search or sign-in */
-@media(min-width:1px){.ft-hd-in{gap:14px}.ft-hd-l{gap:12px;min-width:0;flex:1 1 auto}.ft-mast .wm{font-size:clamp(15px,1.3vw,22px)}.ft-mast .mast-seal{width:clamp(26px,2.1vw,34px);height:clamp(26px,2.1vw,34px)}.ft-hd .ft-nav .nav-i{margin-left:clamp(5px,.6vw,12px)}.ft-hd .ft-nav .nav-i>a{font-size:clamp(10px,.74vw,12px);letter-spacing:.01em}.ft-hd .ft-nav .chev{margin-left:3px}.ft-hd .menu-lbl{display:none}.ft-hd-r{gap:10px;font-size:clamp(10px,.8vw,12px);letter-spacing:.03em}}
+@media(min-width:1px){header.ft-hd .ft-hd-in{gap:14px;max-width:min(100%,calc(var(--w) + 220px))}.ft-hd-l{gap:10px;min-width:0;flex:1 1 auto}.ft-mast .wm{font-size:clamp(14px,1.12vw,22px)}.ft-mast .mast-seal{width:clamp(26px,2.1vw,34px);height:clamp(26px,2.1vw,34px)}.ft-hd .ft-nav .nav-i{margin-left:clamp(3px,.42vw,10px)}.ft-hd .ft-nav .nav-i>a{font-size:clamp(10px,.74vw,12px);letter-spacing:.01em}.ft-hd .ft-nav .chev{margin-left:2px}.ft-hd .ft-nav .chev::after{inset:-9px -5px}
+@media(max-width:1240px){.ft-hd .ft-nav .chev{display:none}.ft-hd .ft-nav .nav-i{margin-left:9px}}.ft-hd .menu-lbl{display:none}.ft-hd-r{gap:10px;font-size:clamp(10px,.8vw,12px);letter-spacing:.03em}}
 
 .nav-i .chev{position:relative;margin:0 0 0 6px;cursor:pointer;opacity:.7;flex:0 0 auto}
 .nav-i .chev::after{content:'';position:absolute;inset:-9px -7px}
@@ -3138,7 +3139,7 @@ footer{background:var(--ink);color:var(--paper);padding:44px 0 26px}
     <div class="ft-hd-l">
       <button class="menu-btn" onclick="openDrawer()" aria-label="All sections"><span class="bars"><i></i><i></i><i></i></span><span class="menu-lbl">Sections</span></button>
       <div class="ft-mast" onclick="go('home')" role="link" aria-label="The Caribbean Ledger, front page"><svg class="mast-seal" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Caribbean Ledger seal"><defs><path id="sealT" d="M28,100 a72,72 0 0 1 144,0"/><path id="sealB" d="M40,104 a60,60 0 0 0 120,0"/></defs><circle cx="100" cy="100" r="96" fill="#1b1a17"/><circle cx="100" cy="100" r="90" fill="none" stroke="#1b1a17" stroke-width="1.6"/><circle cx="100" cy="100" r="83" fill="none" stroke="#1b1a17" stroke-width="0.7" opacity="0.55"/><text fill="#1b1a17" font-family="'JetBrains Mono',monospace" font-size="13.5" letter-spacing="2.3" font-weight="600"><textPath href="#sealT" startOffset="50%" text-anchor="middle">THE CARIBBEAN LEDGER</textPath></text><text fill="#1b1a17" font-family="'JetBrains Mono',monospace" font-size="12" letter-spacing="3.2" font-weight="600"><textPath href="#sealB" startOffset="50%" text-anchor="middle">EST · 2026</textPath></text><text x="100" y="120" fill="#F9F4E8" font-family="'Fraunces',serif" font-weight="900" font-size="56" text-anchor="middle" letter-spacing="-3">TCL</text></svg><span class="wm">The Caribbean Ledger</span></div>
-      <nav class="ft-nav nav-row"><div class="nav-i" data-nav="home"><a onclick="go('home')">Home</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop"><div class="drop-t">SECTIONS</div><a onclick="go('home')">The front page</a><a onclick="go('opinion')">Opinion</a><a onclick="go('investigations')">Investigations</a></div></div><div class="nav-i" data-nav="markets"><a onclick="go('markets')">Markets</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop"><div class="drop-t">SECTIONS</div><a onclick="go('markets')">Markets overview</a><a onclick="go('mk_equities')">Equities</a><a onclick="go('mk_currencies')">Currencies and rates</a><a onclick="go('mk_commodities')">Commodities and energy</a><a onclick="go('mk_terminal')">Market data</a></div></div><div class="nav-i" data-nav="economy"><a onclick="go('economy')">Economy</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop"><div class="drop-t">SECTIONS</div><a onclick="go('economy')">Economy overview</a><a onclick="go('ec_finance')">Finance</a><a onclick="go('ec_companies')">Companies</a><a onclick="go('ec_banks')">Banks</a><a onclick="go('ec_debt')">Debt</a></div></div><div class="nav-i" data-nav="policy"><a onclick="go('policy')">Policy</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop"><div class="drop-t">SECTIONS</div><a onclick="go('policy')">Policy overview</a><a onclick="go('politics')">Politics</a></div></div><div class="nav-i" data-nav="global"><a onclick="go('global')">Global Lens</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop"><div class="drop-t">SECTIONS</div><a onclick="go('global')">Global Lens</a><a onclick="go('climate')">Climate</a></div></div><div class="nav-i" data-nav="sport"><a onclick="go('sport')">Sport</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop"><div class="drop-t">SECTIONS</div><a onclick="go('sport')">Sport home</a><a onclick="go('sport_brackets')">Bracket Board Challenge</a></div></div><div class="nav-i gold drop-r" data-nav="myledger360"><a onclick="go('myledger360')">My Ledger 360</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop wide"><div class="drop-about"><div class="drop-t">WHAT IS MY LEDGER 360?</div><p>My Ledger 360 is where you do your money planning. Build your budget, set your goals, track your debt, savings and investments, and get your plan.</p></div><div class="drop-t">GAMES AND TOOLS</div><a onclick="go('sport_brackets')">Bracket Board Challenge</a><a onclick="go('puzzles')">Crossword Run</a><a onclick="go('pfinance')">Personal Finance</a><a onclick="nav('plan360')">Open My Ledger 360</a></div></div></nav>
+      <nav class="ft-nav nav-row"><div class="nav-i" data-nav="home"><a onclick="go('home')">Home</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop"><div class="drop-t">SECTIONS</div><a onclick="go('home')">The front page</a><a onclick="go('opinion')">Opinion</a><a onclick="go('investigations')">Investigations</a></div></div><div class="nav-i" data-nav="markets"><a onclick="go('markets')">Markets</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop"><div class="drop-t">SECTIONS</div><a onclick="go('markets')">Markets overview</a><a onclick="go('mk_equities')">Equities</a><a onclick="go('mk_currencies')">Currencies and rates</a><a onclick="go('mk_commodities')">Commodities and energy</a><a onclick="go('mk_terminal')">Market data</a></div></div><div class="nav-i" data-nav="economy"><a onclick="go('economy')">Economy</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop"><div class="drop-t">SECTIONS</div><a onclick="go('economy')">Economy overview</a><a onclick="go('ec_finance')">Finance</a><a onclick="go('ec_companies')">Companies</a><a onclick="go('ec_banks')">Banks</a><a onclick="go('ec_debt')">Debt</a></div></div><div class="nav-i" data-nav="policy"><a onclick="go('policy')">Policy</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop"><div class="drop-t">SECTIONS</div><a onclick="go('policy')">Policy overview</a><a onclick="go('politics')">Politics</a></div></div><div class="nav-i" data-nav="global"><a onclick="go('global')">Global Lens</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop"><div class="drop-t">SECTIONS</div><a onclick="go('global')">Global Lens</a><a onclick="go('climate')">Climate</a></div></div><div class="nav-i" data-nav="sport"><a onclick="go('sport')">Sport</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop"><div class="drop-t">SECTIONS</div><a onclick="go('sport')">Sport home</a><a onclick="go('sport_brackets')">Bracket Board Challenge</a></div></div><div class="nav-i" data-nav="lifestyle"><a onclick="go('lifestyle')">Life &amp; Arts</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop"><div class="drop-t">SECTIONS</div><a onclick="go('lifestyle')">Life &amp; Arts overview</a><a onclick="go('carnival')">Carnival</a><a onclick="go('arts')">Arts and culture</a><a onclick="go('food')">Food</a><div class="drop-t" style="margin-top:8px">GUIDES</div><a onclick="window._islGo('la/ledger-table.html')">The Ledger Table</a><a onclick="location.href='ledger-weather.html'">Weather</a></div></div><div class="nav-i gold drop-r" data-nav="myledger360"><a onclick="go('myledger360')">My Ledger 360</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop wide"><div class="drop-about"><div class="drop-t">WHAT IS MY LEDGER 360?</div><p>My Ledger 360 is where you do your money planning. Build your budget, set your goals, track your debt, savings and investments, and get your plan.</p></div><div class="drop-t">GAMES AND TOOLS</div><a onclick="go('sport_brackets')">Bracket Board Challenge</a><a onclick="go('puzzles')">Crossword Run</a><a onclick="go('pfinance')">Personal Finance</a><a onclick="nav('plan360')">Open My Ledger 360</a></div></div></nav>
     </div>
     <div class="ft-hd-r">
       <button class="ft-search" onclick="openSearch()" aria-label="Search the Ledger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
@@ -3209,7 +3210,7 @@ footer{background:var(--ink);color:var(--paper);padding:44px 0 26px}
   <div class="drawer-body">
     <div class="dg"><h5>News</h5>
       <a onclick="nav('home')">Home</a><a onclick="nav('economy')">Economy</a><a onclick="nav('markets')">Markets</a><a onclick="nav('ec_finance')">Finance</a><a onclick="nav('ec_companies')">Companies</a><a onclick="nav('policy')">Policy</a><a onclick="nav('politics')">Politics</a><a onclick="nav('global')">Global Lens</a><a onclick="nav('climate')">Climate</a></div>
-    <div class="dg"><h5>Opinion &amp; Features</h5><a onclick="nav('opinion')">Opinion</a><a onclick="nav('features')">Features</a><a onclick="nav('investigations')">Investigations</a></div>
+    <div class="dg"><h5>Opinion &amp; Features</h5><a onclick="nav('opinion')">Opinion</a><a onclick="closeDrawer();goOp('op-columnists')">Columnists</a><a onclick="closeDrawer();goOp('op-analysis')">Analysis</a><a onclick="closeDrawer();goOp('op-letters')">Letters</a><a onclick="nav('features')">Features</a><a onclick="nav('investigations')">Investigations</a></div>
     <details class="dw-acc dg"><summary><h5 style="margin:0">Ledger Sport<span class="caret" style="float:right">&#9656;</span></h5></summary><div class="dw-isles" id="dwSports"></div></details>
     <details class="dw-acc dg"><summary><h5 style="margin:0">Islands<span class="caret" style="float:right">&#9656;</span></h5></summary><div class="dw-isles" id="dwIsles"></div></details>
     <div class="dg"><h5>Life &amp; Arts</h5>
@@ -7208,7 +7209,52 @@ var XW_BANK=[
  ['SUGARCANE','Crop once central to Caribbean economies'],['SOVEREIGNTY','Full authority of a state'],['DEVALUATION','Official cut in a currency’s value'],
  ['COMPOUNDING','Interest earned on past interest'],['INDEPENDENCE','Freedom from outside rule'],['COMMONWEALTH','Association of former British territories'],
  ['EMANCIPATION','Freedom from slavery'],['ENTREPRENEUR','Person who starts a business'],['PHILANTHROPY','Giving money and time to good causes'],
- ['INTERNATIONAL','Between nations']
+ ['INTERNATIONAL','Between nations'],
+['ARCHIPELAGO','Chain of islands'],
+['BARBADOS','Eastern Caribbean island nation'],
+['JAMAICA','Island nation known for reggae'],
+['TRINIDAD','Twin-island nation with Tobago'],
+['GRENADA','Spice island nation'],
+['PLANTATION','Large estate growing a single crop'],
+['INSURANCE','Cover against loss, paid by premium'],
+['MORTGAGE','Loan secured on property'],
+['PENSION','Retirement income'],
+['ANNUITY','Regular payments bought with a lump sum'],
+['LIQUIDITY','Ease of turning assets into cash'],
+['SOLVENCY','Ability to meet long-term debts'],
+['DEFICIT','Shortfall when spending exceeds income'],
+['SURPLUS','Amount left over after costs'],
+['ARBITRAGE','Profit from price gaps across markets'],
+['PORTFOLIO','Collection of investments'],
+['DERIVATIVE','Contract whose value comes from an asset'],
+['COLLATERAL','Asset pledged against a loan'],
+['ENDOWMENT','Fund that yields income for a cause'],
+['REGULATOR','Body that sets and enforces rules'],
+['STIMULUS','Government spending to boost demand'],
+['AUSTERITY','Spending cuts to reduce debt'],
+['BENCHMARK','Standard for comparing performance'],
+['DIVESTMENT','Sale of an asset or stake'],
+['ACQUISITION','Purchase of one firm by another'],
+['MERGER','Combination of two companies'],
+['FIDUCIARY','Person bound to act in another’s interest'],
+['ASSET','Something of value an owner holds'],
+['CAPITAL','Money used to produce more money'],
+['HARVEST','Gathering of crops at season end'],
+['ARCHIVE','Store of historical records'],
+['DISPATCH','Official report sent from the field'],
+['EDITORIAL','Newspaper’s own opinion piece'],
+['CORRESPONDENT','Journalist reporting from a distant place'],
+['INVESTIGATION','Deep inquiry into wrongdoing'],
+['FEATURE','Long-form report, not opinion'],
+['COLUMNIST','Writer of regular opinion pieces'],
+['MANUSCRIPT','Unpublished written work'],
+['ORGANIZATION','Body formed for a shared purpose'],
+['DEVELOPMENT','Growth of an economy over time'],
+['INFRASTRUCTURE','Roads, ports and power networks'],
+['PROSPERITY','State of economic well-being'],
+['CONTAINER','Shipping box for freight'],
+['FREIGHT','Goods carried by ship or air'],
+['SOVEREIGN','Independent state, or its government debt']
 ];
 var XW_LEVELS=[
  {size:7,n:6,min:4,max:5},{size:9,n:8,min:4,max:7},{size:9,n:9,min:4,max:8},{size:11,n:10,min:5,max:9},{size:11,n:11,min:4,max:9},
@@ -7314,7 +7360,7 @@ function xwRender(){
   }
   var across=XW.entries.filter(function(e){return e.dir==='across';}), down=XW.entries.filter(function(e){return e.dir==='down';});
   function li(e){ var i=XW.entries.indexOf(e); return '<li data-e="'+i+'" onclick="xwPickClue('+i+')"><b>'+e.n+'</b> '+esc(e.clue)+'</li>'; }
-  g.innerHTML='<div class="wr-top"><span class="wr-lv">'+(XW.daily?('Daily &middot; '+XW.daily+' &middot; '+XW.entries.length+' answers'):('Level '+XW.level+' of 10 &middot; '+XW.entries.length+' answers'))+'</span><span class="wr-clock" id="xwClock"></span></div>'
+  g.innerHTML='<div class="wr-top"><span class="wr-lv">'+(XW.daily?(XW.daily+' &middot; '+XW.entries.length+' answers'):('Level '+XW.level+' of 10 &middot; '+XW.entries.length+' answers'))+'</span><span class="wr-clock" id="xwClock"></span></div>'
    +'<div class="wr-bar"><i id="xwBar"></i></div>'
    +'<div class="xw-grid" id="xwGrid" style="grid-template-columns:repeat('+XW.size+',minmax(0,1fr))">'+cells+'</div>'
    +'<div class="xw-clues"><div><h4>Across</h4><ul>'+across.map(li).join('')+'</ul></div><div><h4>Down</h4><ul>'+down.map(li).join('')+'</ul></div></div>'
@@ -7419,25 +7465,36 @@ function xwHint(){
   wrMsgX('A letter is revealed. -40 points.');
   xwCheck(); xwPaint();
 }
-function xwDaily(dayKey){
-  XW_SEED=hashStr('ledger-daily-'+dayKey);
+var XW_KINDS={
+  daily:{name:'Daily',seed:'ledger-daily-',cfg:{size:13,n:15,min:4,max:13}},
+  polymath:{name:'Polymath',seed:'ledger-polymath-',cfg:{size:15,n:16,min:5,max:15}},
+  sunday:{name:'Sunday',seed:'ledger-sunday-',cfg:{size:15,n:15,min:5,max:14}}
+};
+function xwSundayKey(off){ var d=new Date(Date.now()); d.setUTCDate(d.getUTCDate()-d.getUTCDay()-7*off); return d.toISOString().slice(0,10); }
+function xwDaily(dayKey,kind){
+  kind=kind||'daily'; var K=XW_KINDS[kind]||XW_KINDS.daily;
+  XW_SEED=hashStr(K.seed+dayKey);
   var g;
-  try{ g=xwBuild(XW_LEVELS[7]); } finally { XW_SEED=null; }
+  try{ g=xwBuild(K.cfg); } finally { XW_SEED=null; }
   XW.level=0; XW.size=g.size; XW.cells=g.cells; XW.entries=g.entries; XW.num=g.num;
-  XW.user={}; XW.rev={}; XW.solved={}; XW.hints=0; XW.on=true; XW.daily=dayKey; XW.limit=1e9; XW.lvStart=Date.now();
+  XW.user={}; XW.rev={}; XW.solved={}; XW.hints=0; XW.on=true; XW.daily=K.name+' \u00b7 '+dayKey; XW.limit=1e9; XW.lvStart=Date.now();
   XW.sel=xwKeys(XW.entries[0])[0]; XW.dir=XW.entries[0].dir;
   xwRender();
   clearInterval(XW.timer); XW.timer=setInterval(xwTick,200); xwTick();
 }
 function xwDailyListHTML(){
-  var out='';
-  for(var o=0;o<7;o++){
-    var k=xwDayKey(o);
-    var lab=(o===0)?'Today':((o===1)?'Yesterday':new Date(Date.now()-o*86400000).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}));
-    out+='<button class="xw-dl" type="button" onclick="xwDaily(\''+k+'\')">'+lab+'</button>';
-  }
+  function chip(kind,k,lab){ return '<button class="xw-dl" type="button" onclick="xwDaily(\''+k+'\',\''+kind+'\')">'+lab+'</button>'; }
+  function lab(off){ return (off===0)?'Today':((off===1)?'Yesterday':new Date(Date.now()-off*86400000).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})); }
+  var out='<div class="xw-dgroup"><span class="xw-dk">Daily, 13 by 13</span>';
+  for(var o=0;o<7;o++) out+=chip('daily',xwDayKey(o),lab(o));
+  out+='</div><div class="xw-dgroup"><span class="xw-dk">Polymath, 15 by 15, the hard one</span>';
+  for(var q=0;q<5;q++) out+=chip('polymath',xwDayKey(q),lab(q));
+  out+='</div><div class="xw-dgroup"><span class="xw-dk">Sunday, 15 by 15, weekly</span>';
+  for(var w=0;w<4;w++){ var sk=xwSundayKey(w); out+=chip('sunday',sk,'Sunday '+sk); }
+  out+='</div>';
   return out;
 }
+
 function xwReveal(){
   if(!XW.on) return;
   clearInterval(XW.timer); XW.on=false;
@@ -7536,6 +7593,7 @@ function wordRunView(){
    +'<aside class="wr-side"><h3>Leaderboard</h3><div id="wrBoard" class="wr-board">Loading...</div><div id="wrRank" class="wr-rank"></div></aside>'
    +'</div></div>';
 }
+function goOp(id){ go('opinion'); setTimeout(function(){ opScroll(id); },350); }
 function featuresView(){
   var items=bySec('Features');
   var body=items.length
@@ -7603,7 +7661,7 @@ var XW_CSS='.xw-grid{display:grid;gap:3px;background:#0a2c31;padding:6px;border-
 +'.xw-clues li.xw-done{text-decoration:line-through;opacity:.55}'
 +'.xw-dhead{font-family:JetBrains Mono,ui-monospace,monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8FD6C4;margin:24px 0 4px}'
 +'.xw-dp{font-size:13px;color:#cfe0dc;margin:0 0 10px;max-width:520px}'
-+'.xw-dlist{display:flex;flex-wrap:wrap;gap:8px}'
++'.xw-dlist{display:block}.xw-dgroup{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}.xw-dk{width:100%;font-family:JetBrains Mono,ui-monospace,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#cfe0dc;margin-bottom:2px}'
 +'.xw-dl{background:transparent;color:#FBF6E9;border:1px solid rgba(251,246,233,.4);border-radius:999px;padding:7px 12px;font-family:JetBrains Mono,ui-monospace,monospace;font-size:11px;letter-spacing:.06em;cursor:pointer}'
 +'@media(max-width:520px){.xw-clues{grid-template-columns:1fr}}';
 
