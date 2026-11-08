@@ -6930,13 +6930,26 @@ var BK6_CSS='@keyframes bkfade{from{opacity:0;transform:translateY(8px)}to{opaci
 +'@media(min-width:1366px){.bk-regions{grid-template-columns:repeat(2,minmax(0,1fr))}}'
 +'@media(prefers-reduced-motion:reduce){.bkp-tk,.bkp-live:before,.bk-center,.bkp-p.on{animation:none}}';
 var BK7_CSS='.bkp-grid{display:grid !important;align-items:start !important}'
-+'@media(min-width:900px){.bkp-grid{grid-template-columns:170px minmax(0,1fr) 170px !important;gap:16px !important}.bkp-adcol{display:flex !important;flex-direction:column !important;position:sticky !important;top:96px !important;align-self:start !important;width:auto !important}.bkp-adcol.l{grid-column:1 !important;grid-row:1 !important;border-right:1px solid var(--rule) !important;padding-right:18px !important}.bkp-adcol.r{grid-column:3 !important;grid-row:1 !important;border-left:1px solid var(--rule) !important;padding-left:18px !important}.bkp-main{grid-column:2 !important;grid-row:1 !important}.bk-regions{grid-template-columns:minmax(0,1fr) !important}}'
++'@media(min-width:900px){.bkp-grid{grid-template-columns:170px minmax(0,1fr) 170px !important;gap:16px !important}.bkp-adcol{display:flex !important;flex-direction:column !important;position:static !important;align-self:stretch !important;width:auto !important}.bkp-adcol.l{grid-column:1 !important;grid-row:1 !important;border-right:1px solid var(--rule) !important;padding-right:18px !important}.bkp-adcol.r{grid-column:3 !important;grid-row:1 !important;border-left:1px solid var(--rule) !important;padding-left:18px !important}.bkp-main{grid-column:2 !important;grid-row:1 !important}.bk-regions{grid-template-columns:minmax(0,1fr) !important}}'
 +'@media(min-width:1100px){.bkp-grid{grid-template-columns:200px minmax(0,1fr) 200px !important;gap:18px !important}}'
 +'@media(min-width:1280px){.bkp-grid{grid-template-columns:220px minmax(0,1fr) 220px !important;gap:20px !important}}'
 +'@media(min-width:1366px){.bk-regions{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}'
 +'@media(min-width:1440px){.bkp-grid{grid-template-columns:250px minmax(0,1fr) 250px !important;gap:24px !important}}'
 +'@media(max-width:899px){.bkp-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:12px !important}.bkp-adcol{display:contents !important}.bkp-adcol.l .bkp-ad{order:1}.bkp-adcol.r .bkp-ad:nth-child(1){order:2}.bkp-main{grid-column:1 / -1 !important;grid-row:auto !important;order:4}}'
-+'@media(max-width:639px){.bkp-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}';
++'@media(max-width:639px){.bkp-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}'
+var BK8_CSS='@media(min-width:900px){.bkp-adcol{position:static !important;justify-self:stretch !important;max-height:1500px !important}.bkp-adcol .bkp-ad{flex:1 1 auto !important;height:auto !important;min-height:640px !important}.bkp-adcol .bkp-ad a{position:absolute;left:0;right:0;top:28px;bottom:0;display:block}.bkp-adcol .bkp-ad img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;border-radius:0;box-shadow:none}}'
++'@media(min-width:900px){.bkp-head .bkp-hr{min-width:0 !important;flex:0 1 250px !important;padding:10px 14px !important;border-top-width:3px !important}.bkp-head .bk-clock{gap:9px !important}.bkp-head .bk-clock b{font-size:15px !important;line-height:1.1 !important}.bkp-head .bk-clock i{font-size:8px !important;margin-top:3px !important}.bkp-head .bkp-cdn{font-size:12px !important;margin-top:6px !important}}'
++'.bkp-head>*{position:relative}'
++'.bkp-head::after{content:"";position:absolute;top:0;bottom:0;left:-45%;width:38%;background:linear-gradient(100deg,rgba(231,194,90,0),rgba(231,194,90,.22),rgba(231,194,90,0));pointer-events:none;animation:bkhsheen 7s ease-in-out infinite}'
++'@keyframes bkhsheen{0%{left:-45%}60%,100%{left:120%}}'
++'@keyframes bkpop{0%{transform:scale(.9)}100%{transform:scale(1)}}'
++'.bkp-p.on .bk-reg{animation:bkfade .6s ease both}'
++'.bkp-p.on .bk-reg:nth-child(2){animation-delay:.08s}.bkp-p.on .bk-reg:nth-child(3){animation-delay:.16s}.bkp-p.on .bk-reg:nth-child(4){animation-delay:.24s}'
++'.bk-picked{animation:bkpop .38s cubic-bezier(.2,.9,.3,1.3)}'
++'.bk-bar i{transition:width .6s ease}'
++'.bkp-p.is-done .bk-prog{animation:bkglow 1.6s ease 3}'
++'.bkp-p.is-done .bkp-board{box-shadow:0 0 0 2px #e7c25a,0 0 30px rgba(231,194,90,.45)}'
++'@media(prefers-reduced-motion:reduce){.bkp-head::after,.bkp-p.on .bk-reg,.bk-picked,.bkp-p.is-done .bk-prog{animation:none !important}}';
 function bkAdHTML(){
   return '<aside class="bkp-adcol l" aria-label="Advertisement"><div class="bkp-ad"><div class="bkp-adl">Advertisement</div><a href="https://www.nagico.com/" target="_blank" rel="noopener"><img src="news-img/ad-nagico-ambest.jpg" alt="Advertisement: NAGICO, AM Best upgrades NAGICO Insurances to A- Excellent. Scan for nagico.com or call 1 (721) 542-2739" loading="lazy"></a></div></aside>';
 }
@@ -6946,7 +6959,9 @@ function bkTally(panel){
   var n=parseInt(pr.getAttribute('data-n'),10)||0;
   var c=panel.querySelectorAll('.bk-mt .bk-picked').length;
   var bar=panel.querySelector('.bk-bar i'); if(bar) bar.style.width=(n?Math.round(c/n*100):0)+'%';
-  pr.textContent=c+' of '+n+' picks made';
+  var done=n>0&&c>=n;
+  panel.classList.toggle('is-done',done);
+  pr.textContent=done?'Bracket complete. Subscribe to enter.':c+' of '+n+' picks made';
 }
 function bkPick(el){
   var panel=el.closest('.bkp-p'); if(!panel) return;
@@ -6989,7 +7004,7 @@ function bracketLandingView(){
       +'<div class="bkp-src">Source: <a href="'+B.srcUrl+'" target="_blank" rel="noopener">'+esc(B.src)+'</a></div></div>'
       +'</div>';
   }).join('');
-  return '<div class="bkp-wrap"><style>'+bkCss()+BK2_CSS+BK3_CSS+BK4_CSS+BK5_CSS+BK6_CSS+BK7_CSS+'</style>'
+  return '<div class="bkp-wrap"><style>'+bkCss()+BK2_CSS+BK3_CSS+BK4_CSS+BK5_CSS+BK6_CSS+BK7_CSS+BK8_CSS+'</style>'
     +'<div class="bkp-top"><a class="bkp-back" onclick="go(&#39;sport&#39;)">&larr; Back to Sports</a><span class="bkp-crumb">Sports &middot; Brackets</span></div>'
     +'<h1 class="bkp-h">Build your bracket</h1>'
     +'<p class="bkp-deck">Pick every game, follow the Ledger&rsquo;s picks, and compare your bracket with other members.</p>'
