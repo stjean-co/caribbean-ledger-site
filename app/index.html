@@ -6538,6 +6538,20 @@ function sportLeaguesStrip(){
   return '<section class="splg-wrap"><div class="splg-h">Major leagues<span>followed across the region, with Caribbean players and fans in every one</span></div><div class="splg">'+tiles+'</div></section>';
 }
 var SPS_TAG={next:'Upcoming',gold:'Gold',sil:'Silver',bro:'Bronze'};
+var NCAA_SUBS=[['Football',/football/i],['Basketball (Men)',/(men'?s|\bmen\b).*basketball|basketball.*\bmen\b/i],['Basketball (Women)',/(women'?s|\bwomen\b).*basketball|basketball.*\bwomen\b/i],['Soccer',/soccer/i],['Track & Field',/track|field/i]];
+function ncaaGroups(list,SPa,cardOf){
+  var ncaa=list.filter(function(s){return /NCAA/.test((s.comp||'')+' '+(s.main||'')+' '+(s.note||'')+' '+(s.sport||''));});
+  return NCAA_SUBS.map(function(S){
+    var name=S[0], re=S[1];
+    var res=ncaa.filter(function(s){return re.test((s.comp||'')+' '+(s.main||'')+' '+(s.sport||''));})[0];
+    var story=SPa.filter(function(a){return /NCAA/.test(a.headline||'')&&re.test(a.headline||'');})[0];
+    var card;
+    if(res) card=cardOf(res);
+    else if(story) card='<div class="sps-card sps-story" onclick="open_(&#39;'+story.id+'&#39;)"><div class="sps-top"><span class="sps-tag">Ledger</span><span class="sps-comp">NCAA '+esc(name)+'</span></div><div class="sps-main">'+esc(story.headline)+'</div><div class="sps-meta">'+esc(story.byline||'The Caribbean Ledger')+'</div></div>';
+    else card='<div class="sps-card"><div class="sps-top"><span class="sps-tag">Desk</span><span class="sps-comp">NCAA '+esc(name)+'</span></div><div class="sps-main">'+(name==='Track & Field'?'NCAA Division I Indoor and Outdoor Track &amp; Field Championships. Results post here as they are verified.':'Results post here as they are verified.')+'</div><div class="sps-meta"></div></div>';
+    return '<div class="sps-grp" data-sp="NCAA" data-sub="'+esc(name)+'"><div class="sps-chip">NCAA '+esc(name)+'</div>'+card+'</div>';
+  }).join('');
+}
 function sportScoreRow(){
   var list=(typeof SCORES!=='undefined'&&SCORES)?SCORES:[];
   var order=[],groups={};
@@ -6557,7 +6571,7 @@ function sportScoreRow(){
   var scoreGrps=order.map(function(k){
     return '<div class="sps-grp" data-sp="'+esc(k)+'"><div class="sps-chip">'+esc(k)+'</div>'+groups[k].map(cardOf).join('')+'</div>';
   }).join('');
-  var lgGrps=SP_LEAGUES.map(function(L){
+  var lgGrps=SP_LEAGUES.map(function(L){ if(L.k==='NCAA') return ncaaGroups(list,SPa,cardOf);
     var res=list.filter(function(s){return L.re.test((s.comp||'')+' '+(s.main||'')+' '+(s.note||'')+' '+(s.sport||''));})[0];
     var story=SPa.filter(function(a){return L.ar.test(a.headline||'');})[0];
     var card;
@@ -6566,9 +6580,9 @@ function sportScoreRow(){
     else card='<div class="sps-card"><div class="sps-top"><span class="sps-tag">Desk</span><span class="sps-comp">'+esc(L.k)+'</span></div><div class="sps-main">Results post here as they are verified.</div><div class="sps-meta"></div></div>';
     return '<div class="sps-grp" data-sp="'+esc(L.k)+'"><div class="sps-chip">'+esc(L.k)+'</div>'+card+'</div>';
   }).join('');
-  var opts='<option value="all">All</option>'+order.concat(SP_LEAGUES.map(function(L){return L.k;})).map(function(k){return '<option value="'+esc(k)+'">'+esc(k)+'</option>';}).join('');
+  var opts='<option value="all">All</option>'+order.concat(SP_LEAGUES.map(function(L){return L.k;})).map(function(k){return '<option value="'+esc(k)+'">'+esc(k)+'</option>'+(k==='NCAA'?NCAA_SUBS.map(function(S){return '<option value="NCAA:'+esc(S[0])+'">&nbsp;&nbsp;NCAA: '+esc(S[0])+'</option>';}).join(''):'');}).join('');
   return '<section class="sps" aria-label="Scores"><div class="sps-sel">Scores:<select onchange="sportScoreFilter(this.value)">'+opts+'</select></div>'
-    +'<div class="sps-row" id="spsRow">'+scoreGrps+lgGrps+'</div>'
+    +'<button class="sps-prev" onclick="sportScoreScroll(-1)" aria-label="Scroll scores back">&lsaquo;</button><div class="sps-row" id="spsRow">'+scoreGrps+lgGrps+'</div>'
     +'<button class="sps-next" onclick="sportScoreScroll(1)" aria-label="Scroll scores">&rsaquo;</button></section>';
 }
 function teamSlug(n){return String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
@@ -6582,7 +6596,17 @@ function spsGameCard(s){
   }).join('');
   return '<div class="sps-card sps-g" title="'+esc(s.comp||'')+'"><div class="sps-st"><span class="'+(up?'up':'fin')+'">'+esc(g.st)+'</span><span>'+esc(g.when||s.date||'')+'</span></div>'+rows+'</div>';
 }
-function sportScoreFilter(v){document.querySelectorAll('#spsRow .sps-grp').forEach(function(g){g.style.display=(v==='all'||g.getAttribute('data-sp')===v)?'':'none';});}
+function sportScoreFilter(v){
+  var sub=(v.indexOf('NCAA:')===0)?v.slice(5):null;
+  document.querySelectorAll('#spsRow .sps-grp').forEach(function(g){
+    var sp=g.getAttribute('data-sp'), ss=g.getAttribute('data-sub'), show;
+    if(v==='all') show=true;
+    else if(sub) show=(sp==='NCAA'&&ss===sub);
+    else show=(sp===v);
+    g.style.display=show?'':'none';
+  });
+  var r=document.getElementById('spsRow'); if(r) r.scrollLeft=0;
+}
 function sportScoreScroll(d){var r=document.getElementById('spsRow');if(r)r.scrollBy({left:d*400,behavior:'smooth'});}
 function spPairMedia(a,label){
   var has=((COVERS[a.id]||{}).img||a.img);
@@ -6646,6 +6670,8 @@ var SPORT_CSS='.sp-topbar2{width:100%;justify-content:flex-end;border-bottom:non
 +'.sps-meta{font-size:10.5px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
 +'.sps-next{flex:none;width:36px;border:none;border-left:1px solid var(--rule);background:#FBF6E9;color:var(--ink);font-size:20px;cursor:pointer}'
 +'.sps-next:hover{background:#F3ECDC}'
++'.sps-prev{flex:none;width:36px;border:none;border-right:1px solid var(--rule);background:#FBF6E9;color:var(--ink);font-size:20px;cursor:pointer;padding:0}'
++'.sps-prev:hover{background:#F3ECDC}'
 +'.spf-vis{cursor:pointer;aspect-ratio:auto;height:460px;max-height:none;overflow:hidden}.spf-vis img,.spf-vis video{width:100%;height:100%;object-fit:cover;display:block}'
 +'.spf-panel{background:#F4E3D3;padding:30px 32px;cursor:pointer;text-align:left}'
 +'.spf-k{display:block;font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9E1B32}'
