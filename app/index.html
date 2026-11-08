@@ -6616,11 +6616,11 @@ function brkPaint(){
 }
 if(!window._brkTick){window._brkTick=setInterval(brkPaint,1000);}
 function bkSlot(seed,label){
-  return '<div class="bk-tm">'+(seed!=null?'<span class="bk-sd">'+seed+'</span>':'')+'<span class="bk-nm">'+esc(label||'TBD')+'</span></div>';
+  return '<div class="bk-tm">'+(seed!=null?'<span class="bk-sd">'+seed+'</span>':'<span class="bk-sd bk-blank"></span>')+'<i class="bk-lg" aria-hidden="true"></i><span class="bk-nm">'+(label===''?'':esc(label||'TBD'))+'</span></div>';
 }
 function bkMatch(pair,idx){
   if(pair) return '<div class="bk-mt">'+bkSlot(pair[0])+bkSlot(pair[1])+'</div>';
-  return '<div class="bk-mt bk-later">'+bkSlot(null,'Winner')+bkSlot(null,'Winner')+'</div>';
+  return '<div class="bk-mt bk-later">'+bkSlot(null,'')+bkSlot(null,'')+'</div>';
 }
 function bkRoundCol(title,items,isFirst){
   return '<div class="bk-col'+(isFirst?' bk-first':'')+'"><div class="bk-ch">'+esc(title)+'</div><div class="bk-stack">'+items.map(function(it){return it;}).join('')+'</div></div>';
@@ -6644,11 +6644,17 @@ function bkItems(R){
   else for(var i=0;i<R.n;i++) out.push(bkMatch(null));
   return out;
 }
+var BK_VENUE={'South':'San Antonio','West':'Los Angeles','Midwest':'Kansas City','East':'New York'};
+function bkLegend(k){
+  var n={mm:63,mmw:63,cfb:11,nfl:13,nba:15}[k]||0;
+  return '<div class="bk-legend"><span><i class="lg lg-pick"></i>Ledger pick</span><span><i class="lg lg-you"></i>Your pick</span><span><i class="lg lg-fin"></i>Final</span><span class="bk-prog">0 of '+n+' picks</span></div>';
+}
 function bkTreeRegion(name,rounds,mirror){
   var cols=rounds.map(function(R){return bkCol(R.t,bkItems(R));});
   if(mirror) cols.reverse();
   var bye=rounds[0].bye?'<div class="bk-byes">'+esc(rounds[0].bye)+'.</div>':'';
-  return '<div class="bk-reg"><div class="bk-rh"><span>'+esc(name)+'</span><em>'+(mirror?'':'')+'</em></div><div class="bk-rc'+(mirror?' mir':'')+'">'+cols.join('')+'</div>'+bye+'</div>';
+  var venue=BK_VENUE[name];
+  return '<div class="bk-reg"><div class="bk-rh"><span>'+esc(name)+'</span>'+(venue?'<em>'+esc(venue)+'</em>':'')+'</div><div class="bk-rc'+(mirror?' mir':'')+'">'+cols.join('')+'</div>'+bye+'</div>';
 }
 function bkCenter(title,cards){
   return '<div class="bk-center"><div class="bk-ch bk-ch-c">'+esc(title)+'</div>'+cards+'</div>';
@@ -6753,6 +6759,15 @@ function bkCd(B){
   if(BK_EXTRA_CD[B.k]) return BK_EXTRA_CD[B.k];
   return {label:'Entries lock in',iso:B.lock,note:'Locks 24 hours before the first game'};
 }
+var BK3_CSS='.bk-reg .bk-rh em{font-style:normal;text-transform:none;letter-spacing:.02em;font-weight:500;color:var(--muted);font-size:12px}'
++'.bk-mt{position:relative}'
++'.bk-sd{min-width:18px;height:16px;border-radius:3px;background:#1b1a17;color:#fff;font-size:9.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 3px;flex:none}'
++'.bk-sd.bk-blank{background:#e4dccb}'
++'.bk-lg{flex:none;width:14px;height:14px;border-radius:50%;background:#f1ece0;border:1px solid #e0d7c2;display:inline-block}'
++'.bk-legend{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-family:JetBrains Mono,ui-monospace,monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid #efe8d7}'
++'.lg{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}'
++'.lg-pick{background:#B89849}.lg-you{background:#1b1a17}.lg-fin{background:#e4dccb}'
++'.bk-prog{margin-left:auto;color:var(--gold-d);font-weight:700}';
 var BK2_CSS='.bks{margin:0 0 24px}'
 +'.bks .sps-sel{width:118px}'
 +'.bks-all{background:none;border:0;padding:0;text-align:left;font-family:JetBrains Mono,ui-monospace,monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--ink);cursor:pointer;border-bottom:1px solid var(--gold);align-self:flex-start;margin-top:4px}'
@@ -6811,7 +6826,7 @@ function sportBracketCountdown(){
     {chip:'NBA',items:[BRK_SETS[4]]}
   ];
   var cards=groups.map(function(g){return '<div class="sps-grp" data-sp="BRACKETS"><div class="sps-chip">'+esc(g.chip)+'</div>'+g.items.map(bkCardHTML).join('')+'</div>';}).join('');
-  return '<section class="sps bks" aria-label="Build your bracket"><style>'+bkCss()+BK2_CSS+'</style>'
+  return '<section class="sps bks" aria-label="Build your bracket"><style>'+bkCss()+BK2_CSS+BK3_CSS+'</style>'
     +'<div class="sps-sel">Brackets:<button class="bks-all" onclick="go(&#39;sport_brackets&#39;)">Build your bracket &rarr;</button></div>'
     +'<button class="sps-prev" onclick="bkScroll(-1)" aria-label="Scroll brackets back">&lsaquo;</button>'
     +'<div class="sps-row" id="bkRow">'+cards+'</div>'
@@ -6830,13 +6845,13 @@ function bracketLandingView(){
       +'<div class="bkp-hr"><div class="bkp-cdk">'+esc(cd.label)+'</div>'+brkClock(cd.iso)+'<div class="bkp-cdn">'+esc(cd.note)+'</div></div></div>'
       +'<div class="bkp-facts">'+facts+'</div>'
       +'<p class="bkp-field">'+esc(B.field)+'</p>'
-      +'<div class="bkp-board">'+bkBoard(B.k)+'</div>'
+      +'<div class="bkp-board">'+bkLegend(B.k)+bkBoard(B.k)+'</div>'
       +'<div class="bkp-foot"><button class="bkp-cta" onclick="go(&#39;subscribe&#39;)">Subscribe to enter<small>Entries are for Ledger subscribers. Subscribing is free.</small></button>'
       +'<div class="bkp-lb"><b>Leaderboard</b>Opens when entries are live. Points are awarded after each game, using the official scores.</div>'
       +'<div class="bkp-src">Source: <a href="'+B.srcUrl+'" target="_blank" rel="noopener">'+esc(B.src)+'</a></div></div>'
       +'</div>';
   }).join('');
-  return '<div class="bkp-wrap"><style>'+bkCss()+BK2_CSS+'</style>'
+  return '<div class="bkp-wrap"><style>'+bkCss()+BK2_CSS+BK3_CSS+'</style>'
     +'<div class="bkp-top"><a class="bkp-back" onclick="go(&#39;sport&#39;)">&larr; Back to Sports</a><span class="bkp-crumb">Sports &middot; Brackets</span></div>'
     +'<h1 class="bkp-h">Build your bracket</h1>'
     +'<p class="bkp-deck">Pick every game, follow the Ledger&rsquo;s picks, and compare your bracket with other members.</p>'
