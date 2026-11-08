@@ -6763,18 +6763,26 @@ function bkSave(panel){
     for(var i=0;i<tms.length;i++){ names.push(bkNameOf(tms[i])); if(tms[i].classList.contains('bk-picked')) picks.push(i); }
     localStorage.setItem(BK_STORE+k+'.v1', JSON.stringify({n:names,p:picks}));
   }catch(e){}
+  if(panel&&!panel._quiet) bkRemoteSave(panel);
+}
+function bkApplyState(panel,d){
+  var tms=panel.querySelectorAll('.bk-tm');
+  (d.n||[]).forEach(function(name,i){ if(name&&tms[i]){ tms[i].querySelector('.bk-nm').textContent=name; var mt=tms[i].closest('.bk-mt'); if(mt) mt.classList.remove('bk-later'); } });
+  (d.p||[]).forEach(function(i){ if(tms[i]) tms[i].classList.add('bk-picked'); });
 }
 function bkRestore(){
-  try{
-    BRK_SETS.forEach(function(B){
-      var raw=localStorage.getItem(BK_STORE+B.k+'.v1'); if(!raw) return;
-      var d=JSON.parse(raw), panel=document.getElementById('bkp-'+B.k); if(!panel) return;
-      var tms=panel.querySelectorAll('.bk-tm');
-      (d.n||[]).forEach(function(name,i){ if(name&&tms[i]){ tms[i].querySelector('.bk-nm').textContent=name; var mt=tms[i].closest('.bk-mt'); if(mt) mt.classList.remove('bk-later'); } });
-      (d.p||[]).forEach(function(i){ if(tms[i]) tms[i].classList.add('bk-picked'); });
-      bkTally(panel);
-    });
-  }catch(e){}
+  var w=document.querySelector('.bkp-wrap'); if(!w||w._rs) return; w._rs=true;
+  BRK_SETS.forEach(function(B){
+    var panel=document.getElementById('bkp-'+B.k); if(!panel) return;
+    panel._quiet=true;
+    try{
+      var raw=localStorage.getItem(BK_STORE+B.k+'.v1');
+      if(raw){ bkApplyState(panel,JSON.parse(raw)); bkTally(panel); }
+    }catch(e){}
+    panel._quiet=false;
+    bkRemoteLoad(panel);
+    bkLeaderboard(panel);
+  });
 }
 var BK_ODDS=false;
 var BK_R1P={'1-16':.99,'2-15':.94,'3-14':.85,'4-13':.79,'5-12':.65,'6-11':.63,'7-10':.61,'8-9':.51};
@@ -7160,6 +7168,14 @@ var BK12_CSS='.bkp-fit{margin-left:auto;font-family:JetBrains Mono,ui-monospace,
 +'@media(min-width:900px){.bkp-bw{zoom:.8}}'
 +'@media(min-width:1100px){.bkp-grid{grid-template-columns:200px minmax(0,1fr) 200px !important;gap:18px !important}}'
 +'@media(min-width:1280px){.bkp-grid{grid-template-columns:220px minmax(0,1fr) 220px !important;gap:20px !important}}';
+var BK13_CSS='.bkp-game{font-family:JetBrains Mono,ui-monospace,monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#1F6F73;font-weight:700;margin-top:6px}'
++'.bkp-lbList{margin:6px 0 8px;font-size:13px;color:#0F3D44}'
++'.bkp-lbr{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #efe8d7}'
++'.bkp-lbr span{font-family:JetBrains Mono,ui-monospace,monospace;font-size:11px;color:#A4553F;width:18px}'
++'.bkp-lbr b{margin-left:auto;font-family:JetBrains Mono,ui-monospace,monospace;font-size:11px;font-weight:700}'
++'.bkp-lbn{margin:0 0 8px;font-size:12px}'
++'.bkp-publ{display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer}'
++'.bkp-sync{font-size:11.5px;color:#4a5a5c;margin-top:6px;min-height:14px}';
 var BK_ROT_MS=10000;
 var SPBK_CSS='@keyframes spbkfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}'
 +'.spbk{margin:0 0 18px;padding:0 0 16px;border-bottom:1px solid var(--rule)}'
@@ -7223,6 +7239,7 @@ function bkRotInit(img){ bkRotStart(img.closest('.spbk')); }
   window._spbkObs=new MutationObserver(function(){
     var b=document.querySelector('.spbk');
     if(b&&!b._rot) bkRotStart(b);
+    if(document.querySelector('.bkp-wrap')) bkRestore();
   });
   window._spbkObs.observe(document.documentElement,{childList:true,subtree:true});
 })();
@@ -7264,6 +7281,56 @@ function bkTicker(){
   var one=items.map(function(t){return '<span>'+esc(t)+'</span>';}).join('');
   return '<div class="bkp-ticker" aria-hidden="true"><div class="bkp-tk">'+one+one+'</div></div>';
 }
+var BK_GAME='Bracket Board Challenge';
+var BK_SAVE_T={};
+function bkAuth(){ var s=sbLoadSession(); return (s&&s.access_token&&s.user&&s.user.id)?s:null; }
+function bkPicksOf(panel){
+  var tms=panel.querySelectorAll('.bk-tm'), names=[], picks=[];
+  for(var i=0;i<tms.length;i++){ names.push(bkNameOf(tms[i])); if(tms[i].classList.contains('bk-picked')) picks.push(i); }
+  return {n:names,p:picks};
+}
+function bkSyncNote(panel,t){ var m=panel.querySelector('.bkp-sync'); if(m) m.textContent=t; }
+function bkRemoteSave(panel){
+  var k=panel.id.replace('bkp-','');
+  var s=bkAuth();
+  if(!s){ bkSyncNote(panel,'Sign in to save your bracket to your account.'); return; }
+  var pub=!!(panel.querySelector('.bkp-pub')||{}).checked;
+  clearTimeout(BK_SAVE_T[k]);
+  BK_SAVE_T[k]=setTimeout(function(){
+    var row={user_id:s.user.id, bracket_key:k, display_name:sbUserFromSession(s).name||'Member', picks:bkPicksOf(panel), is_public:pub, updated_at:new Date().toISOString()};
+    bkSyncNote(panel,'Saving...');
+    fetch(SB_URL+'/rest/v1/brackets?on_conflict=user_id,bracket_key',{method:'POST',headers:Object.assign(sbHeaders(s.access_token),{'Prefer':'resolution=merge-duplicates,return=minimal'}),body:JSON.stringify(row)})
+      .then(function(r){ if(r.ok){ bkSyncNote(panel,'Saved to your account.'); bkLeaderboard(panel); } else { bkSyncNote(panel,'Could not save. Sign in again and try once more.'); } })
+      .catch(function(){ bkSyncNote(panel,'Could not save. Check your connection and try again.'); });
+  },700);
+}
+function bkRemoteLoad(panel){
+  var s=bkAuth();
+  if(!s){ bkSyncNote(panel,'Sign in to save your bracket to your account.'); return; }
+  var k=panel.id.replace('bkp-','');
+  fetch(SB_URL+'/rest/v1/brackets?user_id=eq.'+encodeURIComponent(s.user.id)+'&bracket_key=eq.'+k+'&select=picks,is_public',{headers:sbHeaders(s.access_token)})
+    .then(function(r){ return r.ok?r.json():[]; })
+    .then(function(rows){
+      var row=rows&&rows[0]; if(!row) return;
+      panel._quiet=true;
+      if(row.picks) bkApplyState(panel,row.picks);
+      var cb=panel.querySelector('.bkp-pub'); if(cb) cb.checked=!!row.is_public;
+      bkTally(panel);
+      panel._quiet=false;
+      bkSyncNote(panel,'Loaded from your account.');
+    })
+    .catch(function(){});
+}
+function bkLeaderboard(panel){
+  var k=panel.id.replace('bkp-','');
+  var box=panel.querySelector('.bkp-lbList'); if(!box) return;
+  fetch(SB_URL+'/rest/v1/bracket_leaderboard?bracket_key=eq.'+k+'&select=display_name,points&order=points.desc,updated_at.asc&limit=20',{headers:sbHeaders()})
+    .then(function(r){ return r.ok?r.json():[]; })
+    .then(function(rows){
+      box.innerHTML=(rows&&rows.length)?rows.map(function(x,i){ return '<div class="bkp-lbr"><span>'+(i+1)+'</span>'+esc(x.display_name||'Member')+'<b>'+(x.points||0)+' pts</b></div>'; }).join(''):'No public brackets yet. Publish yours to appear here.';
+    })
+    .catch(function(){ box.textContent='The leaderboard is unavailable right now.'; });
+}
 function bkAdHereHTML(cls){
   return '<aside class="bkp-adcol '+cls+'" aria-label="Advertisement"><div class="bkp-ad bkp-ad-here"><div class="bkp-ad-k">Advertisement</div><b>Advertise here</b><span>Reach Ledger readers through the tournament.</span></div></aside>';
 }
@@ -7288,13 +7355,13 @@ function bracketLandingView(){
       +'<p class="bkp-field">'+esc(B.field)+'</p>'
       +'<div class="bkp-boardtop">'+bkLegend(B.k)+'<button class="bkp-fit" type="button" aria-pressed="false" onclick="bkFit(this)">Fit to screen</button></div><div class="bkp-bw'+((B.k==='mm'||B.k==='mmw')?' bkp-bw-mm':'')+'">'+bkAdLeftHTML((B.k==='mm'||B.k==='mmw'))+(((B.k==='mm'||B.k==='mmw')?'':'<div class="bk-c-all">')+bkBoard(B.k)+((B.k==='mm'||B.k==='mmw')?'':'</div>'))+bkAdRightHTML((B.k==='mm'||B.k==='mmw'))+'</div>'+bkSimHTML(B.k)
       +'<div class="bkp-foot"><button class="bkp-cta" onclick="go(&#39;subscribe&#39;)">Subscribe to enter<small>Entries are for Ledger subscribers. Subscribing is free.</small></button>'
-      +'<div class="bkp-lb"><b>Leaderboard</b>Opens when entries are live. Points are awarded after each game, using the official scores.</div>'
+      +'<div class="bkp-lb"><b>Leaderboard</b><div class="bkp-lbList">Loading...</div><p class="bkp-lbn">Points are awarded after each game, using the official scores.</p><label class="bkp-publ"><input type="checkbox" class="bkp-pub" onchange="bkTally(this.closest(&#39;.bkp-p&#39;))"> Show my bracket on the leaderboard</label><div class="bkp-sync"></div></div>'
       +'<div class="bkp-src">Source: <a href="'+B.srcUrl+'" target="_blank" rel="noopener">'+esc(B.src)+'</a></div></div>'
       +'</div>';
   }).join('');
-  return '<div class="bkp-wrap"><style>'+bkCss()+BK2_CSS+BK3_CSS+BK4_CSS+BK5_CSS+BK6_CSS+BK7_CSS+BK8_CSS+BK9_CSS+BK10_CSS+BK11_CSS+BK12_CSS+LG_CSS+'</style>'
+  return '<div class="bkp-wrap"><style>'+bkCss()+BK2_CSS+BK3_CSS+BK4_CSS+BK5_CSS+BK6_CSS+BK7_CSS+BK8_CSS+BK9_CSS+BK10_CSS+BK11_CSS+BK12_CSS+BK13_CSS+LG_CSS+'</style>'
     +'<div class="bkp-top"><a class="bkp-back" onclick="go(&#39;sport&#39;)">&larr; Back to Sports</a><span class="bkp-crumb">Sports &middot; Brackets</span></div>'
-    +'<h1 class="bkp-h">Build your bracket</h1><img alt="" width="1" height="1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onload="bkRestore()" style="position:absolute;width:1px;height:1px;opacity:0">'
+    +'<div class="bkp-game">'+esc(BK_GAME)+'</div><h1 class="bkp-h">Build your bracket</h1><img alt="" width="1" height="1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onload="bkRestore()" style="position:absolute;width:1px;height:1px;opacity:0">'
     +'<p class="bkp-deck">Pick every game, follow the Ledger&rsquo;s picks, and compare your bracket with other members.</p>'
     +bkTicker()+'<div class="bkp-grid"><aside class="bkp-rail l" aria-label="How to play"><h3>How to play</h3><ol><li>Pick a winner in each game.</li><li>Winners move on to the next round.</li><li>Subscribe to enter. Subscribing is free.</li></ol></aside><div class="bkp-main"><div class="bkp-tabs" role="tablist">'+tabs+'</div>'+panels+'</div><aside class="bkp-rail r" aria-label="Leaderboard"><h3>Leaderboard</h3><p>Standings reorder after each game, using the official scores.</p><div class="bkp-rail-st">Opens when entries go live</div></aside></div>'
     +'</div>';
