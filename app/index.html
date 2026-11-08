@@ -6745,37 +6745,103 @@ return BK_TREE_CSS+'.bk-cd-band{max-width:none;margin:0 0 26px;background:#fff;b
 +'@media(max-width:1000px){.bkp-p{grid-template-columns:1fr}.bkp-side{padding-right:0;border-right:0;border-bottom:1px solid var(--rule);padding-bottom:20px}.bkp-board{padding-left:0;padding-top:22px}.bk-regions{grid-template-columns:minmax(0,1fr)}}'
 +'@media(max-width:640px){.bk-cols{grid-template-columns:repeat(4,minmax(128px,1fr));overflow-x:auto}.bkp-h{font-size:36px}.bkp-deck{font-size:16px}.bkp-tabs{gap:0 16px;overflow-x:auto;flex-wrap:nowrap}.bkp-tab{white-space:nowrap}}';
 }
+var BK_EXTRA_CD={
+ nfl:{label:'Super Bowl LXI countdown',iso:'2027-02-14T18:30:00-05:00',note:'Kickoff time to be confirmed. Playoff entries lock 24 hours before the first playoff game.'},
+ nba:{label:'Regular season finale countdown',iso:'2027-04-11T23:59:00-04:00',note:'Playoff dates to be announced. Entries lock 24 hours before the first playoff game.'}
+};
+function bkCd(B){
+  if(BK_EXTRA_CD[B.k]) return BK_EXTRA_CD[B.k];
+  return {label:'Entries lock in',iso:B.lock,note:'Locks 24 hours before the first game'};
+}
+var BK2_CSS='.bks{margin:0 0 24px}'
++'.bks .sps-sel{width:118px}'
++'.bks-all{background:none;border:0;padding:0;text-align:left;font-family:JetBrains Mono,ui-monospace,monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--ink);cursor:pointer;border-bottom:1px solid var(--gold);align-self:flex-start;margin-top:4px}'
++'.bk-card{cursor:pointer;min-height:118px;transition:border-color .15s}'
++'.bk-card:hover{border-color:#B89849}'
++'.bk-card .sps-main{margin-top:6px}'
++'.bk-card .bk-clock{gap:8px;margin-top:10px}'
++'.bk-card .bk-clock b{font-size:15px}'
++'.bk-card .bk-clock i{font-size:8px;margin-top:3px}'
++'.bk-card .bk-clock span{align-items:flex-start}'
++'.bk-card .sps-meta{white-space:normal;line-height:1.35;margin-top:8px}'
++'.bk-card .bk-locked{font-size:10px}'
++'.bkp-wrap{max-width:1440px;margin:0 auto;padding:10px 0 48px}'
++'.bkp-top{display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:JetBrains Mono,ui-monospace,monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding-top:14px}'
++'.bkp-back{cursor:pointer;font-weight:700;color:var(--ink);border-bottom:1px solid var(--gold);padding-bottom:2px}'
++'.bkp-back:hover{color:var(--gold-d)}'
++'.bkp-crumb{color:var(--muted);font-weight:700}'
++'.bkp-h{font-family:Fraunces,Georgia,serif;font-size:26px;font-weight:900;letter-spacing:-.01em;line-height:1.1;color:var(--ink);margin:14px 0 0}'
++'.bkp-deck{font-size:14.5px;line-height:1.5;color:var(--ink2);max-width:620px;margin:6px 0 0}'
++'.bkp-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:18px}'
++'.bkp-adbox{display:none}'
++'@media(min-width:1360px){.bkp-grid{grid-template-columns:200px minmax(0,1fr) 200px}.bkp-adbox{display:block;position:sticky;top:96px;align-self:start}}'
++'.bkp-adl{font-family:Inter,sans-serif;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#7a7266;font-weight:600;text-align:center;margin-bottom:6px}'
++'.bkp-adbox img{width:100%;height:auto;display:block;border:1px solid var(--rule)}'
++'.bkp-main{min-width:0}'
++'.bkp-p{display:none;padding-top:18px}'
++'.bkp-p.on{display:block}'
++'.bkp-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap;padding-bottom:14px}'
++'.bkp-hl{min-width:0;flex:1 1 340px}'
++'.bkp-t{font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:800;margin:6px 0 0;color:var(--ink);line-height:1.15}'
++'.bkp-blurb{font-size:13.5px;color:var(--ink2);line-height:1.5;margin:6px 0 0;max-width:560px}'
++'.bkp-hr{flex:none;background:#FBF6E9;border:1px solid var(--rule);border-radius:6px;padding:12px 16px;min-width:270px}'
++'.bkp-cdk{font-family:JetBrains Mono,ui-monospace,monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}'
++'.bkp-cdn{font-size:12px;color:var(--ink2);margin-top:8px;line-height:1.4}'
++'.bkp-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 22px;padding:14px 0;border-top:1px solid #efe8d7;border-bottom:1px solid #efe8d7}'
++'.bkp-board{overflow-x:auto;padding:16px 0 6px}'
++'.bkp-foot{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid #efe8d7}'
++'@media(max-width:800px){.bkp-foot{grid-template-columns:1fr}.bkp-top{flex-wrap:wrap}}';
+function bkCardHTML(B){
+  var cd=bkCd(B);
+  var when=(B.k==='mm')?'Selection Sunday, March 14, 2027':(B.k==='mmw')?'Opening Round, March 17, 2027':(B.k==='cfb')?'First round, December 18, 2026':(B.k==='nfl')?'Super Bowl LXI, February 14, 2027':'Regular season ends April 11, 2027';
+  var name=(B.k==='mm')?'March Madness: men':(B.k==='mmw')?'March Madness: women':(B.k==='cfb')?'NCAA Football playoff':(B.k==='nfl')?'NFL playoffs':'NBA playoffs';
+  return '<div class="sps-card sps-g bk-card" role="button" tabindex="0" onclick="bkOpen(&#39;'+B.k+'&#39;)">'
+    +'<div class="sps-st"><span class="up">'+esc(cd.label.replace(' countdown',''))+'</span><span>'+esc(when.split(',')[0])+'</span></div>'
+    +'<div class="sps-main">'+esc(name)+'</div>'
+    +brkClock(cd.iso)
+    +'<div class="sps-meta">'+esc(cd.note.split('. ')[0])+'</div></div>';
+}
+function bkOpen(k){go('sport_brackets');setTimeout(function(){brkSwitch(k);},60);}
+function bkScroll(d){var r=document.getElementById('bkRow');if(r)r.scrollBy({left:d*300,behavior:'smooth'});}
 function sportBracketCountdown(){
-  var cells=BRK_SETS.filter(function(B){return B.k!=='mmw';}).map(function(B){
-    var clock=B.lock?brkClock(B.lock):'<div class="bkc-tbd">'+esc(B.lockNote)+'</div>';
-    var sub=B.k==='mm'?'Selection Sunday, March 14, 2027. Final Four in Detroit':B.k==='cfb'?'Selections December 6. First round December 18':B.k==='nfl'?'Wild Card weekend in January. Super Bowl February 14':'Regular season ends April 11, 2027';
-    var name=B.k==='mm'?'March Madness':B.k==='cfb'?'NCAA Football':B.k==='nfl'?'NFL Playoffs':'NBA Playoffs';
-    return '<div class="bkc-cell"><div class="bkc-name">'+esc(name)+'</div><div class="bkc-sub">'+esc(sub)+'</div>'+clock+'<button class="bkc-go" onclick="go(&#39;sport_brackets&#39;)">Build your bracket &rarr;</button></div>';
-  }).join('');
-  return '<section class="bk-cd-band" aria-label="Bracket countdowns"><style>'+bkCss()+'</style>'
-    +'<div class="bkc-h"><span class="bkc-kick">Build your bracket</span><button class="bkc-all" onclick="go(&#39;sport_brackets&#39;)">Open all brackets &rarr;</button></div>'
-    +'<div class="bkc-row">'+cells+'</div></section>';
+  var groups=[
+    {chip:'March Madness',items:[BRK_SETS[0],BRK_SETS[1]]},
+    {chip:'NCAA Football',items:[BRK_SETS[2]]},
+    {chip:'NFL',items:[BRK_SETS[3]]},
+    {chip:'NBA',items:[BRK_SETS[4]]}
+  ];
+  var cards=groups.map(function(g){return '<div class="sps-grp" data-sp="BRACKETS"><div class="sps-chip">'+esc(g.chip)+'</div>'+g.items.map(bkCardHTML).join('')+'</div>';}).join('');
+  return '<section class="sps bks" aria-label="Build your bracket"><style>'+bkCss()+BK2_CSS+'</style>'
+    +'<div class="sps-sel">Brackets:<button class="bks-all" onclick="go(&#39;sport_brackets&#39;)">Build your bracket &rarr;</button></div>'
+    +'<button class="sps-prev" onclick="bkScroll(-1)" aria-label="Scroll brackets back">&lsaquo;</button>'
+    +'<div class="sps-row" id="bkRow">'+cards+'</div>'
+    +'<button class="sps-next" onclick="bkScroll(1)" aria-label="Scroll brackets forward">&rsaquo;</button></section>';
+}
+function bkAdHTML(){
+  return '<div class="bkp-adbox"><div class="bkp-adl">Advertisement</div><a href="https://www.nagico.com/" target="_blank" rel="noopener"><img src="news-img/ad-ambest-nagico-410x640.png" alt="Advertisement: NAGICO" loading="lazy"></a></div>';
 }
 function bracketLandingView(){
   var tabs=BRK_SETS.map(function(B){return '<button class="bkp-tab'+(B.k===BRK_ON?' on':'')+'" data-k="'+B.k+'" onclick="brkSwitch(&#39;'+B.k+'&#39;)">'+esc(B.tab)+'</button>';}).join('');
   var panels=BRK_SETS.map(function(B){
-    var clock=B.lock?brkClock(B.lock):'<div class="bkc-tbd">'+esc(B.lockNote)+'</div>';
+    var cd=bkCd(B);
     var facts=B.facts.map(function(f){return '<div class="bkp-f"><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>';}).join('');
     return '<div class="bkp-p'+(B.k===BRK_ON?' on':'')+'" id="bkp-'+B.k+'" role="tabpanel">'
-      +'<aside class="bkp-side"><div><div class="bkc-kick">'+esc(B.label)+'</div><div class="bkc-name" style="margin-top:6px">'+esc(B.title)+'</div></div>'
-      +'<div><div class="bkp-f" style="border-top:0;padding-top:0"><b>Entries lock in</b></div>'+clock+'</div>'
+      +'<div class="bkp-head"><div class="bkp-hl"><div class="bkc-kick">'+esc(B.label)+'</div><h2 class="bkp-t">'+esc(B.title)+'</h2><p class="bkp-blurb">'+esc(B.blurb)+'</p></div>'
+      +'<div class="bkp-hr"><div class="bkp-cdk">'+esc(cd.label)+'</div>'+brkClock(cd.iso)+'<div class="bkp-cdn">'+esc(cd.note)+'</div></div></div>'
       +'<div class="bkp-facts">'+facts+'</div>'
-      +'<button class="bkp-cta" onclick="go(&#39;subscribe&#39;)">Subscribe to enter<small>Entries are open to Ledger subscribers. Subscribing is free. Your bracket locks 24 hours before the first game.</small></button>'
+      +'<p class="bkp-field">'+esc(B.field)+'</p>'
+      +'<div class="bkp-board">'+bkBoard(B.k)+'</div>'
+      +'<div class="bkp-foot"><button class="bkp-cta" onclick="go(&#39;subscribe&#39;)">Subscribe to enter<small>Entries are for Ledger subscribers. Subscribing is free.</small></button>'
       +'<div class="bkp-lb"><b>Leaderboard</b>Opens when entries are live. Points are awarded after each game, using the official scores.</div>'
-      +'<div class="bkp-src">Source: <a href="'+B.srcUrl+'" target="_blank" rel="noopener">'+esc(B.src)+'</a></div></aside>'
-      +'<div class="bkp-board"><p class="bkp-field">'+esc(B.field)+'</p>'+bkBoard(B.k)+'<p class="bkp-note">The Ledger pick and the full bracket analysis post once the field is set.</p></div>'
+      +'<div class="bkp-src">Source: <a href="'+B.srcUrl+'" target="_blank" rel="noopener">'+esc(B.src)+'</a></div></div>'
       +'</div>';
   }).join('');
-  return '<div class="wrap bkp"><style>'+bkCss()+'</style>'
-    +'<div class="bkp-kick">Sports · Brackets</div>'
+  return '<div class="bkp-wrap"><style>'+bkCss()+BK2_CSS+'</style>'
+    +'<div class="bkp-top"><a class="bkp-back" onclick="go(&#39;sport&#39;)">&larr; Back to Sports</a><span class="bkp-crumb">Sports &middot; Brackets</span></div>'
     +'<h1 class="bkp-h">Build your bracket</h1>'
-    +'<p class="bkp-deck">March Madness, the NCAA Football playoff, the NFL playoffs and the NBA playoffs. Pick every game, follow the Ledger’s picks, and compare your bracket with other members.</p>'
-    +'<div class="bkp-tabs" role="tablist">'+tabs+'</div>'+panels+'</div>';
+    +'<p class="bkp-deck">Pick every game, follow the Ledger&rsquo;s picks, and compare your bracket with other members.</p>'
+    +'<div class="bkp-grid">'+bkAdHTML()+'<div class="bkp-main"><div class="bkp-tabs" role="tablist">'+tabs+'</div>'+panels+'</div>'+bkAdHTML()+'</div>'
+    +'</div>';
 }
 function brkSwitch(k){
   document.querySelectorAll('.bkp-p').forEach(function(p){p.classList.toggle('on',p.id==='bkp-'+k);});
