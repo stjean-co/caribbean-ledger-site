@@ -6442,7 +6442,7 @@ var capStory=take(1)[0]||null;
   var bandAfter=afterBoard.length?('<section class="sec"><div class="sec-h"><div class="t">More from the sports desk<span>Across the region and the diaspora</span></div><a class="all" onclick="go(&#39;latest&#39;)">All stories</a></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:0 40px;position:relative"><div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--rule)"></div>'+afterBoard.map(stHTML).join('')+'</div></section>'):'';
   var coverage='<section class="sec"><div class="sec-h"><div class="t">What the Ledger tracks<span>Every competition, every island</span></div></div><div class="lg-grid">'+COVERAGE.map(covLedger).join('')+'</div></section>';
   var src='<div class="srcnote" style="margin-top:24px"><b>Sourcing.</b> Internationals from Concacaf and the federations; regional and school results from the Ledger sports desk and island correspondents, verified before they post. No score appears before the final whistle.</div>';
-  return '<div class="wrap sp-page"><style>'+SPORT_CSS+'</style><style>'+SPORT_FIX_CSS+'</style><style>.sp-topbar{display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:8px 0 10px;margin-bottom:16px}.sp-topbar .sp-ttl{font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:900;letter-spacing:-.01em;margin:0;color:var(--ink);flex:none}.sp-topbar .lifetabs{flex:1 1 auto;border-bottom:none!important;margin:0!important;padding:0!important}.sp-isle2{display:flex;align-items:center;gap:7px;border:1px solid #d8cfba;border-radius:7px;padding:6px 11px;background:#fff;color:var(--muted);flex:none;max-width:230px}.sp-isle2 input{border:none;outline:none;background:none;font-family:Inter,sans-serif;font-size:12.5px;color:var(--ink);width:150px}.sp-isle2 input::placeholder{color:var(--muted)}.sp-isle2x{border:none;background:none;color:var(--muted);cursor:pointer;font-size:16px;line-height:1;padding:0}@media(max-width:760px){.sp-isle2{width:100%;max-width:none}.sp-isle2 input{width:100%}}</style><div class="sport-hd"><div class="sp-mpill"><div class="sp-mnav">'+spPillarsHTML('sport')+'</div></div></div>'+sportScoreRow()+boardBand+band1+sportBodyBanner()+sportFantasy()+coverage+src+'<div style="margin:26px 0 8px"><a class="all" onclick="go(&#39;home&#39;)" style="cursor:pointer">&larr; Back to the front page</a></div></div>';
+  return '<div class="wrap sp-page"><style>'+SPORT_CSS+'</style><style>'+SPORT_FIX_CSS+'</style><style>.sp-topbar{display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:8px 0 10px;margin-bottom:16px}.sp-topbar .sp-ttl{font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:900;letter-spacing:-.01em;margin:0;color:var(--ink);flex:none}.sp-topbar .lifetabs{flex:1 1 auto;border-bottom:none!important;margin:0!important;padding:0!important}.sp-isle2{display:flex;align-items:center;gap:7px;border:1px solid #d8cfba;border-radius:7px;padding:6px 11px;background:#fff;color:var(--muted);flex:none;max-width:230px}.sp-isle2 input{border:none;outline:none;background:none;font-family:Inter,sans-serif;font-size:12.5px;color:var(--ink);width:150px}.sp-isle2 input::placeholder{color:var(--muted)}.sp-isle2x{border:none;background:none;color:var(--muted);cursor:pointer;font-size:16px;line-height:1;padding:0}@media(max-width:760px){.sp-isle2{width:100%;max-width:none}.sp-isle2 input{width:100%}}</style><div class="sport-hd"><div class="sp-mpill"><div class="sp-mnav">'+spPillarsHTML('sport')+'</div></div></div>'+sportScoreRow()+sportBracketsSection()+boardBand+band1+sportBodyBanner()+sportFantasy()+coverage+src+'<div style="margin:26px 0 8px"><a class="all" onclick="go(&#39;home&#39;)" style="cursor:pointer">&larr; Back to the front page</a></div></div>';
 }
 var SPORT_PILLARS=[['sport_cricket','Cricket'],['sport_football','Football'],['sport_athletics','Track &amp; Field']];
 var SP_LEAGUES=[
@@ -6552,6 +6552,118 @@ function ncaaGroups(list,SPa,cardOf){
     return '<div class="sps-grp" data-sp="NCAA" data-sub="'+esc(name)+'"><div class="sps-chip">NCAA '+esc(name)+'</div>'+card+'</div>';
   }).join('');
 }
+var BRK_ON='mm';
+var BRK_CSS='.brk{margin:0 0 26px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:16px 0 20px}'
++'.brk-band{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px;margin-bottom:14px}'
++'.brk-bh{flex:1 1 380px;min-width:0}'
++'.brk-bh b{display:block;font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:800;color:var(--ink);line-height:1.1}'
++'.brk-bh p{margin:6px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.45}'
++'.brk-tabs{display:flex;flex-wrap:wrap;gap:6px}'
++'.brk-tab{font-family:JetBrains Mono,ui-monospace,monospace;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border:1px solid #d8cfba;border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}'
++'.brk-tab:hover{border-color:var(--gold)}'
++'.brk-tab.on{background:var(--ink);border-color:var(--ink);color:#fff}'
++'.brk-p{display:none;background:#fff;border:1px solid var(--rule);border-radius:6px;padding:18px 20px 20px}'
++'.brk-p.on{display:block}'
++'.brk-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px 24px;padding-bottom:14px;border-bottom:1px solid #efe8d7}'
++'.brk-k{font-family:JetBrains Mono,ui-monospace,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);font-weight:700}'
++'.brk-t{font-family:Fraunces,Georgia,serif;font-size:26px;font-weight:800;margin:6px 0 0;color:var(--ink);line-height:1.15}'
++'.brk-d{margin:8px 0 0;font-size:14px;color:var(--ink2);line-height:1.5;max-width:620px}'
++'.brk-cd{flex:none;text-align:right;min-width:200px;background:#FBF6E9;border:1px solid var(--rule);border-radius:6px;padding:10px 14px}'
++'.brk-cdl{font-family:JetBrains Mono,ui-monospace,monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}'
++'.brk-cdv{font-family:JetBrains Mono,ui-monospace,monospace;font-size:19px;font-weight:700;color:var(--ink);margin-top:4px;font-variant-numeric:tabular-nums}'
++'.brk-tbd{font-size:12.5px;font-family:Inter,sans-serif;font-weight:600;color:var(--ink2);line-height:1.35}'
++'.brk-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 22px;margin:14px 0 4px}'
++'.brk-f{font-size:13px;color:var(--ink2);line-height:1.45}'
++'.brk-f b{display:block;font-family:JetBrains Mono,ui-monospace,monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:2px}'
++'.brk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:16px}'
++'.brk-g{border:1px solid #e8e0cc;border-radius:6px;background:#FFFDF7;padding:10px 12px 12px}'
++'.brk-gh{font-family:JetBrains Mono,ui-monospace,monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);font-weight:700;border-bottom:2px solid #B89849;padding-bottom:6px;margin-bottom:8px}'
++'.brk-m{border-top:1px solid #efe8d7;padding:6px 0}'
++'.brk-m:first-of-type{border-top:0}'
++'.brk-s{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink2);padding:3px 0}'
++'.brk-s b{flex:none;min-width:22px;font-family:JetBrains Mono,ui-monospace,monospace;font-size:10.5px;color:var(--gold-d);font-weight:700}'
++'.brk-bye{font-size:12px;color:var(--ink2);padding:4px 0 6px}'
++'.brk-note{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.4}'
++'.brk-cta-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin-top:18px;padding-top:14px;border-top:1px solid #efe8d7}'
++'.brk-cta{font-family:JetBrains Mono,ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:11px 16px;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:4px;cursor:pointer}'
++'.brk-cta:hover{background:#2b2922}'
++'.brk-src{font-size:12px;color:var(--muted)}'
++'.brk-src a{color:var(--ink2);text-decoration:underline;text-underline-offset:2px}'
++'@media(max-width:760px){.brk-t{font-size:22px}.brk-cd{text-align:left;min-width:0;width:100%}.brk-tab{font-size:9.5px;padding:7px 9px}}';
+
+var BRK_SETS=[
+ {k:'mm',tab:'March Madness: men',label:'NCAA Basketball',title:'March Madness: men',
+  blurb:'The NCAA men’s tournament. Pick every game from the Opening Round to the championship. Four regions, a Final Four in Detroit.',
+  lock:'2027-03-15T12:00:00-04:00',lockNote:'',
+  facts:[['Selection Sunday','Sunday, March 14, 2027'],['Opening Round (First Four)','Tuesday, March 16 and Wednesday, March 17, 2027'],['First round','Thursday, March 18 and Friday, March 19, 2027'],['Final Four and championship','Saturday, April 3 at Ford Field, Detroit. Championship Monday, April 5, 2027']],
+  groups:[{t:'South',p:[[1,16],[8,9],[5,12],[4,13],[6,11],[3,14],[7,10],[2,15]]},{t:'West',p:[[1,16],[8,9],[5,12],[4,13],[6,11],[3,14],[7,10],[2,15]]},{t:'Midwest',p:[[1,16],[8,9],[5,12],[4,13],[6,11],[3,14],[7,10],[2,15]]},{t:'East',p:[[1,16],[8,9],[5,12],[4,13],[6,11],[3,14],[7,10],[2,15]]}],
+  note:'The field is 68 teams. The four Opening Round games reduce it to the 64-team bracket shown. Matchups are filled in on Selection Sunday.',
+  src:'NCAA.com 2027 men’s schedule',srcUrl:'https://www.ncaa.com/news/basketball-men/article/2026-05-07/2027-march-madness-mens-ncaa-tournament-schedule-dates'},
+ {k:'mmw',tab:'March Madness: women',label:'NCAA Basketball',title:'March Madness: women',
+  blurb:'The NCAA women’s tournament, on the same 64-team bracket format as the men’s. Entries lock before the Opening Round.',
+  lock:'2027-03-16T12:00:00-04:00',lockNote:'',
+  facts:[['Selection Sunday','Sunday, March 14, 2027'],['Opening Round','Wednesday, March 17 and Thursday, March 18, 2027'],['First round','Friday, March 19 and Saturday, March 20, 2027']],
+  groups:[{t:'Region 1',p:[[1,16],[8,9],[5,12],[4,13],[6,11],[3,14],[7,10],[2,15]]},{t:'Region 2',p:[[1,16],[8,9],[5,12],[4,13],[6,11],[3,14],[7,10],[2,15]]},{t:'Region 3',p:[[1,16],[8,9],[5,12],[4,13],[6,11],[3,14],[7,10],[2,15]]},{t:'Region 4',p:[[1,16],[8,9],[5,12],[4,13],[6,11],[3,14],[7,10],[2,15]]}],
+  note:'Region names are set when the bracket is announced on Selection Sunday.',
+  src:'NCAA.com 2027 Selection Sunday schedule',srcUrl:'https://www.ncaa.com/news/basketball-men/article/2026-08-12/2027-selection-sunday-date-schedule-tv-times-march-madness'},
+ {k:'cfb',tab:'NCAA Football',label:'College Football Playoff',title:'NCAA Football: playoff bracket',
+  blurb:'The 12-team College Football Playoff. The top four seeds get first-round byes. The national championship is in Las Vegas.',
+  lock:'2026-12-17T20:00:00-05:00',lockNote:'',
+  facts:[['Selections','Sunday, December 6, 2026'],['First round','Friday, December 18, 2026, 8 p.m. ET (confirm times)'],['Quarterfinals and semifinals','Fiesta, Rose, Sugar, Peach, Cotton and Orange bowls, December 30 to January 15'],['National championship','Monday, January 25, 2027, Allegiant Stadium, Las Vegas']],
+  groups:[{t:'Playoff bracket',p:[[5,12],[6,11],[7,10],[8,9]],bye:'Seeds 1 to 4 receive first-round byes.'}],
+  note:'Entries lock 24 hours before the first-round kickoff. Seeds are set on selections day.',
+  src:'NCAA.com 2026-27 playoff schedule',srcUrl:'https://www.ncaa.com/news/football/article/2026-08-04/2026-27-college-football-playoff-schedule-dates-tv-channel-sites'},
+ {k:'nfl',tab:'NFL Playoffs',label:'NFL',title:'NFL playoff bracket',
+  blurb:'Seven teams from each conference. The top seed in each conference gets a bye. The Super Bowl is at SoFi Stadium in Los Angeles.',
+  lock:'',lockNote:'Set 24 hours before the first playoff game, once the regular season ends',
+  facts:[['Wild Card weekend','January 2027. Exact dates announced by the NFL when the regular season ends'],['Super Bowl LXI','February 14, 2027, SoFi Stadium, Los Angeles']],
+  groups:[{t:'AFC',p:[[2,7],[3,6],[4,5]],bye:'Seed 1 receives a first-round bye.'},{t:'NFC',p:[[2,7],[3,6],[4,5]],bye:'Seed 1 receives a first-round bye.'}],
+  note:'The bracket fills in after the regular season. Until then, the field shows as seeds only.',
+  src:'CBS News: Super Bowl LXI at SoFi Stadium',srcUrl:'https://www.cbsnews.com/amp/losangeles/news/super-bowl-lxi-to-be-played-at-sofi-stadium-in-2027'},
+ {k:'nba',tab:'NBA Playoffs',label:'NBA',title:'NBA playoff bracket',
+  blurb:'Sixteen teams, eight per conference, after the play-in. The regular season ends April 11, 2027.',
+  lock:'',lockNote:'Set 24 hours before the first playoff game, once the play-in is complete',
+  facts:[['Regular season ends','April 11, 2027'],['Play-in and playoff start','Dates TBD. Announced by the NBA']],
+  groups:[{t:'Eastern Conference',p:[[1,8],[4,5],[3,6],[2,7]],bye:'Seeds 7 and 8 are decided in the play-in.'},{t:'Western Conference',p:[[1,8],[4,5],[3,6],[2,7]],bye:'Seeds 7 and 8 are decided in the play-in.'}],
+  note:'Seed positions show the first-round layout. Teams fill in once the standings are final.',
+  src:'Dunkest: 2026-27 NBA key dates',srcUrl:'https://www.dunkest.com/en/nba/news/244243/nba-schedule-opening-night-key-dates'}
+];
+function brkCountdown(iso){
+  var t=Date.parse(iso)-Date.now();
+  if(isNaN(t)) return '';
+  if(t<=0) return 'Entries locked';
+  var d=Math.floor(t/86400000),h=Math.floor(t%86400000/3600000),m=Math.floor(t%3600000/60000),s=Math.floor(t%60000/1000);
+  return d+'d '+h+'h '+m+'m '+s+'s';
+}
+if(!window._brkTick){window._brkTick=setInterval(function(){document.querySelectorAll('[data-lock]').forEach(function(el){var v=brkCountdown(el.getAttribute('data-lock'));if(v)el.textContent=v;});},1000);}
+function brkGroup(g){
+  var pairs=g.p.map(function(p){return '<div class="brk-m"><div class="brk-s"><b>'+p[0]+'</b>Team TBD</div><div class="brk-s"><b>'+p[1]+'</b>Team TBD</div></div>';}).join('');
+  return '<div class="brk-g"><div class="brk-gh">'+esc(g.t)+'</div>'+(g.bye?'<div class="brk-bye">'+esc(g.bye)+'</div>':'')+pairs+'</div>';
+}
+function brkPanel(B){
+  var cd=B.lock?'<div class="brk-cdl">Entries lock in</div><div class="brk-cdv" data-lock="'+B.lock+'">'+esc(brkCountdown(B.lock))+'</div>':'<div class="brk-cdl">Entries lock</div><div class="brk-tbd">'+esc(B.lockNote)+'</div>';
+  return '<div class="brk-p'+(B.k===BRK_ON?' on':'')+'" id="brkp-'+B.k+'" role="tabpanel">'
+    +'<div class="brk-top"><div><div class="brk-k">'+esc(B.label)+'</div><h3 class="brk-t">'+esc(B.title)+'</h3><p class="brk-d">'+esc(B.blurb)+'</p></div><div class="brk-cd">'+cd+'</div></div>'
+    +'<div class="brk-facts">'+B.facts.map(function(f){return '<div class="brk-f"><b>'+esc(f[0])+'</b>'+esc(f[1])+'</div>';}).join('')+'</div>'
+    +'<div class="brk-grid">'+B.groups.map(brkGroup).join('')+'</div>'
+    +'<div class="brk-note">'+esc(B.note)+'</div>'
+    +'<div class="brk-cta-row"><button class="brk-cta" onclick="openAuth(&#39;up&#39;)">Create a free Ledger account to enter</button>'
+    +'<span class="brk-src">Source: <a href="'+B.srcUrl+'" target="_blank" rel="noopener">'+esc(B.src)+'</a></span></div>'
+    +'</div>';
+}
+function brkSwitch(k){
+  document.querySelectorAll('.brk-p').forEach(function(p){p.classList.toggle('on',p.id==='brkp-'+k);});
+  document.querySelectorAll('.brk-tab').forEach(function(t){t.classList.toggle('on',t.getAttribute('data-k')===k);});
+}
+function sportBracketsSection(){
+  var tabs=BRK_SETS.map(function(B){return '<button class="brk-tab'+(B.k===BRK_ON?' on':'')+'" data-k="'+B.k+'" onclick="brkSwitch(&#39;'+B.k+'&#39;)">'+esc(B.tab)+'</button>';}).join('');
+  return '<section class="brk" id="brackets" aria-label="Build your bracket"><style>'+BRK_CSS+'</style>'
+    +'<div class="brk-band"><div class="brk-bh"><b>Build your bracket</b><p>March Madness, NCAA Football, the NFL playoffs and the NBA playoffs. Free for Ledger members. Your bracket locks 24 hours before each first game.</p></div>'
+    +'<div class="brk-tabs">'+tabs+'</div></div>'
+    +BRK_SETS.map(brkPanel).join('')
+    +'</section>';
+}
+
 function sportScoreRow(){
   var list=(typeof SCORES!=='undefined'&&SCORES)?SCORES:[];
   var order=[],groups={};
