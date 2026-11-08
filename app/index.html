@@ -3086,6 +3086,30 @@ footer{background:var(--ink);color:var(--paper);padding:44px 0 26px}
 .rok .ic{width:64px;height:64px;border-radius:50%;background:var(--up);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 14px}
 @media(max-width:520px){.tcbot{height:calc(100vh - 30px)}}
 
+/* ===== Sport scoreboard: Google-style cards on the Ledger ivory, horizontal scroll ===== */
+.sbg-group{background:transparent;border:0;box-shadow:none;border-radius:0;margin-bottom:24px;overflow:visible}
+.sbg-head{background:transparent;border-bottom:0;padding:0 2px 10px}
+.sbr-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
+.sbr-hint{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.sbr-arrows{display:flex;gap:6px}
+.sbr-btn{width:30px;height:30px;border-radius:50%;border:1px solid var(--rule);background:#fff;color:var(--ink);font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.sbr-btn:hover{border-color:var(--gold)}
+.sbr-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.sbr-rail::-webkit-scrollbar{display:none}
+.sbr-card{flex:0 0 236px;scroll-snap-align:start;background:#fff;border:1px solid #e8e0cc;border-radius:14px;box-shadow:0 1px 3px rgba(120,92,30,.10),0 6px 16px rgba(120,92,30,.07);padding:12px 14px 10px;cursor:pointer;display:flex;flex-direction:column;gap:9px;transition:border-color .12s,transform .12s}
+.sbr-card:hover{border-color:var(--gold);transform:translateY(-1px)}
+.sbr-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.sbr-when{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.sbr-pill{font-size:10.5px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;flex:none}
+.sbr-pill.live{background:#fde7e4;color:#b42318}
+.sbr-pill.ft{background:#eef0f3;color:#475467}
+.sbr-pill.fx{background:rgba(198,162,74,.16);color:#8a6a1f}
+.sbr-team{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--ink);min-width:0}
+.sbr-nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.sbr-sc{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;flex:none}
+.sbr-team.lose .sbr-nm,.sbr-team.lose .sbr-sc{color:#9aa0a8;font-weight:500}
+.sbr-foot{font-size:11px;color:var(--muted);border-top:1px solid #f0e9d8;padding-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:560px){.sbr-card{flex-basis:78%}}
 </style>
 <style id="drawer-ivory-std">.drawer{background:#F9F4E8!important;color:#1b1a17!important;z-index:910!important}.drawer-back{z-index:900!important}.drawer .drawer-hd{border-bottom:1px solid #d8cfba!important}.drawer .drawer-wm{color:#1b1a17!important}.drawer .drawer-x{color:#6b6250!important}.drawer .dg a{color:#1b1a17!important;border-bottom:1px solid #e7dfd0!important}.drawer .dg a:hover{color:#8a6d1f!important}.drawer .dg h5{color:#8a6d1f!important}</style></head>
 <body>
@@ -6051,7 +6075,7 @@ function sbmCrest(name){
   return '<span class="sbm-crest">'+esc((init||'?').toUpperCase())+'</span>';
 }
 function sbmTeamRow(nm,score,win,lose,hasScore){
-  return '<div class="sbm-team'+(win?' win':'')+(lose?' lose':'')+'">'+sbmCrest(nm)+'<span class="sbm-nm">'+esc(nm)+'</span>'+(hasScore?('<span class="sbm-sc">'+score+'</span>'):'<span class="sbm-vs">&ndash;</span>')+'</div>';
+  return '<div class="sbm-team'+(win?' win':'')+(lose?' lose':'')+'">'+sbmCrest(nm)+'<span class="sbm-nm">'+esc(nm)+'</span>'+(hasScore?('<span class="sbm-sc">'+score+'</span>'):'<span class="sbm-vs">-</span>')+'</div>';
 }
 function sbbMatch(m){
   var sc=(m.hs!=null&&m.as!=null);
@@ -6071,7 +6095,24 @@ function sbbMatch(m){
   var click=m.id?(' onclick="open_(&#39;'+m.id+'&#39;)"'):' onclick="openNotify()"';
   return '<div class="sbm"'+click+'><div class="sbm-status">'+top+bot+'</div><div class="sbm-body">'+body+note+read+'</div></div>';
 }
-function sbbGroup(g){var mm=(g.mm||[]).filter(function(m){return isFresh(scoreDate(m),m.st);}); if(!mm.length)return ''; return '<div class="sbg-group"><div class="sbg-head">'+sbbBadge(g)+'<div><div class="sbg-comp">'+esc(g.comp)+'</div><div class="sbg-sub">'+esc(g.sub)+'</div></div><div class="sbg-src"><b>Source</b>'+esc(g.src)+'</div></div>'+mm.map(sbbMatch).join('')+'</div>';}
+function sbrCard(m){
+  var sc=(m.hs!=null&&m.as!=null);
+  var live=/live/i.test(m.st||'');
+  var solo=(m.solo||!m.a);
+  var pill=live?'<span class="sbr-pill live">'+esc(m.min||'Live')+'</span>':(sc?'<span class="sbr-pill ft">Final</span>':(solo?'<span class="sbr-pill ft">'+esc(m.st||'Result')+'</span>':'<span class="sbr-pill fx">Fixture</span>'));
+  var hw=sc&&m.hs>m.as, aw=sc&&m.as>m.hs, dr=sc&&m.hs===m.as;
+  var row=function(nm,score,win,lose){return '<div class="sbr-team'+(win?' win':'')+(lose?' lose':'')+'">'+sbmCrest(nm)+'<span class="sbr-nm">'+esc(nm)+'</span><span class="sbr-sc">'+(sc?esc(String(score)):'-')+'</span></div>';};
+  var body=solo?('<div class="sbr-team">'+sbmCrest(m.h)+'<span class="sbr-nm">'+esc(m.h)+'</span></div>'):(row(m.h,m.hs,hw,sc&&!hw&&!dr)+row(m.a,m.as,aw,sc&&!aw&&!dr));
+  var click=m.id?(' onclick="open_(&#39;'+m.id+'&#39;)"'):' onclick="openNotify()"';
+  var when=live?(m.min||'Live'):(m.d||m.time||'');
+  return '<div class="sbr-card"'+click+'><div class="sbr-top"><span class="sbr-when">'+esc(when)+'</span>'+pill+'</div>'+body+(m.note?'<div class="sbr-foot">'+esc(m.note)+'</div>':'')+'</div>';
+}
+function sbrScroll(btn,dir){var g=btn.closest('.sbg-group');var r=g?g.querySelector('.sbr-rail'):null;if(r)r.scrollBy({left:dir*250,behavior:'smooth'});}
+function sbrRail(mm){
+  var bar=mm.length>2?'<div class="sbr-bar"><span class="sbr-hint">Scroll for more</span><span class="sbr-arrows"><button class="sbr-btn" onclick="sbrScroll(this,-1)" aria-label="Previous">&lsaquo;</button><button class="sbr-btn" onclick="sbrScroll(this,1)" aria-label="Next">&rsaquo;</button></span></div>':'';
+  return bar+'<div class="sbr-rail">'+mm.map(sbrCard).join('')+'</div>';
+}
+function sbbGroup(g){var mm=(g.mm||[]).filter(function(m){return isFresh(scoreDate(m),m.st);}); if(!mm.length)return ''; return '<div class="sbg-group"><div class="sbg-head">'+sbbBadge(g)+'<div><div class="sbg-comp">'+esc(g.comp)+'</div><div class="sbg-sub">'+esc(g.sub)+'</div></div><div class="sbg-src"><b>Source</b>'+esc(g.src)+'</div></div>'+sbrRail(mm)+'</div>';}
 function cnlFor(dirName){var map={'Trinidad & Tobago':'Trinidad and Tobago','St Lucia':'Saint Lucia','St Kitts & Nevis':'St Kitts and Nevis','St Vincent & the Grenadines':'St Vincent and the Grenadines','Antigua & Barbuda':'Antigua and Barbuda'};return CNL_2026[map[dirName]||dirName];}
 function sbbSoon(o){
   var c=cnlFor(o.n);
@@ -22849,11 +22890,11 @@ el('demobtns').innerHTML=Object.keys(CREDS).map(function(p){return '<span class=
     +'<span class="sj-chip gp'+(TGRP?' on':'')+'" onclick="TRgrp()">'+(TGRP?'&#10003; ':'')+'Group by cluster</span>';
   return tabs('index')
    +'<div class="sj-h" style="font-size:19px">Caribbean Tourism Index <span class="tr-samp">Sample</span></div>'
-   +'<p class="sj-sub">A composite 0&ndash;100 score of how each territory\'s tourism economy is performing, six weighted pillars, published quarterly. Adjust the weights to re-rank; click a territory to drill into its pillars, history and sources.</p>'
+   +'<p class="sj-sub">A composite 0-100 score of how each territory\'s tourism economy is performing, six weighted pillars, published quarterly. Adjust the weights to re-rank; click a territory to drill into its pillars, history and sources.</p>'
    +banner()+wbar()
    +'<div class="sj-mkbar"><span class="lab">Cluster</span>'+chips+'</div>'
    +'<div class="sj-wrap"><table class="sj-tbl"><thead><tr>'+head+'</tr></thead><tbody>'+body+'</tbody></table></div>'
-   +'<p class="sj-note">Tiers: AAA &ge;80, AA 70&ndash;79.9, A 60&ndash;69.9, B below 60. Pillar columns are the six 0&ndash;100 scores. Weights normalize to 100 for the composite so the index stays honest when tuned. Partial = a territory with thin data carries the pillars it has, never invented.</p>';
+   +'<p class="sj-note">Tiers: AAA &ge;80, AA 70-79.9, A 60-69.9, B below 60. Pillar columns are the six 0-100 scores. Weights normalize to 100 for the composite so the index stays honest when tuned. Partial = a territory with thin data carries the pillars it has, never invented.</p>';
  }
  function terrView(){
   var r=null;TERR.forEach(function(x){if(x.n===TSEL)r=x;});if(!r)return indexView();
@@ -23067,11 +23108,11 @@ el('demobtns').innerHTML=Object.keys(CREDS).map(function(p){return '<span class=
    +'<div class="sj-h" style="font-size:18px">St. Jean Ratings <span class="sj-pill">Analysis &middot; E</span></div>'
    +'<p class="sj-sub">Our own house ratings, independent of the agencies, the idea behind Bloomberg\'s DRSK. <b>SJR</b> is a financial-strength rating on real fundamentals ('+rated.length+' companies, below); <b style="color:#9db8e6">SJDR</b> is a true default-risk read on balance-sheet leverage (pilot, further down). Never an agency or reported figure.</p>'
    +'<div class="sj-toolbar"><label style="color:#8a9bb2;font-size:11px">Filter sector <select class="sj-fil" onchange="SJfilter(this.value)">'+filt+'</select></label>'
-   +'<span class="sj-leg"><span class="sj-rt ra">A</span>strong <span class="sj-rt rb">B</span>adequate <span class="sj-rt rc">C</span>weak &middot; drivers 0&ndash;100 ranks &middot; &dagger; limited history</span></div>'
+   +'<span class="sj-leg"><span class="sj-rt ra">A</span>strong <span class="sj-rt rb">B</span>adequate <span class="sj-rt rc">C</span>weak &middot; drivers 0-100 ranks &middot; &dagger; limited history</span></div>'
    +'<div class="sj-wrap"><table class="sj-tbl"><thead><tr>'+th+'</tr></thead><tbody>'+body+'</tbody></table></div>'
    +sjdrPanel()
    +'<details class="sj-method"><summary>&#9656; Methodology, how the ratings are built (real inputs, stated weights)</summary><div class="mb">'
-   +'<p><b>SJR (strength):</b> composite 0&ndash;100 on reported fundamentals, Profitability 35% (net margin, ROE), Consistency 25% (profitable years, margin stability), Growth 20% (revenue CAGR), Scale 20% (log US$ revenue). Bands A+ &ge;78 to C- below 28. &dagger; = under three reported years.</p>'
+   +'<p><b>SJR (strength):</b> composite 0-100 on reported fundamentals, Profitability 35% (net margin, ROE), Consistency 25% (profitable years, margin stability), Growth 20% (revenue CAGR), Scale 20% (log US$ revenue). Bands A+ &ge;78 to C- below 28. &dagger; = under three reported years.</p>'
    +'<p><b>SJDR (default risk):</b> corporates on interest coverage, net debt/EBITDA, gearing; banks on capital adequacy and NPL. Risk tiers Very Low to High. Only companies with enough real data are rated; the rest are n/a, never guessed.</p></div></details>';
  }
 
