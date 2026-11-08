@@ -6731,6 +6731,15 @@ function bkPopKey(e){
     if(name) bkSetTeam(p._tm,name);
   }
 }
+function bkOpenPop(tm,ev){
+  if(!tm) return;
+  if(ev) ev.stopPropagation();
+  var p=bkPopEl(); p._tm=tm;
+  var r=tm.getBoundingClientRect();
+  var left=Math.min(r.left+window.scrollX, window.scrollX+window.innerWidth-270);
+  p.style.left=Math.max(8,left)+'px'; p.style.top=(r.bottom+window.scrollY+4)+'px'; p.style.display='block';
+  var inp=p.querySelector('input'); inp.value=''; bkSuggest(''); inp.focus();
+}
 function bkEdit(sd,ev){
   var tm=sd.closest('.bk-tm'); if(!tm||bkRoundOf(tm)!==0) return;
   if(ev) ev.stopPropagation();
@@ -7236,7 +7245,7 @@ function bkPick(el){
   var label=bkNameOf(el);
   if(!label){
     if(bkRoundOf(el)===0){ bkEdit(el, null); return; }
-    var pr=panel.querySelector('.bk-prog'); if(pr){ pr.textContent='Picks open when the teams in this game are set'; clearTimeout(window._bkMsg); window._bkMsg=setTimeout(function(){bkTally(panel);},2200); }
+    bkOpenPop(el,null);
     return;
   }
   var mt=el.parentNode; var was=el.classList.contains('bk-picked');
