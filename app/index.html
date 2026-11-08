@@ -3126,7 +3126,7 @@ footer{background:var(--ink);color:var(--paper);padding:44px 0 26px}
     <div class="ft-hd-l">
       <button class="menu-btn" onclick="openDrawer()" aria-label="All sections"><span class="bars"><i></i><i></i><i></i></span><span class="menu-lbl">Sections</span></button>
       <div class="ft-mast" onclick="go('home')" role="link" aria-label="The Caribbean Ledger, front page"><svg class="mast-seal" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Caribbean Ledger seal"><defs><path id="sealT" d="M28,100 a72,72 0 0 1 144,0"/><path id="sealB" d="M40,104 a60,60 0 0 0 120,0"/></defs><circle cx="100" cy="100" r="96" fill="#1b1a17"/><circle cx="100" cy="100" r="90" fill="none" stroke="#1b1a17" stroke-width="1.6"/><circle cx="100" cy="100" r="83" fill="none" stroke="#1b1a17" stroke-width="0.7" opacity="0.55"/><text fill="#1b1a17" font-family="'JetBrains Mono',monospace" font-size="13.5" letter-spacing="2.3" font-weight="600"><textPath href="#sealT" startOffset="50%" text-anchor="middle">THE CARIBBEAN LEDGER</textPath></text><text fill="#1b1a17" font-family="'JetBrains Mono',monospace" font-size="12" letter-spacing="3.2" font-weight="600"><textPath href="#sealB" startOffset="50%" text-anchor="middle">EST · 2026</textPath></text><text x="100" y="120" fill="#F9F4E8" font-family="'Fraunces',serif" font-weight="900" font-size="56" text-anchor="middle" letter-spacing="-3">TCL</text></svg><span class="wm">The Caribbean Ledger</span></div>
-      <nav class="ft-nav nav-row"><div class="nav-i" data-nav="home"><a onclick="go('home')">Home</a></div><div class="nav-i" data-nav="markets"><a onclick="go('markets')">Markets</a></div><div class="nav-i" data-nav="economy"><a onclick="go('economy')">Economy</a></div><div class="nav-i" data-nav="policy"><a onclick="go('policy')">Policy</a></div><div class="nav-i" data-nav="global"><a onclick="go('global')">Global Lens</a></div><div class="nav-i" data-nav="sport"><a onclick="go('sport')">Sport</a></div><div class="nav-i" data-nav="investigations"><a onclick="go('investigations')">Investigations</a></div></nav>
+      <nav class="ft-nav nav-row"><div class="nav-i" data-nav="home"><a onclick="go('home')">Home</a></div><div class="nav-i" data-nav="markets"><a onclick="go('markets')">Markets</a></div><div class="nav-i" data-nav="economy"><a onclick="go('economy')">Economy</a></div><div class="nav-i" data-nav="policy"><a onclick="go('policy')">Policy</a></div><div class="nav-i" data-nav="global"><a onclick="go('global')">Global Lens</a></div><div class="nav-i" data-nav="sport"><a onclick="go('sport')">Sport</a></div><div class="nav-i" data-nav="investigations"><a onclick="go('investigations')">Investigations</a></div><div class="nav-i" data-nav="puzzles"><a onclick="go('puzzles')">Puzzles</a></div></nav>
     </div>
     <div class="ft-hd-r">
       <button class="ft-search" onclick="openSearch()" aria-label="Search the Ledger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
@@ -7176,6 +7176,210 @@ var BK13_CSS='.bkp-game{font-family:JetBrains Mono,ui-monospace,monospace;font-s
 +'.bkp-lbn{margin:0 0 8px;font-size:12px}'
 +'.bkp-publ{display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer}'
 +'.bkp-sync{font-size:11.5px;color:#4a5a5c;margin-top:6px;min-height:14px}';
+var WR_LEVELS=[
+ [['ISLE','Small land surrounded by water'],['TIDE','The rise and fall of the sea'],['SAIL','Travel across water under wind power']],
+ [['CORAL','Reef-building colonies of sea animals'],['BEACH','Sandy shore where land meets the sea'],['OCEAN','Vast body of salt water']],
+ [['BANANA','Long yellow tropical fruit'],['PAPAYA','Tropical fruit with orange flesh and black seeds'],['COCONUT','Tropical palm fruit with hard shell and milky water']],
+ [['HARBOUR','Sheltered water where ships dock'],['CURRENT','Steady flow of water or electricity'],['FISHERY','Business of catching or farming fish']],
+ [['DIVIDEND','Share of profit paid to shareholders'],['CURRENCY','Money in use in a country'],['TAXATION','Government charges on income and property']],
+ [['INFLATION','Rising prices over time'],['RECESSION','Sustained decline in economic activity'],['GUARANTEE','Promise to cover a debt if the borrower fails']],
+ [['REMITTANCE','Money a worker sends home from abroad'],['LIGHTHOUSE','Tower with a light that guides ships'],['SHORELINE','Edge where the land meets the water']],
+ [['SOVEREIGNTY','Full authority of a state over itself'],['DEVALUATION','Official lowering of a currency value'],['COMPOUNDING','Interest earned on past interest']],
+ [['INDEPENDENCE','Freedom from outside rule'],['COMMONWEALTH','Association of former British territories'],['EMANCIPATION','Freedom from slavery or legal restriction']],
+ [['ENTREPRENEUR','Person who starts a business and takes its risk'],['PHILANTHROPY','Giving money and time to good causes'],['INTERNATIONAL','Across or between nations']]
+];
+var WR={level:0,score:0,pen:0,wrong:0,hints:0,lvStart:0,limit:60,target:'',clue:'',scrambled:'',revealed:[],timer:null,done:[],on:false,total:0};
+function wrLimit(l){ return 60-2*(l-1); }
+function wrScramble(w){
+  var a=w.split(''), r=w;
+  for(var tries=0;tries<20;tries++){
+    for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+    r=a.join(''); if(r!==w) break;
+  }
+  return r;
+}
+function wrPick(l){ var set=WR_LEVELS[l-1]; return set[Math.floor(Math.random()*set.length)]; }
+function wrElapsed(){ return (Date.now()-WR.lvStart)/1000+WR.pen; }
+function wrMasked(){
+  var t=WR.target, out=[];
+  for(var i=0;i<t.length;i++){ out.push(WR.revealed.indexOf(i)>-1?t.charAt(i):'_'); }
+  return out.join(' ');
+}
+function wrStart(){
+  WR.level=0; WR.score=0; WR.done=[]; WR.on=true;
+  wrLevel(1);
+}
+function wrLevel(l){
+  var pick=wrPick(l);
+  WR.level=l; WR.on=true; WR.target=pick[0]; WR.clue=pick[1]; WR.pen=0; WR.wrong=0; WR.hints=0; WR.revealed=[];
+  WR.limit=wrLimit(l); WR.lvStart=Date.now();
+  WR.scrambled=(l<=4)?wrScramble(WR.target):'';
+  wrRender();
+  clearInterval(WR.timer); WR.timer=setInterval(wrTick,200); wrTick();
+  setTimeout(function(){ var i=document.getElementById('wrIn'); if(i) i.focus(); },40);
+}
+function wrTick(){
+  var el=document.getElementById('wrClock'), bar=document.getElementById('wrBar'); if(!el) return;
+  var left=Math.max(0,WR.limit-wrElapsed());
+  el.textContent=left.toFixed(1)+'s';
+  if(bar) bar.style.width=(left/WR.limit*100)+'%';
+  if(left<=0 && WR.on){ clearInterval(WR.timer); wrEnd(false); }
+}
+function wrRender(){
+  var g=document.getElementById('wrGame'); if(!g) return;
+  var scr=WR.scrambled?'<div class="wr-scr">'+WR.scrambled.split('').map(function(c){return '<span>'+c+'</span>';}).join('')+'</div>':'';
+  g.innerHTML='<div class="wr-top"><span class="wr-lv">Level '+WR.level+' of 10</span><span class="wr-clock" id="wrClock"></span></div>'
+   +'<div class="wr-bar"><i id="wrBar"></i></div>'
+   +'<div class="wr-clue">'+esc(WR.clue)+'</div>'
+   +'<div class="wr-len">'+WR.target.length+' letters</div>'
+   +scr
+   +'<div class="wr-slots" id="wrSlots">'+wrMasked()+'</div>'
+   +'<form class="wr-form" onsubmit="wrSubmit(event)"><input id="wrIn" class="wr-in" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Your answer" placeholder="Type your answer"><button class="wr-btn" type="submit">Submit</button></form>'
+   +'<div class="wr-msg" id="wrMsg"></div>'
+   +'<div class="wr-act"><button class="wr-ghost" type="button" onclick="wrHint()">Reveal a letter (-40)</button><span class="wr-note">Each wrong answer adds 5 seconds.</span></div>'
+   +'<div class="wr-stat">Score '+WR.score.toLocaleString()+' &middot; Levels cleared '+WR.done.length+'</div>';
+  setTimeout(function(){ var i=document.getElementById('wrIn'); if(i) i.focus(); },30);
+}
+function wrMsg(t){ var m=document.getElementById('wrMsg'); if(m) m.textContent=t; }
+function wrSubmit(e){
+  if(e) e.preventDefault();
+  if(!WR.on) return;
+  var inp=document.getElementById('wrIn'); if(!inp) return;
+  var v=inp.value.trim().toUpperCase().replace(/[^A-Z]/g,'');
+  if(!v) return;
+  if(v===WR.target){ wrComplete(); return; }
+  WR.wrong++; WR.pen+=5; inp.value='';
+  wrMsg('Not quite. Five seconds added.');
+  inp.classList.remove('wr-shake'); void inp.offsetWidth; inp.classList.add('wr-shake');
+  wrTick();
+}
+function wrHint(){
+  if(!WR.on) return;
+  var open=[]; for(var i=0;i<WR.target.length;i++){ if(WR.revealed.indexOf(i)<0) open.push(i); }
+  if(!open.length) return;
+  WR.hints++; WR.revealed.push(open[Math.floor(Math.random()*open.length)]);
+  var s=document.getElementById('wrSlots'); if(s) s.textContent=wrMasked();
+  wrMsg('A letter is revealed. Hints cost 40 points on this level.');
+}
+function wrComplete(){
+  clearInterval(WR.timer);
+  var secs=wrElapsed(), lv=WR.level;
+  var pts=Math.max(0, Math.round(lv*100+Math.max(0,WR.limit-secs)*lv*3-WR.hints*40));
+  WR.score+=pts;
+  WR.done.push({level:lv,pts:pts,secs:Math.round(secs*10)/10});
+  WR.on=false;
+  wrMsg('Solved in '+secs.toFixed(1)+'s. +'+pts.toLocaleString()+' points.');
+  var g=document.getElementById('wrGame');
+  if(g){ var b=document.createElement('button'); b.className='wr-btn'; b.type='button'; b.textContent=(lv>=10)?'See your result':'Next level'; b.onclick=function(){ if(lv>=10) wrEnd(true); else { WR.on=true; wrLevel(lv+1); } }; var m=document.getElementById('wrMsg'); if(m&&m.parentNode) m.parentNode.insertBefore(b,m.nextSibling); }
+  if(lv>=10){ setTimeout(function(){ if(!WR.on) wrEnd(true); },1200); }
+}
+function wrEnd(cleared){
+  clearInterval(WR.timer);
+  var failedLevel=WR.on?WR.level:0;
+  WR.on=false;
+  if(!cleared && failedLevel){ WR.done.push({level:failedLevel,pts:0,secs:WR.limit,failed:true}); }
+  var real=WR.done.filter(function(d){return !d.failed;});
+  var secsTotal=Math.round(WR.done.reduce(function(a,d){return a+(d.secs||0);},0));
+  var levels=real.length;
+  WR.total=WR.score;
+  var g=document.getElementById('wrGame'); if(!g) return;
+  var reached=failedLevel||levels;
+  g.innerHTML='<div class="wr-end"><div class="wr-k">Run complete</div><h2>'+(cleared&&levels>=10?'You cleared all 10 levels':'Run over at Level '+reached)+'</h2>'
+   +'<div class="wr-res"><div><b>'+WR.score.toLocaleString()+'</b><span>Points</span></div><div><b>'+levels+'</b><span>Levels cleared</span></div><div><b>'+secsTotal+'s</b><span>Time in play</span></div></div>'
+   +'<div id="wrPost" class="wr-post">Saving your score...</div>'
+   +'<div id="wrRank" class="wr-rank"></div>'
+   +'<div class="wr-act"><button class="wr-btn" type="button" onclick="wrStart()">Play again</button><button class="wr-ghost" type="button" onclick="wrCopy('+reached+','+WR.score+')">Copy my result</button></div>'
+   +'<div class="wr-msg" id="wrMsg"></div></div>';
+  wrPostRun(levels,WR.score,secsTotal);
+}
+function wrCopy(level,score){
+  var t='I reached Level '+level+' in Word Run on The Caribbean Ledger with '+score.toLocaleString()+' points. Can you beat me?';
+  try{ navigator.clipboard.writeText(t).then(function(){ wrMsg('Copied. Share it anywhere.'); },function(){ wrMsg(t); }); }catch(e){ wrMsg(t); }
+}
+function wrPostRun(levels,score,secs){
+  var s=sbLoadSession();
+  var box=document.getElementById('wrPost');
+  if(!s||!s.access_token||!s.user||!s.user.id){
+    if(box) if(box) box.textContent='Sign in with the button at the top right to post your score to the leaderboard. You can still play without an account.';
+    wrBoard(score);
+    return;
+  }
+  var row={user_id:s.user.id, display_name:sbUserFromSession(s).name||'Member', levels:levels, score:score, seconds:secs};
+  fetch(SB_URL+'/rest/v1/word_runs',{method:'POST',headers:Object.assign(sbHeaders(s.access_token),{'Prefer':'return=minimal'}),body:JSON.stringify(row)})
+    .then(function(r){ if(box) box.textContent=r.ok?'Your score is on the leaderboard.':'Could not post your score. Please try again later.'; wrBoard(score); })
+    .catch(function(){ if(box) box.textContent='Could not post your score. Check your connection.'; wrBoard(score); });
+}
+function wrBoard(myScore){
+  var box=document.getElementById('wrBoard'); if(!box) return;
+  fetch(SB_URL+'/rest/v1/word_leaderboard?select=display_name,score,levels,seconds&order=score.desc,levels.desc,seconds.asc&limit=50',{headers:sbHeaders()})
+    .then(function(r){ return r.ok?r.json():[]; })
+    .then(function(rows){
+      rows=rows||[];
+      box.innerHTML=rows.length?rows.slice(0,10).map(function(x,i){
+        return '<div class="wr-row"><span>'+(i+1)+'</span><b>'+esc(x.display_name||'Member')+'</b><em>L'+(x.levels||0)+'</em><strong>'+(x.score||0).toLocaleString()+'</strong></div>';
+      }).join(''):'No scores yet. Be the first on the board.';
+      var rk=document.getElementById('wrRank');
+      if(rk && typeof myScore==='number' && rows.length){
+        var above=rows.filter(function(x){return x.score>myScore;}).length;
+        var pct=Math.max(1,Math.round((above+1)/rows.length*100));
+        rk.innerHTML='You rank <b>#'+(above+1)+'</b> of '+rows.length+' players. You are in the top '+pct+'%.';
+      }
+    })
+    .catch(function(){ box.textContent='The leaderboard is unavailable right now.'; });
+}
+function wordRunView(){
+  return '<div class="wr-wrap"><style>'+WR_CSS+'</style>'
+   +'<div class="wr-kick">Ledger Puzzles</div>'
+   +'<h1 class="wr-h">Word Run</h1>'
+   +'<p class="wr-deck">Ten levels, and each one is harder than the last. Solve fast, climb higher, and see how you rank against readers across the Caribbean.</p>'
+   +'<div class="wr-grid">'
+   +'<aside class="wr-side"><h3>How scoring works</h3>'
+   +'<ul><li><b>Level points:</b> 100 times the level you solve.</li>'
+   +'<li><b>Speed bonus:</b> 3 points per second under the limit, times the level. Faster on harder levels.</li>'
+   +'<li><b>Hints:</b> 40 points each.</li>'
+   +'<li><b>Wrong answers:</b> 5 seconds added.</li>'
+   +'<li><b>Time limit:</b> 60 seconds at Level 1, dropping 2 seconds a level, to 42 at Level 10.</li></ul>'
+   +'<p class="wr-small">Levels 1 to 4 give you the letters scrambled. From Level 5, you build the word from the clue alone.</p></aside>'
+   +'<section class="wr-game" id="wrGame"><div class="wr-intro"><div class="wr-k">Ready when you are</div><h2>Start your run</h2><p>Each level gives you a clue and a set number of letters. Type the word and press Submit. A timeout ends your run, and your score is posted if you are signed in.</p><button class="wr-btn" type="button" onclick="wrStart()">Start Word Run</button></div></section>'
+   +'<aside class="wr-side"><h3>Leaderboard</h3><div id="wrBoard" class="wr-board">Loading...</div><div id="wrRank" class="wr-rank"></div></aside>'
+   +'</div></div>';
+}
+function wordRunInit(){ wrBoard(null); }
+var WR_CSS='.wr-wrap{max-width:1180px;margin:0 auto;padding:18px 16px 60px;color:#0F3D44}'
++'.wr-kick{font-family:JetBrains Mono,ui-monospace,monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#1F6F73;font-weight:700}'
++'.wr-h{font-family:Fraunces,Georgia,serif;font-size:40px;font-weight:900;letter-spacing:-.02em;margin:6px 0 4px;line-height:1.05}'
++'.wr-deck{font-size:16px;color:#3a4d4f;max-width:680px;line-height:1.5;margin:0 0 22px}'
++'.wr-grid{display:grid;grid-template-columns:260px minmax(0,1fr) 280px;gap:22px;align-items:start}'
++'.wr-side{background:#fff;border:1px solid #e6dcc2;border-top:3px solid #8FD6C4;border-radius:12px;padding:16px 16px 14px}'
++'.wr-side h3{font-family:JetBrains Mono,ui-monospace,monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#A4553F;margin:0 0 10px}'
++'.wr-side ul{margin:0;padding-left:16px;font-size:13px;line-height:1.5}.wr-side li{margin:0 0 7px}'
++'.wr-small{font-size:12px;color:#4a5a5c;margin:8px 0 0;line-height:1.45}'
++'.wr-game{background:#0F3D44;color:#FBF6E9;border-radius:14px;padding:26px 26px 22px;min-height:440px;box-shadow:0 14px 30px rgba(15,61,68,.18)}'
++'.wr-intro h2,.wr-end h2{font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:900;margin:6px 0 10px}'
++'.wr-intro p{font-size:15px;line-height:1.55;color:#d7e4e1;max-width:520px}'
++'.wr-game .wr-k{font-family:JetBrains Mono,ui-monospace,monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#8FD6C4;font-weight:700}'
++'.wr-top{display:flex;justify-content:space-between;align-items:center;font-family:JetBrains Mono,ui-monospace,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase}'
++'.wr-lv{color:#8FD6C4;font-weight:700}.wr-clock{font-size:20px;font-weight:700;color:#FBF6E9}'
++'.wr-bar{height:6px;background:rgba(251,246,233,.15);border-radius:99px;overflow:hidden;margin:10px 0 18px}.wr-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#8FD6C4,#D9826B);transition:width .2s linear}'
++'.wr-clue{font-family:Fraunces,Georgia,serif;font-size:26px;font-weight:700;line-height:1.2}'
++'.wr-len{font-family:JetBrains Mono,ui-monospace,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8FD6C4;margin:6px 0 14px}'
++'.wr-scr{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.wr-scr span{width:40px;height:44px;display:flex;align-items:center;justify-content:center;background:#FBF6E9;color:#0F3D44;border-radius:8px;font-family:JetBrains Mono,ui-monospace,monospace;font-size:20px;font-weight:700;box-shadow:0 4px 0 #8FD6C4}'
++'.wr-slots{font-family:JetBrains Mono,ui-monospace,monospace;font-size:26px;letter-spacing:.12em;font-weight:700;color:#FBF6E9;margin:0 0 16px;word-break:break-all}'
++'.wr-form{display:flex;gap:10px;flex-wrap:wrap}'
++'.wr-in{flex:1 1 220px;min-width:0;background:#FBF6E9;color:#0F3D44;border:0;border-radius:10px;padding:13px 14px;font-family:JetBrains Mono,ui-monospace,monospace;font-size:18px;letter-spacing:.1em;text-transform:uppercase;outline:none}'
++'.wr-in:focus{box-shadow:0 0 0 3px #8FD6C4}'
++'@keyframes wrshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.wr-shake{animation:wrshake .3s ease}'
++'.wr-btn{background:linear-gradient(90deg,#8FD6C4,#D9826B);color:#0F3D44;border:0;border-radius:999px;padding:12px 22px;font-family:JetBrains Mono,ui-monospace,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;cursor:pointer;margin-top:4px}'
++'.wr-ghost{background:transparent;color:#FBF6E9;border:1px solid rgba(251,246,233,.4);border-radius:999px;padding:9px 16px;font-family:JetBrains Mono,ui-monospace,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}'
++'.wr-msg{min-height:20px;font-size:14px;color:#8FD6C4;margin:12px 0 4px}'
++'.wr-act{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}.wr-note{font-size:12px;color:#cfe0dc}'
++'.wr-stat{margin-top:16px;font-family:JetBrains Mono,ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#cfe0dc}'
++'.wr-res{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.wr-res div{background:rgba(251,246,233,.08);border-radius:10px;padding:14px}.wr-res b{display:block;font-family:Fraunces,Georgia,serif;font-size:28px}.wr-res span{font-family:JetBrains Mono,ui-monospace,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#cfe0dc}'
++'.wr-post{font-size:14px;color:#d7e4e1;margin-bottom:8px}.wr-link{color:#8FD6C4;text-decoration:underline;cursor:pointer}.wr-rank{font-size:14px;margin:6px 0 10px;color:#0F3D44}'
++'.wr-board{font-size:13px}.wr-row{display:grid;grid-template-columns:22px 1fr 36px 58px;gap:6px;align-items:center;padding:8px 0;border-top:1px solid #efe8d7}.wr-row span{font-family:JetBrains Mono,ui-monospace,monospace;color:#A4553F}.wr-row em{font-style:normal;font-family:JetBrains Mono,ui-monospace,monospace;font-size:11px;color:#1F6F73}.wr-row strong{text-align:right;font-family:JetBrains Mono,ui-monospace,monospace}'
++'@media(max-width:980px){.wr-grid{grid-template-columns:1fr}.wr-h{font-size:32px}.wr-res{grid-template-columns:1fr 1fr 1fr}}'
++'@media(max-width:520px){.wr-game{padding:20px 16px}.wr-slots{font-size:20px}.wr-clue{font-size:22px}}';
+
 var BK_ROT_MS=10000;
 var SPBK_CSS='@keyframes spbkfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}'
 +'.spbk{margin:0 0 18px;padding:0 0 16px;border-bottom:1px solid var(--rule)}'
@@ -15068,6 +15272,7 @@ function go(key){
   else if(key==='sport_football') v.innerHTML=sportDiscView(SPORT_CFG.football);
   else if(key==='sport_athletics') v.innerHTML=sportDiscView(SPORT_CFG.athletics);
   else if(key==='sport_brackets'){v.innerHTML=bracketLandingView();window.scrollTo(0,0);}
+  else if(key==='puzzles'){v.innerHTML=wordRunView();wordRunInit();window.scrollTo(0,0);}
   else if(key==='sport_more'){v.innerHTML=landView('sport');setTimeout(function(){var m=document.getElementById('more-sports');if(m)m.scrollIntoView({behavior:'smooth',block:'start'});},120);}
   else if(key==='gl_us') v.innerHTML=glRegionView(GL_CFG.us);
   else if(key==='gl_eu') v.innerHTML=glRegionView(GL_CFG.eu);
@@ -15238,6 +15443,7 @@ var SRCHNAV=[
  {e:'Section',h:'Opinion',k:'opinion'},
  {e:'Section',h:'Sports',k:'sport'},
  {e:'Section',h:'Food & The Tasting Table',k:'food'},
+ {e:'Game',h:'Word Run puzzles',k:'puzzles'},
  {e:'Program',h:'Ledger University',k:'university'},
  {e:'Program',h:'The Ledger Leadership Academy',k:'academy'},
  {e:'Program',h:'The Ledger for Schools',k:'schools'},
