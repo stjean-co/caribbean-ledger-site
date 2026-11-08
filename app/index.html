@@ -6458,7 +6458,7 @@ function spMoreHTML(){
     +SP_LEAGUES.map(function(L){return '<a onclick="sportLeagueJump(&#39;'+L.k+'&#39;)">'+esc(L.k)+'</a>';}).join('')+'</div></div>';
 }
 function spPillarsHTML(key){
-  return SPORT_PILLARS.map(function(t){return '<div class="nav-i'+(key===t[0]?' on':'')+'"><a onclick="go(&#39;'+t[0]+'&#39;)">'+t[1]+'</a></div>';}).join('')+spMoreHTML();
+  return '<div class="nav-i"><a onclick="go(&#39;home&#39;)">Home</a></div>'+SPORT_PILLARS.map(function(t){return '<div class="nav-i'+(key===t[0]?' on':'')+'"><a onclick="go(&#39;'+t[0]+'&#39;)">'+t[1]+'</a></div>';}).join('')+spMoreHTML();
 }
 function closeAllDrops(){document.querySelectorAll('.sp-drop.open').forEach(function(x){x.classList.remove('open');});}
 function spToggleMore(e){if(e)e.stopPropagation();var d=e.currentTarget.parentNode;var was=d.classList.contains('open');closeAllDrops();if(!was)d.classList.add('open');}
@@ -6515,7 +6515,7 @@ function sportChrome(key){
   if(mast) mast.setAttribute('onclick', on?"go('sport')":"go('home')");
    var spHome=document.getElementById('sp-home');
    if(mast && !spHome){spHome=document.createElement('button');spHome.id='sp-home';spHome.type='button';spHome.textContent='Home';spHome.setAttribute('aria-label','Back to The Caribbean Ledger home');spHome.style.cssText='margin-left:14px;padding:6px 14px;border:1px solid #1d1b16;background:#fff;color:#1d1b16;font:700 12px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer';spHome.onclick=function(e){e.stopPropagation();go('home')};mast.appendChild(spHome);}
-   if(spHome) spHome.style.display=on?'inline-block':'none';
+   if(spHome) spHome.style.display='none';
   var nav=document.querySelector('.ft-nav');
   if(!nav) return;
   if(on){
