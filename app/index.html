@@ -6616,7 +6616,7 @@ function brkPaint(){
 }
 if(!window._brkTick){window._brkTick=setInterval(brkPaint,1000);}
 function bkSlot(seed,label){
-  return '<div class="bk-tm">'+(seed!=null?'<span class="bk-sd">'+seed+'</span>':'<span class="bk-sd bk-blank"></span>')+'<i class="bk-lg" aria-hidden="true"></i><span class="bk-nm">'+(label===''?'':esc(label||'TBD'))+'</span></div>';
+  return '<div class="bk-tm" onclick="bkPick(this)">'+(seed!=null?'<span class="bk-sd">'+seed+'</span>':'<span class="bk-sd bk-blank"></span>')+'<i class="bk-lg" aria-hidden="true"></i><span class="bk-nm">'+(label===''?'':esc(label||'TBD'))+'</span></div>';
 }
 function bkMatch(pair,idx){
   if(pair) return '<div class="bk-mt">'+bkSlot(pair[0])+bkSlot(pair[1])+'</div>';
@@ -6647,7 +6647,7 @@ function bkItems(R){
 var BK_VENUE={'South':'San Antonio','West':'Los Angeles','Midwest':'Kansas City','East':'New York'};
 function bkLegend(k){
   var n={mm:63,mmw:63,cfb:11,nfl:13,nba:15}[k]||0;
-  return '<div class="bk-legend"><span><i class="lg lg-pick"></i>Ledger pick</span><span><i class="lg lg-you"></i>Your pick</span><span><i class="lg lg-fin"></i>Final</span><span class="bk-prog">0 of '+n+' picks</span></div>';
+  return '<div class="bk-legend"><span><i class="lg lg-pick"></i>Ledger pick</span><span><i class="lg lg-you"></i>Your practice pick</span><span><i class="lg lg-fin"></i>Final</span><div class="bk-bar"><i></i></div><span class="bk-prog" data-n="'+n+'">0 of '+n+' picks</span><button class="bk-clear" onclick="bkClear(this)">Clear</button></div>';
 }
 function bkTreeRegion(name,rounds,mirror){
   var cols=rounds.map(function(R){return bkCol(R.t,bkItems(R));});
@@ -6896,11 +6896,74 @@ var BK5_CSS='.bkp-adcol{display:flex;flex-direction:row;flex-wrap:wrap;justify-c
 +'@media(min-width:1100px){.bkp-grid{grid-template-columns:200px minmax(0,1fr) 200px;gap:18px}.bkp-main{grid-column:2;grid-row:1}.bkp-adcol{display:flex;flex-direction:column;flex-wrap:nowrap;gap:14px;position:sticky;top:96px;align-self:start;width:auto;margin-top:0}.bkp-adcol .bkp-ad{width:100%}.bkp-adcol.l{grid-column:1;grid-row:1;order:0}.bkp-adcol.r{grid-column:3;grid-row:1;order:0}}'
 +'@media(min-width:1280px){.bkp-grid{grid-template-columns:220px minmax(0,1fr) 220px;gap:20px}}'
 +'@media(min-width:1440px){.bkp-grid{grid-template-columns:250px minmax(0,1fr) 250px;gap:24px}}';
+var BK6_CSS='@keyframes bkfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}'
++'@keyframes bkglow{0%,100%{box-shadow:0 0 0 rgba(231,194,90,0)}50%{box-shadow:0 0 24px rgba(231,194,90,.55)}}'
++'@keyframes bkscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}'
++'@keyframes bkpulse{0%{box-shadow:0 0 0 0 rgba(46,204,113,.6)}70%{box-shadow:0 0 0 8px rgba(46,204,113,0)}100%{box-shadow:0 0 0 0 rgba(46,204,113,0)}}'
++'.bkp-p.on{animation:bkfade .45s ease both}'
++'.bkp-ticker{margin-top:16px;overflow:hidden;border-radius:999px;background:#1b1a17;border:1px solid #2e2716}'
++'.bkp-tk{display:flex;gap:34px;width:max-content;padding:9px 0;animation:bkscroll 42s linear infinite;font-family:JetBrains Mono,ui-monospace,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:#e7c25a}'
++'.bkp-tk span{display:inline-flex;align-items:center;gap:10px}'
++'.bkp-tk span:before{content:"";width:6px;height:6px;border-radius:50%;background:#e7c25a}'
++'.bkp-live{display:inline-flex;align-items:center;gap:8px;font-family:JetBrains Mono,ui-monospace,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#1f7a45;font-weight:700;margin-top:12px}'
++'.bkp-live:before{content:"";width:8px;height:8px;border-radius:50%;background:#2ecc71;animation:bkpulse 1.8s infinite}'
++'.bk-mt{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}'
++'.bk-mt:hover{transform:translateX(3px);box-shadow:0 6px 14px rgba(184,152,73,.32);border-color:#B89849}'
++'.bk-tm{cursor:pointer}'
++'.bk-tm:hover{background:#FFF8E1}'
++'.bk-tm.bk-picked{background:linear-gradient(90deg,#1b1a17,#3a3220)}'
++'.bk-tm.bk-picked .bk-nm{color:#FBF6E9;font-weight:700}'
++'.bk-tm.bk-picked .bk-sd{background:#e7c25a;color:#1b1a17}'
++'.bk-center{animation:bkglow 3.2s ease-in-out infinite}'
++'.bk-reg .bk-rh{position:relative;overflow:hidden}'
++'.bk-reg .bk-rh:after{content:"";position:absolute;top:0;bottom:0;left:-45%;width:45%;background:linear-gradient(90deg,transparent,rgba(231,194,90,.3),transparent);transition:left .7s ease;pointer-events:none}'
++'.bk-reg:hover .bk-rh:after{left:110%}'
++'.bk-legend{align-items:center}'
++'.bk-bar{flex:1 1 160px;height:8px;background:#e9dfc6;border-radius:999px;overflow:hidden;min-width:120px}'
++'.bk-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#B89849,#e7c25a);border-radius:999px;transition:width .4s ease}'
++'.bk-clear{font-family:JetBrains Mono,ui-monospace,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;background:none;border:1px solid #cfc4ab;border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--ink2)}'
++'.bk-clear:hover{border-color:#B89849;color:var(--ink)}'
++'.bkp-ad{background:none;border:0;box-shadow:none;border-radius:0;overflow:visible}'
++'.bkp-ad .bkp-adl{background:none;padding:0 0 8px;font-size:10px;letter-spacing:.2em;color:#7a7266}'
++'.bkp-ad img{border-radius:4px;box-shadow:0 6px 18px rgba(27,26,23,.14)}'
++'@media(min-width:1100px){.bkp-adcol.l{border-right:1px solid var(--rule);padding-right:18px}.bkp-adcol.r{border-left:1px solid var(--rule);padding-left:18px}.bk-regions{grid-template-columns:minmax(0,1fr)}}'
++'@media(min-width:1366px){.bk-regions{grid-template-columns:repeat(2,minmax(0,1fr))}}'
++'@media(prefers-reduced-motion:reduce){.bkp-tk,.bkp-live:before,.bk-center,.bkp-p.on{animation:none}}';
 function bkAdHTML(){
   return '<aside class="bkp-adcol l" aria-label="Advertisement"><div class="bkp-ad"><div class="bkp-adl">Advertisement</div><a href="https://www.nagico.com/" target="_blank" rel="noopener"><img src="news-img/ad-nagico-ambest.jpg" alt="Advertisement: NAGICO, AM Best upgrades NAGICO Insurances to A- Excellent. Scan for nagico.com or call 1 (721) 542-2739" loading="lazy"></a></div></aside>';
 }
+function bkTally(panel){
+  if(!panel) return;
+  var pr=panel.querySelector('.bk-prog'); if(!pr) return;
+  var n=parseInt(pr.getAttribute('data-n'),10)||0;
+  var c=panel.querySelectorAll('.bk-mt .bk-picked').length;
+  var bar=panel.querySelector('.bk-bar i'); if(bar) bar.style.width=(n?Math.round(c/n*100):0)+'%';
+  pr.textContent=c+' of '+n+' picks made';
+}
+function bkPick(el){
+  var panel=el.closest('.bkp-p'); if(!panel) return;
+  var nm=el.querySelector('.bk-nm'); var label=nm?nm.textContent.trim():'';
+  if(!label||label==='TBD'){
+    var pr=panel.querySelector('.bk-prog'); if(pr){ pr.textContent='Picks open when matchups are set on Selection Sunday'; clearTimeout(window._bkMsg); window._bkMsg=setTimeout(function(){bkTally(panel);},2200); }
+    return;
+  }
+  var mt=el.parentNode; var was=el.classList.contains('bk-picked');
+  var sibs=mt.querySelectorAll('.bk-tm'); for(var i=0;i<sibs.length;i++) sibs[i].classList.remove('bk-picked');
+  if(!was) el.classList.add('bk-picked');
+  bkTally(panel);
+}
+function bkClear(btn){
+  var panel=btn.closest('.bkp-p'); if(!panel) return;
+  var picked=panel.querySelectorAll('.bk-picked'); for(var i=0;i<picked.length;i++) picked[i].classList.remove('bk-picked');
+  bkTally(panel);
+}
+function bkTicker(){
+  var items=['Picks open at Selection Sunday','Entries lock 24 hours before the first game','Points awarded after each game, from the official scores','Free for Ledger subscribers','Leaderboard opens when entries go live','Matchups filled in on Selection Sunday'];
+  var one=items.map(function(t){return '<span>'+esc(t)+'</span>';}).join('');
+  return '<div class="bkp-ticker" aria-hidden="true"><div class="bkp-tk">'+one+one+'</div></div>';
+}
 function bkAdRightHTML(){
-  return '<aside class="bkp-adcol r" aria-label="Advertisement"><div class="bkp-ad"><div class="bkp-adl">Advertisement</div><a href="https://motorworldgroupsxm.com/" target="_blank" rel="noopener"><img src="news-img/ad-motorworld-cs75.jpg" alt="Advertisement: Motorworld, Changan CS75 Plus. motorworldgroupsxm.com, +1 (721) 544-5294" loading="lazy"></a></div><div class="bkp-ad"><div class="bkp-adl">Motorworld</div><a href="https://motorworldgroupsxm.com/" target="_blank" rel="noopener"><img src="news-img/ad-motorworld-tile.jpg" alt="Motorworld logo. motorworldgroupsxm.com, +1 (721) 544-5294" loading="lazy"></a></div></aside>';
+  return '<aside class="bkp-adcol r" aria-label="Advertisement"><div class="bkp-ad"><div class="bkp-adl">Advertisement</div><a href="https://motorworldgroupsxm.com/" target="_blank" rel="noopener"><img src="news-img/ad-motorworld-cs75.jpg" alt="Advertisement: Motorworld, Changan CS75 Plus. motorworldgroupsxm.com, +1 (721) 544-5294" loading="lazy"></a></div></aside>';
 }
 function bracketLandingView(){
   var tabs=BRK_SETS.map(function(B){return '<button class="bkp-tab'+(B.k===BRK_ON?' on':'')+'" data-k="'+B.k+'" onclick="brkSwitch(&#39;'+B.k+'&#39;)">'+esc(B.tab)+'</button>';}).join('');
@@ -6918,11 +6981,11 @@ function bracketLandingView(){
       +'<div class="bkp-src">Source: <a href="'+B.srcUrl+'" target="_blank" rel="noopener">'+esc(B.src)+'</a></div></div>'
       +'</div>';
   }).join('');
-  return '<div class="bkp-wrap"><style>'+bkCss()+BK2_CSS+BK3_CSS+BK4_CSS+BK5_CSS+'</style>'
+  return '<div class="bkp-wrap"><style>'+bkCss()+BK2_CSS+BK3_CSS+BK4_CSS+BK5_CSS+BK6_CSS+'</style>'
     +'<div class="bkp-top"><a class="bkp-back" onclick="go(&#39;sport&#39;)">&larr; Back to Sports</a><span class="bkp-crumb">Sports &middot; Brackets</span></div>'
     +'<h1 class="bkp-h">Build your bracket</h1>'
     +'<p class="bkp-deck">Pick every game, follow the Ledger&rsquo;s picks, and compare your bracket with other members.</p>'
-    +'<div class="bkp-grid">'+bkAdHTML()+'<div class="bkp-main"><div class="bkp-tabs" role="tablist">'+tabs+'</div>'+panels+'</div>'+bkAdRightHTML()+'</div>'
+    +bkTicker()+'<div class="bkp-grid">'+bkAdHTML()+'<div class="bkp-main"><div class="bkp-tabs" role="tablist">'+tabs+'</div>'+panels+'</div>'+bkAdRightHTML()+'</div>'
     +'</div>';
 }
 function brkSwitch(k){
