@@ -6734,11 +6734,10 @@ function bkPopKey(e){
 function bkEdit(sd,ev){
   var tm=sd.closest('.bk-tm'); if(!tm||bkRoundOf(tm)!==0) return;
   if(ev) ev.stopPropagation();
-  var p=bkPopEl(); p._tm=tm;
-  var r=tm.getBoundingClientRect();
-  var left=Math.min(r.left+window.scrollX, window.scrollX+window.innerWidth-270);
-  p.style.left=Math.max(8,left)+'px'; p.style.top=(r.bottom+window.scrollY+4)+'px'; p.style.display='block';
-  var inp=p.querySelector('input'); inp.value=''; bkSuggest(''); inp.focus();
+  bkPopHide();
+  var panel=tm.closest('.bkp-p'); if(!panel) return;
+  var pr=panel.querySelector('.bk-prog');
+  if(pr){ pr.textContent='Round one teams are set by the selection committee on Selection Sunday. Winners move on as you pick.'; clearTimeout(window._bkMsg); window._bkMsg=setTimeout(function(){bkTally(panel);},3000); }
 }
 function bkPopHide(){ var p=document.getElementById('bkPop'); if(p) p.style.display='none'; }
 function bkSetTeam(tm,name){
@@ -7149,7 +7148,7 @@ var BK11_CSS='.bkp-h{font-size:27px !important;line-height:1.15 !important}'
 var BK12_CSS='.bkp-fit{margin-left:auto;font-family:JetBrains Mono,ui-monospace,monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#fff;background:#0F3D44;border:0;border-radius:999px;padding:9px 14px;cursor:pointer;white-space:nowrap}'
 +'.bkp-fit[aria-pressed=true]{background:#A4553F}'
 +'@media(min-width:900px){.bkp-grid{display:grid !important;grid-template-columns:150px minmax(0,1fr) 150px !important;gap:14px !important}.bkp-rail{display:block !important}.bkp-main{grid-column:2 !important;grid-row:1 !important}.bkp-rail.l{grid-column:1 !important;grid-row:1 !important}.bkp-rail.r{grid-column:3 !important;grid-row:1 !important}.bkp-foot{display:grid !important;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.9fr) !important;gap:12px !important;align-items:center !important}}'
-+'@media(min-width:900px){.bkp-bw{zoom:.85}}'
++'@media(min-width:900px){.bkp-bw{zoom:.8}}'
 +'@media(min-width:1100px){.bkp-grid{grid-template-columns:200px minmax(0,1fr) 200px !important;gap:18px !important}}'
 +'@media(min-width:1280px){.bkp-grid{grid-template-columns:220px minmax(0,1fr) 220px !important;gap:20px !important}}';
 var BK_ROT_MS=10000;
@@ -7236,7 +7235,7 @@ function bkPick(el){
   var panel=el.closest('.bkp-p'); if(!panel) return;
   var label=bkNameOf(el);
   if(!label){
-    if(bkRoundOf(el)===0){ bkEdit(el.querySelector('.bk-sd'), null); return; }
+    if(bkRoundOf(el)===0){ bkEdit(el, null); return; }
     var pr=panel.querySelector('.bk-prog'); if(pr){ pr.textContent='Picks open when the teams in this game are set'; clearTimeout(window._bkMsg); window._bkMsg=setTimeout(function(){bkTally(panel);},2200); }
     return;
   }
