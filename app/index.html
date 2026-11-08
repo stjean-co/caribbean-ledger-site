@@ -4058,14 +4058,35 @@ function tvHomeBand(){
   setTimeout(function(){
     try{var f=document.getElementById('tvHomeFrame'); if(f&&!f.getAttribute('data-filled')){f.srcdoc=tvSrcdoc(); f.setAttribute('data-filled','1');}}catch(e){}
   },0);
-  return '<div class="ledtv-home" style="margin:28px auto 8px;max-width:var(--w);padding:0 16px;box-sizing:border-box">'+
-    '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px">'+
-      '<span style="font-family:\'JetBrains Mono\',monospace;font-size:11px;font-weight:700;letter-spacing:.2em;color:#8a6d2b">LEDGER TV</span>'+
-      '<a href="#" onclick="tvOpenFull();return false;" style="font-family:\'JetBrains Mono\',monospace;font-size:10px;letter-spacing:.14em;color:#0b1420;text-decoration:none">OPEN FULL SCREEN &rarr;</a>'+
+  var pool=[];
+  try{pool=byRecency(allArticles().filter(function(a){return a&&a.headline&&!a.bigRead;}));}catch(e){}
+  function row(a){return '<div class="tvb-row" onclick="open_(\''+esc(a.id)+'\')"><div class="tvb-ey">'+esc(a.sec||'')+'</div><div class="tvb-hl">'+esc(a.headline)+'</div></div>';}
+  var left=pool.slice(0,4).map(row).join(''), right=pool.slice(4,8).map(row).join('');
+  return '<section class="tvb">'+
+    '<style>'+
+      '.tvb{max-width:var(--w);margin:28px auto 8px;padding:0 16px;box-sizing:border-box}'+
+      '.tvb-hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:2px solid var(--ink)}'+
+      '.tvb-hd b{font-family:\'JetBrains Mono\',monospace;font-size:11px;font-weight:700;letter-spacing:.2em;color:#8a6d2b}'+
+      '.tvb-hd a{font-family:\'JetBrains Mono\',monospace;font-size:10px;letter-spacing:.14em;color:var(--ink);text-decoration:none;cursor:pointer}'+
+      '.tvb-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr)}'+
+      '.tvb-col{min-width:0;padding:16px 0}'+
+      '.tvb-c{padding:16px 24px;border-left:1px solid var(--rule);border-right:1px solid var(--rule)}'+
+      '.tvb-l{padding-right:20px}.tvb-r{padding-left:20px}'+
+      '.tvb-lab{font-family:\'JetBrains Mono\',monospace;font-size:10px;letter-spacing:.2em;font-weight:700;color:#6b6250;text-transform:uppercase;margin-bottom:6px}'+
+      '.tvb-row{padding:12px 0;border-bottom:1px solid var(--rule);cursor:pointer}'+
+      '.tvb-row:last-child{border-bottom:0}'+
+      '.tvb-ey{font-family:\'JetBrains Mono\',monospace;font-size:9.5px;letter-spacing:.14em;color:#6b6250;text-transform:uppercase}'+
+      '.tvb-hl{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:17px;line-height:1.22;margin-top:4px;color:var(--ink)}'+
+      '.tvb-frame{display:block;width:100%;aspect-ratio:1/1.12;border:0;border-radius:8px;background:#0b1420}'+
+      '@media (max-width:900px){.tvb-grid{grid-template-columns:1fr}.tvb-c{padding:16px 0;border-left:0;border-right:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.tvb-l,.tvb-r{padding:16px 0}.tvb-l{padding-right:0}.tvb-r{padding-left:0}}'+
+    '</style>'+
+    '<div class="tvb-hd"><b>LEDGER TV</b><a href="#" onclick="tvOpenFull();return false;">OPEN FULL SCREEN &rarr;</a></div>'+
+    '<div class="tvb-grid">'+
+      '<div class="tvb-col tvb-l"><div class="tvb-lab">Latest</div>'+left+'</div>'+
+      '<div class="tvb-col tvb-c"><iframe id="tvHomeFrame" class="tvb-frame" title="Ledger TV: the Caribbean business channel" allow="autoplay; fullscreen"></iframe></div>'+
+      '<div class="tvb-col tvb-r"><div class="tvb-lab">Most read</div>'+right+'</div>'+
     '</div>'+
-    '<iframe id="tvHomeFrame" title="Ledger TV: the Caribbean business channel" allow="autoplay; fullscreen" '+
-      'style="display:block;width:100%;height:clamp(460px,46vw,640px);border:0;border-radius:14px;background:#0b1420"></iframe>'+
-  '</div>';
+  '</section>';
 }
 function tvOpenFull(){
   try{
