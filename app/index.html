@@ -382,6 +382,12 @@ nav{background:var(--paper);border-bottom:1px solid var(--rule)}
 .drop-t{font-size:9px;letter-spacing:.22em;color:var(--gold);padding:0 18px 8px;border-bottom:1px solid var(--rule);margin-bottom:8px}
 .drop a{display:block;padding:6px 18px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:none}
 .drop a:hover{background:var(--panel);color:var(--gold-d)}
+.drop a{white-space:nowrap}
+.ft-nav .nav-i{display:flex;align-items:center}
+@media(max-width:1340px){.ft-hd .ft-nav .nav-i{margin-left:10px}.ft-hd .ft-nav .nav-i>a{font-size:11.5px;letter-spacing:.03em}.ft-hd .menu-lbl{display:none}}
+.nav-i .chev{position:relative;margin:0 0 0 6px;cursor:pointer;opacity:.7;flex:0 0 auto}
+.nav-i .chev::after{content:'';position:absolute;inset:-9px -7px}
+.nav-i.drop-r .drop{left:auto;right:0}
 
 /* ===== FT-modeled header ===== */
 .topstrip{background:#0b1424;color:#cdb87a;border-bottom:1px solid rgba(27,26,23,.22)}
@@ -3126,7 +3132,7 @@ footer{background:var(--ink);color:var(--paper);padding:44px 0 26px}
     <div class="ft-hd-l">
       <button class="menu-btn" onclick="openDrawer()" aria-label="All sections"><span class="bars"><i></i><i></i><i></i></span><span class="menu-lbl">Sections</span></button>
       <div class="ft-mast" onclick="go('home')" role="link" aria-label="The Caribbean Ledger, front page"><svg class="mast-seal" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Caribbean Ledger seal"><defs><path id="sealT" d="M28,100 a72,72 0 0 1 144,0"/><path id="sealB" d="M40,104 a60,60 0 0 0 120,0"/></defs><circle cx="100" cy="100" r="96" fill="#1b1a17"/><circle cx="100" cy="100" r="90" fill="none" stroke="#1b1a17" stroke-width="1.6"/><circle cx="100" cy="100" r="83" fill="none" stroke="#1b1a17" stroke-width="0.7" opacity="0.55"/><text fill="#1b1a17" font-family="'JetBrains Mono',monospace" font-size="13.5" letter-spacing="2.3" font-weight="600"><textPath href="#sealT" startOffset="50%" text-anchor="middle">THE CARIBBEAN LEDGER</textPath></text><text fill="#1b1a17" font-family="'JetBrains Mono',monospace" font-size="12" letter-spacing="3.2" font-weight="600"><textPath href="#sealB" startOffset="50%" text-anchor="middle">EST · 2026</textPath></text><text x="100" y="120" fill="#F9F4E8" font-family="'Fraunces',serif" font-weight="900" font-size="56" text-anchor="middle" letter-spacing="-3">TCL</text></svg><span class="wm">The Caribbean Ledger</span></div>
-      <nav class="ft-nav nav-row"><div class="nav-i" data-nav="home"><a onclick="go('home')">Home</a></div><div class="nav-i" data-nav="markets"><a onclick="go('markets')">Markets</a></div><div class="nav-i" data-nav="economy"><a onclick="go('economy')">Economy</a></div><div class="nav-i" data-nav="policy"><a onclick="go('policy')">Policy</a></div><div class="nav-i" data-nav="global"><a onclick="go('global')">Global Lens</a></div><div class="nav-i" data-nav="sport"><a onclick="go('sport')">Sport</a></div></nav>
+      <nav class="ft-nav nav-row"><div class="nav-i" data-nav="home"><a onclick="go('home')">Home</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop"><div class="drop-t">SECTIONS</div><a onclick="go('home')">The front page</a><a onclick="go('opinion')">Opinion</a><a onclick="go('investigations')">Investigations</a></div></div><div class="nav-i" data-nav="markets"><a onclick="go('markets')">Markets</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop"><div class="drop-t">SECTIONS</div><a onclick="go('markets')">Markets overview</a><a onclick="go('mk_equities')">Equities</a><a onclick="go('mk_currencies')">Currencies and rates</a><a onclick="go('mk_commodities')">Commodities and energy</a><a onclick="go('mk_terminal')">Market data</a></div></div><div class="nav-i" data-nav="economy"><a onclick="go('economy')">Economy</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop"><div class="drop-t">SECTIONS</div><a onclick="go('economy')">Economy overview</a><a onclick="go('ec_finance')">Finance</a><a onclick="go('ec_companies')">Companies</a><a onclick="go('ec_banks')">Banks</a><a onclick="go('ec_debt')">Debt</a></div></div><div class="nav-i" data-nav="policy"><a onclick="go('policy')">Policy</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop"><div class="drop-t">SECTIONS</div><a onclick="go('policy')">Policy overview</a><a onclick="go('politics')">Politics</a></div></div><div class="nav-i" data-nav="global"><a onclick="go('global')">Global Lens</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop"><div class="drop-t">SECTIONS</div><a onclick="go('global')">Global Lens</a><a onclick="go('climate')">Climate</a></div></div><div class="nav-i" data-nav="sport"><a onclick="go('sport')">Sport</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop"><div class="drop-t">SECTIONS</div><a onclick="go('sport')">Sport home</a><a onclick="go('sport_brackets')">Bracket Board Challenge</a></div></div><div class="nav-i gold drop-r" data-nav="myledger360"><a onclick="go('myledger360')">My Ledger 360</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop"><div class="drop-t">GAMES AND TOOLS</div><a onclick="go('sport_brackets')">Bracket Board Challenge</a><a onclick="go('puzzles')">Crossword Run</a><a onclick="go('pfinance')">Personal Finance</a><a onclick="nav('plan360')">Open My Ledger 360</a></div></div></nav>
     </div>
     <div class="ft-hd-r">
       <button class="ft-search" onclick="openSearch()" aria-label="Search the Ledger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
@@ -3201,6 +3207,8 @@ footer{background:var(--ink);color:var(--paper);padding:44px 0 26px}
     <details class="dw-acc dg"><summary><h5 style="margin:0">Islands<span class="caret" style="float:right">&#9656;</span></h5></summary><div class="dw-isles" id="dwIsles"></div></details>
     <div class="dg"><h5>Life &amp; Arts</h5>
       <a onclick="nav('lifestyle')">Life &amp; Arts</a><a onclick="window._islGo('la/ledger-table.html')">The Ledger Table</a><a href="ledger-weather.html">Weather</a></div>
+    <div class="dg"><h5>Games</h5>
+      <a onclick="nav('sport_brackets')">Bracket Board Challenge</a><a onclick="nav('puzzles')">Crossword Run</a></div>
     <div class="dg"><h5>Money &amp; Learning</h5>
       <a onclick="nav('plan360')" style="color:#1b1a17;font-weight:700">My Ledger 360</a><a onclick="nav('pfinance')">Personal Finance</a><a onclick="nav('mk_terminal')">Markets Terminal</a><a onclick="nav('university')">Ledger University</a><a onclick="nav('academy')">The Leadership Academy</a></div>
     <div class="dg"><h5>The Ledger</h5>
@@ -15427,7 +15435,7 @@ function go(key){
   else if(key==='sport_cricket') v.innerHTML=sportDiscView(SPORT_CFG.cricket);
   else if(key==='sport_football') v.innerHTML=sportDiscView(SPORT_CFG.football);
   else if(key==='sport_athletics') v.innerHTML=sportDiscView(SPORT_CFG.athletics);
-  else if(key==='sport_brackets'){v.innerHTML=bracketLandingView();window.scrollTo(0,0);}
+  else if(key==='sport_brackets'){v.innerHTML=bracketLandingView();document.querySelectorAll('.nav-i').forEach(n=>n.classList.toggle('on',n.dataset.nav==='myledger360'));window.scrollTo(0,0);}
   else if(key==='puzzles'){v.innerHTML=wordRunView();wordRunInit();window.scrollTo(0,0);}
   else if(key==='sport_more'){v.innerHTML=landView('sport');setTimeout(function(){var m=document.getElementById('more-sports');if(m)m.scrollIntoView({behavior:'smooth',block:'start'});},120);}
   else if(key==='gl_us') v.innerHTML=glRegionView(GL_CFG.us);
@@ -15471,6 +15479,7 @@ function go(key){
   else v.innerHTML=landView(key);
   var navKey=(key==='islands'||key.indexOf('isl_')===0)?'islands':(key.indexOf('sport')===0?'sport':(key.indexOf('gl_')===0?'global':(key.indexOf('ec_')===0?'economy':(key.indexOf('lt_')===0?'latest':(key.indexOf('life_')===0?'lifestyle':(typeof pillarOfTheme==='function'&&pillarOfTheme(key)?pillarOfTheme(key):key))))));
   if(key.indexOf('job')===0) navKey='jobs';
+  if(key==='sport_brackets'||key==='puzzles'||key==='pfinance'||key==='plan360') navKey='myledger360';
   if(key==='search'||key==='execsearch'||key==='es_roles'||key==='es_employers'||key==='es_register') navKey='jobs';
   try{ if(PILLAR_BANNER[navKey]&&key!=='home') pbArm(); }catch(e){}
   document.querySelectorAll('.nav-i').forEach(n=>n.classList.toggle('on',n.dataset.nav===navKey));
