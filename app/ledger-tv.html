@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger TV · The Caribbean Ledger</title>
+<meta name="description" content="Ledger TV: the Caribbean's business, policy and markets channel from The Caribbean Ledger. Every island. One Caribbean.">
+<style>
+  :root{
+    --navy:#0b1420; --panel:#16233b; --panel2:#101c30;
+    --gold:#E8CF88; --gold2:#C6A24A; --dim:#B89849;
+    --ink:#f4efe3; --muted:#9fb0c7; --line:rgba(200,168,90,.22);
+    --live:#e0433a;
+  }
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%}
+  body{background:var(--navy);color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow:hidden}
+  .mono{font-family:'Courier New',monospace}
+
+  header{height:52px;display:flex;align-items:center;gap:18px;padding:0 18px;
+    border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0d1728,#0b1420)}
+  .seal{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--gold2);color:var(--gold);
+    display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px}
+  .brand{font-weight:900;font-size:18px;letter-spacing:.02em}
+  .brand small{color:var(--gold);font-weight:900;letter-spacing:.22em;font-size:12px}
+  .navsp{flex:1}
+  .clock{font-size:13px;color:var(--muted);letter-spacing:.06em}
+  .zones{display:flex;gap:16px;font-size:11px;letter-spacing:.12em;color:var(--muted)}
+  .zones b{display:block;color:var(--gold);font-size:12px;letter-spacing:.08em;font-weight:700}
+  .zones span{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15}
+  .livepill{display:flex;align-items:center;gap:7px;font-family:'Courier New',monospace;font-size:12px;
+    letter-spacing:.18em;color:#ffd7d2;font-weight:700}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--live);animation:pulse 1.6s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(224,67,58,.6)}70%{box-shadow:0 0 0 10px rgba(224,67,58,0)}100%{box-shadow:0 0 0 0 rgba(224,67,58,0)}}
+
+  .wrap{display:grid;grid-template-columns:1fr 320px;height:calc(100vh - 52px)}
+  .stagewrap{position:relative;background:#05090f;overflow:hidden}
+  .stage{position:absolute;inset:0}
+  video,.placeholder{position:absolute;inset:0;width:100%;height:100%;border:0;background:#05090f}
+  video{object-fit:contain;background:#000}
+
+  .placeholder{display:none;align-items:center;justify-content:center;
+    background:radial-gradient(1200px 700px at 78% -10%,#16233b 0%,#0b1420 60%),#0b1420}
+  .ph-inner{text-align:center;transform:translateY(-16px)}
+  .ph-tag{font-family:'Courier New',monospace;color:var(--gold);letter-spacing:.28em;font-size:14px;font-weight:700}
+  .ph-big{font-size:64px;font-weight:900;color:var(--gold);margin:14px 0 6px;letter-spacing:-1px}
+  .ph-sub{color:var(--muted);font-size:16px;max-width:640px;margin:0 auto}
+  .ph-bars{display:flex;gap:6px;justify-content:center;margin-top:26px}
+  .ph-bars i{display:block;width:18px;height:26px;background:var(--gold2);opacity:.35;animation:eq 1.1s infinite ease-in-out}
+  .ph-bars i:nth-child(2){animation-delay:.15s}.ph-bars i:nth-child(3){animation-delay:.3s}
+  .ph-bars i:nth-child(4){animation-delay:.45s}.ph-bars i:nth-child(5){animation-delay:.6s}
+  @keyframes eq{0%,100%{transform:scaleY(.5);opacity:.3}50%{transform:scaleY(1.6);opacity:.8}}
+
+  .bug{position:absolute;top:16px;left:16px;display:flex;align-items:center;gap:8px;z-index:4;
+    background:rgba(11,20,32,.55);padding:6px 12px;border:1px solid var(--line);border-radius:3px;
+    font-family:'Courier New',monospace;font-size:12px;letter-spacing:.16em;font-weight:700;color:#ffd7d2}
+  .brandbug{position:absolute;top:14px;right:16px;z-index:9;display:flex;align-items:center;gap:10px;
+    background:rgba(11,20,32,.58);border:1px solid var(--line);border-radius:6px;padding:6px 13px 6px 8px;pointer-events:none;
+    box-shadow:0 4px 18px rgba(0,0,0,.35)}
+  .brandbug .bseal{width:34px;height:34px;border-radius:50%;border:2px solid var(--gold2);color:var(--gold);
+    display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;background:rgba(11,20,32,.65)}
+  .brandbug .btxt{line-height:1}
+  .brandbug .btxt b{display:block;font-family:'Courier New',monospace;color:var(--gold);letter-spacing:.14em;font-size:13px;font-weight:700}
+  .brandbug .btxt span{display:block;color:var(--muted);font-family:'Courier New',monospace;font-size:9px;letter-spacing:.22em;margin-top:3px}
+
+  .lower{position:absolute;left:0;right:0;bottom:96px;opacity:0;transform:translateY(12px);
+    transition:opacity .5s,transform .5s;z-index:4}
+  .lower.show{opacity:1;transform:none}
+  .lt-band{display:inline-flex;flex-direction:column;background:linear-gradient(90deg,rgba(11,20,32,.94),rgba(16,28,48,.86));
+    border-left:5px solid var(--gold);padding:12px 26px 14px 20px;margin-left:22px;max-width:70%}
+  .lt-topic{font-family:'Courier New',monospace;color:var(--gold);letter-spacing:.22em;font-size:12px;font-weight:700;margin-bottom:4px}
+  .lt-name{font-size:30px;font-weight:900;letter-spacing:-.3px;line-height:1.05}
+  .lt-sub{color:var(--muted);font-size:15px;margin-top:2px}
+  .lt-credit{color:var(--dim);font-family:'Courier New',monospace;font-size:11px;letter-spacing:.06em;margin-top:6px;display:none}
+  .lt-credit.show{display:block}
+  .crumb{position:absolute;left:22px;bottom:62px;z-index:8;pointer-events:none;display:none;
+    font-family:'Courier New',monospace;font-size:9px;letter-spacing:.12em;color:rgba(159,176,199,.5)}
+
+  .bumper{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--navy);z-index:6;opacity:0;pointer-events:none}
+  .bumper.run{animation:bumpshow 2.6s forwards}
+  @keyframes bumpshow{0%{opacity:0}8%{opacity:1}82%{opacity:1}100%{opacity:0}}
+  .bump-inner{text-align:center;position:relative}
+  .bump-kicker{font-family:'Courier New',monospace;color:var(--muted);letter-spacing:.4em;font-size:14px;margin-bottom:18px}
+  .bump-word{font-size:82px;font-weight:900;color:#fff;letter-spacing:-1px;line-height:1;text-transform:uppercase}
+  .bump-word b{color:var(--gold)}
+  .sweep{position:absolute;top:-30px;bottom:-30px;width:60%;background:linear-gradient(90deg,transparent,rgba(232,207,136,.16),transparent);transform:skewX(-18deg);left:-70%}
+  .bumper.run .sweep{animation:sweep 2.6s ease-in-out forwards}
+  @keyframes sweep{0%{left:-70%}55%{left:120%}100%{left:120%}}
+  .bump-rule{width:0;height:3px;background:var(--gold2);margin:22px auto 0}
+  .bumper.run .bump-rule{animation:rule 2.6s forwards}
+  @keyframes rule{0%{width:0}30%{width:180px}80%{width:180px}100%{width:0}}
+
+  /* control bar */
+  .controls{position:absolute;left:0;right:0;bottom:52px;height:44px;display:flex;align-items:center;gap:6px;
+    padding:0 14px;background:linear-gradient(180deg,rgba(11,20,32,0),rgba(11,20,32,.85));z-index:5;opacity:0;transition:opacity .4s}
+  .controls.show{opacity:1}
+  .ctrl{background:rgba(16,28,48,.8);border:1px solid var(--line);color:var(--ink);border-radius:3px;
+    padding:6px 12px;font-family:'Courier New',monospace;font-size:12px;letter-spacing:.08em;cursor:pointer}
+  .ctrl:hover{border-color:var(--gold2);color:var(--gold)}
+  .ctrl.on{background:var(--gold);color:#0b1420;border-color:var(--gold)}
+  .cspacer{flex:1}
+  .nowsrc{font-family:'Courier New',monospace;font-size:11px;color:var(--muted);letter-spacing:.08em}
+
+  .ticker{position:absolute;left:0;right:0;bottom:0;height:52px;display:flex;align-items:stretch;
+    background:linear-gradient(180deg,#0e1a2e,#0b1420);border-top:1px solid var(--line);z-index:7}
+  .tk-label{display:flex;align-items:center;padding:0 16px;background:var(--gold);color:#0b1420;
+    font-family:'Courier New',monospace;font-weight:900;letter-spacing:.14em;font-size:13px;white-space:nowrap}
+  .tk-track{overflow:hidden;flex:1;position:relative}
+  .tk-move{position:absolute;white-space:nowrap;top:50%;transform:translateY(-50%);animation:crawl 42s linear infinite;font-size:15px}
+  .tk-move span{margin:0 30px;color:var(--ink)}
+  .tk-move b{color:var(--gold)}
+  .up{color:#57d38c}.down{color:#ff7a6e}
+  @keyframes crawl{0%{left:100%}100%{left:-160%}}
+
+  /* start gate (browsers require a click before audio) */
+  .gate{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:radial-gradient(1200px 700px at 50% 30%,#16233b 0%,#0b1420 65%),#0b1420;cursor:pointer}
+  .gate .g-seal{width:66px;height:66px;border-radius:50%;border:2px solid var(--gold2);color:var(--gold);
+    display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;margin-bottom:20px}
+  .gate .g-brand{font-family:'Courier New',monospace;color:var(--gold);letter-spacing:.34em;font-size:14px}
+  .gate .g-title{font-size:44px;font-weight:900;margin:10px 0 4px;letter-spacing:-.5px}
+  .gate .g-sub{color:var(--muted);font-size:15px}
+  .gate .g-btn{margin-top:26px;background:var(--gold);color:#0b1420;font-family:'Courier New',monospace;
+    font-weight:900;letter-spacing:.14em;padding:14px 30px;border-radius:4px;font-size:15px;border:0}
+  .gate .g-note{margin-top:16px;color:var(--dim);font-size:12px;font-family:'Courier New',monospace;letter-spacing:.06em}
+
+  aside{background:linear-gradient(180deg,#0d1728,#0b1420);border-left:1px solid var(--line);padding:16px 16px 18px;overflow:auto}
+  .rail-h{font-family:'Courier New',monospace;color:var(--gold);letter-spacing:.2em;font-size:12px;font-weight:700;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
+  .up-item{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid rgba(200,168,90,.12);cursor:pointer}
+  .up-thumb{width:66px;height:40px;flex:none;object-fit:cover;border-radius:3px;background:#0c1830;border:1px solid rgba(200,168,90,.25)}
+  .up-thumb-ph{display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:'Courier New',monospace;font-size:11px;letter-spacing:.06em}
+  .up-meta{min-width:0}
+  .up-item:hover{background:rgba(200,168,90,.05)}
+  .up-item.active{background:rgba(200,168,90,.09)}
+  .up-time{font-family:'Courier New',monospace;color:var(--dim);font-size:12px;min-width:42px;padding-top:2px}
+  .up-topic{font-family:'Courier New',monospace;color:var(--gold);font-size:10.5px;letter-spacing:.14em;margin-bottom:2px}
+  .up-kind{display:inline-block;font-family:'Courier New',monospace;font-size:9px;letter-spacing:.1em;padding:1px 5px;border:1px solid var(--line);border-radius:2px;color:var(--muted);margin-left:6px;vertical-align:middle}
+  .up-title{font-size:14.5px;font-weight:700;line-height:1.2}
+  .up-sub{color:var(--muted);font-size:12px;margin-top:2px}
+  .rail-note{margin-top:16px;color:var(--muted);font-size:12px;line-height:1.5;border:1px solid var(--line);border-radius:4px;padding:12px}
+  .rail-note b{color:var(--gold)}
+
+  @media(max-width:900px){.wrap{grid-template-columns:1fr}aside{display:none}.lt-name{font-size:22px}.bump-word{font-size:52px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="seal">TCL</div>
+  <div class="brand">The Caribbean Ledger <small>· LEDGER TV</small></div>
+  <div class="navsp"></div>
+  <div class="livepill"><span class="dot"></span> ON AIR</div>
+  <div class="zones mono" id="zones"></div>
+  <div class="clock mono" id="clock">--:--:--</div>
+</header>
+
+<div class="wrap">
+  <div class="stagewrap">
+    <div class="stage">
+      <video id="vid" playsinline></video>
+      <div class="placeholder" id="ph">
+        <div class="ph-inner">
+          <div class="ph-tag" id="phTag">THE CARIBBEAN LEDGER</div>
+          <div class="ph-big" id="phBig">LEDGER TV</div>
+          <div class="ph-sub" id="phSub">Segment graphics play here. Cleared footage drops into this stage.</div>
+          <div class="ph-bars"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bug"><span class="dot"></span> LIVE</div>
+    <div class="brandbug"><div class="bseal">TCL</div><div class="btxt"><b>CARIBBEAN LEDGER TV</b><span>THE CARIBBEAN LEDGER</span></div></div>
+    <div class="crumb" id="crumb"></div>
+
+    <div class="lower" id="lower">
+      <div class="lt-band">
+        <div class="lt-topic" id="ltTopic">CARIBBEAN MARKETS</div>
+        <div class="lt-name" id="ltName">Ledger TV</div>
+        <div class="lt-sub" id="ltSub">The business and policy channel for the Caribbean.</div>
+        <div class="lt-credit" id="ltCredit"></div>
+      </div>
+    </div>
+
+    <div class="bumper" id="bumper">
+      <div class="bump-inner">
+        <div class="sweep"></div>
+        <div class="bump-kicker">THE CARIBBEAN LEDGER</div>
+        <div class="bump-word" id="bumpWord">CARIBBEAN <b>MARKETS</b></div>
+        <div class="bump-rule"></div>
+      </div>
+    </div>
+
+    <div class="controls show" id="controls">
+      <button class="ctrl" id="prevBtn">◀ PREV</button>
+      <button class="ctrl" id="nextBtn">NEXT ▶</button>
+      <button class="ctrl on" id="muteBtn">🔊 SOUND ON</button>
+      <div class="cspacer"></div>
+      <div class="nowsrc" id="nowSrc">SOURCE: Ledger graphics</div>
+      <button class="ctrl" id="fsBtn">⛶ FULL</button>
+    </div>
+
+    <div class="ticker">
+      <div class="tk-label">LEDGER TAPE</div>
+      <div class="tk-track"><div class="tk-move" id="tape"></div></div>
+    </div>
+
+    <div class="gate" id="gate">
+      <div class="g-seal">TCL</div>
+      <div class="g-brand">THE CARIBBEAN LEDGER</div>
+      <div class="g-title">LEDGER TV</div>
+      <div class="g-sub">Every island. One Caribbean.</div>
+      <button class="g-btn">▶ START BROADCAST WITH SOUND</button>
+      <div class="g-note">Your browser requires one click before any channel can play audio.</div>
+    </div>
+  </div>
+
+  <aside>
+    <div class="rail-h">COMING UP</div>
+    <div id="schedule"></div>
+    <div class="rail-note">
+      <b>Sourcing.</b> Footage loads from cleared lanes only: official government and CARICOM feeds, UN Web TV, Creative Commons licensed video, licensed newswire, and Ledger-produced segments. Self-hosted clips play with no call to YouTube.
+    </div>
+  </aside>
+</div>
+
+<script>
+/* ---------------- PLAYLIST ----------------
+   kind:
+     "graphics" -> on-screen Ledger card (no footage), plays for `dur` seconds
+     "mp4"      -> self-hosted file WITH SOUND, no YouTube. src:"media/clip.mp4"
+   Fill src/yt as cleared footage arrives. Everything else stays as a graphics card. */
+/* THE ROTATION. It wheels top to bottom, then repeats.
+   To switch a graphics slot to real footage, change kind and add the source:
+     kind:"mp4",  src:"media/FILENAME.mp4",  credit:"Pexels"      // self-hosted file, no YouTube
+   Drop downloaded files into an app/media/ folder using the filename shown in each slot. */
+const OPEN_MP4="ledger-tv-media/m01.webm";
+const OPEN_WEBM="ledger-tv-media/m02.webm";
+const PLAYLIST = [
+
+  {seg:"OPEN", topic:"CHANNEL OPEN", name:"Ledger TV", sub:"Every island. One Caribbean.", kind:"open"},
+  {seg:"TOURISM", topic:"CARIBBEAN TOURISM", name:"Harbor and Bridge", kind:"mp4", src:"ledger-tv-media/m03.webm", dur:23,
+   sub:"Original Ledger footage"},
+  {seg:"TOURISM", topic:"CARIBBEAN TOURISM", name:"Bay and Boats", kind:"mp4", src:"ledger-tv-media/m04.webm", dur:38,
+   sub:"Original Ledger footage"},
+  {seg:"TOURISM", topic:"CARIBBEAN TOURISM", name:"Cruise Ship", kind:"mp4", src:"ledger-tv-media/m05.webm", dur:62,
+   sub:"Original Ledger footage"},
+  {seg:"ECONOMY", topic:"CARIBBEAN ECONOMY", name:"Guyana Doubles Its 2026 Oil Forecast", kind:"graphics", dur:8,
+   sub:"Ministry of Finance mid-year report",
+   phTag:"ECONOMY · ENERGY", phBig:"US$6.5B", phSub:"Guyana more than doubles its 2026 oil revenue forecast."},
+  {seg:"ECONOMY", topic:"CARIBBEAN ECONOMY", name:"Barbados Reserves Near US$3 Billion", kind:"graphics", dur:8,
+   sub:"Central Bank of Barbados",
+   phTag:"ECONOMY · PUBLIC FINANCE", phBig:"25.5 wks", phSub:"Import cover holds well above the three-month line."},
+];
+
+const vid=document.getElementById('vid'), ph=document.getElementById('ph'),
+  bumper=document.getElementById('bumper'),
+  bumpWord=document.getElementById('bumpWord'), lower=document.getElementById('lower'),
+  ltTopic=document.getElementById('ltTopic'), ltName=document.getElementById('ltName'),
+  ltSub=document.getElementById('ltSub'), phTag=document.getElementById('phTag'),
+  phBig=document.getElementById('phBig'), phSub=document.getElementById('phSub'),
+  tape=document.getElementById('tape'), schedule=document.getElementById('schedule'),
+  nowSrc=document.getElementById('nowSrc'), gate=document.getElementById('gate'),
+  muteBtn=document.getElementById('muteBtn');
+
+let idx=0, phTimer=null, soundOn=true, curKind='', curYt='';
+
+/* ticker */
+const TAPE=['JSE <b>371,390</b> <span class="up">▲0.60%</span>','TTSE <b>1,006.36</b> <span class="up">▲0.25%</span>',
+ 'BSE <b>2,847.1</b> <span class="up">▲0.30%</span>','GASCI <b>2,140.5</b> <span class="up">▲1.10%</span>',
+ 'GUYANA 2026 OIL FORECAST <b>US$6.5B</b>','BOJ POLICY RATE <b>5.50%</b>','BARBADOS RESERVES <b>25.5 wks</b> import cover',
+ 'DR TOURISM 2026 <b>&gt;US$12.5B</b>','HAITI <b>3</b> · TRINIDAD & TOBAGO <b>2</b>'];
+tape.innerHTML=TAPE.concat(TAPE).map(t=>`<span>${t}</span>`).join('');
+setInterval(()=>{document.getElementById('clock').textContent=new Date().toLocaleTimeString();},1000);
+
+function fmt(d){return d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});}
+function buildRail(active){
+  const now=new Date();
+  schedule.innerHTML=PLAYLIST.map((p,i)=>{
+    const t=new Date(now.getTime()+i*4*60000);
+    const badge=p.kind==='graphics'?'GRAPHICS':(p.kind==='mp4'?'FILM':(p.kind==='open'?'OPEN':'EMBED'));
+    const thumb=p.yt?`<img class="up-thumb" src="https://i.ytimg.com/vi/${p.yt}/mqdefault.jpg" alt="" loading="lazy" onerror="this.className='up-thumb up-thumb-ph';this.removeAttribute('src');this.textContent='TCL'">`:(p.poster?`<img class="up-thumb" src="${p.poster}" alt="" loading="lazy" onerror="this.style.display='none'">`:`<div class="up-thumb up-thumb-ph">TCL</div>`);
+    return `<div class="up-item ${i===active?'active':''}" data-i="${i}">
+      <div class="up-time">${fmt(t)}</div>
+      ${thumb}
+      <div class="up-meta"><div class="up-topic">${p.topic}<span class="up-kind">${badge}</span></div>
+      <div class="up-title">${p.name}</div><div class="up-sub">${p.sub}</div></div></div>`;
+  }).join('');
+  schedule.querySelectorAll('.up-item').forEach(el=>el.onclick=()=>{idx=+el.dataset.i;startItem();});
+}
+function showLower(p){
+  ltTopic.textContent=p.topic;ltName.textContent=p.name;ltSub.textContent=p.sub;
+  document.getElementById('ltCredit').classList.remove('show');
+  const cr=document.getElementById('crumb');
+  if(p.credit){cr.textContent='Courtesy: '+p.credit;cr.style.display='block';}else{cr.style.display='none';}
+  lower.classList.add('show');
+}
+function hideAll(){ if(vid.pause) vid.pause(); vid.style.display='none'; ph.style.display='none'; }
+function playBumper(word,cb){
+  bumpWord.innerHTML='CARIBBEAN <b>'+word+'</b>';
+  bumper.classList.remove('run');void bumper.offsetWidth;bumper.classList.add('run');
+  lower.classList.remove('show');setTimeout(cb,2100);
+}
+
+
+function startItem(){
+  clearTimeout(phTimer);
+  const p=PLAYLIST[idx];
+  buildRail(idx);
+  if(p.kind==='open'){
+    hideAll();lower.classList.remove('show');
+    vid.style.display='block';vid.removeAttribute('src');
+    vid.innerHTML='<source src="'+OPEN_WEBM+'" type="video/webm"><source src="'+OPEN_MP4+'" type="video/webm">';
+    vid.muted=!soundOn;vid.load();vid.play().catch(()=>{});
+    nowSrc.textContent='SOURCE: The Caribbean Ledger';curKind='open';return;
+  }
+  playBumper(p.seg,()=>{
+    hideAll();
+    if(p.kind==='mp4' && p.src){
+      vid.style.display='block';vid.innerHTML='';vid.src=p.src;vid.currentTime=0;vid.muted=!soundOn;
+      vid.play().catch(()=>{});nowSrc.textContent='SOURCE: self-hosted film (no YouTube)';curKind='mp4';showLower(p);
+    } else {
+      ph.style.display='flex';phTag.textContent=p.phTag;phBig.textContent=p.phBig;phSub.textContent=p.phSub;
+      nowSrc.textContent='SOURCE: Ledger graphics';curKind='graphics';showLower(p);
+      phTimer=setTimeout(next,(p.dur||9)*1000);
+    }
+  });
+}
+function next(){idx=(idx+1)%PLAYLIST.length;startItem();}
+function prev(){idx=(idx-1+PLAYLIST.length)%PLAYLIST.length;startItem();}
+vid.addEventListener('ended',next);
+vid.addEventListener('error',()=>setTimeout(next,400));
+
+document.getElementById('nextBtn').onclick=next;
+document.getElementById('prevBtn').onclick=prev;
+document.getElementById('fsBtn').onclick=()=>{const w=document.querySelector('.stagewrap');(w.requestFullscreen||w.webkitRequestFullscreen).call(w);};
+muteBtn.onclick=()=>{
+  soundOn=!soundOn;
+  muteBtn.classList.toggle('on',soundOn);
+  muteBtn.textContent=soundOn?'🔊 SOUND ON':'🔇 MUTED';
+  vid.muted=!soundOn;
+};
+
+/* Bloomberg-style zone clocks: DST-aware via Intl (Caribbean stays on AST year round) */
+const ZONES=[['CARIBBEAN','America/Puerto_Rico'],['NEW YORK','America/New_York'],['LONDON','Europe/London']];
+const zfmt=ZONES.map(([lab,tz])=>[lab,new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'2-digit',minute:'2-digit',hour12:false})]);
+function tickZones(){ document.getElementById('zones').innerHTML=zfmt.map(([lab,f])=>'<span>'+lab+'<b>'+f.format(new Date())+'</b></span>').join(''); }
+tickZones(); setInterval(tickZones,15000);
+
+/* controls: show on movement, hide after 2.5 s still */
+const ctrlBar=document.getElementById('controls'); let ctrlT=null;
+function wakeControls(){ ctrlBar.classList.add('show'); clearTimeout(ctrlT); ctrlT=setTimeout(()=>ctrlBar.classList.remove('show'),2500); }
+document.querySelector('.stagewrap').addEventListener('mousemove',wakeControls);
+
+/* start gate: one click unlocks audio, then the channel runs */
+gate.onclick=()=>{gate.style.display='none';wakeControls();startItem();};
+</script>
+</body>
+</html>
