@@ -7137,6 +7137,7 @@ var BK11_CSS='.bkp-h{font-size:27px !important;line-height:1.15 !important}'
 +'.bkp-ad-here span{font-size:13px;color:#4a5a5c;line-height:1.4;max-width:200px}'
 +'@media(min-width:900px){.bkp-bw .bkp-adcol.r2{display:flex !important;grid-column:4 !important;grid-row:1 !important}}'
 +'.bkp-adcol{position:static !important}'
++'.bkp-bw-mm .bkp-adcol.l2{display:flex !important;grid-column:1 !important;grid-row:3 !important}'
 +'.bkp-rail{display:none}'
 +'@media(min-width:1100px){.bkp-rail{display:block;align-self:start;background:#fff;border:1px solid #e6dcc2;border-top:3px solid #8FD6C4;border-radius:12px;padding:16px 14px;box-shadow:0 6px 18px rgba(15,61,68,.08);font-family:Inter,sans-serif;color:#0F3D44;min-width:0}.bkp-rail.l{grid-column:1;grid-row:1}.bkp-rail.r{grid-column:3;grid-row:1}}'
 +'.bkp-rail h3{font-family:JetBrains Mono,ui-monospace,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#A4553F;margin:0 0 10px;font-weight:700}'
@@ -7252,8 +7253,14 @@ function bkTicker(){
 function bkAdHereHTML(cls){
   return '<aside class="bkp-adcol '+cls+'" aria-label="Advertisement"><div class="bkp-ad bkp-ad-here"><div class="bkp-ad-k">Advertisement</div><b>Advertise here</b><span>Reach Ledger readers through the tournament.</span></div></aside>';
 }
+function bkAdMotorHTML(cls){
+  return '<aside class="bkp-adcol '+cls+'" aria-label="Advertisement"><div class="bkp-ad"><div class="bkp-adl">Advertisement</div><a href="https://motorworldgroupsxm.com/" target="_blank" rel="noopener"><img src="news-img/ad-motorworld-cs75.jpg" alt="Advertisement: Motorworld, Changan CS75 Plus. motorworldgroupsxm.com, +1 (721) 544-5294" loading="lazy"></a></div></aside>';
+}
+function bkAdLeftHTML(mm){
+  return mm ? bkAdHTML()+bkAdHereHTML('l2') : bkAdHTML();
+}
 function bkAdRightHTML(mm){
-  return mm ? bkAdHereHTML('r2')+bkAdHereHTML('r') : bkAdHereHTML('r');
+  return mm ? bkAdHereHTML('r2')+bkAdMotorHTML('r') : bkAdHereHTML('r');
 }
 function bracketLandingView(){
   var tabs=BRK_SETS.map(function(B){return '<button class="bkp-tab'+(B.k===BRK_ON?' on':'')+'" data-k="'+B.k+'" onclick="brkSwitch(&#39;'+B.k+'&#39;)">'+esc(B.tab)+'</button>';}).join('');
@@ -7265,7 +7272,7 @@ function bracketLandingView(){
       +'<div class="bkp-hr"><div class="bkp-cdk">'+esc(cd.label)+'</div>'+brkClock(cd.iso)+'<div class="bkp-cdn">'+esc(cd.note)+'</div></div></div>'
       +'<div class="bkp-facts">'+facts+'</div>'
       +'<p class="bkp-field">'+esc(B.field)+'</p>'
-      +'<div class="bkp-boardtop">'+bkLegend(B.k)+'</div><div class="bkp-bw'+((B.k==='mm'||B.k==='mmw')?' bkp-bw-mm':'')+'">'+bkAdHTML()+(((B.k==='mm'||B.k==='mmw')?'':'<div class="bk-c-all">')+bkBoard(B.k)+((B.k==='mm'||B.k==='mmw')?'':'</div>'))+bkAdRightHTML((B.k==='mm'||B.k==='mmw'))+'</div>'+bkSimHTML(B.k)
+      +'<div class="bkp-boardtop">'+bkLegend(B.k)+'</div><div class="bkp-bw'+((B.k==='mm'||B.k==='mmw')?' bkp-bw-mm':'')+'">'+bkAdLeftHTML((B.k==='mm'||B.k==='mmw'))+(((B.k==='mm'||B.k==='mmw')?'':'<div class="bk-c-all">')+bkBoard(B.k)+((B.k==='mm'||B.k==='mmw')?'':'</div>'))+bkAdRightHTML((B.k==='mm'||B.k==='mmw'))+'</div>'+bkSimHTML(B.k)
       +'<div class="bkp-foot"><button class="bkp-cta" onclick="go(&#39;subscribe&#39;)">Subscribe to enter<small>Entries are for Ledger subscribers. Subscribing is free.</small></button>'
       +'<div class="bkp-lb"><b>Leaderboard</b>Opens when entries are live. Points are awarded after each game, using the official scores.</div>'
       +'<div class="bkp-src">Source: <a href="'+B.srcUrl+'" target="_blank" rel="noopener">'+esc(B.src)+'</a></div></div>'
