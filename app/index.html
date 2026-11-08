@@ -6832,8 +6832,68 @@ function sportBracketCountdown(){
     +'<div class="sps-row" id="bkRow">'+cards+'</div>'
     +'<button class="sps-next" onclick="bkScroll(1)" aria-label="Scroll brackets forward">&rsaquo;</button></section>';
 }
+var BK4_CSS='.bkp-wrap{max-width:1400px;margin:0 auto;padding:0 20px 56px;box-sizing:border-box}'
++'.bkp-top{padding-top:18px}'
++'.bkp-h{font-family:Fraunces,Georgia,serif;font-size:38px;font-weight:900;letter-spacing:-.015em;line-height:1.05;color:var(--ink);margin:12px 0 0}'
++'.bkp-deck{font-size:16px;line-height:1.5;color:var(--ink2);max-width:680px;margin:8px 0 0}'
++'.bkp-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:22px;align-items:start}'
++'.bkp-main{min-width:0}'
++'.bkp-tabs{display:flex;flex-wrap:wrap;gap:8px;border-bottom:0;margin-top:0;padding:6px;background:#1b1a17;border-radius:999px;width:max-content;max-width:100%}'
++'.bkp-tab{font-family:JetBrains Mono,ui-monospace,monospace;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#d9d0b8;background:transparent;border:0;border-radius:999px;padding:10px 16px;cursor:pointer;white-space:nowrap}'
++'.bkp-tab:hover{color:#FBF6E9;background:#2e2a20}'
++'.bkp-tab.on{background:linear-gradient(120deg,#e7c25a,#B89849);color:#1b1a17;border-bottom:0}'
++'.bkp-p{display:none;padding-top:20px}'
++'.bkp-p.on{display:block}'
++'.bkp-head{display:flex;justify-content:space-between;gap:20px;align-items:stretch;flex-wrap:wrap;padding:24px 26px;border-radius:12px;background:linear-gradient(115deg,#1b1a17 0%,#2e2716 58%,#8a6a25 100%);color:#FBF6E9;position:relative;overflow:hidden}'
++'.bkp-hl{min-width:0;flex:1 1 360px}'
++'.bkp-hl .bkc-kick{font-family:JetBrains Mono,ui-monospace,monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#e7c25a;font-weight:700}'
++'.bkp-t{font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:900;margin:8px 0 0;color:#FBF6E9;line-height:1.1}'
++'.bkp-blurb{font-size:15px;color:#e9e0c9;line-height:1.5;margin:10px 0 0;max-width:560px}'
++'.bkp-hr{flex:none;min-width:280px;background:#FFF8E1;border:1px solid #e3cf9c;border-top:4px solid #e7c25a;border-radius:10px;padding:14px 16px;color:#1b1a17}'
++'.bkp-cdk{font-family:JetBrains Mono,ui-monospace,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#8a6a25;font-weight:700}'
++'.bkp-cdn{font-size:12.5px;color:var(--ink2);margin-top:8px;line-height:1.4}'
++'.bkp-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:16px 0 0;border:0}'
++'.bkp-f{background:#fff;border:1px solid #e9dfc6;border-top:3px solid #B89849;border-radius:8px;padding:11px 13px;box-shadow:0 2px 8px rgba(27,26,23,.05)}'
++'.bkp-f b{color:#8a6a25}'
++'.bkp-f span{font-size:14px;font-weight:600}'
++'.bkp-field{font-size:13.5px;color:var(--ink2);line-height:1.5;margin:14px 0 0;padding:12px 16px;border-left:4px solid #e7c25a;background:#FFF8E1;border-radius:0 8px 8px 0}'
++'.bkp-board{background:linear-gradient(180deg,#fffdf6 0%,#f7efd9 100%);border:1px solid #e6dcc2;border-radius:12px;padding:18px 16px 14px;margin-top:16px;overflow-x:auto}'
++'.bk-legend{margin-bottom:14px;padding-bottom:0;border-bottom:0}'
++'.bk-prog{background:#1b1a17;color:#e7c25a;padding:5px 10px;border-radius:999px}'
++'.bk-regions{gap:20px 20px}'
++'.bk-reg{border:0;border-radius:10px;box-shadow:0 4px 14px rgba(27,26,23,.08);padding:0 0 12px;background:#fff}'
++'.bk-rh{background:linear-gradient(90deg,#1b1a17,#3a3220);color:#FBF6E9;border-bottom:3px solid #e7c25a;padding:11px 14px;border-radius:10px 10px 0 0}'
++'.bk-rh em{color:#e7c25a !important;font-weight:600}'
++'.bk-ch{color:#8a6a25;font-size:8.5px}'
++'.bk-mt{border:1px solid #e6dcc2;border-radius:6px;box-shadow:0 1px 3px rgba(27,26,23,.06)}'
++'.bk-tm{font-size:12px;min-height:26px}'
++'.bk-later{background:linear-gradient(180deg,#fffaf0,#f6ecd2);border-style:dashed}'
++'.bk-center{background:linear-gradient(180deg,#fff3c4 0%,#f3dc96 100%);border:1px solid #d9b862;border-radius:12px;padding:14px 12px;box-shadow:0 6px 18px rgba(184,152,73,.25)}'
++'.bk-final{margin-top:20px}'
++'.bkp-foot{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;margin-top:16px;padding-top:0;border-top:0}'
++'.bkp-cta{background:linear-gradient(120deg,#e7c25a,#B89849);color:#1b1a17;border:0;border-radius:999px;padding:14px 22px;font-weight:800}'
++'.bkp-cta:hover{background:linear-gradient(120deg,#f0d07a,#c9a85a)}'
++'.bkp-cta small{color:#3a3220}'
++'.bkp-lb{border:1px dashed #d9b862;border-radius:10px;background:#FFF8E1;padding:12px 14px}'
++'.bkp-lb b{color:#8a6a25}'
++'.bkp-adcol{display:none}'
++'.bkp-ad{position:sticky;top:96px;width:240px;background:#fff;border:1px solid #e6dcc2;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(27,26,23,.08);text-align:center}'
++'.bkp-ad .bkp-adl{font-family:Inter,sans-serif;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#7a7266;font-weight:600;padding:8px 0 6px;background:#FBF6E9}'
++'.bkp-ad a{display:block}'
++'.bkp-ad img{display:block;width:240px;height:420px;object-fit:cover;object-position:30% 50%}'
++'.bkp-slice{width:240px;height:79px;background-image:url(news-img/ad-motorworld-vw.jpg);background-repeat:no-repeat;background-size:480px auto}'
++'.bkp-slice.l{background-position:0 0}'
++'.bkp-slice.r{background-position:-240px 0}'
++'.bkp-mwcta{display:block;padding:12px 10px 14px;font-family:JetBrains Mono,ui-monospace,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#1b1a17;font-weight:700;background:linear-gradient(120deg,#e7c25a,#B89849)}'
++'@media(min-width:1280px){.bkp-grid{grid-template-columns:240px minmax(0,1fr) 240px;gap:26px}.bkp-adcol{display:block;align-self:start}.bkp-adcol.r{justify-self:end}}'
++'@media(max-width:1280px) and (min-width:1100px){.bkp-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}'
++'@media(max-width:800px){.bkp-foot{grid-template-columns:1fr}.bkp-hr{min-width:0;width:100%}.bkp-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}'
++'@media(max-width:640px){.bkp-wrap{padding:0 14px 44px}.bkp-h{font-size:32px}.bkp-deck{font-size:15px}.bkp-head{padding:18px}.bkp-t{font-size:24px}.bkp-tabs{width:100%;border-radius:14px}.bkp-tab{padding:8px 11px;font-size:9.5px}.bkp-board{padding:12px 8px}.bkp-head{padding:18px 16px}.bkp-hr{width:100%;box-sizing:border-box;min-width:0}.bkp-hl{flex-basis:100%}}';
 function bkAdHTML(){
-  return '<div class="bkp-adbox"><div class="bkp-adl">Advertisement</div><a href="https://www.nagico.com/" target="_blank" rel="noopener"><img src="news-img/ad-ambest-nagico-410x640.png" alt="Advertisement: NAGICO" loading="lazy"></a></div>';
+  return '<aside class="bkp-adcol l" aria-label="Advertisement"><div class="bkp-ad"><div class="bkp-adl">Advertisement</div><a href="https://www.nagico.com/" target="_blank" rel="noopener"><img src="news-img/ad-nagico-auto.jpg" alt="Advertisement: NAGICO" loading="lazy"></a></div></aside>';
+}
+function bkAdRightHTML(){
+  return '<aside class="bkp-adcol r" aria-label="Advertisement"><div class="bkp-ad"><div class="bkp-adl">Advertisement</div><div class="bkp-slice l" role="img" aria-label="Motorworld advertisement, VW TERA"></div><div class="bkp-slice r" role="img" aria-label="Motorworld advertisement, VW TERA"></div><span class="bkp-mwcta">Motorworld</span></div></aside>';
 }
 function bracketLandingView(){
   var tabs=BRK_SETS.map(function(B){return '<button class="bkp-tab'+(B.k===BRK_ON?' on':'')+'" data-k="'+B.k+'" onclick="brkSwitch(&#39;'+B.k+'&#39;)">'+esc(B.tab)+'</button>';}).join('');
@@ -6851,11 +6911,11 @@ function bracketLandingView(){
       +'<div class="bkp-src">Source: <a href="'+B.srcUrl+'" target="_blank" rel="noopener">'+esc(B.src)+'</a></div></div>'
       +'</div>';
   }).join('');
-  return '<div class="bkp-wrap"><style>'+bkCss()+BK2_CSS+BK3_CSS+'</style>'
+  return '<div class="bkp-wrap"><style>'+bkCss()+BK2_CSS+BK3_CSS+BK4_CSS+'</style>'
     +'<div class="bkp-top"><a class="bkp-back" onclick="go(&#39;sport&#39;)">&larr; Back to Sports</a><span class="bkp-crumb">Sports &middot; Brackets</span></div>'
     +'<h1 class="bkp-h">Build your bracket</h1>'
     +'<p class="bkp-deck">Pick every game, follow the Ledger&rsquo;s picks, and compare your bracket with other members.</p>'
-    +'<div class="bkp-grid">'+bkAdHTML()+'<div class="bkp-main"><div class="bkp-tabs" role="tablist">'+tabs+'</div>'+panels+'</div>'+bkAdHTML()+'</div>'
+    +'<div class="bkp-grid">'+bkAdHTML()+'<div class="bkp-main"><div class="bkp-tabs" role="tablist">'+tabs+'</div>'+panels+'</div>'+bkAdRightHTML()+'</div>'
     +'</div>';
 }
 function brkSwitch(k){
