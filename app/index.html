@@ -6616,7 +6616,7 @@ function brkPaint(){
 }
 if(!window._brkTick){window._brkTick=setInterval(brkPaint,1000);}
 function bkSlot(seed,label){
-  return '<div class="bk-tm" onclick="bkPick(this)">'+(seed!=null?'<span class="bk-sd">'+seed+'</span>':'<span class="bk-sd bk-blank"></span>')+'<i class="bk-lg" aria-hidden="true"></i><span class="bk-nm">'+(label===''?'':esc(label||'TBD'))+'</span></div>';
+  return '<div class="bk-tm" onclick="bkPick(this)">'+(seed!=null?'<span class="bk-sd" onclick="bkEdit(this,event)">'+seed+'</span>':'<span class="bk-sd bk-blank"></span>')+'<i class="bk-lg" aria-hidden="true"></i><span class="bk-nm">'+(label===''?'':esc(label||'TBD'))+'</span></div>';
 }
 function bkMatch(pair,idx){
   if(pair) return '<div class="bk-mt">'+bkSlot(pair[0])+bkSlot(pair[1])+bkOdd(pair)+'</div>';
@@ -6658,6 +6658,115 @@ function bkTreeRegion(name,rounds,mirror){
 }
 function bkCenter(title,cards){
   return '<div class="bk-center"><div class="bk-ch bk-ch-c">'+esc(title)+'</div>'+cards+'</div>';
+}
+var BK_TEAMS=['Abilene Christian','Akron','Alabama','Arizona','Arkansas','Auburn','Baylor','Belmont','Boise State','Bradley','Butler','Charleston','Cincinnati','Clemson','Colgate','Colorado','Colorado State','Connecticut','Creighton','Davidson','Dayton','Drake','Duke','Florida','Florida Atlantic','Florida State','Georgetown','Georgia','Georgia Tech','Gonzaga','Grand Canyon','Harvard','Hofstra','Houston','Illinois','Indiana','Iowa','Iowa State','James Madison','Kansas','Kansas State','Kennesaw State','Kent State','Kentucky','Liberty','Lipscomb','Louisiana','Louisville','Loyola Chicago','LSU','Marquette','Marshall','Maryland','McNeese','Memphis','Miami (FL)','Michigan','Michigan State','Middle Tennessee','Mississippi State','Missouri','Murray State','Nevada','New Mexico','New Mexico State','North Carolina','North Carolina State','Northern Iowa','Northwestern','Notre Dame','Ohio State','Oklahoma','Oklahoma State','Old Dominion','Oral Roberts','Oregon','Penn State','Pittsburgh','Princeton','Providence','Purdue','Richmond','Rutgers','Saint Louis','Saint Mary\'s','Samford','San Diego State','SMU','South Carolina','St. John\'s','Stanford','Stetson','Syracuse','Tennessee','Texas','Texas A&M','Texas State','Texas Tech','Tulane','UAB','UC Irvine','UCLA','USC','Utah','Vanderbilt','VCU','Villanova','Virginia','Virginia Tech','Wake Forest','West Virginia','Wichita State','Wisconsin','Wright State','Xavier','Yale','Youngstown State'];
+var BK_STORE='ledger.bracket.';
+function bkRegionCols(region){
+  var rc=region.querySelector('.bk-rc'); if(!rc) return [];
+  var cols=Array.prototype.slice.call(rc.children).filter(function(c){return c.classList.contains('bk-col');});
+  return rc.classList.contains('mir')?cols.reverse():cols;
+}
+function bkRoundOf(tm){
+  var col=tm.closest('.bk-col'), region=tm.closest('.bk-reg'); if(!col||!region) return -1;
+  return bkRegionCols(region).indexOf(col);
+}
+function bkNameOf(tm){ var nm=tm.querySelector('.bk-nm'); var t=nm?nm.textContent.trim():''; return t==='TBD'?'':t; }
+function bkTargetOf(tm){
+  var mt=tm.closest('.bk-mt'), region=tm.closest('.bk-reg'); if(!mt||!region) return null;
+  var cols=bkRegionCols(region), r=cols.indexOf(mt.closest('.bk-col'));
+  if(r<0||r>=cols.length-1) return null;
+  var ms=Array.prototype.slice.call(mt.closest('.bk-col').querySelectorAll('.bk-stack > .bk-mt'));
+  var i=ms.indexOf(mt); var nx=cols[r+1].querySelectorAll('.bk-stack > .bk-mt')[Math.floor(i/2)];
+  if(!nx) return null;
+  return {mt:nx, tm:nx.querySelectorAll('.bk-tm')[i%2]};
+}
+function bkAdvance(tm){
+  var t=bkTargetOf(tm); if(!t||!t.tm) return;
+  t.tm.querySelector('.bk-nm').textContent=bkNameOf(tm);
+  t.mt.classList.remove('bk-later');
+  var pk=t.mt.querySelectorAll('.bk-picked'); for(var i=0;i<pk.length;i++) pk[i].classList.remove('bk-picked');
+}
+function bkUnadvance(tm){
+  var t=bkTargetOf(tm); if(!t||!t.tm) return;
+  if(bkNameOf(t.tm)===bkNameOf(tm)){ t.tm.querySelector('.bk-nm').textContent=''; }
+  var pk=t.mt.querySelectorAll('.bk-picked'); for(var i=0;i<pk.length;i++) pk[i].classList.remove('bk-picked');
+}
+function bkPopEl(){
+  var p=document.getElementById('bkPop');
+  if(p) return p;
+  p=document.createElement('div'); p.id='bkPop'; p.className='bk-pop';
+  p.innerHTML='<input type="text" autocomplete="off" spellcheck="false" placeholder="Type a team name" aria-label="Team name"><ul class="bk-pl" role="listbox"></ul>';
+  document.body.appendChild(p);
+  var inp=p.querySelector('input');
+  inp.addEventListener('input',function(){ bkSuggest(this.value); });
+  inp.addEventListener('keydown',bkPopKey);
+  p.querySelector('ul').addEventListener('mousedown',function(e){ var li=e.target.closest('li'); if(li){ e.preventDefault(); bkSetTeam(p._tm, li.getAttribute('data-n')); } });
+  document.addEventListener('mousedown',function(e){ var q=document.getElementById('bkPop'); if(q&&q.style.display==='block'&&!q.contains(e.target)&&!(e.target.closest&&e.target.closest('.bk-sd'))) bkPopHide(); });
+  return p;
+}
+function bkSuggest(q){
+  var p=bkPopEl(), ul=p.querySelector('ul');
+  var s=(q||'').trim(), low=s.toLowerCase();
+  var hits=BK_TEAMS.filter(function(t){ return low && t.toLowerCase().indexOf(low)>-1; });
+  hits.sort(function(a,b){ return (a.toLowerCase().indexOf(low)===0?0:1)-(b.toLowerCase().indexOf(low)===0?0:1); });
+  hits=hits.slice(0,8);
+  var html=hits.map(function(t){ return '<li data-n="'+esc(t)+'">'+esc(t)+'</li>'; }).join('');
+  if(s && !BK_TEAMS.some(function(t){ return t.toLowerCase()===low; })) html+='<li data-n="'+esc(s)+'" class="bk-typed">Use &ldquo;'+esc(s)+'&rdquo;</li>';
+  ul.innerHTML=html; p._sel=0;
+  var lis=ul.querySelectorAll('li'); if(lis[0]) lis[0].classList.add('on');
+}
+function bkPopKey(e){
+  var p=bkPopEl(), ul=p.querySelector('ul'), lis=ul.querySelectorAll('li');
+  if(e.key==='Escape'){ bkPopHide(); return; }
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    e.preventDefault(); if(!lis.length) return;
+    p._sel=(p._sel+(e.key==='ArrowDown'?1:-1)+lis.length)%lis.length;
+    for(var i=0;i<lis.length;i++) lis[i].classList.toggle('on',i===p._sel);
+    return;
+  }
+  if(e.key==='Enter'){
+    e.preventDefault();
+    var pick=lis[p._sel||0];
+    var name=pick?pick.getAttribute('data-n'):p.querySelector('input').value.trim();
+    if(name) bkSetTeam(p._tm,name);
+  }
+}
+function bkEdit(sd,ev){
+  var tm=sd.closest('.bk-tm'); if(!tm||bkRoundOf(tm)!==0) return;
+  if(ev) ev.stopPropagation();
+  var p=bkPopEl(); p._tm=tm;
+  var r=tm.getBoundingClientRect();
+  var left=Math.min(r.left+window.scrollX, window.scrollX+window.innerWidth-270);
+  p.style.left=Math.max(8,left)+'px'; p.style.top=(r.bottom+window.scrollY+4)+'px'; p.style.display='block';
+  var inp=p.querySelector('input'); inp.value=''; bkSuggest(''); inp.focus();
+}
+function bkPopHide(){ var p=document.getElementById('bkPop'); if(p) p.style.display='none'; }
+function bkSetTeam(tm,name){
+  if(!tm||!name) return;
+  tm.querySelector('.bk-nm').textContent=name;
+  var mt=tm.closest('.bk-mt'); if(mt) mt.classList.remove('bk-later');
+  bkPopHide();
+  bkTally(tm.closest('.bkp-p'));
+}
+function bkSave(panel){
+  try{
+    if(!panel) return;
+    var k=panel.id.replace('bkp-',''), tms=panel.querySelectorAll('.bk-tm'), names=[], picks=[];
+    for(var i=0;i<tms.length;i++){ names.push(bkNameOf(tms[i])); if(tms[i].classList.contains('bk-picked')) picks.push(i); }
+    localStorage.setItem(BK_STORE+k+'.v1', JSON.stringify({n:names,p:picks}));
+  }catch(e){}
+}
+function bkRestore(){
+  try{
+    BRK_SETS.forEach(function(B){
+      var raw=localStorage.getItem(BK_STORE+B.k+'.v1'); if(!raw) return;
+      var d=JSON.parse(raw), panel=document.getElementById('bkp-'+B.k); if(!panel) return;
+      var tms=panel.querySelectorAll('.bk-tm');
+      (d.n||[]).forEach(function(name,i){ if(name&&tms[i]){ tms[i].querySelector('.bk-nm').textContent=name; var mt=tms[i].closest('.bk-mt'); if(mt) mt.classList.remove('bk-later'); } });
+      (d.p||[]).forEach(function(i){ if(tms[i]) tms[i].classList.add('bk-picked'); });
+      bkTally(panel);
+    });
+  }catch(e){}
 }
 var BK_ODDS=false;
 var BK_R1P={'1-16':.99,'2-15':.94,'3-14':.85,'4-13':.79,'5-12':.65,'6-11':.63,'7-10':.61,'8-9':.51};
@@ -6710,11 +6819,9 @@ function bkBoard(k){
     var rounds=B.rounds.map(function(t,i){return i===0?{t:t,pairs:B.pairs}:{t:t,n:[8,4,2,1][i]};});
     var R=S.regions;
     BK_ODDS=true;
-    var left=bkTreeRegion(R[0],rounds,false)+bkTreeRegion(R[1],rounds,false);
-    var right=bkTreeRegion(R[2],rounds,true)+bkTreeRegion(R[3],rounds,true);
+    var tl=bkTreeRegion(R[0],rounds,false), bl=bkTreeRegion(R[1],rounds,false), tr=bkTreeRegion(R[2],rounds,true), br=bkTreeRegion(R[3],rounds,true);
     BK_ODDS=false;
-    var center=bkCenter('Final Four',bkMatch(null)+bkMatch(null)+'<div class="bk-champ"><div class="bk-ch">Championship</div>'+bkMatch(null)+'</div>');
-    return '<div class="bk-tree"><div class="bk-half">'+left+'</div>'+center+'<div class="bk-half">'+right+'</div></div>';
+    return '<div class="bk-cell bk-c-tl">'+tl+'</div><div class="bk-cell bk-c-tr">'+tr+'</div><div class="bk-sep" aria-hidden="true"></div><div class="bk-cell bk-c-bl">'+bl+'</div><div class="bk-cell bk-c-br">'+br+'</div>';
   }
   if(B.kind==='single'){
     var cols=B.rounds.map(function(R){return bkCol(R.t,bkItems(R));});
@@ -7021,6 +7128,20 @@ var BK9_CSS='.bkp-boardtop{background:#fffdf6;border:1px solid #e6dcc2;border-ra
 +'@media(min-width:1280px){.bkp-bw{grid-template-columns:220px minmax(0,1fr) 220px;gap:20px;margin-left:-240px;margin-right:-240px}}'
 +'@media(min-width:1440px){.bkp-bw{grid-template-columns:250px minmax(0,1fr) 250px;gap:24px;margin-left:-274px;margin-right:-274px}}'
 +'@media(max-width:899px){.bkp-bw{display:flex;flex-wrap:wrap;gap:12px;margin-left:0;margin-right:0}.bkp-bw .bkp-adcol{display:contents !important}.bkp-bw .bkp-ad{order:1;flex:1 1 calc(50% - 6px);min-width:0;width:auto !important}.bkp-bw>.bkp-board{order:5}}';
+var BK10_CSS='.bk-pop{position:absolute;z-index:9999;display:none;width:260px;background:#1b1a17;color:#FBF6E9;border-radius:12px;padding:10px;box-shadow:0 18px 40px rgba(27,26,23,.35);font-family:Inter,sans-serif}'
++'.bk-pop input{width:100%;box-sizing:border-box;background:#2e2a20;border:1px solid #5a4d2a;border-radius:8px;padding:9px 11px;color:#FBF6E9;font:14px Inter,sans-serif;outline:none}'
++'.bk-pop input:focus{border-color:#e7c25a}'
++'.bk-pl{list-style:none;margin:8px 0 0;padding:0;max-height:260px;overflow:auto}'
++'.bk-pl li{padding:8px 10px;border-radius:7px;font-size:13.5px;cursor:pointer;color:#e9e0c9}'
++'.bk-pl li.on,.bk-pl li:hover{background:#3a3220;color:#FBF6E9}'
++'.bk-pl li.bk-typed{color:#e7c25a}'
++'.bk-reg{border:2px solid #e3cf9c !important;box-shadow:0 12px 28px rgba(27,26,23,.12) !important;border-radius:12px !important}'
++'.bk-rh{font-size:13px !important;padding:14px 16px !important}'
++'@media(min-width:900px){.bkp-head .bkp-hr{width:max-content !important;max-width:100% !important;flex:0 0 auto !important}.bkp-bw{display:grid !important;grid-template-columns:170px minmax(0,1fr) minmax(0,1fr) 170px !important;gap:16px !important;margin-left:-186px !important;margin-right:-186px !important;align-items:stretch}.bkp-bw>.bk-c-tl{grid-column:2;grid-row:1}.bkp-bw>.bk-c-tr{grid-column:3;grid-row:1}.bkp-bw>.bk-c-bl{grid-column:2;grid-row:3}.bkp-bw>.bk-c-br{grid-column:3;grid-row:3}.bkp-bw>.bk-c-all{grid-column:2 / span 2;grid-row:1 / span 3}.bkp-bw>.bk-sep{grid-column:1 / -1;grid-row:2;display:block;height:0;border-top:2px solid #B89849;margin:22px 0}.bkp-bw .bkp-adcol.l{grid-column:1 !important;grid-row:1 / -1 !important}.bkp-bw-mm .bkp-adcol.l{grid-row:1 !important}.bkp-bw .bkp-adcol.r{grid-column:4 !important;grid-row:1 / -1 !important}.bkp-bw-mm .bkp-adcol.r{grid-row:3 !important}}'
++'@media(min-width:1100px){.bkp-bw{grid-template-columns:200px minmax(0,1fr) minmax(0,1fr) 200px !important;gap:18px !important;margin-left:-218px !important;margin-right:-218px !important}}'
++'@media(min-width:1280px){.bkp-bw{grid-template-columns:220px minmax(0,1fr) minmax(0,1fr) 220px !important;gap:20px !important;margin-left:-240px !important;margin-right:-240px !important}}'
++'@media(min-width:1440px){.bkp-bw{grid-template-columns:250px minmax(0,1fr) minmax(0,1fr) 250px !important;gap:24px !important;margin-left:-274px !important;margin-right:-274px !important}}'
++'@media(max-width:899px){.bkp-bw{display:flex !important;flex-wrap:wrap;gap:12px;margin-left:0;margin-right:0}.bkp-bw>.bk-cell,.bkp-bw>.bk-c-all{order:5;flex:1 1 100%;min-width:0}.bkp-bw>.bk-c-bl{margin-top:14px}.bkp-bw>.bk-sep{display:none}}';
 function bkAdHTML(){
   return '<aside class="bkp-adcol l" aria-label="Advertisement"><div class="bkp-ad"><div class="bkp-adl">Advertisement</div><a href="https://www.nagico.com/" target="_blank" rel="noopener"><img src="news-img/ad-nagico-ambest.jpg" alt="Advertisement: NAGICO, AM Best upgrades NAGICO Insurances to A- Excellent. Scan for nagico.com or call 1 (721) 542-2739" loading="lazy"></a></div></aside>';
 }
@@ -7033,17 +7154,20 @@ function bkTally(panel){
   var done=n>0&&c>=n;
   panel.classList.toggle('is-done',done);
   pr.textContent=done?'Bracket complete. Subscribe to enter.':c+' of '+n+' picks made';
+  bkSave(panel);
 }
 function bkPick(el){
   var panel=el.closest('.bkp-p'); if(!panel) return;
-  var nm=el.querySelector('.bk-nm'); var label=nm?nm.textContent.trim():'';
-  if(!label||label==='TBD'){
-    var pr=panel.querySelector('.bk-prog'); if(pr){ pr.textContent='Picks open when matchups are set on Selection Sunday'; clearTimeout(window._bkMsg); window._bkMsg=setTimeout(function(){bkTally(panel);},2200); }
+  var label=bkNameOf(el);
+  if(!label){
+    if(bkRoundOf(el)===0){ bkEdit(el.querySelector('.bk-sd'), null); return; }
+    var pr=panel.querySelector('.bk-prog'); if(pr){ pr.textContent='Picks open when the teams in this game are set'; clearTimeout(window._bkMsg); window._bkMsg=setTimeout(function(){bkTally(panel);},2200); }
     return;
   }
   var mt=el.parentNode; var was=el.classList.contains('bk-picked');
   var sibs=mt.querySelectorAll('.bk-tm'); for(var i=0;i<sibs.length;i++) sibs[i].classList.remove('bk-picked');
-  if(!was) el.classList.add('bk-picked');
+  if(!was){ el.classList.add('bk-picked'); bkAdvance(el); }
+  else { bkUnadvance(el); }
   bkTally(panel);
 }
 function bkClear(btn){
@@ -7069,15 +7193,15 @@ function bracketLandingView(){
       +'<div class="bkp-hr"><div class="bkp-cdk">'+esc(cd.label)+'</div>'+brkClock(cd.iso)+'<div class="bkp-cdn">'+esc(cd.note)+'</div></div></div>'
       +'<div class="bkp-facts">'+facts+'</div>'
       +'<p class="bkp-field">'+esc(B.field)+'</p>'
-      +'<div class="bkp-boardtop">'+bkLegend(B.k)+'</div><div class="bkp-bw">'+bkAdHTML()+'<div class="bkp-board">'+bkBoard(B.k)+'</div>'+bkAdRightHTML()+'</div>'+bkSimHTML(B.k)
+      +'<div class="bkp-boardtop">'+bkLegend(B.k)+'</div><div class="bkp-bw'+((B.k==='mm'||B.k==='mmw')?' bkp-bw-mm':'')+'">'+bkAdHTML()+(((B.k==='mm'||B.k==='mmw')?'':'<div class="bk-c-all">')+bkBoard(B.k)+((B.k==='mm'||B.k==='mmw')?'':'</div>'))+bkAdRightHTML()+'</div>'+bkSimHTML(B.k)
       +'<div class="bkp-foot"><button class="bkp-cta" onclick="go(&#39;subscribe&#39;)">Subscribe to enter<small>Entries are for Ledger subscribers. Subscribing is free.</small></button>'
       +'<div class="bkp-lb"><b>Leaderboard</b>Opens when entries are live. Points are awarded after each game, using the official scores.</div>'
       +'<div class="bkp-src">Source: <a href="'+B.srcUrl+'" target="_blank" rel="noopener">'+esc(B.src)+'</a></div></div>'
       +'</div>';
   }).join('');
-  return '<div class="bkp-wrap"><style>'+bkCss()+BK2_CSS+BK3_CSS+BK4_CSS+BK5_CSS+BK6_CSS+BK7_CSS+BK8_CSS+BK9_CSS+'</style>'
+  return '<div class="bkp-wrap"><style>'+bkCss()+BK2_CSS+BK3_CSS+BK4_CSS+BK5_CSS+BK6_CSS+BK7_CSS+BK8_CSS+BK9_CSS+BK10_CSS+'</style>'
     +'<div class="bkp-top"><a class="bkp-back" onclick="go(&#39;sport&#39;)">&larr; Back to Sports</a><span class="bkp-crumb">Sports &middot; Brackets</span></div>'
-    +'<h1 class="bkp-h">Build your bracket</h1>'
+    +'<h1 class="bkp-h">Build your bracket</h1><img alt="" width="1" height="1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onload="bkRestore()" style="position:absolute;width:1px;height:1px;opacity:0">'
     +'<p class="bkp-deck">Pick every game, follow the Ledger&rsquo;s picks, and compare your bracket with other members.</p>'
     +bkTicker()+'<div class="bkp-grid"><div class="bkp-main"><div class="bkp-tabs" role="tablist">'+tabs+'</div>'+panels+'</div></div>'
     +'</div>';
