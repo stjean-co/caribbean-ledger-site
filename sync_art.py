@@ -41,7 +41,7 @@ def live_records(arts):
             continue
         rec = {k: v for k, v in a.items() if k not in SKIP}
         rec['blocks'] = [_norm(b) for b in (a.get('blocks') or [])]
-        rec['bodyText'] = _body_text(a)
+        # bodyText is no longer embedded: the app builds search text from the blocks (smaller front page)
         out.append(rec)
     return out
 
