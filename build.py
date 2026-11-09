@@ -67,6 +67,23 @@ arts = json.load(open(os.path.join(ROOT, "content", "articles.json"), encoding="
 arts = arts["articles"] if isinstance(arts, dict) else arts
 archive = json.load(open(os.path.join(ROOT, "content", "archive.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "content", "archive.json")) else []
 check_manifest(arts, archive, os.path.join(ROOT, "content", "manifest.json"))
+# SINGLE SOURCE GUARD: content/articles.json is the only place a story or the Big Read is set.
+# A story that exists only in app/index.html would be silently dropped at the next build, and
+# two Big Reads would make the home page pick one at random. Either case stops the build.
+_art_at = _front.find("const ART = ")
+_art_end = _front.find(";\n", _art_at)
+_orphans = []
+if _art_at >= 0 and _art_end > _art_at:
+    try:
+        _front_arts = json.loads(_front[_art_at + len("const ART = "):_art_end])
+        _orphans = [a.get("id") for a in _front_arts if a.get("id") not in {x.get("id") for x in arts} | {r.get("id") for r in archive}]
+    except Exception:
+        _orphans = []
+if _orphans:
+    raise SystemExit("BUILD REFUSED: %d stories exist only in app/index.html and would be dropped. Add them to content/articles.json: %s" % (len(_orphans), ", ".join(_orphans[:10])))
+_big = [a.get("id") for a in arts if a.get("bigRead")]
+if len(_big) > 1:
+    raise SystemExit("BUILD REFUSED: %d stories are marked bigRead in content/articles.json (exactly one allowed): %s" % (len(_big), ", ".join(_big)))
 _front = sync_art(_front, arts, archive)
 # Breaking News (mid-day): content/breaking.json feeds the strip under the front-page masthead
 # and the Breaking page. It is separate from articles.json, so the morning-edition QC is unaffected.

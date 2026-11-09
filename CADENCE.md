@@ -15,3 +15,7 @@ Every story goes to one pillar (`sec`). A story about an island also carries tha
 9. Older versions move to an archive folder as SUPERSEDED with the date and a one-line note. Archived files are reference only. They are never copied back into app/ and never published on the Ledger.
 10. Each update records the date and what changed in the LATEST marker before it is shipped.
 11. Navigation: a pillar dropdown must open the same page as the matching sidebar entry. The sidebar is the reference. Route checks cover both.
+
+## Single source of truth (added 2026-11-09)
+12. Stories and the Big Read are set in `content/articles.json` only. `app/index.html` is the design template: its article list is regenerated on every build, so a story added only to `app/index.html` is refused by the build (SINGLE SOURCE GUARD in `build.py`), and more than one `bigRead` story is refused too.
+13. Exactly one story carries `"bigRead": true`, and it must be the story the home page shows in the Big Read band. Before a push, build locally with `python3 build.py`, serve `dist/` over HTTP, and check the Big Read band in a browser. Compare that screenshot with the live site before saying it is done.
