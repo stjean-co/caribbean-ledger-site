@@ -9582,8 +9582,7 @@ function ltHeroSearch(q){q=(q||"").trim();if(!q)return;LT_Q=q;LT_CAT='all';LT_IS
 function ltHeroKey(ev){if(ev.key==="Enter"){ev.preventDefault();ltHeroSearch(document.getElementById("ltHeroInput").value);}}
 /* ---- Life & Arts guides: Weather page and Tables near you ---- */
 function weatherView(){
-  return '<div class="wrap"><div class="land-hd"><div class="op-eyebrow">Life &amp; Arts &middot; Guides</div><h1>Caribbean weather</h1><p>Live conditions and forecasts for the islands, sourced from Open-Meteo.</p></div></div>'+
-    '<div class="wrap"><iframe id="wxPgFrame" title="Caribbean weather" allow="geolocation" style="display:block;width:100%;height:calc(100vh - 150px);min-height:900px;border:0;background:transparent"></iframe></div>';
+  return '<iframe id="wxPgFrame" title="Caribbean weather" allow="geolocation" style="display:block;width:100%;height:calc(100vh - 110px);min-height:960px;border:0;background:transparent"></iframe>';
 }
 function weatherFill(){
   try{

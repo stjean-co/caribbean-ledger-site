@@ -9,3 +9,9 @@ Every story goes to one pillar (`sec`). A story about an island also carries tha
 5. Length: 600 to 800 words for feature pieces. Shorter pieces are allowed but flagged.
 6. Before a push: add the id to content/manifest.json, run `python3 route_check.py content/articles.json <new ids>`, then `python3 build.py`. The build refuses if a manifest id is missing.
 7. Push only when the checks pass. Cloudflare rebuilds from main.
+
+## Versions: latest only (added 2026-11-09)
+8. One version is live. The file marked LATEST in its folder (app/index.html) is the only version to build, publish or circulate. Every update starts from that file.
+9. Older versions move to an archive folder as SUPERSEDED with the date and a one-line note. Archived files are reference only. They are never copied back into app/ and never published on the Ledger.
+10. Each update records the date and what changed in the LATEST marker before it is shipped.
+11. Navigation: a pillar dropdown must open the same page as the matching sidebar entry. The sidebar is the reference. Route checks cover both.
