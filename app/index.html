@@ -5629,7 +5629,7 @@ function _isFeature(a){return /Weekend Analysis|Series/i.test(a.eyebrow||'')?1:0
 function rotateDay(list,seed){if(!list||!list.length)return list||[];var n=list.length;var day=Math.floor(Date.now()/86400000)+(seed||0);var k=((day%n)+n)%n;return list.slice(k).concat(list.slice(0,k));}
 var LEAD_FRESH_DAYS=2;  /* a story this new or newer always leads */
 var LEAD_ROTATE_N=6;    /* once news has aged, the lead rotates daily through the top this-many stories */
-var HOME_HOLD={'20261107-policy-barbados-eccu-cbi':1,'20261106-markets-bahamas-suspicious-transactions':1};  /* stories placed by hand on the homepage: Editor's pick and the Top Stories lead slot */
+var HOME_HOLD={'20261109-ly-paraguay-ueno-investigation':1,'20261107-policy-barbados-eccu-cbi':1,'20261106-markets-bahamas-suspicious-transactions':1};  /* stories placed by hand on the homepage: Editor's pick and the Top Stories lead slot */
 function pickFrontLead(){
   var PIN_LEAD="";  /* leave empty so the front leads by recency; set an id here only to pin a specific story */
 if(PIN_LEAD){var _pp=(typeof allArticles==="function"?allArticles():ART).filter(function(a){return a&&a.id===PIN_LEAD;})[0]; if(_pp)return _pp;}
@@ -6033,11 +6033,11 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
       + '</div>';
   }
   var HERO_EXCL = ['20261104-gl-italy-exit-tax-proposal','20261104-islands-eccb-antoine-third-term','20261104-spt-jesus-de-miguel-death','20261104-islands-stlucia-ebola-advisory','20261104-islands-anguilla-fort-lauderdale-boat-show'];
-  var _heroSkip = [bigRead&&bigRead.id, _bigCov&&_bigCov.id, '20261106-markets-bahamas-suspicious-transactions', '20261107-policy-barbados-eccu-cbi'].concat(HERO_EXCL);
+  var _heroSkip = [bigRead&&bigRead.id, _bigCov&&_bigCov.id, '20261106-markets-bahamas-suspicious-transactions', '20261107-policy-barbados-eccu-cbi', '20261109-ly-paraguay-ueno-investigation'].concat(HERO_EXCL);
   var _heroPool = byRecency(allArticles().filter(function(a){return a&&a.headline&&!a.bigRead&&_heroSkip.indexOf(a.id)<0;}));
   var heroLeftArts = _heroPool.slice(0,2);
   var heroRightArts = _heroPool.slice(2).slice(0,2);
-  var _epArt = ART.filter(function(a){return a&&a.id==='20261107-policy-barbados-eccu-cbi';})[0] || null;
+  var _epArt = ART.filter(function(a){return a&&a.id==='20261109-ly-paraguay-ueno-investigation';})[0] || null;
   var editorsPicksHTML = '<style>.fth-ep-cov{position:relative;aspect-ratio:4/3;overflow:hidden;background:#e7dfd0;cursor:pointer;margin-top:12px}.fth-ep-cov>*{position:absolute;inset:0;width:100%;height:100%}.fth-ep-cov img{object-fit:cover}.fth-ep h3{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:19px;line-height:1.16;color:var(--ink);margin:10px 0 0;cursor:pointer}.fth-ep .fth-eb{margin-top:12px}.fth-inchair{margin:26px 0 8px}</style>'
     + (_epArt?'<div class="fth-h">Editor\'s picks</div><div class="fth-ep-cov" onclick="open_(\''+_epArt.id+'\')">'+coverArt(_epArt)+'</div><span class="fth-eb">'+esc2(_epArt.sec||'Opinion')+' · '+esc2(_epArt.byline||'The Caribbean Ledger')+'</span><h3 onclick="open_(\''+_epArt.id+'\')">'+esc2(_epArt.headline)+'</h3>':'')
     + '<div class="fth-h" style="margin-top:26px">Most read</div>' + heroRightArts.map(mrRow).join('');
