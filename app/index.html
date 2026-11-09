@@ -4065,10 +4065,10 @@ function tvHomeBand(){
   var pool=[];
   try{pool=byRecency(allArticles().filter(function(a){return a&&a.headline&&!a.bigRead;}));}catch(e){}
   function row(a){return '<div class="tvb-row" onclick="open_(\''+esc(a.id)+'\')"><div class="tvb-ey">'+esc(a.sec||'')+'</div><div class="tvb-hl">'+esc(a.headline)+'</div></div>';}
-  var left=pool.slice(0,5).map(row).join('');
+  var left=pool.slice(0,5).filter(function(a){return !/former state-company|Sint Maarten.s utility/i.test(a.headline||'');}).map(row).join('');
   return '<section class="tvb">'+
     '<style>'+
-      '.tvb{max-width:var(--w);margin:28px auto 8px;padding:0 16px;box-sizing:border-box}'+
+      '.tvb{max-width:var(--w);margin:28px auto 0;padding:0 16px 26px;box-sizing:border-box;border-bottom:1px solid var(--rule)}'+
       '.tvb-hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:2px solid var(--ink)}'+
       '.tvb-hd b{font-family:\'JetBrains Mono\',monospace;font-size:11px;font-weight:700;letter-spacing:.2em;color:#8a6d2b}'+
       '.tvb-hd a{font-family:\'JetBrains Mono\',monospace;font-size:10px;letter-spacing:.14em;color:var(--ink);text-decoration:none;cursor:pointer}'+
