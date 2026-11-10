@@ -10785,21 +10785,21 @@ function megaBuild(){
       var all=[]; try{all=byRecency(allArticles().filter(function(a){return a&&a.headline&&!a.bigRead;}));}catch(e){}
       var pool=all.filter(function(a){return !secs||secs.indexOf(a.sec)>-1;});
       if(pool.length<3)pool=all;
-      var stories=pool.slice(0,3);
+      var stories=pool.slice(0,2);
       var used=stories.slice();
       var feats=[];
-      pool.concat(all).forEach(function(a){ if(a.img && used.indexOf(a)<0 && feats.length<2){feats.push(a);used.push(a);} });
+      pool.concat(all).forEach(function(a){ if(a.img && used.indexOf(a)<0 && feats.length<(key==='lifestyle'?1:2)){feats.push(a);used.push(a);} });
       var plain=[];
-      pool.concat(all).forEach(function(a){ if(used.indexOf(a)<0 && plain.length<(key==='lifestyle'?1:2)){plain.push(a);used.push(a);} });
+      pool.concat(all).forEach(function(a){ if(used.indexOf(a)<0 && plain.length<(2-feats.length-(key==='lifestyle'?1:0))){plain.push(a);used.push(a);} });
       var subs={}; pool.forEach(function(a){var n=(a.sub||'').trim(); if(n&&n!==a.sec&&typeof ISLE_FACTS!=='undefined'&&ISLE_FACTS[n]) subs[n]=(subs[n]||0)+1;});
-      var topics=Object.keys(subs).sort(function(x,y){return subs[y]-subs[x];}).slice(0,3);
+      var topics=Object.keys(subs).sort(function(x,y){return subs[y]-subs[x];}).slice(0,2);
       var links=[]; [].slice.call(d.children).forEach(function(k){ if(k.tagName==='A') links.push(k); });
-      links=links.slice(0,8);
-      var half=Math.min(4,links.length), sub1=links.slice(0,half), sub2=links.slice(half,8);
+      links=links.slice(0,4);
+      var half=Math.min(2,links.length), sub1=links.slice(0,half), sub2=links.slice(half,4);
       var isML=key==='myledger360';
-      var topicHTML=isML?'<p class="mg-about">Build your budget, set your goals, track your debt, savings and investments, and get your plan.</p>':topics.map(function(n){return '<a onclick="goIsland(\''+H(n).replace(/'/g,"\\'")+'\')">'+H(n)+'</a>';}).join('')+'<a onclick="go(\'islands\')">All islands</a>';
+      var topicHTML=isML?'<p class="mg-about">Build your budget, set your goals, track your debt, savings and investments, and get your plan.</p>':topics.map(function(n){return '<a onclick="goIsland(\''+H(n).replace(/'/g,"\\'")+'\')">'+H(n)+'</a>';}).join('')+(topics.length<2?'<a onclick="go(\'islands\')">All islands</a>':'');
       var storyHTML=stories.map(function(a){return '<a class="mg-story" onclick="open_(\''+H(a.id)+'\')">'+H(a.headline)+'</a>';}).join('');
-      var spotHTML=key==='lifestyle'?'<div class="mg-feat" onclick="open_(\'fest_nevis_blues_story\')"><img src="/island/img/nevis-blues/nbf-hero.jpg" alt="Crowd at the Nevis Blues Festival stage" loading="lazy" onerror="this.className=\'mg-th\';this.removeAttribute(\'src\')"><div class="mg-hl"><span class="mg-k">Returning April 2028</span>Nevis Blues Festival: three nights of blues on the sand</div></div>':'';
+      var spotHTML=key==='lifestyle'?'<div class="mg-feat" onclick="open_(\'fest_nevis_blues_story\')"><img src="/island/img/nevis-blues/nbf-hero.jpg" alt="Crowd at the Nevis Blues Festival stage" loading="lazy" onerror="this.className=\'mg-th\';this.removeAttribute(\'src\')"><div class="mg-hl"><span class="mg-k">Returning April 2028</span>Nevis Blues Festival, rebranded with new strategic partners: blues, soca, reggae and zouk on the sand</div></div>':'';
       var featHTML=spotHTML+feats.map(function(a){return '<div class="mg-feat" onclick="open_(\''+H(a.id)+'\')"><img src="'+H(a.img)+'" alt="" onerror="this.className=\'mg-th\';this.removeAttribute(\'src\')"><div class="mg-hl">'+H(a.headline)+'</div></div>';}).join('')
         +plain.map(function(a){return '<div class="mg-feat noimg" onclick="open_(\''+H(a.id)+'\')"><span class="mg-th"></span><div class="mg-hl">'+H(a.headline)+'</div></div>';}).join('');
       var promoHTML=PROMOS.map(function(p){return '<a class="mg-promo" onclick="'+p.go+'"><b>'+H(p.t)+'</b><span>'+H(p.d)+'</span></a>';}).join('');
