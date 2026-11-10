@@ -274,28 +274,34 @@ body{background:var(--paper)}
 @media(max-width:560px){.rel-grid{grid-template-columns:1fr!important}}
 </style>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%27100%27%20r%3D%2796%27%20fill%3D%27%23000000%27%2F%3E%3Ctext%20x%3D%27100%27%20y%3D%27129%27%20fill%3D%27%23FFFFFF%27%20font-family%3D%27Georgia%2Cserif%27%20font-weight%3D%27900%27%20font-size%3D%2778%27%20text-anchor%3D%27middle%27%20letter-spacing%3D%27-4%27%3ETCL%3C%2Ftext%3E%3C%2Fsvg%3E"><style>
-/* ===== Pillar menus (NYT pattern): a sheet that spans the page width under the masthead. Short columns of three or four items, light type, small grey labels, a featured story with its photo, promos in a row. No bold, no boxes, no rules. Desktop only; phones keep the drawer. ===== */
+/* ===== Pillar menus (NYT pattern): a sheet across the page width under the masthead. Four short columns with small grey headings, regular type, a small thumbnail in Featured, promos in a row. No bold, no boxes, no rules. Desktop only; phones keep the drawer. ===== */
 @media(min-width:1001px){
  body .ft-hd{position:relative}
  body .ft-hd-l,body .ft-hd-in,body .ft-hd .ft-nav{overflow:visible!important}
- body .drop.mega{position:fixed!important;right:auto!important;margin:0!important;transform:none!important;max-width:none!important;min-width:0!important;background:var(--paper)!important;border:0!important;box-shadow:0 18px 22px -20px rgba(27,26,23,.4)!important;padding:28px max(var(--g),calc((100% - var(--w)) / 2)) 30px!important;max-height:calc(100vh - 90px);overflow:auto;z-index:300;display:block!important;font-family:'Inter',sans-serif;font-size:15px;font-weight:400;line-height:1.3;color:var(--ink);white-space:normal;letter-spacing:0;text-transform:none}
+ body .drop.mega{display:none!important;position:fixed!important;right:auto!important;margin:0!important;transform:none!important;max-width:none!important;min-width:0!important;columns:auto!important;column-count:auto!important;background:var(--paper)!important;border:0!important;box-shadow:0 18px 22px -20px rgba(27,26,23,.4)!important;padding:30px max(var(--g),calc((100% - var(--w)) / 2)) 32px!important;max-height:calc(100vh - 90px);overflow:auto;z-index:300;font-family:'Inter',sans-serif;font-size:15px;font-weight:400;line-height:1.3;color:var(--ink);white-space:normal;letter-spacing:0;text-transform:none}
+ body .nav-i:hover>.drop.mega,body .nav-i.open>.drop.mega,body .nav-i:focus-within>.drop.mega{display:block!important}
  body .drop.mega *{text-transform:none;letter-spacing:0}
- body .drop.mega .mg-top{display:grid;gap:0 40px;align-items:start}
+ body .drop.mega .mg-top{display:grid!important;grid-template-columns:1.3fr 1fr 1.1fr 1.1fr;gap:0 52px;align-items:start}
+ body .drop.mega .mg-top.n3{grid-template-columns:1.3fr 1fr 1.1fr}
  body .drop.mega .mg-col{min-width:0}
- body .drop.mega .mg-h{font-family:'Inter',sans-serif;font-size:11.5px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:#6b6250;margin:0 0 12px;padding:0;border:0}
- body .drop.mega a{display:block;padding:5px 0;font-family:'Inter',sans-serif;font-size:15.5px;font-weight:400;line-height:1.25;color:var(--ink);background:none;cursor:pointer;white-space:normal}
+ body .drop.mega .mg-h{font-family:'Inter',sans-serif;font-size:12.5px;font-weight:400;letter-spacing:.06em;text-transform:uppercase!important;color:#6b6250;margin:0 0 14px;padding:0;border:0}
+ body .drop.mega .mg-two{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+ body .drop.mega a{display:block;padding:6px 0;font-family:'Inter',sans-serif;font-size:15px;font-weight:400;line-height:1.3;color:var(--ink);background:none;cursor:pointer;white-space:normal}
  body .drop.mega a:hover{color:var(--gold-d);text-decoration:underline;text-underline-offset:3px}
- body .drop.mega .mg-all{margin-top:10px;font-size:13.5px;color:#6b6250}
- body .drop.mega .mg-feat img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;margin:0 0 10px}
- body .drop.mega .mg-ey{font-family:'Inter',sans-serif;font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:#6b6250;margin:0 0 4px}
- body .drop.mega .mg-hl{font-family:Fraunces,Georgia,serif;font-size:17px;line-height:1.25;font-weight:400;color:var(--ink)}
- body .drop.mega .mg-story{display:block;padding:0 0 12px;margin:0 0 12px;cursor:pointer}
+ body .drop.mega .mg-all{margin-top:14px;font-size:14px;color:#6b6250}
+ body .drop.mega .mg-story{display:block;padding:0 0 14px;margin:0 0 14px;cursor:pointer}
  body .drop.mega .mg-story:last-child{margin-bottom:0;padding-bottom:0}
- body .drop.mega .mg-story:hover .mg-hl{color:var(--gold-d);text-decoration:underline;text-underline-offset:3px}
+ body .drop.mega .mg-ey{font-family:'Inter',sans-serif;font-size:11.5px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:#6b6250;margin:0 0 4px}
+ body .drop.mega .mg-hl{font-family:Fraunces,Georgia,serif;font-size:16px;line-height:1.25;font-weight:400;color:var(--ink)}
+ body .drop.mega .mg-story:hover .mg-hl,body .drop.mega .mg-feat:hover .mg-hl{color:var(--gold-d);text-decoration:underline;text-underline-offset:3px}
+ body .drop.mega .mg-feat{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 12px;align-items:start;padding:0 0 14px;margin:0 0 14px;cursor:pointer}
+ body .drop.mega .mg-feat:last-child{margin-bottom:0;padding-bottom:0}
+ body .drop.mega .mg-feat img{display:block;width:64px;height:64px;object-fit:cover;margin:0}
+ body .drop.mega .mg-feat .mg-hl{font-family:'Inter',sans-serif;font-size:14.5px;line-height:1.3}
  body .drop.mega .mg-ledger{margin-top:26px}
  body .drop.mega .mg-promos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 40px}
  body .drop.mega .mg-promo{display:block;padding:0;margin:0;cursor:pointer}
- body .drop.mega .mg-promo b{display:block;font-family:'Inter',sans-serif;font-size:15.5px;font-weight:400;color:var(--ink);line-height:1.25}
+ body .drop.mega .mg-promo b{display:block;font-family:'Inter',sans-serif;font-size:15px;font-weight:400;color:var(--ink);line-height:1.3}
  body .drop.mega .mg-promo span{display:block;font-family:Georgia,serif;font-size:13.5px;line-height:1.4;color:#6b6250;margin-top:3px}
  body .drop.mega .mg-promo:hover b{color:var(--gold-d);text-decoration:underline;text-underline-offset:3px}
 }
@@ -10744,7 +10750,7 @@ function buildPlan(){
   out.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
-/* ===== Pillar menus (NYT pattern): a page-width sheet. Columns of three or four links, a Topics column, three top stories, a featured story with its photo, and The Ledger promotions in a row. The sheet is placed under the masthead on open. ===== */
+/* ===== Pillar menus (NYT pattern): a page-width sheet in four columns (Sections, Topics, Top stories, Featured), promos in a row beneath. Placed under the masthead on open. ===== */
 function megaBuild(){
   var H=function(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
   var MG={markets:['Markets'],economy:['Economy','Companies','Finance','Business'],policy:['Policy','Politics'],global:['Global Lens'],sport:['Sport'],lifestyle:['Life & Arts','Lifestyle','Arts']};
@@ -10757,7 +10763,15 @@ function megaBuild(){
   ];
   var KEYS=['home','markets','economy','policy','global','sport','lifestyle'];
   var placed=[];
-  var place=function(d){var h=document.querySelector('header.ft-hd');if(!h)return;var r=h.getBoundingClientRect();d.style.left=r.left+'px';d.style.width=r.width+'px';d.style.top=r.bottom+'px';};
+  var place=function(d,host){
+    var h=(host.closest&&host.closest('header'))||document.querySelector('header.ft-hd');
+    if(!h)return;
+    var hr=h.getBoundingClientRect();
+    d.style.left='0px'; d.style.top='0px'; d.style.width=hr.width+'px';
+    var r=d.getBoundingClientRect();
+    d.style.left=(hr.left-r.left)+'px';
+    d.style.top=(hr.bottom-r.top)+'px';
+  };
   document.querySelectorAll('.nav-i > .drop').forEach(function(d){
     var host=d.parentElement, key=host.getAttribute('data-nav')||'';
     if(d.getAttribute('data-mega')||KEYS.indexOf(key)<0)return;
@@ -10766,42 +10780,36 @@ function megaBuild(){
       var secs=MG[key]||null;
       var all=[]; try{all=byRecency(allArticles().filter(function(a){return a&&a.headline&&!a.bigRead;}));}catch(e){}
       var pool=all.filter(function(a){return !secs||secs.indexOf(a.sec)>-1;});
-      var feat=null; (pool.concat(all)).some(function(a){if(a.img){feat=a;return true;}return false;});
-      var stories=pool.filter(function(a){return a!==feat;}).slice(0,3);
-      if(stories.length<3){stories=all.filter(function(a){return a!==feat;}).slice(0,3);}
+      if(pool.length<3)pool=all;
+      var stories=pool.slice(0,3);
+      var feats=[];
+      pool.concat(all).forEach(function(a){ if(a.img && stories.indexOf(a)<0 && feats.indexOf(a)<0 && feats.length<3) feats.push(a); });
       var subs={}; pool.forEach(function(a){var n=(a.sub||'').trim(); if(n&&n!==a.sec&&typeof ISLE_FACTS!=='undefined'&&ISLE_FACTS[n]) subs[n]=(subs[n]||0)+1;});
-      var topics=Object.keys(subs).sort(function(x,y){return subs[y]-subs[x];}).slice(0,4);
-      // gather the existing links from the menu, grouped under their own labels, three or four to a column
-      var groups=[], cur=null;
-      [].slice.call(d.children).forEach(function(k){
-        if(k.classList.contains('drop-t')){var t=k.textContent.trim(); if(t==='SECTIONS'){cur=null;return;} cur={label:t,links:[]}; groups.push(cur); return;}
-        if(k.tagName==='A'){ if(!cur){cur={label:'',links:[]};groups.push(cur);} cur.links.push(k); }
-      });
-      var cols=[];
-      groups.forEach(function(g,gi){
-        for(var i=0;i<g.links.length;i+=4){
-          var lab=g.label||(cols.length===0?'Sections':'More');
-          cols.push({label:lab,links:g.links.slice(i,i+4)});
-        }
-      });
-      cols=cols.slice(0,3);
-      var colHTML=cols.map(function(c,ci){return '<div class="mg-col"><div class="mg-h">'+H(c.label)+'</div><div class="mg-links"></div>'+(ci===0?'<a class="mg-all" onclick="go(\''+key+'\')">See all '+H(LBL[key]||'news')+'</a>':'')+'</div>';}).join('');
-      var topicHTML='<div class="mg-col"><div class="mg-h">Topics</div>'+topics.map(function(n){return '<a onclick="goIsland(\''+H(n).replace(/'/g,"\\'")+'\')">'+H(n)+'</a>';}).join('')+'<a onclick="go(\'islands\')">All islands</a></div>';
-      var storyHTML='<div class="mg-col"><div class="mg-h">Top stories</div>'+stories.map(function(a){return '<div class="mg-story" onclick="open_(\''+H(a.id)+'\')"><div class="mg-ey">'+H(a.sec||'')+'</div><div class="mg-hl">'+H(a.headline)+'</div></div>';}).join('')+'</div>';
-      var featHTML=feat?'<div class="mg-col mg-feat"><div class="mg-h">Featured</div><div class="mg-story" onclick="open_(\''+H(feat.id)+'\')"><img src="'+H(feat.img)+'" alt=""><div class="mg-ey">'+H(feat.sec||'')+'</div><div class="mg-hl">'+H(feat.headline)+'</div></div></div>':'';
-      var n=cols.length+1+1+(feat?1:0);
+      var topics=Object.keys(subs).sort(function(x,y){return subs[y]-subs[x];}).slice(0,5);
+      var links=[]; [].slice.call(d.children).forEach(function(k){ if(k.tagName==='A') links.push(k); });
+      var half=Math.ceil(links.length/2), sub1=links.slice(0,half), sub2=links.slice(half);
+      var topicHTML=topics.map(function(n){return '<a onclick="goIsland(\''+H(n).replace(/'/g,"\\'")+'\')">'+H(n)+'</a>';}).join('')+'<a onclick="go(\'islands\')">All islands</a>';
+      var storyHTML=stories.map(function(a){return '<div class="mg-story" onclick="open_(\''+H(a.id)+'\')"><div class="mg-ey">'+H(a.sec||'')+'</div><div class="mg-hl">'+H(a.headline)+'</div></div>';}).join('');
+      var featHTML=feats.map(function(a){return '<div class="mg-feat" onclick="open_(\''+H(a.id)+'\')"><img src="'+H(a.img)+'" alt="" onerror="this.style.display=\'none\'"><div><div class="mg-ey">'+H(a.sec||'')+'</div><div class="mg-hl">'+H(a.headline)+'</div></div></div>';}).join('');
+      var cls=feats.length?'mg-top':'mg-top n3';
       var promoHTML=PROMOS.map(function(p){return '<a class="mg-promo" onclick="'+p.go+'"><b>'+H(p.t)+'</b><span>'+H(p.d)+'</span></a>';}).join('');
-      var movers=cols.map(function(c){return c.links;});
-      d.classList.add('mega');
-      d.innerHTML='<div class="mg-top" style="grid-template-columns:repeat('+n+',minmax(0,1fr))">'+colHTML+topicHTML+storyHTML+featHTML+'</div><div class="mg-ledger"><div class="mg-h">The Ledger</div><div class="mg-promos">'+promoHTML+'</div></div>';
-      var lists=d.querySelectorAll('.mg-col .mg-links');
-      movers.forEach(function(ls,ci){ if(lists[ci]) ls.forEach(function(x){lists[ci].appendChild(x);}); });
-      host.addEventListener('mouseenter',function(){place(d);});
-      host.addEventListener('focusin',function(){place(d);});
-      placed.push(d);
+      d.classList.add('mega'); d.classList.remove('cols2');
+      d.innerHTML='<div class="'+cls+'">'
+        +'<div class="mg-col"><div class="mg-h">Sections</div><div class="mg-two"><div class="mg-l1"></div><div class="mg-l2"></div></div><a class="mg-all" onclick="go(\''+key+'\')">See all '+H(LBL[key]||'news')+'</a></div>'
+        +'<div class="mg-col"><div class="mg-h">Topics</div>'+topicHTML+'</div>'
+        +'<div class="mg-col"><div class="mg-h">Top stories</div>'+storyHTML+'</div>'
+        +(feats.length?'<div class="mg-col"><div class="mg-h">Featured</div>'+featHTML+'</div>':'')
+        +'</div>'
+        +'<div class="mg-ledger"><div class="mg-h">The Ledger</div><div class="mg-promos">'+promoHTML+'</div></div>';
+      sub1.forEach(function(x){d.querySelector('.mg-l1').appendChild(x);});
+      sub2.forEach(function(x){d.querySelector('.mg-l2').appendChild(x);});
+      var open=function(){place(d,host);};
+      host.addEventListener('mouseenter',open);
+      host.addEventListener('focusin',open);
+      placed.push([d,host]);
     }catch(e){}
   });
-  window.addEventListener('resize',function(){placed.forEach(place);});
+  window.addEventListener('resize',function(){placed.forEach(function(p){place(p[0],p[1]);});});
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',megaBuild);}else{megaBuild();}
 
