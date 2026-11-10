@@ -4072,7 +4072,9 @@ function tvHomeBand(){
   var pool=[];
   try{pool=byRecency(allArticles().filter(function(a){return a&&a.headline&&!a.bigRead;}));}catch(e){}
   function row(a){return '<div class="tvb-row" onclick="open_(\''+esc(a.id)+'\')"><div class="tvb-ey">'+esc(a.sec||'')+'</div><div class="tvb-hl">'+esc(a.headline)+'</div></div>';}
-  var left=pool.slice(0,5).filter(function(a){return !/former state-company|Sint Maarten.s utility/i.test(a.headline||'');}).map(row).join('');
+  /* Stories held off the Ledger TV band's Latest list (kept on their section pages). Removing them does not pull replacements in: the list is cut to the five rows first. */
+  var _tvSkipL=['20261106-policy-skn-step-permanent-path','20261109-ly-paraguay-ueno-investigation'];
+  var left=pool.slice(0,5).filter(function(a){return _tvSkipL.indexOf(a.id)<0 && !/former state-company|Sint Maarten.s utility/i.test(a.headline||'');}).map(row).join('');
   return '<section class="tvb">'+
     '<style>'+
       '.tvb{max-width:var(--w);margin:28px auto 0;padding:0 16px 26px;box-sizing:border-box;border-bottom:1px solid var(--rule)}'+
@@ -6044,7 +6046,7 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
   var HERO_EXCL = ['20261104-gl-italy-exit-tax-proposal','20261104-islands-eccb-antoine-third-term','20261104-spt-jesus-de-miguel-death','20261104-islands-stlucia-ebola-advisory','20261104-islands-anguilla-fort-lauderdale-boat-show'];
   var _heroSkip = [bigRead&&bigRead.id, _bigCov&&_bigCov.id, '20261106-markets-bahamas-suspicious-transactions', '20261107-policy-barbados-eccu-cbi', '20261109-ly-paraguay-ueno-investigation'].concat(HERO_EXCL);
   var _heroPool = byRecency(allArticles().filter(function(a){return a&&a.headline&&!a.bigRead&&_heroSkip.indexOf(a.id)<0;}));
-  var heroLeftArts = _heroPool.filter(function(a){return a.id!=='20261106-policy-skn-step-permanent-path';}).slice(0,1);
+  var heroLeftArts = _heroPool.slice(0,2);
   var heroRightArts = _heroPool.slice(2).slice(0,2);
   var _epArt = ART.filter(function(a){return a&&a.id==='20261109-ly-paraguay-ueno-investigation';})[0] || null;
   var editorsPicksHTML = '<style>.fth-ep-cov{position:relative;aspect-ratio:4/3;overflow:hidden;background:#e7dfd0;cursor:pointer;margin-top:12px}.fth-ep-cov>*{position:absolute;inset:0;width:100%;height:100%}.fth-ep-cov img{object-fit:cover}.fth-ep h3{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:19px;line-height:1.16;color:var(--ink);margin:10px 0 0;cursor:pointer}.fth-ep .fth-eb{margin-top:12px}.fth-inchair{margin:26px 0 8px}</style>'
