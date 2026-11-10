@@ -274,30 +274,39 @@ body{background:var(--paper)}
 @media(max-width:560px){.rel-grid{grid-template-columns:1fr!important}}
 </style>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%27100%27%20r%3D%2796%27%20fill%3D%27%23000000%27%2F%3E%3Ctext%20x%3D%27100%27%20y%3D%27129%27%20fill%3D%27%23FFFFFF%27%20font-family%3D%27Georgia%2Cserif%27%20font-weight%3D%27900%27%20font-size%3D%2778%27%20text-anchor%3D%27middle%27%20letter-spacing%3D%27-4%27%3ETCL%3C%2Ftext%3E%3C%2Fsvg%3E"><style id="tcl-pillar-sheet">
-/* ===== Pillar menus (NYT pattern): a quiet sheet across the page under the masthead. Four fixed columns, no list longer than four items, regular type, small grey labels. No heavy bar, no shadow, no box. Desktop only; phones keep the drawer. ===== */
+/* ===== Pillar menus: a quiet sheet across the page under the masthead. Four equal columns divided by thin rules, a rule above and below, and a height set by its content. Regular type, small grey labels. No bar, no shadow, no box. Desktop only; phones keep the drawer. ===== */
 @media(min-width:1001px){
  body .ft-hd{position:relative}
  body .ft-hd-l,body .ft-hd-in,body .ft-hd .ft-nav{overflow:visible!important}
- body .drop.mega{display:none!important;position:fixed!important;right:auto!important;margin:0!important;transform:none!important;max-width:none!important;min-width:0!important;columns:auto!important;column-count:auto!important;background:var(--paper)!important;border:0!important;box-shadow:none!important;padding:28px max(var(--g),calc((100% - var(--w)) / 2)) 30px!important;max-height:calc(100vh - 90px);overflow:auto;z-index:300;font-family:'Inter',sans-serif;font-size:16px;font-weight:400;line-height:1.3;color:var(--ink);white-space:normal;letter-spacing:0;text-transform:none}
+ body .drop.mega{display:none!important;position:fixed!important;right:auto!important;margin:0!important;transform:none!important;max-width:none!important;min-width:0!important;columns:auto!important;column-count:auto!important;background:var(--paper)!important;border:0!important;border-top:1px solid var(--rule2)!important;border-bottom:1px solid var(--rule2)!important;box-shadow:none!important;padding:22px max(var(--g),calc((100% - var(--w)) / 2)) 22px!important;height:auto!important;max-height:calc(100vh - 120px);overflow:auto;z-index:300;font-family:'Inter',sans-serif;font-size:15px;font-weight:400;line-height:1.3;color:var(--ink);white-space:normal;letter-spacing:0;text-transform:none}
  body .nav-i:hover>.drop.mega,body .nav-i.open>.drop.mega,body .nav-i:focus-within>.drop.mega{display:block!important}
  body .drop.mega *{text-transform:none;letter-spacing:0}
- body .drop.mega .mg-top{display:grid!important;grid-template-columns:1.2fr 1fr 1.2fr 1.2fr;gap:0 56px;align-items:start}
- body .drop.mega .mg-col{min-width:0}
- body .drop.mega .mg-h{font-family:'Inter',sans-serif;font-size:12.5px;font-weight:400;letter-spacing:.06em;text-transform:uppercase!important;color:#6b6250;margin:0 0 12px;padding:0;border:0}
- body .drop.mega .mg-two{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
- body .drop.mega a{display:block;padding:5px 0;font-family:'Inter',sans-serif;font-size:16px;font-weight:400;line-height:1.3;color:var(--ink);background:none;cursor:pointer;white-space:normal}
+ body .drop.mega .mg-top{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-items:stretch}
+ body .drop.mega .mg-col{min-width:0;padding:0 28px;border-left:1px solid var(--rule2)}
+ body .drop.mega .mg-col:first-child{padding-left:0;border-left:0}
+ body .drop.mega .mg-col:last-child{padding-right:0}
+ body .drop.mega .mg-h{font-family:'Inter',sans-serif;font-size:12px;font-weight:400;letter-spacing:.06em;text-transform:uppercase!important;color:#6b6250;margin:0 0 10px;padding:0;border:0}
+ body .drop.mega .mg-two{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+ body .drop.mega a{display:block;padding:4px 0;font-family:'Inter',sans-serif;font-size:15px;font-weight:400;line-height:1.3;color:var(--ink);background:none;cursor:pointer;white-space:normal;text-align:left}
  body .drop.mega a:hover,body .drop.mega .mg-story:hover,body .drop.mega .mg-feat:hover .mg-hl{color:var(--gold-d);text-decoration:underline;text-underline-offset:3px}
- body .drop.mega .mg-all{margin-top:12px;font-size:14px;color:#6b6250}
- body .drop.mega .mg-story{display:block;padding:5px 0;font-size:16px;font-weight:400;line-height:1.3;color:var(--ink);cursor:pointer}
- body .drop.mega .mg-feat{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 14px;align-items:center;padding:5px 0;cursor:pointer}
+ body .drop.mega .mg-all{margin-top:10px;font-size:13px;color:#6b6250}
+ body .drop.mega .mg-about{margin:0;font-size:14px;line-height:1.45;color:var(--ink)}
+ body .drop.mega .mg-story{display:block;padding:4px 0;font-size:15px;font-weight:400;line-height:1.3;color:var(--ink);cursor:pointer;text-align:left}
+ body .drop.mega .mg-feat{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 12px;align-items:center;padding:4px 0;cursor:pointer}
  body .drop.mega .mg-feat.noimg{grid-template-columns:minmax(0,1fr)}
  body .drop.mega .mg-feat img{display:block;width:56px;height:56px;object-fit:cover;margin:0}
- body .drop.mega .mg-feat .mg-hl{font-size:16px;line-height:1.3;color:var(--ink)}
- body .drop.mega .mg-ledger{margin-top:26px}
- body .drop.mega .mg-promos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 56px}
- body .drop.mega .mg-promo{display:block;padding:0;margin:0;cursor:pointer}
- body .drop.mega .mg-promo b{display:block;font-family:'Inter',sans-serif;font-size:16px;font-weight:400;color:var(--ink);line-height:1.3}
- body .drop.mega .mg-promo span{display:block;font-family:'Inter',sans-serif;font-size:14px;line-height:1.4;color:#6b6250;margin-top:2px}
+ body .drop.mega .mg-feat .mg-hl{font-size:15px;line-height:1.3;color:var(--ink);text-align:left}
+ body .drop.mega .mg-spot{display:block;cursor:pointer;margin:0 0 4px}
+ body .drop.mega .mg-spot img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;margin:0 0 6px}
+ body .drop.mega .mg-spot .mg-k{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase!important;color:#6b6250;margin-bottom:2px}
+ body .drop.mega .mg-spot b{display:block;font-weight:400;font-size:15px;line-height:1.3;color:var(--ink)}
+ body .drop.mega .mg-spot:hover b{color:var(--gold-d);text-decoration:underline;text-underline-offset:3px}
+ body .drop.mega .mg-ledger{margin-top:18px;padding-top:14px;border-top:1px solid var(--rule2)}
+ body .drop.mega .mg-promos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+ body .drop.mega .mg-promo{display:block;padding:0 28px;margin:0;border-left:1px solid var(--rule2);cursor:pointer}
+ body .drop.mega .mg-promo:first-child{padding-left:0;border-left:0}
+ body .drop.mega .mg-promo b{display:block;font-family:'Inter',sans-serif;font-size:15px;font-weight:400;color:var(--ink);line-height:1.3}
+ body .drop.mega .mg-promo span{display:block;font-family:'Inter',sans-serif;font-size:13px;line-height:1.4;color:#6b6250;margin-top:2px}
  body .drop.mega .mg-promo:hover b{color:var(--gold-d);text-decoration:underline;text-underline-offset:3px}
 }
 </style>
@@ -10748,15 +10757,15 @@ function buildPlan(){
 /* ===== Pillar menus (NYT pattern): a quiet sheet in four fixed columns. Sections (two short lists, four links each at most), Topics (three islands and All islands), Top stories (three plain links), Featured (two stories with small thumbnails, or plain links where no photo exists). Promotions in a row beneath. Placed under the masthead on open. ===== */
 function megaBuild(){
   var H=function(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
-  var MG={markets:['Markets'],economy:['Economy','Companies','Finance','Business'],policy:['Policy','Politics'],global:['Global Lens'],sport:['Sport'],lifestyle:['Life & Arts','Lifestyle','Arts']};
-  var LBL={home:'news',markets:'markets',economy:'economy',policy:'policy',global:'Global Lens',sport:'sport',lifestyle:'Life & Arts'};
+  var MG={markets:['Markets'],economy:['Economy','Companies','Finance','Business'],policy:['Policy','Politics'],global:['Global Lens'],sport:['Sport'],lifestyle:['Life & Arts','Lifestyle','Arts'],myledger360:['Economy','Business','Finance']};
+  var LBL={home:'news',markets:'markets',economy:'economy',policy:'policy',global:'Global Lens',sport:'sport',lifestyle:'Life & Arts',myledger360:'My Ledger 360'};
   var PROMOS=[
     {t:'In the Chair',d:'Interviews with the people running the region',go:"go('home');setTimeout(function(){var e=document.querySelector('.fth-inchair');if(e)e.scrollIntoView({behavior:'smooth'});},400);"},
     {t:'Ledger TV',d:'The Caribbean business channel, live',go:"go('tv')"},
     {t:'Ledger Bracket',d:'Our countdown starts with March Madness',go:"go('sport_brackets')"},
     {t:'Jobs Board',d:'Roles across the islands and beyond',go:"nav('jobs')"}
   ];
-  var KEYS=['home','markets','economy','policy','global','sport','lifestyle'];
+  var KEYS=['home','markets','economy','policy','global','sport','lifestyle','myledger360'];
   var placed=[];
   var place=function(d,host){
     var h=(host.closest&&host.closest('header'))||document.querySelector('header.ft-hd');
@@ -10782,22 +10791,24 @@ function megaBuild(){
       var stories=pool.slice(0,3);
       var used=stories.slice();
       var feats=[];
-      pool.concat(all).forEach(function(a){ if(a.img && used.indexOf(a)<0 && feats.length<2){feats.push(a);used.push(a);} });
+      pool.concat(all).forEach(function(a){ if(a.img && used.indexOf(a)<0 && feats.length<(key==='lifestyle'?1:2)){feats.push(a);used.push(a);} });
       var plain=[];
-      pool.concat(all).forEach(function(a){ if(used.indexOf(a)<0 && plain.length<2){plain.push(a);used.push(a);} });
+      pool.concat(all).forEach(function(a){ if(used.indexOf(a)<0 && plain.length<(key==='lifestyle'?1:2)){plain.push(a);used.push(a);} });
       var subs={}; pool.forEach(function(a){var n=(a.sub||'').trim(); if(n&&n!==a.sec&&typeof ISLE_FACTS!=='undefined'&&ISLE_FACTS[n]) subs[n]=(subs[n]||0)+1;});
       var topics=Object.keys(subs).sort(function(x,y){return subs[y]-subs[x];}).slice(0,3);
       var links=[]; [].slice.call(d.children).forEach(function(k){ if(k.tagName==='A') links.push(k); });
       links=links.slice(0,8);
       var half=Math.min(4,links.length), sub1=links.slice(0,half), sub2=links.slice(half,8);
-      var topicHTML=topics.map(function(n){return '<a onclick="goIsland(\''+H(n).replace(/'/g,"\\'")+'\')">'+H(n)+'</a>';}).join('')+'<a onclick="go(\'islands\')">All islands</a>';
+      var isML=key==='myledger360';
+      var topicHTML=isML?'<p class="mg-about">Build your budget, set your goals, track your debt, savings and investments, and get your plan.</p>':topics.map(function(n){return '<a onclick="goIsland(\''+H(n).replace(/'/g,"\\'")+'\')">'+H(n)+'</a>';}).join('')+'<a onclick="go(\'islands\')">All islands</a>';
       var storyHTML=stories.map(function(a){return '<a class="mg-story" onclick="open_(\''+H(a.id)+'\')">'+H(a.headline)+'</a>';}).join('');
-      var featHTML=feats.map(function(a){return '<div class="mg-feat" onclick="open_(\''+H(a.id)+'\')"><img src="'+H(a.img)+'" alt="" onerror="this.style.display=\'none\';this.parentNode.classList.add(\'noimg\')"><div class="mg-hl">'+H(a.headline)+'</div></div>';}).join('')
+      var spotHTML=key==='lifestyle'?'<div class="mg-spot" onclick="open_(\'fest_nevis_blues_story\')"><img src="/island/img/nevis-blues/nbf-hero.jpg" alt="A night crowd at the Nevis Blues Festival stage" loading="lazy"><span class="mg-k">Returning April 2028</span><b>Nevis Blues Festival: three nights of blues on the sand</b></div>':'';
+      var featHTML=spotHTML+feats.map(function(a){return '<div class="mg-feat" onclick="open_(\''+H(a.id)+'\')"><img src="'+H(a.img)+'" alt="" onerror="this.style.display=\'none\';this.parentNode.classList.add(\'noimg\')"><div class="mg-hl">'+H(a.headline)+'</div></div>';}).join('')
         +plain.map(function(a){return '<div class="mg-feat noimg" onclick="open_(\''+H(a.id)+'\')"><div class="mg-hl">'+H(a.headline)+'</div></div>';}).join('');
       var promoHTML=PROMOS.map(function(p){return '<a class="mg-promo" onclick="'+p.go+'"><b>'+H(p.t)+'</b><span>'+H(p.d)+'</span></a>';}).join('');
-      d.classList.add('mega'); d.classList.remove('cols2');
+      d.classList.add('mega'); d.classList.remove('cols2'); d.classList.remove('wide');
       d.innerHTML='<div class="mg-top">'
-        +'<div class="mg-col"><div class="mg-h">Sections</div><div class="mg-two"><div class="mg-l1"></div><div class="mg-l2"></div></div><a class="mg-all" onclick="go(\''+key+'\')">See all '+H(LBL[key]||'news')+'</a></div>'
+        +'<div class="mg-col"><div class="mg-h">Sections</div><div class="mg-two"><div class="mg-l1"></div><div class="mg-l2"></div></div><a class="mg-all" onclick="'+(isML?"nav('plan360')":"go('"+key+"')")+'">See all '+H(LBL[key]||'news')+'</a></div>'
         +'<div class="mg-col"><div class="mg-h">Topics</div>'+topicHTML+'</div>'
         +'<div class="mg-col"><div class="mg-h">Top stories</div>'+storyHTML+'</div>'
         +'<div class="mg-col"><div class="mg-h">Featured</div>'+featHTML+'</div>'
