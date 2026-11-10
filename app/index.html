@@ -274,27 +274,28 @@ body{background:var(--paper)}
 @media(max-width:560px){.rel-grid{grid-template-columns:1fr!important}}
 </style>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%27100%27%20r%3D%2796%27%20fill%3D%27%23000000%27%2F%3E%3Ctext%20x%3D%27100%27%20y%3D%27129%27%20fill%3D%27%23FFFFFF%27%20font-family%3D%27Georgia%2Cserif%27%20font-weight%3D%27900%27%20font-size%3D%2778%27%20text-anchor%3D%27middle%27%20letter-spacing%3D%27-4%27%3ETCL%3C%2Ftext%3E%3C%2Fsvg%3E"><style>
-/* ===== Pillar menus (NYT pattern): a sheet in the page colour under the masthead, four columns, no box, no rules, no shadow. Desktop only; phones keep the drawer. ===== */
+/* ===== Pillar menus (NYT pattern): a full-width sheet under the masthead. Light type, no bold, neat small caps labels, no box. Desktop only; phones keep the drawer. ===== */
 @media(min-width:1001px){
  body .ft-hd{position:relative}
- body .ft-hd-l,body .ft-hd .ft-nav{overflow:visible!important}
+ body .ft-hd-l,body .ft-hd-in,body .ft-hd .ft-nav{position:static!important;overflow:visible!important}
  body .ft-nav .nav-i{position:static}
- body .drop.mega{position:absolute!important;top:100%;left:0!important;right:0!important;margin:0 auto!important;width:min(var(--w),100%)!important;min-width:0!important;max-width:none!important;transform:none!important;background:var(--paper)!important;border:0!important;box-shadow:none!important;padding:34px 0 44px!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 44px;z-index:300;min-height:460px;white-space:normal;text-transform:none;letter-spacing:0;font-weight:400;font-size:15px;line-height:1.4}
+ body .drop.mega{position:absolute!important;top:100%!important;left:0!important;right:0!important;width:auto!important;max-width:none!important;min-width:0!important;margin:0!important;transform:none!important;background:var(--paper)!important;border:0!important;box-shadow:0 16px 20px -18px rgba(27,26,23,.35)!important;padding:30px max(var(--g),calc((100% - var(--w)) / 2)) 36px!important;display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);gap:0 44px;z-index:300;font-family:'Inter',sans-serif;font-size:15px;font-weight:400;line-height:1.3;color:var(--ink);white-space:normal;text-transform:none;letter-spacing:0}
  body .drop.mega .mg-a,body .drop.mega .mg-t,body .drop.mega .mg-b,body .drop.mega .mg-c{padding:0;border:0;min-width:0}
- body .drop.mega .mg-h{font-family:'Inter',sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#6b6250;margin:0 0 14px;padding:0;border:0}
- body .drop.mega .mg-links{column-count:1;padding:0}
- body .drop.mega .mg-links .drop-t{column-span:all;font-family:'Inter',sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#6b6250;padding:18px 0 6px;border:0;margin:0}
- body .drop.mega a{display:block;padding:5px 0;font-family:'Inter',sans-serif;font-size:15px;font-weight:500;letter-spacing:0;text-transform:none;white-space:normal;color:var(--ink);background:none;line-height:1.3}
- body .drop.mega a:hover{background:none;color:var(--gold-d);text-decoration:underline;text-underline-offset:3px}
- body .drop.mega .mg-story{display:block;padding:0 0 16px;margin:0 0 16px;border:0;cursor:pointer;white-space:normal}
+ body .drop.mega .mg-h{font-family:'Inter',sans-serif;font-size:12.5px;font-weight:400;letter-spacing:.07em;text-transform:uppercase;color:#6b6250;margin:0 0 14px;padding:0;border:0}
+ body .drop.mega .mg-links{column-count:2;column-gap:40px;padding:0}
+ body .drop.mega .mg-links .drop-t{column-span:all;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:400;letter-spacing:.07em;text-transform:uppercase;color:#6b6250;padding:20px 0 8px;border:0;margin:0}
+ body .drop.mega a{display:block;padding:5px 0;font-family:'Inter',sans-serif;font-size:16px;font-weight:400;letter-spacing:0;text-transform:none;white-space:normal;color:var(--ink);background:none;line-height:1.25;cursor:pointer}
+ body .drop.mega a:hover{color:var(--gold-d);text-decoration:underline;text-underline-offset:3px}
+ body .drop.mega .mg-all{margin-top:16px;font-size:14px;color:#6b6250}
+ body .drop.mega .mg-story{display:block;padding:0 0 14px;margin:0 0 14px;border:0;cursor:pointer;white-space:normal}
  body .drop.mega .mg-story:last-child{margin-bottom:0}
- body .drop.mega .mg-ey{font-family:'Inter',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6b6250;margin:0 0 6px}
- body .drop.mega .mg-hl{font-family:Fraunces,Georgia,serif;font-size:18px;line-height:1.22;font-weight:600;color:var(--ink)}
+ body .drop.mega .mg-ey{font-family:'Inter',sans-serif;font-size:12px;font-weight:400;letter-spacing:.07em;text-transform:uppercase;color:#6b6250;margin:0 0 4px}
+ body .drop.mega .mg-hl{font-family:Fraunces,Georgia,serif;font-size:17px;line-height:1.25;font-weight:400;color:var(--ink)}
  body .drop.mega .mg-story:hover .mg-hl{color:var(--gold-d);text-decoration:underline;text-underline-offset:3px}
  body .drop.mega .mg-promo{display:block;padding:0 0 12px;margin:0 0 12px;border:0}
  body .drop.mega .mg-promo:last-child{margin-bottom:0}
- body .drop.mega .mg-promo b{display:block;font-family:'Inter',sans-serif;font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.3}
- body .drop.mega .mg-promo span{display:block;font-family:Georgia,serif;font-size:13px;line-height:1.4;color:#6b6250;margin-top:2px}
+ body .drop.mega .mg-promo b{display:block;font-family:'Inter',sans-serif;font-size:16px;font-weight:400;color:var(--ink);line-height:1.25}
+ body .drop.mega .mg-promo span{display:block;font-family:Georgia,serif;font-size:14px;line-height:1.4;color:#6b6250;margin-top:3px}
  body .drop.mega .mg-promo:hover b{color:var(--gold-d);text-decoration:underline;text-underline-offset:3px}
 }
 </style>
@@ -10777,6 +10778,8 @@ function megaBuild(){
       +'<div class="mg-c"><div class="mg-h">The Ledger</div>'+PROMOS.map(function(p){return '<a class="mg-promo" onclick="'+p.go+'"><b>'+p.t+'</b><span>'+p.d+'</span></a>';}).join('')+'</div>';
     var lk=d.querySelector('.mg-links');
     kids.forEach(function(k){lk.appendChild(k);});
+    var LBL={home:'news',markets:'markets',economy:'economy',policy:'policy',global:'Global Lens',sport:'sport',lifestyle:'Life & Arts'};
+    lk.parentElement.insertAdjacentHTML('beforeend','<a class="mg-all" onclick="go(\''+key+'\')">See all '+(LBL[key]||'news')+'</a>');
   }catch(e){}});
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',megaBuild);}else{megaBuild();}
