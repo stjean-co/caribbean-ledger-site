@@ -273,7 +273,32 @@ body{background:var(--paper)}
 .rel-grid>*{min-width:0}
 @media(max-width:560px){.rel-grid{grid-template-columns:1fr!important}}
 </style>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%27100%27%20r%3D%2796%27%20fill%3D%27%23000000%27%2F%3E%3Ctext%20x%3D%27100%27%20y%3D%27129%27%20fill%3D%27%23FFFFFF%27%20font-family%3D%27Georgia%2Cserif%27%20font-weight%3D%27900%27%20font-size%3D%2778%27%20text-anchor%3D%27middle%27%20letter-spacing%3D%27-4%27%3ETCL%3C%2Ftext%3E%3C%2Fsvg%3E"></head><body>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%27100%27%20r%3D%2796%27%20fill%3D%27%23000000%27%2F%3E%3Ctext%20x%3D%27100%27%20y%3D%27129%27%20fill%3D%27%23FFFFFF%27%20font-family%3D%27Georgia%2Cserif%27%20font-weight%3D%27900%27%20font-size%3D%2778%27%20text-anchor%3D%27middle%27%20letter-spacing%3D%27-4%27%3ETCL%3C%2Ftext%3E%3C%2Fsvg%3E"><style>
+/* ===== Pillar menus (NYT pattern): a sheet in the page colour under the masthead, four columns, no box, no rules, no shadow. Desktop only; phones keep the drawer. ===== */
+@media(min-width:1001px){
+ body .ft-hd{position:relative}
+ body .ft-hd-l,body .ft-hd .ft-nav{overflow:visible!important}
+ body .ft-nav .nav-i{position:static}
+ body .drop.mega{position:absolute!important;top:100%;left:0!important;right:0!important;margin:0 auto!important;width:min(var(--w),100%)!important;min-width:0!important;max-width:none!important;transform:none!important;background:var(--paper)!important;border:0!important;box-shadow:none!important;padding:34px 0 44px!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 44px;z-index:300;min-height:460px;white-space:normal;text-transform:none;letter-spacing:0;font-weight:400;font-size:15px;line-height:1.4}
+ body .drop.mega .mg-a,body .drop.mega .mg-t,body .drop.mega .mg-b,body .drop.mega .mg-c{padding:0;border:0;min-width:0}
+ body .drop.mega .mg-h{font-family:'Inter',sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#6b6250;margin:0 0 14px;padding:0;border:0}
+ body .drop.mega .mg-links{column-count:1;padding:0}
+ body .drop.mega .mg-links .drop-t{column-span:all;font-family:'Inter',sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#6b6250;padding:18px 0 6px;border:0;margin:0}
+ body .drop.mega a{display:block;padding:5px 0;font-family:'Inter',sans-serif;font-size:15px;font-weight:500;letter-spacing:0;text-transform:none;white-space:normal;color:var(--ink);background:none;line-height:1.3}
+ body .drop.mega a:hover{background:none;color:var(--gold-d);text-decoration:underline;text-underline-offset:3px}
+ body .drop.mega .mg-story{display:block;padding:0 0 16px;margin:0 0 16px;border:0;cursor:pointer;white-space:normal}
+ body .drop.mega .mg-story:last-child{margin-bottom:0}
+ body .drop.mega .mg-ey{font-family:'Inter',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6b6250;margin:0 0 6px}
+ body .drop.mega .mg-hl{font-family:Fraunces,Georgia,serif;font-size:18px;line-height:1.22;font-weight:600;color:var(--ink)}
+ body .drop.mega .mg-story:hover .mg-hl{color:var(--gold-d);text-decoration:underline;text-underline-offset:3px}
+ body .drop.mega .mg-promo{display:block;padding:0 0 12px;margin:0 0 12px;border:0}
+ body .drop.mega .mg-promo:last-child{margin-bottom:0}
+ body .drop.mega .mg-promo b{display:block;font-family:'Inter',sans-serif;font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.3}
+ body .drop.mega .mg-promo span{display:block;font-family:Georgia,serif;font-size:13px;line-height:1.4;color:#6b6250;margin-top:2px}
+ body .drop.mega .mg-promo:hover b{color:var(--gold-d);text-decoration:underline;text-underline-offset:3px}
+}
+</style>
+</head><body>
 <script>window.addEventListener("message",function(e){var d=e.data;if(!d||typeof d.__ledgerNav!=="string")return;var h=d.__ledgerNav;if(/^la\/[a-z0-9-]+\.html$/.test(h)){window.location.href=new URL(h,window.location.href).href;}});</script>
 <div id="boot" style="display: none;">The Caribbean Ledger</div>
 <button id="homebtn" title="Home . The Caribbean Ledger front page" onclick="load(&#39;ledger-home.html&#39;)" style="display:none;position:fixed;top:14px;left:14px;z-index:50;background:#1b1a17;color:#F9F4E8;border:1px solid #1b1a17;border-radius:999px;padding:8px 15px 8px 13px;font-family:-apple-system,Segoe UI,Roboto,sans-serif;font-size:12px;font-weight:700;letter-spacing:.03em;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25);display:none;align-items:center;gap:7px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5l9-8 9 8"></path><path d="M5 10v10h5v-6h4v6h5V10"></path></svg>The Caribbean Ledger</button>
@@ -3152,33 +3177,7 @@ footer{background:var(--ink);color:var(--paper);padding:44px 0 26px}
     <div class="ft-hd-l">
       <button class="menu-btn" onclick="openDrawer()" aria-label="All sections"><span class="bars"><i></i><i></i><i></i></span><span class="menu-lbl">Sections</span></button>
       <div class="ft-mast" onclick="go('home')" role="link" aria-label="The Caribbean Ledger, front page"><svg class="mast-seal" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Caribbean Ledger seal"><defs><path id="sealT" d="M28,100 a72,72 0 0 1 144,0"/><path id="sealB" d="M40,104 a60,60 0 0 0 120,0"/></defs><circle cx="100" cy="100" r="96" fill="#1b1a17"/><circle cx="100" cy="100" r="90" fill="none" stroke="#1b1a17" stroke-width="1.6"/><circle cx="100" cy="100" r="83" fill="none" stroke="#1b1a17" stroke-width="0.7" opacity="0.55"/><text fill="#1b1a17" font-family="'JetBrains Mono',monospace" font-size="13.5" letter-spacing="2.3" font-weight="600"><textPath href="#sealT" startOffset="50%" text-anchor="middle">THE CARIBBEAN LEDGER</textPath></text><text fill="#1b1a17" font-family="'JetBrains Mono',monospace" font-size="12" letter-spacing="3.2" font-weight="600"><textPath href="#sealB" startOffset="50%" text-anchor="middle">EST · 2026</textPath></text><text x="100" y="120" fill="#F9F4E8" font-family="'Fraunces',serif" font-weight="900" font-size="56" text-anchor="middle" letter-spacing="-3">TCL</text></svg><span class="wm">The Caribbean Ledger</span></div>
-      <style>
-/* ===== Pillar menus: a sheet in the page colour that covers the content under the masthead. No box, no rules, no shadow (NYT pattern). Desktop only; phones keep the drawer. ===== */
-@media(min-width:1001px){
- .ft-hd{position:relative}
- .ft-hd-l{overflow:visible}
- .ft-hd .ft-nav{overflow:visible}
- .ft-nav .nav-i{position:static}
- .drop.mega{position:absolute;top:100%;left:0;right:0;margin:0 auto;width:min(var(--w),100%);min-width:0;transform:none;background:var(--paper);border:0;box-shadow:none;padding:40px 0 56px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr) minmax(0,1fr);gap:64px;z-index:300;min-height:min(600px,74vh);white-space:normal;text-transform:none;letter-spacing:0;font-weight:400;font-size:15px;line-height:1.4}
- .drop.mega .mg-a,.drop.mega .mg-b,.drop.mega .mg-c{padding:0;border:0}
- .drop.mega .mg-h{font-family:'Inter',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b6250;margin:0 0 20px;padding:0;border:0}
- .drop.mega .mg-links{column-count:1;padding:0}
- .drop.mega .mg-links .drop-t{column-span:all;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b6250;padding:26px 0 6px;border:0;margin:0}
- .drop.mega a{display:block;padding:7px 0;font-family:'Inter',sans-serif;font-size:19px;font-weight:500;letter-spacing:-.005em;text-transform:none;white-space:normal;color:var(--ink);background:none;break-inside:avoid}
- .drop.mega a:hover{background:none;color:var(--gold-d);text-decoration:underline;text-underline-offset:4px}
- .drop.mega .mg-story{display:block;padding:0 0 24px;margin:0 0 24px;border:0;cursor:pointer;white-space:normal}
- .drop.mega .mg-story:last-child{margin-bottom:0}
- .drop.mega .mg-ey{font-family:'Inter',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b6250;margin:0 0 8px}
- .drop.mega .mg-hl{font-family:Fraunces,Georgia,serif;font-size:22px;line-height:1.2;font-weight:600;color:var(--ink)}
- .drop.mega .mg-story:hover .mg-hl{color:var(--gold-d);text-decoration:underline;text-underline-offset:4px}
- .drop.mega .mg-promo{display:block;padding:0 0 20px;margin:0 0 20px;border:0}
- .drop.mega .mg-promo:last-child{margin-bottom:0}
- .drop.mega .mg-promo b{display:block;font-family:'Inter',sans-serif;font-size:17px;font-weight:700;color:var(--ink)}
- .drop.mega .mg-promo span{display:block;font-family:Georgia,serif;font-size:15px;line-height:1.4;color:#6b6250;margin-top:4px}
- .drop.mega .mg-promo:hover b{color:var(--gold-d);text-decoration:underline;text-underline-offset:4px}
-}
-</style>
-<nav class="ft-nav nav-row"><div class="nav-i" data-nav="home"><a onclick="go('home')">Home</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop"><div class="drop-t">SECTIONS</div><a onclick="go('home')">The front page</a><a onclick="go('opinion')">Opinion</a><a onclick="go('investigations')">Investigations</a></div></div><div class="nav-i" data-nav="markets"><a onclick="go('markets')">Markets</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop cols2"><div class="drop-t">SECTIONS</div><a onclick="go('mk_terminal')">Market data</a><a onclick="go('markets')">Markets overview</a><a onclick="go('mk_equities')">Equities</a><a onclick="go('mk_currencies')">Currencies and rates</a><a onclick="go('mk_commodities')">Commodities and energy</a></div></div><div class="nav-i" data-nav="economy"><a onclick="go('economy')">Economy</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop cols2"><div class="drop-t">SECTIONS</div><a onclick="go('economy')">Economy overview</a><a onclick="go('ec_finance')">Finance</a><a onclick="go('ec_companies')">Companies</a><a onclick="go('ec_banks')">Banks</a><a onclick="go('ec_debt')">Debt</a></div></div><div class="nav-i" data-nav="policy"><a onclick="go('policy')">Policy</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop"><div class="drop-t">SECTIONS</div><a onclick="go('policy')">Policy overview</a><a onclick="go('politics')">Politics</a></div></div><div class="nav-i" data-nav="global"><a onclick="go('global')">Global Lens</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop"><div class="drop-t">SECTIONS</div><a onclick="go('global')">Global Lens</a><a onclick="go('climate')">Climate</a></div></div><div class="nav-i" data-nav="sport"><a onclick="go('sport')">Sport</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop"><div class="drop-t">SECTIONS</div><a onclick="go('sport')">Sport home</a><a onclick="go('sport_brackets')">Bracket Board Challenge</a></div></div><div class="nav-i" data-nav="lifestyle"><a onclick="go('lifestyle')">Life &amp; Arts</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop cols2"><div class="drop-t">SECTIONS</div><a onclick="go('lifestyle')">Life &amp; Arts overview</a><a onclick="go('carnival')">Carnival</a><a onclick="go('arts')">Arts and culture</a><a onclick="go('food')">Food &amp; drink</a><div class="drop-t" style="margin-top:8px">FOOD GUIDES</div><a onclick="go('ledgertable')">The Table: rated reviews</a><a onclick="ltTablesNearMe()">Tables near you</a><div class="drop-t" style="margin-top:8px">GUIDES</div><a onclick="go('weather')">Weather</a></div></div><div class="nav-i gold drop-r" data-nav="myledger360"><a onclick="nav('plan360')">My Ledger 360</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop wide"><div class="drop-about"><div class="drop-t">WHAT IS MY LEDGER 360?</div><p>My Ledger 360 is where you do your money planning. Build your budget, set your goals, track your debt, savings and investments, and get your plan.</p></div><div class="drop-t">GAMES AND TOOLS</div><a onclick="go('sport_brackets')">Bracket Board Challenge</a><a onclick="go('puzzles')">Crossword Run</a><a onclick="go('pfinance')">Personal Finance</a><a onclick="nav('plan360')">Open My Ledger 360</a></div></div></nav>
+      <nav class="ft-nav nav-row"><div class="nav-i" data-nav="home"><a onclick="go('home')">Home</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop"><div class="drop-t">SECTIONS</div><a onclick="go('home')">The front page</a><a onclick="go('opinion')">Opinion</a><a onclick="go('investigations')">Investigations</a></div></div><div class="nav-i" data-nav="markets"><a onclick="go('markets')">Markets</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop cols2"><div class="drop-t">SECTIONS</div><a onclick="go('mk_terminal')">Market data</a><a onclick="go('markets')">Markets overview</a><a onclick="go('mk_equities')">Equities</a><a onclick="go('mk_currencies')">Currencies and rates</a><a onclick="go('mk_commodities')">Commodities and energy</a></div></div><div class="nav-i" data-nav="economy"><a onclick="go('economy')">Economy</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop cols2"><div class="drop-t">SECTIONS</div><a onclick="go('economy')">Economy overview</a><a onclick="go('ec_finance')">Finance</a><a onclick="go('ec_companies')">Companies</a><a onclick="go('ec_banks')">Banks</a><a onclick="go('ec_debt')">Debt</a></div></div><div class="nav-i" data-nav="policy"><a onclick="go('policy')">Policy</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop"><div class="drop-t">SECTIONS</div><a onclick="go('policy')">Policy overview</a><a onclick="go('politics')">Politics</a></div></div><div class="nav-i" data-nav="global"><a onclick="go('global')">Global Lens</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop"><div class="drop-t">SECTIONS</div><a onclick="go('global')">Global Lens</a><a onclick="go('climate')">Climate</a></div></div><div class="nav-i" data-nav="sport"><a onclick="go('sport')">Sport</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop"><div class="drop-t">SECTIONS</div><a onclick="go('sport')">Sport home</a><a onclick="go('sport_brackets')">Bracket Board Challenge</a></div></div><div class="nav-i" data-nav="lifestyle"><a onclick="go('lifestyle')">Life &amp; Arts</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop cols2"><div class="drop-t">SECTIONS</div><a onclick="go('lifestyle')">Life &amp; Arts overview</a><a onclick="go('carnival')">Carnival</a><a onclick="go('arts')">Arts and culture</a><a onclick="go('food')">Food &amp; drink</a><div class="drop-t" style="margin-top:8px">FOOD GUIDES</div><a onclick="go('ledgertable')">The Table: rated reviews</a><a onclick="ltTablesNearMe()">Tables near you</a><div class="drop-t" style="margin-top:8px">GUIDES</div><a onclick="go('weather')">Weather</a></div></div><div class="nav-i gold drop-r" data-nav="myledger360"><a onclick="nav('plan360')">My Ledger 360</a><span class="chev" onclick="toggleDrop(event,this)" title="Show sections"></span><div class="drop wide"><div class="drop-about"><div class="drop-t">WHAT IS MY LEDGER 360?</div><p>My Ledger 360 is where you do your money planning. Build your budget, set your goals, track your debt, savings and investments, and get your plan.</p></div><div class="drop-t">GAMES AND TOOLS</div><a onclick="go('sport_brackets')">Bracket Board Challenge</a><a onclick="go('puzzles')">Crossword Run</a><a onclick="go('pfinance')">Personal Finance</a><a onclick="nav('plan360')">Open My Ledger 360</a></div></div></nav>
     </div>
     <div class="ft-hd-r">
       <button class="ft-search" onclick="openSearch()" aria-label="Search the Ledger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
@@ -10743,8 +10742,9 @@ function buildPlan(){
   out.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
-/* ===== Pillar menus: fill each panel with its sections, top stories and the Ledger promotions ===== */
+/* ===== Pillar menus (NYT pattern): four columns in a sheet under the masthead: sections, topics, top stories, the Ledger ===== */
 function megaBuild(){
+  var H=function(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
   var MG={markets:['Markets'],economy:['Economy','Companies','Finance','Business'],policy:['Policy','Politics'],global:['Global Lens'],sport:['Sport'],lifestyle:['Life & Arts','Lifestyle','Arts']};
   var PROMOS=[
     {t:'In the Chair',d:'Interviews with the people running the region. Coming January 2027',go:"go('home');setTimeout(function(){var e=document.querySelector('.fth-inchair');if(e)e.scrollIntoView({behavior:'smooth'});},400);"},
@@ -10757,21 +10757,27 @@ function megaBuild(){
     {t:'Ledger University',d:'Courses on money, markets and business',go:"nav('university')"}
   ];
   var KEYS=['home','markets','economy','policy','global','sport','lifestyle'];
-  document.querySelectorAll('.nav-i > .drop').forEach(function(d){
+  document.querySelectorAll('.nav-i > .drop').forEach(function(d){try{
     var host=d.parentElement, key=host.getAttribute('data-nav')||'';
     if(d.getAttribute('data-mega')||KEYS.indexOf(key)<0)return;
     d.setAttribute('data-mega','1');
     var kids=[].slice.call(d.children).filter(function(k){return !(k.classList.contains('drop-t')&&k.textContent.trim()==='SECTIONS');});
     var secs=MG[key]||null;
-    var stories=[];
-    try{stories=byRecency(allArticles().filter(function(a){return a&&a.headline&&!a.bigRead&&(!secs||secs.indexOf(a.sec)>-1);})).slice(0,4);}catch(e){}
+    var pool=[];
+    try{pool=byRecency(allArticles().filter(function(a){return a&&a.headline&&!a.bigRead&&(!secs||secs.indexOf(a.sec)>-1);}));}catch(e){}
+    var stories=pool.slice(0,3);
+    if(!stories.length){try{stories=byRecency(allArticles().filter(function(a){return a&&a.headline&&!a.bigRead;})).slice(0,3);}catch(e){}}
+    var subs={};
+    pool.forEach(function(a){var n=(a.sub||'').trim(); if(n&&n!==a.sec&&typeof ISLE_FACTS!=='undefined'&&ISLE_FACTS[n]) subs[n]=(subs[n]||0)+1;});
+    var topics=Object.keys(subs).sort(function(x,y){return subs[y]-subs[x];}).slice(0,6);
     d.classList.add('mega');
-    d.innerHTML='<div class="mg-a"><div class="mg-h">Sections</div><div class="mg-links"></div></div>';
+    d.innerHTML='<div class="mg-a"><div class="mg-h">Sections</div><div class="mg-links"></div></div>'
+      +'<div class="mg-t"><div class="mg-h">Topics</div>'+topics.map(function(n){return '<a onclick="goIsland(\''+n.replace(/'/g,"\\'")+'\')">'+H(n)+'</a>';}).join('')+'<a onclick="go(\'islands\')">All islands</a></div>'
+      +'<div class="mg-b"><div class="mg-h">Top stories</div>'+stories.map(function(a){return '<div class="mg-story" onclick="open_(\''+H(a.id)+'\')"><div class="mg-ey">'+H(a.sec||'')+'</div><div class="mg-hl">'+H(a.headline)+'</div></div>';}).join('')+'</div>'
+      +'<div class="mg-c"><div class="mg-h">The Ledger</div>'+PROMOS.map(function(p){return '<a class="mg-promo" onclick="'+p.go+'"><b>'+p.t+'</b><span>'+p.d+'</span></a>';}).join('')+'</div>';
     var lk=d.querySelector('.mg-links');
     kids.forEach(function(k){lk.appendChild(k);});
-    d.insertAdjacentHTML('beforeend','<div class="mg-b"><div class="mg-h">Top stories</div>'+stories.map(function(a){return '<div class="mg-story" onclick="open_(\''+esc2(a.id)+'\')"><div class="mg-ey">'+esc2(a.sec||'')+'</div><div class="mg-hl">'+esc2(a.headline)+'</div></div>';}).join('')+'</div>');
-    d.insertAdjacentHTML('beforeend','<div class="mg-c"><div class="mg-h">The Ledger</div>'+PROMOS.map(function(p){return '<a class="mg-promo" onclick="'+p.go+'"><b>'+p.t+'</b><span>'+p.d+'</span></a>';}).join('')+'</div>');
-  });
+  }catch(e){}});
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',megaBuild);}else{megaBuild();}
 
