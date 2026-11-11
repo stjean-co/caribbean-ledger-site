@@ -4170,7 +4170,7 @@ function tvHomeBand(){
   function row(a){return '<div class="tvb-row" onclick="open_(\''+esc(a.id)+'\')"><div class="tvb-ey">'+esc(a.sec||'')+'</div><div class="tvb-hl">'+esc(a.headline)+'</div></div>';}
   /* Stories held off the Ledger TV band's Latest list (kept on their section pages). Removing them does not pull replacements in: the list is cut to the five rows first. */
   var _tvSkipL=['20261106-policy-skn-step-permanent-path','20261109-ly-paraguay-ueno-investigation'];
-  var left=pool.slice(0,5).filter(function(a){return _tvSkipL.indexOf(a.id)<0 && !/former state-company|Sint Maarten.s utility/i.test(a.headline||'');}).map(row).join('');
+  var left=pool.filter(function(a){return _tvSkipL.indexOf(a.id)<0 && !/former state-company|Sint Maarten.s utility/i.test(a.headline||'');}).slice(0,4).map(row).join('');
   return '<section class="tvb">'+
     '<style>'+
       '.tvb{max-width:var(--w);margin:28px auto 0;padding:0 16px 26px;box-sizing:border-box;border-bottom:1px solid var(--rule)}'+
@@ -6595,7 +6595,7 @@ function sportBody(){
   var lead1=take(1)[0]||null;
   var pair=take(2);
   var centerMore_=take(2);
-  var leftList=take(5);
+  var leftList=take(4);
   var beforeBoard=take(3);
   var briefList=take(5);
   var rightList=take(4);

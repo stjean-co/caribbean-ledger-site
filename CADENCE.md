@@ -6,7 +6,7 @@ Every story goes to one pillar (`sec`). A story about an island also carries tha
 2. Island: a story with `sec` "Islands" names its island in `sub` (for example "Jamaica", "Saint Lucia"). The eyebrow reads "Islands · <island>". A story that is not about an island must not name one in `sub`.
 3. Island view: `islandArticles(name)` in app/index.html matches headline, eyebrow, sub and standfirst. `route_check.py` runs the same alias test, so a story that would not appear on its island page fails the check.
 4. Style: no em dashes or en dashes. The word "flag" appears only inside a direct quote from a named speaker.
-5. Length: 600 to 800 words for feature pieces. Shorter pieces are allowed but flagged.
+5. Length: 600 to 800 words for feature pieces. Shorter pieces are allowed but noted.
 6. Before a push: add the id to content/manifest.json, run `python3 route_check.py content/articles.json <new ids>`, then `python3 build.py`. The build refuses if a manifest id is missing.
 7. Push only when the checks pass. Cloudflare rebuilds from main.
 
@@ -21,4 +21,4 @@ Every story goes to one pillar (`sec`). A story about an island also carries tha
 13. Exactly one story carries `"bigRead": true`, and it must be the story the home page shows in the Big Read band. Before a push, build locally with `python3 build.py`, serve `dist/` over HTTP, and check the Big Read band in a browser. Compare that screenshot with the live site before saying it is done.
 
 ## Latest column (added 2026-11-11)
-14. The Latest list in the left column, beside the Ledger TV lead, shows four stories, not five. The code takes items 3 to 6 (`slice(3,7)`) on the home page, the pillar pages and the sport page. A fifth item leaves dead space under the Ledger TV panel. The remaining stories still appear in the rails and lists below.
+14. The Latest list in the left column beside the Ledger TV panel on the home page shows four stories, not five. The home band takes the first four stories not already used in the Ledger TV feature (`pool` filtered, then `slice(0,4)`). Section landing pages (Economy, Policy, Global Lens and the island and pillar pages) take items 3 to 6 (`slice(3,7)`) for their Latest column. A fifth item leaves dead space under the Ledger TV panel. The remaining stories still appear in the rails and lists below.
