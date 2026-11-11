@@ -9696,7 +9696,7 @@ function weatherFill(){
   try{
     var f=document.getElementById('wxPgFrame');
     var t=document.getElementById('pg::ledger-weather.html')||(window.top&&window.top.document&&window.top.document.getElementById('pg::ledger-weather.html'));
-    if(f&&t)f.srcdoc=t.textContent.replace(/<\\\/script>/g,'</script>');
+    if(f&&t)f.srcdoc=t.textContent.replace(/<\\\/script>/g,'<\/script>');
   }catch(e){}
 }
 var LT_ISLE_LL={'Anguilla':[18.22,-63.06],'Antigua':[17.07,-61.8],'Aruba':[12.52,-70.03],'Barbados':[13.19,-59.54],'British Virgin Islands':[18.43,-64.62],'Curaçao':[12.11,-68.93],'Cuba':[21.52,-77.78],'Dominica':[15.41,-61.37],'Grenada':[12.12,-61.68],'Guyana':[6.8,-58.16],'Mustique':[12.88,-61.18],'Nevis':[17.15,-62.58],'Saint Lucia':[13.91,-60.98],'Sint Maarten':[18.04,-63.07]};
