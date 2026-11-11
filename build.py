@@ -841,4 +841,24 @@ for _root, _dirs, _files in os.walk(OUT):
             open(_path, "w", encoding="utf-8").write(_s)
             _seal_pages += 1
 print("TCL seal added to", _seal_pages, "pages")
+# Live update: every built page carries the build id it came from, and app/ledger-live.js
+# checks dist/version.json (never cached) so open tabs learn when a newer build is live.
+import datetime as _dt
+BUILD_ID = _dt.datetime.utcnow().strftime("%Y%m%d%H%M%S")
+with open(os.path.join(OUT, "version.json"), "w", encoding="utf-8") as _v:
+    _v.write('{"build":"%s"}\n' % BUILD_ID)
+shutil.copyfile(os.path.join(ROOT, "app", "ledger-live.js"), os.path.join(OUT, "ledger-live.js"))
+with open(os.path.join(OUT, "_headers"), "w", encoding="utf-8") as _h:
+    _h.write("/version.json\n  Cache-Control: no-store\n\n/ledger-live.js\n  Cache-Control: public, max-age=300\n")
+_LIVE_TAG = '<meta name="ledger-build" content="%s"><script src="/ledger-live.js" defer></script>' % BUILD_ID
+_live_pages = 0
+for _root, _dirs, _files in os.walk(OUT):
+    for _fn in _files:
+        if _fn.endswith(".html"):
+            _p = os.path.join(_root, _fn)
+            _s = open(_p, encoding="utf-8", errors="ignore").read()
+            if 'name="ledger-build"' not in _s and "</head>" in _s:
+                _s = _s.replace("</head>", _LIVE_TAG + "</head>", 1)
+                open(_p, "w", encoding="utf-8").write(_s); _live_pages += 1
+print("live update added to", _live_pages, "pages, build", BUILD_ID)
 print("BUILD OK | pages:", len(idx), "images:", len(os.listdir(OUT+'/images')), "news-sitemap:", len(newsitems), "rss:", min(40,len(rssitems)), "domain:", host, "analytics:", (GA_ID or "off"), "pages tagged:", ga_injected)
