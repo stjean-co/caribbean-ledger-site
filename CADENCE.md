@@ -35,3 +35,8 @@ Every story goes to one pillar (`sec`). A story about an island also carries tha
 21. Before any push that touches app/index.html or any page layout, the builder captures screenshots of the homepage, the weather page and one pillar page, at desktop width and at phone width. The builder compares them with the approved baseline in the BASELINE folder, lists every visible change in the commit description, and does not push if a change is missing from that list.
 22. The approved baseline lives in the BASELINE folder: the approved commit id of app/index.html and the screenshots taken at that commit. The baseline changes only with Fletcher's written approval, recorded here.
 23. If a layout breaks, the fix is to restore the last approved version of the file from GitHub history. A builder does not rebuild a page from memory, and if the approved version cannot be found, the builder says so and stops.
+
+## Island listings: Table photos and reservations (added 2026-11-11)
+24. Photo cadence for every island listing: publish with at least 7 photos (IV_GAL_MIN=7) and show no more than 15 (IV_GAL_MAX=15). The popup gallery enforces the maximum.
+25. Saint Lucia Table: Treetop Restaurant & Bar is the first listing, with eight photos. It uses the restaurant desk (date, time and party size), built the same way as the Stay listings. Its booking link is still to come from the restaurant; until then the Book button reads "Booking link to come from the partner". The other two Table slots remain Desk opening placeholders.
+Approved by Fletcher St. Jean, 2026-11-11.
