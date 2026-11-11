@@ -10896,6 +10896,10 @@ function toggleDrop(e,el){
 document.addEventListener('click',function(e){
   if(!e.target.closest||!e.target.closest('.nav-i')){document.querySelectorAll('.nav-i.open').forEach(function(n){n.classList.remove('open');});}
 });
+/* close an open nav dropdown when the page scrolls or Escape is pressed, so it never stays over the content */
+function closeNavDrops(){document.querySelectorAll('.nav-i.open').forEach(function(n){n.classList.remove('open');});}
+window.addEventListener('scroll',closeNavDrops,{passive:true});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeNavDrops();});
 
 /* ===== Secure account (demo session; real encrypted auth at launch) ===== */
 function TCLstate(){var s;try{if(window.parent&&window.parent!==window&&window.parent.__TCL)s=window.parent.__TCL;}catch(e){}if(!s){try{if(window.top&&window.top.__TCL)s=window.top.__TCL;}catch(e){}}if(!s){s=window.__TCLlocal||(window.__TCLlocal={});}return s;}
