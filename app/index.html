@@ -9696,7 +9696,7 @@ function weatherFill(){
   try{
     var f=document.getElementById('wxPgFrame');
     var t=document.getElementById('pg::ledger-weather.html')||(window.top&&window.top.document&&window.top.document.getElementById('pg::ledger-weather.html'));
-    if(f&&t)f.srcdoc=t.textContent.replace(/<\\\/script>/g,'<\/script>');
+    if(f&&t)f.srcdoc=t.textContent.replace(/<\\\/script>/g,String.fromCharCode(60)+'/script>');
   }catch(e){}
 }
 var LT_ISLE_LL={'Anguilla':[18.22,-63.06],'Antigua':[17.07,-61.8],'Aruba':[12.52,-70.03],'Barbados':[13.19,-59.54],'British Virgin Islands':[18.43,-64.62],'Curaçao':[12.11,-68.93],'Cuba':[21.52,-77.78],'Dominica':[15.41,-61.37],'Grenada':[12.12,-61.68],'Guyana':[6.8,-58.16],'Mustique':[12.88,-61.18],'Nevis':[17.15,-62.58],'Saint Lucia':[13.91,-60.98],'Sint Maarten':[18.04,-63.07]};
@@ -16450,6 +16450,7 @@ function regDone(){
   if(typeof PENDING_GATE!=="undefined"&&PENDING_GATE){ var t=PENDING_GATE; PENDING_GATE=null; go(t); return; }
   if(document.getElementById("comments")) cmtRender();
 }
+<\/script>
 </script>
 
 <button id="tcbotBtn" class="tcbot-btn" onclick="tcbotToggle()"><span class="dot"></span> Chat with us now</button>
@@ -26085,7 +26086,7 @@ window.addEventListener('message', function(e){
 });
 load('ledger-home.html');
 </script>
-<!--tickgov--><script>(function(){function g(){try{document.querySelectorAll('.ttrack,.sctape-track,.wxtick-track,.hr-track,.tkr-in').forEach(function(el){var d=el.scrollWidth/2;if(d>8)el.style.animationDuration=(d/45).toFixed(1)+'s';});document.querySelectorAll('.tape .track').forEach(function(el){var d=el.offsetWidth;if(d>8)el.style.animationDuration=(d/45).toFixed(1)+'s';});}catch(e){}}if(document.readyState!=='loading')g();else document.addEventListener('DOMContentLoaded',g);window.addEventListener('load',g);window.addEventListener('resize',function(){clearTimeout(window.__tg);window.__tg=setTimeout(g,180);});setTimeout(g,800);setTimeout(g,2200);try{window.__tickgov=g;var _mo=new MutationObserver(function(){clearTimeout(window.__tgm);window.__tgm=setTimeout(g,160);});var _st=function(){try{_mo.observe(document.body,{childList:true,subtree:true});}catch(_e){}};if(document.body)_st();else document.addEventListener('DOMContentLoaded',_st);}catch(_e){}})();<\/script>
+<!--tickgov--><script>(function(){function g(){try{document.querySelectorAll('.ttrack,.sctape-track,.wxtick-track,.hr-track,.tkr-in').forEach(function(el){var d=el.scrollWidth/2;if(d>8)el.style.animationDuration=(d/45).toFixed(1)+'s';});document.querySelectorAll('.tape .track').forEach(function(el){var d=el.offsetWidth;if(d>8)el.style.animationDuration=(d/45).toFixed(1)+'s';});}catch(e){}}if(document.readyState!=='loading')g();else document.addEventListener('DOMContentLoaded',g);window.addEventListener('load',g);window.addEventListener('resize',function(){clearTimeout(window.__tg);window.__tg=setTimeout(g,180);});setTimeout(g,800);setTimeout(g,2200);try{window.__tickgov=g;var _mo=new MutationObserver(function(){clearTimeout(window.__tgm);window.__tgm=setTimeout(g,160);});var _st=function(){try{_mo.observe(document.body,{childList:true,subtree:true});}catch(_e){}};if(document.body)_st();else document.addEventListener('DOMContentLoaded',_st);}catch(_e){}})();</script>
 </body><style id="ledger-clean-final">
 /* Authoritative clean layer, loaded last so it wins order + importance */
 .ticker,#topticker .ticker,#topticker{background:var(--paper)!important;border-top:1px solid var(--rule)!important;border-bottom:1px solid var(--rule)!important}
