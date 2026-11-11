@@ -19,3 +19,6 @@ Every story goes to one pillar (`sec`). A story about an island also carries tha
 ## Single source of truth (added 2026-11-09)
 12. Stories and the Big Read are set in `content/articles.json` only. `app/index.html` is the design template: its article list is regenerated on every build, so a story added only to `app/index.html` is refused by the build (SINGLE SOURCE GUARD in `build.py`), and more than one `bigRead` story is refused too.
 13. Exactly one story carries `"bigRead": true`, and it must be the story the home page shows in the Big Read band. Before a push, build locally with `python3 build.py`, serve `dist/` over HTTP, and check the Big Read band in a browser. Compare that screenshot with the live site before saying it is done.
+
+## Latest column (added 2026-11-11)
+14. The Latest list in the left column, beside the Ledger TV lead, shows four stories, not five. The code takes items 3 to 6 (`slice(3,7)`) on the home page, the pillar pages and the sport page. A fifth item leaves dead space under the Ledger TV panel. The remaining stories still appear in the rails and lists below.

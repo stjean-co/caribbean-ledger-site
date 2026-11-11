@@ -5657,7 +5657,7 @@ function isleRailRegion(region){
 }
 function islandsIndex(){
   var stories=ISLE_NEWS.filter(function(n){return n.isl!=='__EC__';});
-  var lead=stories[0],pair=stories.slice(1,3),leftList=stories.slice(3,8),rest=stories.slice(3);
+  var lead=stories[0],pair=stories.slice(1,3),leftList=stories.slice(3,7),rest=stories.slice(3);
   var head='<div class="land-hd"><div style="font-family:JetBrains Mono,monospace;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-d);margin-bottom:3px">The Islands</div><h1>The Islands</h1><p>One desk for the whole Caribbean. Pick your island, and read its news, politics, Carnival and the life around it, or see what is moving across the region.</p></div>';
   var left='<div class="h3-lab">The latest across the islands</div><div class="tstory-wrap">'+leftList.map(isleTstory).join('')+'</div>'+isleFollowBox();
   var center=lead?(isleCenterLead(lead)+(pair.length?'<div class="h3-secpair">'+pair.map(isleFeatCard).join('')+'</div>':'')):'';
@@ -5700,7 +5700,7 @@ function islandRegionView(region,tabKey){
   var news=ISLE_NEWS.filter(function(n){return n.isl!=='__EC__'&&ISLE_REGION[n.isl]===region;});
   var ecWide=ISLE_NEWS.filter(function(n){return n.isl==='__EC__'&&n.reg===region;});
   var feed=ecWide.concat(news);
-  var lead=feed[0],pair=feed.slice(1,3),leftList=feed.slice(3,8),rest=feed.slice(3);
+  var lead=feed[0],pair=feed.slice(1,3),leftList=feed.slice(3,7),rest=feed.slice(3);
   var head='<div class="land-hd"><div style="font-family:JetBrains Mono,monospace;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-d);margin-bottom:3px">The Islands</div><h1>'+esc(region)+'</h1><p>'+esc(REGION_BLURB[region]||'')+'</p></div>';
   var center=lead?(isleCenterLead(lead)+(pair.length?'<div class="h3-secpair">'+pair.map(isleFeatCard).join('')+'</div>':'')):'<div style="font-size:14px;color:var(--ink2);line-height:1.55">A '+esc(region)+' lead lands with launch. The desks below are live.</div>';
   var leftHTML='<div class="h3-lab">Latest across '+esc(region)+'</div><div class="tstory-wrap">'+(leftList.length?leftList.map(isleTstory).join(''):'<div style="font-size:13px;color:var(--ink2);line-height:1.55">New stories from this region land here first.</div>')+'</div>'+isleFollowBox();
@@ -9047,7 +9047,7 @@ function businessTabs(active){
 }
 function businessSecView(sec,tabKey,title,blurb){
   var SP=byRecency(ART.filter(function(a){return a&&a.headline&&a.sec===sec;}));
-  var lead=SP[0],pair=SP.slice(1,3),leftList=SP.slice(3,8),rest=SP.slice(1);
+  var lead=SP[0],pair=SP.slice(1,3),leftList=SP.slice(3,7),rest=SP.slice(1);
   var usedIds=SP.slice(0,3).map(function(a){return a.id;});
   var head='<div class="land-hd"><div style="font-family:JetBrains Mono,monospace;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-d);margin-bottom:3px">Business</div><h1>'+esc(title)+'</h1><p>'+esc(blurb)+'</p></div>';
   var center=lead?(spLead(lead)+(pair.length?'<div class="h3-secpair">'+pair.map(function(a){return cardHTML(a,true);}).join('')+'</div>':'')):('<div style="font-size:14px;color:var(--ink2);line-height:1.6">This desk is building. New '+esc(title)+' coverage lands here first.</div>');
@@ -10195,7 +10195,7 @@ function lifePillarView(pillar){
 function plStyle(){return '<style>.pl-land .pl-bronze{background:#F4E3D3;padding:0 32px 34px;margin:0 0 18px;cursor:pointer;overflow:hidden}.pl-land .pl-bronze .pl-cov{position:relative;margin:0 -32px 22px;max-height:300px;overflow:hidden;aspect-ratio:16/9}.pl-land .pl-bronze .pl-cov img,.pl-land .pl-bronze .pl-cov svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.pl-land .pl-bronze .pl-k{display:block;font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9E1B32;margin-bottom:10px}.pl-land .pl-bronze h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(22px,2.2vw,30px);line-height:1.14;color:var(--ink);margin:0}.pl-land .pl-bronze .pl-stand{font-family:"Source Serif 4",Georgia,serif;font-size:17px;line-height:1.45;color:#4a463d;margin:14px 0 0}.pl-land .pl-bronze .pl-by{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6b655a;margin-top:14px}.pl-land h1,.pl-land h2,.pl-land h3,.pl-land h4,.pl-land p{text-align:justify;text-justify:inter-word;hyphens:auto}</style>';}
 function plLeadCard(a){return '<article class="pl-bronze" onclick="open_(\''+a.id+'\')"><div class="pl-cov">'+coverArt(a)+'</div><span class="pl-k">'+esc(a.eyebrow||a.sec||'')+'</span><h2>'+esc(a.headline)+'</h2>'+(a.stand?'<p class="pl-stand">'+esc(a.stand)+'</p>':'')+'<div class="pl-by">'+esc(a.byline||'The Caribbean Ledger')+(a.filed?' · '+esc(a.filed):'')+'</div></article>';}
 function policyPillarItems(){var rx=/\btrade\b|CSME|tariff|integration|regulation|compliance|banking|\btax\b|security|justice|crime|police|\bcourt|\bgang|prison|border|citizenship|passport|pension|de-risk|derisk|money launder/i;var elect=/election|\bvote\b|ballot|\bpoll|campaign|candidate|referendum|prime minister|govern(ing|ment) win/i;return byRecency(ART.filter(function(a){if(!a||!a.headline)return false;if(a.sec==='Policy')return true;if(a.sec!=='Politics')return false;var t=(a.headline||'')+' '+(a.stand||'')+' '+(a.eyebrow||'')+' '+(a.sub||'');return rx.test(t)&&!elect.test(t);}));}
-function pillarColumnsBody(key,items,L){if(!items||!items.length)return thinBand('New '+esc(L.t)+' coverage lands here first.');var lead=items[0],pair=items.slice(1,3),leftList=items.slice(3,8),more=items.slice(8,14);var usedIds=items.slice(0,3).map(function(a){return a.id;});var center=plLeadCard(lead)+(pair.length?'<div class="h3-secpair">'+pair.map(function(a){return cardHTML(a,true);}).join('')+'</div>':'');var left='<div class="h3-lab">Latest in '+esc(L.t)+'</div><div class="tstory-wrap">'+leftList.map(ledTstory).join('')+'</div>';var band='<section class="hero pl-land"><div class="hgrid3"><div class="h3-left">'+left+'</div><div class="h3-center">'+center+'</div><div class="h3-right">'+ledRightModule(usedIds)+adSlot('mpu')+'</div></div></section>';var moreHTML=more.length?'<div class="pl-land"><section class="sec"><div class="sec-h"><div class="t">More in '+esc(L.t)+'</div></div><div class="g3">'+more.map(function(a){return cardHTML(a,true);}).join('')+'</div></section></div>':'';return plStyle()+band+moreHTML;}
+function pillarColumnsBody(key,items,L){if(!items||!items.length)return thinBand('New '+esc(L.t)+' coverage lands here first.');var lead=items[0],pair=items.slice(1,3),leftList=items.slice(3,7),more=items.slice(8,14);var usedIds=items.slice(0,3).map(function(a){return a.id;});var center=plLeadCard(lead)+(pair.length?'<div class="h3-secpair">'+pair.map(function(a){return cardHTML(a,true);}).join('')+'</div>':'');var left='<div class="h3-lab">Latest in '+esc(L.t)+'</div><div class="tstory-wrap">'+leftList.map(ledTstory).join('')+'</div>';var band='<section class="hero pl-land"><div class="hgrid3"><div class="h3-left">'+left+'</div><div class="h3-center">'+center+'</div><div class="h3-right">'+ledRightModule(usedIds)+adSlot('mpu')+'</div></div></section>';var moreHTML=more.length?'<div class="pl-land"><section class="sec"><div class="sec-h"><div class="t">More in '+esc(L.t)+'</div></div><div class="g3">'+more.map(function(a){return cardHTML(a,true);}).join('')+'</div></section></div>':'';return plStyle()+band+moreHTML;}
 function ftSectionBody(items,L){
   if(!items||!items.length) return '';
   var lead=items[0], side=items.slice(1,5), more=items.slice(5,11);
@@ -10206,7 +10206,7 @@ function ftSectionBody(items,L){
 function ledSectionBody(items,L){
   var lead=items[0];
   var pair=items.slice(1,3);
-  var leftList=items.slice(3,8);
+  var leftList=items.slice(3,7);
   var grid=items.slice(8);
   var usedIds=items.slice(0,8).map(function(a){return a.id;});
   var centerLead='<article>'
