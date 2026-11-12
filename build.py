@@ -137,6 +137,40 @@ _front = re.sub(r"data:(image|audio|video)/([a-z0-9.+-]+);base64,([A-Za-z0-9+/=]
 # Normalize the front page's own address to the canonical www host so Facebook, LinkedIn and
 # Google treat the homepage as one page (og:url, canonical and the share-image URL all agree).
 _front = _front.replace("https://caribbeanledger.com/", "https://www.caribbeanledger.com/")
+# STORY ADDRESS (added 2026-11-12, instructed by Fletcher St. Jean): when a reader opens a story
+# inside the paper, the address bar shows that story's own page (/stories/<slug>.html) and the tab
+# shows its headline, so the link can be copied, shared and bookmarked. Returning to a section
+# puts the address back to the front page. Behavior only; no change to the look of any page.
+# The slug map repeats the story-page loop below exactly (same order, same slugify and uniq rules).
+_slug_used = set(); _story_slugs = {}
+for _a in arts:
+    _hd = _a.get("headline")
+    if not _hd: continue
+    _b = re.sub(r"[^a-zA-Z0-9]+", "-", re.sub(r"[’'\"]", "", _a.get("id") or _hd)).strip("-").lower()[:70] or "story"
+    _s = _b; _n = 2
+    while _s in _slug_used: _s = f"{_b}-{_n}"; _n += 1
+    _slug_used.add(_s)
+    if _a.get("id"): _story_slugs[_a["id"]] = _s
+# The paper runs inside a frame that resolves its relative links (news-img/, ledger-home.html#...)
+# against the outer address. Pin the outer base to the site root so a story address cannot
+# redirect those links into /stories/.
+if not re.search(r"<base\s", _front[:20000], re.I):
+    _front = re.sub(r"(<head[^>]*>)", r'\1<base href="/">', _front, count=1)
+_story_js = ("<script>(function(){var P;try{P=window.parent;if(!P||P===window||!P.history)return;}catch(e){return;}"
+    "var SL=" + json.dumps(_story_slugs, ensure_ascii=True) + ";var HT=P.document.title;"
+    "function top_(p,t){try{if(P.location.pathname!==p)P.history.replaceState(P.history.state,'',p);P.document.title=t||HT;}catch(e){}}"
+    "if(typeof open_==='function'){var o=open_;window.open_=function(id){var r=o.apply(this,arguments);"
+    "try{var st=history.state;if(st&&st.v==='read'&&st.id===id&&SL[id]){var a=(typeof byId!=='undefined'&&byId[id])||null;"
+    "top_('/stories/'+SL[id]+'.html',a&&a.headline?a.headline+' | The Caribbean Ledger':HT);}}catch(e){}return r;};}"
+    "['go','goIsland'].forEach(function(n){var f=window[n];if(typeof f!=='function')return;"
+    "window[n]=function(){var r=f.apply(this,arguments);top_('/',HT);return r;};});"
+    "})();<\\/script>\n")
+_hm_at = _front.find('<script type="text/html" id="pg::ledger-home.html">')
+_hm_end = _front.find("</script>", _hm_at) if _hm_at >= 0 else -1
+if _hm_end < 0:
+    raise SystemExit("STORY ADDRESS: ledger-home template not found; refusing to build without story links")
+_front = _front[:_hm_end] + _story_js + _front[_hm_end:]
+print("story-address: %d story links wired" % len(_story_slugs))
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(_front)
 print("front-door: %.1fMB -> %.2fMB  (photos %d, audio %d, video %d externalized)"
       % (_front_before / 1048576, len(_front) / 1048576, _counts["image"], _counts["audio"], _counts["video"]))
