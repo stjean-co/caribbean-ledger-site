@@ -895,4 +895,37 @@ for _root, _dirs, _files in os.walk(OUT):
                 _s = _s.replace("</head>", _LIVE_TAG + "</head>", 1)
                 open(_p, "w", encoding="utf-8").write(_s); _live_pages += 1
 print("live update added to", _live_pages, "pages, build", BUILD_ID)
+# Side scroll rail: one control on the right edge of every page, mid-height, so it never sits on the chat bubble.
+# Up returns to the top, down goes to the bottom. Replaces the older bottom-right back-to-top button.
+_SR_CSS = ("#sr-rail{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:480;display:flex;flex-direction:column;gap:10px}"
+    "#sr-rail button{width:46px;height:46px;border-radius:50%;border:1px solid #e6dcc6;cursor:pointer;background:#fff;color:#c7322f;"
+    "box-shadow:0 6px 18px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;padding:0}"
+    "#sr-rail button:hover{box-shadow:0 8px 24px rgba(0,0,0,.3)}"
+    "#sr-rail button:focus-visible{outline:3px solid #B89849;outline-offset:2px}"
+    "#sr-rail svg{fill:none;stroke:#c7322f;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}"
+    "@media(max-width:640px){#sr-rail{right:8px;gap:8px}#sr-rail button{width:42px;height:42px}}")
+_SR_HTML = ('<style id="sr-css">' + _SR_CSS + '</style>'
+    '<div id="sr-rail">'
+    '<button type="button" id="sr-top" aria-label="Scroll to top" title="Scroll to top"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 15l6-6 6 6"/></svg></button>'
+    '<button type="button" id="sr-bottom" aria-label="Scroll to bottom" title="Scroll to bottom"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 9l6 6 6-6"/></svg></button>'
+    '</div>'
+    "<script>(function(){var t=document.getElementById('sr-top'),b=document.getElementById('sr-bottom');if(!t||!b)return;"
+    "t.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};"
+    "b.onclick=function(){window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'})};})();</script>")
+_OLD_TOTOP = re.compile(r'<button id="toTop".*?</button><script>\(function\(\)\{function init\(\)\{var b=document\.getElementById\(\'toTop\'\).*?</script>', re.S)
+_sr_pages = 0
+for _root, _dirs, _files in os.walk(OUT):
+    for _f in _files:
+        if not _f.endswith(".html"):
+            continue
+        _path = os.path.join(_root, _f)
+        _s = open(_path, encoding="utf-8", errors="ignore").read()
+        if 'id="sr-rail"' in _s or "</body>" not in _s:
+            continue
+        _s = _OLD_TOTOP.sub("", _s)
+        _s = _s.replace("#toTop{display:none!important}", "", 1)
+        _s = _s.replace("</body>", _SR_HTML + "</body>", 1)
+        open(_path, "w", encoding="utf-8").write(_s)
+        _sr_pages += 1
+print("side scroll rail added to", _sr_pages, "pages")
 print("BUILD OK | pages:", len(idx), "images:", len(os.listdir(OUT+'/images')), "news-sitemap:", len(newsitems), "rss:", min(40,len(rssitems)), "domain:", host, "analytics:", (GA_ID or "off"), "pages tagged:", ga_injected)
