@@ -11362,21 +11362,22 @@ var TVICONS={
 };
 function tvIcon(n){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(TVICONS[n]||'')+'</svg>';}
 var TV_VIDEOS=[
+ {k:'ident',real:true,native:true,src:'/media/ledger-demo.mp4',title:'Introducing The Caribbean Ledger',tag:'Ledger Original · Brand',when:'Featured',source:'The Caribbean Ledger'},
  {k:'ident',real:true,native:true,title:'Ledger TV, the Caribbean’s business channel',tag:'Ledger Original',when:'Featured',source:'The Caribbean Ledger'},
  {k:'chair',real:false,title:'In the Chair',tag:'Ledger Original · The Interview',when:'Monthly, at launch'},
  {k:'close',real:false,title:'The Caribbean Close',tag:'Ledger Original · Markets',when:'Weekdays 5:00 PM'},
  {k:'pavilion',real:false,title:'The Pavilion',tag:'Ledger Original · Sport',when:'Weekly'},
  {k:'brief',real:false,title:'The Morning Brief',tag:'Ledger Original · News',when:'Weekday mornings'}
 ];
-function tvNativeVideo(auto){return '<video id="tvVideo" controls playsinline preload="auto"'+(auto?' autoplay':'')+' loop poster="'+TV_VIDEO_POSTER+'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#05080e"><source src="'+TV_VIDEO_SRC+'" type="video/mp4"><source src="'+TV_VIDEO_WEBM+'" type="video/webm"></video>';}
+function tvNativeVideo(auto,src){var s=src||TV_VIDEO_SRC;var wm=src?'':'<source src="'+TV_VIDEO_WEBM+'" type="video/webm">';return '<video id="tvVideo" controls playsinline preload="auto"'+(auto?' autoplay':'')+' loop poster="'+TV_VIDEO_POSTER+'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#05080e"><source src="'+s+'" type="video/mp4">'+wm+'</video>';}
 function tvEmbed(v){
- if(v&&v.native)return tvNativeVideo(false);
+ if(v&&v.native)return tvNativeVideo(false,v.src);
  return '<div class="tvvid-coming">'+tvPoster({k:(v&&v.k)||'chair'})+'<div class="tvvid-coming-in"><div class="tvvid-coming-k">A Ledger Original</div><div class="tvvid-coming-t">'+esc((v&&v.title)||'')+'</div><div class="tvvid-coming-m">Premieres with the channel on November 20, 2026. Play the featured film meanwhile.</div><a class="tvvid-coming-b" onclick="tvPlayVideo(0)">Play the featured film &rarr;</a></div></div>';
 }
 function tvPlayVideo(i){
  var v=TV_VIDEOS[i]; if(!v)return;
  var fr=document.getElementById('tvVidFrame'); if(!fr)return;
- fr.innerHTML=v.native?tvNativeVideo(true):tvEmbed(v);
+ fr.innerHTML=v.native?tvNativeVideo(true,v.src):tvEmbed(v);
  if(v.native){var vid=document.getElementById('tvVideo'); if(vid){try{vid.muted=false;var pr=vid.play(); if(pr&&pr.catch)pr.catch(function(){});}catch(e){}}}
  var now=document.getElementById('tvVidNow'); if(now)now.textContent=v.title;
  var src=document.getElementById('tvVidSrc'); if(src)src.textContent=v.native?('Source: '+v.source):'A Ledger original, premiering at launch';
@@ -11394,8 +11395,8 @@ function tvFmt(s){s=Math.max(0,Math.floor(s||0));var m=Math.floor(s/60);return m
 function tvVidSetPP(playing){var b=document.getElementById('tvVidPP');if(b)b.innerHTML=tvIcon(playing?'pause':'play');}
 function tvVideoInit(){
   var v=document.getElementById('tvVideo'); if(!v||v._init) return; v._init=1;
-  var mp4=document.createElement('source');mp4.src=TV_VIDEO_SRC;mp4.type='video/mp4';v.appendChild(mp4);
-  if(typeof TV_VIDEO_WEBM!=='undefined'){var wm=document.createElement('source');wm.src=TV_VIDEO_WEBM;wm.type='video/webm';v.appendChild(wm);}
+  if(!v.querySelector('source')){var mp4=document.createElement('source');mp4.src=TV_VIDEO_SRC;mp4.type='video/mp4';v.appendChild(mp4);
+  if(typeof TV_VIDEO_WEBM!=='undefined'){var wm=document.createElement('source');wm.src=TV_VIDEO_WEBM;wm.type='video/webm';v.appendChild(wm);}}
   v.poster=TV_VIDEO_POSTER; v.muted=true; v.loop=true; v.playsInline=true; try{v.load();}catch(e){}
   var tr=document.createElement('track'); tr.kind='captions'; tr.label='English'; tr.srclang='en'; tr.src=TV_VIDEO_VTT; v.appendChild(tr);
   try{ if(v.textTracks&&v.textTracks[0]) v.textTracks[0].mode='hidden'; }catch(e){}
