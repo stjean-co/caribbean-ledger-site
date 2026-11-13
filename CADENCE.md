@@ -108,3 +108,7 @@ Approved by Fletcher St. Jean, 2026-11-11.
 61. Style on news: no em dashes or en dashes; the banned house word is not used in news copy; American spelling; dates as Month Day, Year.
 
 62. Length exception: the Nvidia governance Big Read (20261113-companies-nvidia-governance-big-read) runs at about 1,100 words, above the 600 to 800 word feature standard in rule 5. Approved by Fletcher St. Jean, 2026-11-13.
+
+63. Homepage Editor's pick moved from the Paraguay Ueno investigation to the Haiti daily feature (20261113-ht-feature), by instruction of Fletcher St. Jean, 2026-11-13. The Haiti feature is not the Big Read, which stays on the Nvidia governance piece. The Paraguay story stays in the hero exclusion and Ledger TV skip lists.
+
+64. Length exception: the Haiti daily feature (20261113-ht-feature, Policy, byline Fletcher St. Jean) runs at about 1,690 words, above the 600 to 800 word feature standard in rule 5. Approved by Fletcher St. Jean, 2026-11-13. It carries the cover and four body photos credited to The Ledger Desk.
