@@ -122,3 +122,5 @@ Approved by Fletcher St. Jean, 2026-11-11.
 68. Sports page middle two-column cards (the pair under the lead and the Caribbean, Global and island sport pairs) use one neat format: 16:9 image, one-line eyebrow, bold serif headline of three lines at most, deck of three lines at most, and byline on one line. Cards in each pair align. The big single lead story and the featured panel are unchanged. Sports page only. Approved by Fletcher St. Jean, 2026-11-13.
 
 69. Sports page middle two-column grid is locked: two equal columns that cannot grow past the middle column, and each card is clipped to its cell. This stops a card from spilling into the right rail. Sports page only. Approved by Fletcher St. Jean, 2026-11-13.
+
+70. Pillar menu (desktop): the dropdown opens directly under the masthead, not over the hero, and is compact. Sections, Topics, Top stories and Featured sit in one row. Top stories and Featured use two columns each, with headlines held to three lines. The Ledger row stays below the separator and nothing from the top row crosses it. Approved by Fletcher St. Jean, 2026-11-13.

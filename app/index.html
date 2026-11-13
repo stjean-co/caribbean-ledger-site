@@ -364,6 +364,21 @@ body{background:var(--paper)}
 .rok .ic{width:64px;height:64px;border-radius:50%;background:var(--up);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 14px}
 @media(max-width:520px){.tcbot{height:calc(100vh - 30px)}}
 </style>
+<style id="tcl-mega-compact">
+/* Pillar menu: anchored to the masthead (not the hero), and compact. Sections, Topics, Top stories and Featured sit in one row. The Ledger row stays below the separator. Desktop only. Approved by Fletcher St. Jean, 2026-11-13. */
+@media(min-width:1001px){
+ body .ft-hd{position:relative!important}
+ body .ft-hd .nav-i{position:static!important}
+ body .drop.mega{position:absolute!important;top:100%!important;left:0!important;right:0!important;width:auto!important;padding:16px max(var(--g),calc((100% - var(--w)) / 2)) 14px!important;max-height:min(440px,calc(100vh - 120px))}
+ body .drop.mega .mg-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.5fr)!important;align-items:start}
+ body .drop.mega .mg-col:nth-child(3),body .drop.mega .mg-col:nth-child(4){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;align-content:start}
+ body .drop.mega .mg-col:nth-child(3)>.mg-h,body .drop.mega .mg-col:nth-child(4)>.mg-h{grid-column:1/-1}
+ body .drop.mega .mg-story{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.3;padding:2px 0}
+ body .drop.mega .mg-feat{padding:2px 0}
+ body .drop.mega .mg-feat .mg-hl{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ body .drop.mega .mg-ledger{margin-top:12px;padding-top:10px}
+}
+</style>
 </head><body>
 <script>window.addEventListener("message",function(e){var d=e.data;if(!d||typeof d.__ledgerNav!=="string")return;var h=d.__ledgerNav;if(/^la\/[a-z0-9-]+\.html$/.test(h)){window.location.href=new URL(h,window.location.href).href;}});</script>
 <div id="boot" style="display: none;">The Caribbean Ledger</div>
