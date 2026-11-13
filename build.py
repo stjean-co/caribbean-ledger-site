@@ -171,6 +171,24 @@ if _hm_end < 0:
     raise SystemExit("STORY ADDRESS: ledger-home template not found; refusing to build without story links")
 _front = _front[:_hm_end] + _story_js + _front[_hm_end:]
 print("story-address: %d story links wired" % len(_story_slugs))
+# One-line breaking strip, written into the front page at build time (no script needed).
+# Shows the newest breaking item above the masthead, linking to the Breaking page.
+if _brk:
+    _b0 = _brk[0]
+    _strip_css = ("<style id=\"brk-strip-style\">.brk-strip{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;"
+                  "padding:9px 16px;background:#0B2545;color:#FBF6E9;text-decoration:none;font-family:Arial,Helvetica,sans-serif;"
+                  "font-size:15px;line-height:1.3;white-space:nowrap;overflow:hidden}.brk-strip .brk-tag{flex:0 0 auto;background:#B89849;"
+                  "color:#0B2545;font-size:11px;font-weight:bold;letter-spacing:.08em;padding:4px 8px;border-radius:3px}"
+                  ".brk-strip .brk-text{overflow:hidden;text-overflow:ellipsis;font-weight:bold}.brk-strip:hover .brk-text{text-decoration:underline}</style>")
+    _strip_html = ('<a class="brk-strip" href="/breaking.html" aria-label="Breaking news: ' + html.escape(_b0.get("headline", ""), quote=True) + '">'
+                   '<span class="brk-tag">BREAKING</span><span class="brk-text">' + html.escape(_b0.get("headline", "")) + '</span></a>')
+    _m = re.search(r'<nav class="nav" id="nav">(?!</nav>)', _front)
+    if _m:
+        _at = _front.rfind("<header", 0, _m.start())
+        if _at < 0: _at = _m.start()
+        _front = _front[:_at] + _strip_css + _strip_html + _front[_at:]
+    else:
+        print("BREAKING STRIP: nav not found, strip not placed")
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(_front)
 print("front-door: %.1fMB -> %.2fMB  (photos %d, audio %d, video %d externalized)"
       % (_front_before / 1048576, len(_front) / 1048576, _counts["image"], _counts["audio"], _counts["video"]))
