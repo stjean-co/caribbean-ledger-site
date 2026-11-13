@@ -895,37 +895,67 @@ for _root, _dirs, _files in os.walk(OUT):
                 _s = _s.replace("</head>", _LIVE_TAG + "</head>", 1)
                 open(_p, "w", encoding="utf-8").write(_s); _live_pages += 1
 print("live update added to", _live_pages, "pages, build", BUILD_ID)
-# Side scroll rail: one control on the right edge of every page, mid-height, so it never sits on the chat bubble.
-# Up returns to the top, down goes to the bottom. Replaces the older bottom-right back-to-top button.
-_SR_CSS = ("#sr-rail{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:480;display:flex;flex-direction:column;gap:10px}"
-    "#sr-rail button{width:46px;height:46px;border-radius:50%;border:1px solid #e6dcc6;cursor:pointer;background:#fff;color:#c7322f;"
-    "box-shadow:0 6px 18px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;padding:0}"
-    "#sr-rail button:hover{box-shadow:0 8px 24px rgba(0,0,0,.3)}"
-    "#sr-rail button:focus-visible{outline:3px solid #B89849;outline-offset:2px}"
-    "#sr-rail svg{fill:none;stroke:#c7322f;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}"
-    "@media(max-width:640px){#sr-rail{right:8px;gap:8px}#sr-rail button{width:42px;height:42px}}")
-_SR_HTML = ('<style id="sr-css">' + _SR_CSS + '</style>'
-    '<div id="sr-rail">'
-    '<button type="button" id="sr-top" aria-label="Scroll to top" title="Scroll to top"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 15l6-6 6 6"/></svg></button>'
-    '<button type="button" id="sr-bottom" aria-label="Scroll to bottom" title="Scroll to bottom"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 9l6 6 6-6"/></svg></button>'
-    '</div>'
-    "<script>(function(){var t=document.getElementById('sr-top'),b=document.getElementById('sr-bottom');if(!t||!b)return;"
-    "t.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};"
-    "b.onclick=function(){window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'})};})();</script>")
-_OLD_TOTOP = re.compile(r'<button id="toTop".*?</button><script>\(function\(\)\{function init\(\)\{var b=document\.getElementById\(\'toTop\'\).*?</script>', re.S)
-_sr_pages = 0
+# Back-to-top button, written fresh for the current site. A round ink button with a bronze ring,
+# placed bottom-left so it never sits on the chat bubble. It appears once a reader has scrolled
+# 400px. Every page gets it at build time. The home page scrolls inside its content frame, so its
+# button is placed inside that frame when the frame loads. Nothing from older page versions is used.
+_CT_CSS = (
+    "#ct-top{position:fixed;left:22px;bottom:26px;width:48px;height:48px;border-radius:50%;"
+    "border:1px solid #B89849;background:#1b1a17;color:#FBF6E9;display:flex;align-items:center;"
+    "justify-content:center;padding:0;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);"
+    "opacity:0;visibility:hidden;transform:translateY(8px);"
+    "transition:opacity .2s,transform .2s,visibility .2s;z-index:9000}"
+    "#ct-top.ct-on{opacity:1;visibility:visible;transform:none}"
+    "#ct-top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;"
+    "stroke-linecap:round;stroke-linejoin:round}"
+    "#ct-top:focus-visible{outline:3px solid #B89849;outline-offset:2px}"
+    "@media(max-width:640px){#ct-top{left:14px;bottom:18px;width:44px;height:44px}}")
+_CT_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14l8-8 8 8"/></svg>'
+_CT_BUTTON = ('<button id="ct-top" type="button" aria-label="Back to top" title="Back to top">'
+    + _CT_ICON + '</button>')
+_CT_STATIC_JS = (
+    "(function(){var b=document.getElementById('ct-top');if(!b)return;"
+    "function u(){var y=window.pageYOffset||document.documentElement.scrollTop||0;b.classList.toggle('ct-on',y>400);}"
+    "window.addEventListener('scroll',u,{passive:true});"
+    "b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});u();})();")
+_CT_FRAME_JS = (
+    "(function(){var CSS=" + json.dumps(_CT_CSS) + ",ICON=" + json.dumps(_CT_ICON) + ";"
+    "function attach(){var st=document.getElementById('stage');if(!st)return;"
+    "function add(){try{var d=st.contentDocument,w=st.contentWindow;"
+    "if(!d||!d.head||!d.body)return;if(d.getElementById('ct-top'))return;"
+    "var s=d.createElement('style');s.id='ct-top-css';s.textContent=CSS;d.head.appendChild(s);"
+    "var b=d.createElement('button');b.id='ct-top';b.type='button';"
+    "b.setAttribute('aria-label','Back to top');b.title='Back to top';b.innerHTML=ICON;"
+    "b.addEventListener('click',function(){w.scrollTo({top:0,behavior:'smooth'});});"
+    "d.body.appendChild(b);"
+    "function u(){var y=w.pageYOffset||d.documentElement.scrollTop||0;b.classList.toggle('ct-on',y>400);}"
+    "w.addEventListener('scroll',u,{passive:true});u();"
+    "}catch(e){}}"
+    "st.addEventListener('load',add);add();}"
+    "if(document.readyState!=='loading')attach();else document.addEventListener('DOMContentLoaded',attach);})();")
+_CT_OLD_BUTTON = re.compile(r'<button id="toTop".*?</button><script>\(function\(\)\{function init\(\).*?</script>', re.S)
+_CT_OLD_HIDE = "#toTop{display:none!important}"
+_ct_index = os.path.join(OUT, "index.html")
+_ct_pages = 0
+_ct_frame = 0
 for _root, _dirs, _files in os.walk(OUT):
     for _f in _files:
         if not _f.endswith(".html"):
             continue
         _path = os.path.join(_root, _f)
         _s = open(_path, encoding="utf-8", errors="ignore").read()
-        if 'id="sr-rail"' in _s or "</body>" not in _s:
+        if "</body>" not in _s:
             continue
-        _s = _OLD_TOTOP.sub("", _s)
-        _s = _s.replace("#toTop{display:none!important}", "", 1)
-        _s = _s.replace("</body>", _SR_HTML + "</body>", 1)
+        if _CT_OLD_HIDE in _s:
+            _s = _s.replace(_CT_OLD_HIDE, "", 1)
+        if _path == _ct_index:
+            _s, _n = _CT_OLD_BUTTON.subn("", _s, count=1)
+            _s = _s.replace("</body>", "<script>" + _CT_FRAME_JS + "</script></body>", 1)
+            _ct_frame += 1
+        elif 'id="ct-top"' not in _s:
+            _s = _s.replace("</body>", '<style id="ct-top-css">' + _CT_CSS + '</style>' + _CT_BUTTON
+                + "<script>" + _CT_STATIC_JS + "</script></body>", 1)
+            _ct_pages += 1
         open(_path, "w", encoding="utf-8").write(_s)
-        _sr_pages += 1
-print("side scroll rail added to", _sr_pages, "pages")
+print("back-to-top: added to", _ct_pages, "pages; home frame script on", _ct_frame, "page")
 print("BUILD OK | pages:", len(idx), "images:", len(os.listdir(OUT+'/images')), "news-sitemap:", len(newsitems), "rss:", min(40,len(rssitems)), "domain:", host, "analytics:", (GA_ID or "off"), "pages tagged:", ga_injected)
