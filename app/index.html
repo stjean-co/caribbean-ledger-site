@@ -6592,9 +6592,12 @@ function sportBody(){
   var __used={};
   ISLAND_SPORT_IDS.forEach(function(x){__used[x[0]]=1;});
   var take=function(n){var out=[];for(var i=0;i<SP.length&&out.length<n;i++){var a=SP[i];if(a&&!__used[a.id]){__used[a.id]=1;out.push(a);}}return out;};
+  var PIN_SPORT_LEAD='20261113-wi-cricket-depth';
+  var pinnedLead=SP.filter(function(a){return a&&a.id===PIN_SPORT_LEAD;})[0]||null;
+  if(pinnedLead){__used[pinnedLead.id]=1;}
   var feat=take(1)[0]||null;
   var lead=feat;
-  var lead1=take(1)[0]||null;
+  var lead1=pinnedLead||take(1)[0]||null;
   var pair=take(2);
   var centerMore_=take(2);
   var leftList=take(4);

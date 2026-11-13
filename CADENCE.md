@@ -112,3 +112,7 @@ Approved by Fletcher St. Jean, 2026-11-11.
 63. Homepage Editor's pick moved from the Paraguay Ueno investigation to the Haiti daily feature (20261113-ht-feature), by instruction of Fletcher St. Jean, 2026-11-13. The Haiti feature is not the Big Read, which stays on the Nvidia governance piece. The Paraguay story stays in the hero exclusion and Ledger TV skip lists.
 
 64. Length exception: the Haiti daily feature (20261113-ht-feature, Policy, byline Fletcher St. Jean) runs at about 1,690 words, above the 600 to 800 word feature standard in rule 5. Approved by Fletcher St. Jean, 2026-11-13. It carries the cover and four body photos credited to The Ledger Desk.
+
+65. Sports page lead: the West Indies Test series win in Bangladesh (20261113-wi-cricket-depth) is the top-band middle column on the Sports page, ahead of the next most recent Sport story. The pin is set in sportBody in app/index.html (PIN_SPORT_LEAD). Approved by Fletcher St. Jean, 2026-11-13. Remove the pin when the story leaves the front.
+
+66. Length exception: the West Indies Bangladesh series story (20261113-wi-cricket-depth, Sport, Cricket) runs at about 845 words, above the 600 to 800 word feature standard in rule 5. Approved by Fletcher St. Jean, 2026-11-13. It carries the cover and four body photos credited to The Ledger Desk. The England photos are captioned without player names (one name is left out at the publisher's instruction).
