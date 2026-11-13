@@ -4162,7 +4162,7 @@ var _tvText=null, _tvLoading=null;
 function tvLoadText(){
   if(_tvText!==null)return Promise.resolve(_tvText);
   if(!_tvLoading){
-    _tvLoading=fetch('/news-img/ledger-tv.html?v=20261113b',{cache:'no-cache'})
+    _tvLoading=fetch('/news-img/ledger-tv.html?v=20261113c')
       .then(function(r){return r.ok?r.text():'';})
       .catch(function(){return '';})
       .then(function(t){_tvText=t;return t;});
