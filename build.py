@@ -85,6 +85,14 @@ _big = [a.get("id") for a in arts if a.get("bigRead")]
 if len(_big) > 1:
     raise SystemExit("BUILD REFUSED: %d stories are marked bigRead in content/articles.json (exactly one allowed): %s" % (len(_big), ", ".join(_big)))
 _front = sync_art(_front, arts, archive)
+# Editor's pick (homepage top-right column). Change EDITORS_PICK_ID to move the slot to another story.
+EDITORS_PICK_ID = "feat-schoolboy-crown-2026-11-14"
+_ep_old = "var _epArt = ART.filter(function(a){return a&&a.id==='20261113-ht-feature';})[0] || null;"
+_ep_new = "var _epArt = ART.filter(function(a){return a&&a.id==='%s';})[0] || null;" % EDITORS_PICK_ID
+if _front.count(_ep_old) == 1:
+    _front = _front.replace(_ep_old, _ep_new, 1)
+else:
+    print("EDITORS PICK: slot line not found once; top-right pick left unchanged")
 # Breaking News (mid-day): content/breaking.json feeds the strip under the front-page masthead
 # and the Breaking page. It is separate from articles.json, so the morning-edition QC is unaffected.
 _brk_path = os.path.join(ROOT, "content", "breaking.json")
