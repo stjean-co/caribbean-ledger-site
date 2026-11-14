@@ -1,0 +1,44 @@
+/* ===== Sport page, middle column: one format, the Big Read treatment =====
+   Every article in the middle of the Sport page carries the same block as the
+   front-page Big Read: a bronze panel, a red mono eyebrow, a Fraunces headline,
+   and a standfirst held to two lines. Photographs sit above the panel, edge to
+   edge, as they do over the Big Read. Scoped to .sp-page so no other page moves. */
+
+body .sp-page .spf-panel{background:#F4E3D3!important;padding:26px 28px 24px!important}
+body .sp-page .spf-k,
+body .sp-page .card .e{font-family:Inter,-apple-system,sans-serif!important;font-size:11px!important;font-weight:700!important;
+  letter-spacing:.1em!important;text-transform:uppercase!important;color:#9E1B32!important;margin:0!important;line-height:1.3}
+
+/* headline: the same size and face as the Big Read headline */
+body .sp-page .spf-h,
+body .sp-page .h3-center .card h3{font-family:Fraunces,Georgia,serif!important;font-weight:600!important;
+  font-size:clamp(21px,2.05vw,29px)!important;line-height:1.16!important;letter-spacing:-.012em!important;
+  color:#1b1a17!important;margin:10px 0 0!important;padding:0!important}
+
+/* standfirst: two lines, then an ellipsis, as on the Big Read */
+body .sp-page .spf-d,
+body .sp-page .card p{font-family:'Source Serif 4',Georgia,serif!important;font-size:clamp(15px,1.2vw,17px)!important;
+  line-height:1.45!important;color:#4a463d!important;margin:12px 0 0!important;max-width:58ch;
+  display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* middle-column cards: bronze panel under the photograph */
+body .sp-page .h3-center .card{background:#F4E3D3!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;padding:0 0 22px!important;overflow:hidden}
+body .sp-page .h3-center .card .v{margin:0!important;border-radius:0!important}
+body .sp-page .h3-center .card .v img,
+body .sp-page .h3-center .card .v video{display:block;width:100%}
+body .sp-page .h3-center .card > .e,
+body .sp-page .h3-center .card > h3,
+body .sp-page .h3-center .card > p,
+body .sp-page .h3-center .card > .m{margin-left:28px!important;margin-right:28px!important}
+body .sp-page .h3-center .card > .e{margin-top:20px!important}
+body .sp-page .h3-center .card .m{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;color:#6b6459;margin-top:14px!important}
+
+@media(max-width:760px){
+  body .sp-page .spf-panel{padding:22px 20px!important}
+  body .sp-page .h3-center .card > .e,
+  body .sp-page .h3-center .card > h3,
+  body .sp-page .h3-center .card > p,
+  body .sp-page .h3-center .card > .m{margin-left:20px!important;margin-right:20px!important}
+}

@@ -901,6 +901,41 @@ for _root, _dirs, _files in os.walk(OUT):
             open(_path, "w", encoding="utf-8").write(_s)
             _seal_pages += 1
 print("TCL seal added to", _seal_pages, "pages")
+
+# Sport page middle column: every article there takes the Big Read format
+# (bronze panel, red eyebrow, two-line standfirst). The rules live in
+# assets/sport-middle.css and are written inline into each page that carries the Sport page.
+_sport_css_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "sport-middle.css")
+_sport_css = open(_sport_css_path, encoding="utf-8").read()
+_sport_pages = 0
+for _root, _dirs, _files in os.walk(OUT):
+    for _f in _files:
+        if not _f.endswith(".html"):
+            continue
+        _p = os.path.join(_root, _f)
+        _s = open(_p, encoding="utf-8", errors="ignore").read()
+        if "sp-page" in _s and 'id="sport-middle-css"' not in _s and "</head>" in _s:
+            _s = _s.replace("</head>", '<style id="sport-middle-css">' + _sport_css + '</style></head>', 1)
+            open(_p, "w", encoding="utf-8").write(_s); _sport_pages += 1
+print("sport middle format added to", _sport_pages, "pages")
+
+# Life & Arts page: full hero (photo changes each hour), five sections and an island search.
+# The code lives in assets/lifestyle-page.css and assets/lifestyle-page.js and is written into
+# every page that carries the site's page builder.
+_la_css = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "lifestyle-page.css"), encoding="utf-8").read()
+_la_js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "lifestyle-page.js"), encoding="utf-8").read()
+_la_pages = 0
+for _root, _dirs, _files in os.walk(OUT):
+    for _f in _files:
+        if not _f.endswith(".html"):
+            continue
+        _p = os.path.join(_root, _f)
+        _s = open(_p, encoding="utf-8", errors="ignore").read()
+        if "function pillarHero" in _s and 'id="lifestyle-page-css"' not in _s and "</head>" in _s and "</body>" in _s:
+            _s = _s.replace("</head>", '<style id="lifestyle-page-css">' + _la_css + '</style></head>', 1)
+            _s = _s.replace("</body>", '<script id="lifestyle-page-js">' + _la_js + '</script></body>', 1)
+            open(_p, "w", encoding="utf-8").write(_s); _la_pages += 1
+print("life and arts page added to", _la_pages, "pages")
 # Live update: every built page carries the build id it came from, and app/ledger-live.js
 # checks dist/version.json (never cached) so open tabs learn when a newer build is live.
 import datetime as _dt
