@@ -15,6 +15,10 @@ window.LEDGER_BILLING = {
       "status": "paid",
       "book": ""
     },
+    "dominica-stay-fort-young-hotel": {
+      "status": "paid",
+      "book": ""
+    },
     "nevis-stay-four-seasons-nevis": {
       "status": "paid",
       "book": ""
