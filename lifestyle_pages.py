@@ -432,8 +432,8 @@ STAY_CSS = """
 .lah-ithumb{aspect-ratio:4/3;background:var(--bronze);overflow:hidden}
 .lah-ithumb img{width:100%;height:100%;object-fit:cover;display:block}
 .lah-ie{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7d776b}
-.lah-ih{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:26px;line-height:1.12;margin:8px 0 0;color:var(--ink);transition:color .15s}
-.lah-ip{font-family:'Source Serif 4',Georgia,serif;font-size:19px;line-height:1.5;color:#3c3830;margin:10px 0 0}
+.lah-ih{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:22px;line-height:1.12;margin:8px 0 0;color:var(--ink);transition:color .15s}
+.lah-ip{font-family:'Source Serif 4',Georgia,serif;font-size:17px;line-height:1.5;color:#3c3830;margin:10px 0 0}
 .lah-none{font-family:'Source Serif 4',Georgia,serif;font-size:17px;color:var(--muted);margin:10px 0 0}
 @media(max-width:900px){
   .lah-stay{grid-template-columns:1fr;height:auto}
@@ -443,19 +443,19 @@ STAY_CSS = """
 }
 @media(max-width:560px){
   .lah-item{grid-template-columns:1fr;gap:14px}
-  .lah-ih{font-size:24px}
-  .lah-ip{font-size:18px}
+  .lah-ih{font-size:22px}
+  .lah-ip{font-size:16px}
 }
 .lah-modal{position:fixed;inset:0;z-index:10000;background:rgba(10,22,38,.74);display:flex;align-items:center;justify-content:center;padding:24px}
 .lah-modal[hidden]{display:none}
 .lah-mpanel{position:relative;background:#fff;width:min(880px,100%);max-height:calc(100vh - 48px);overflow-y:auto;box-shadow:0 24px 80px rgba(0,0,0,.45);font-family:Inter,sans-serif;color:#1b1a17}
-.lah-mclose{position:absolute;top:16px;right:16px;z-index:3;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#13294b;font-size:32px;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
-.lah-mstage{position:relative;width:100%;aspect-ratio:16/9;max-height:50vh;background:#0d1b2a}
-.lah-mstage img{width:100%;height:100%;object-fit:cover;display:block}
-.lah-marrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#13294b;font-size:30px;line-height:1;cursor:pointer}
+.lah-mclose{position:sticky;top:12px;float:right;margin:12px 12px 0 0;z-index:3;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#13294b;font-size:32px;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.lah-mstage{position:relative;width:100%;background:#0d1b2a}
+.lah-mstage img{display:block;width:100%;height:auto}
+.lah-marrow{position:absolute;top:40vh;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#13294b;font-size:30px;line-height:1;cursor:pointer}
 .lah-mprev{left:14px}
 .lah-mnext{right:14px}
-.lah-mcount{position:absolute;left:18px;bottom:16px;background:rgba(0,0,0,.6);color:#fff;font-family:'JetBrains Mono',monospace;font-size:15px;padding:6px 12px;letter-spacing:.08em}
+.lah-mcount{position:absolute;left:18px;top:16px;background:rgba(0,0,0,.6);color:#fff;font-family:'JetBrains Mono',monospace;font-size:15px;padding:6px 12px;letter-spacing:.08em}
 .lah-mthumbs{display:flex;gap:10px;padding:14px 18px;overflow-x:auto;background:#fff}
 .lah-thumb{flex:0 0 150px;height:104px;padding:0;border:3px solid transparent;background:#eee;cursor:pointer;overflow:hidden}
 .lah-thumb img{width:100%;height:100%;object-fit:cover;display:block}
@@ -467,7 +467,6 @@ STAY_CSS = """
 @media(max-width:560px){
   .lah-modal{padding:0}
   .lah-mpanel{max-height:100vh;height:100vh}
-  .lah-mstage{aspect-ratio:auto;height:42vh}
   .lah-mh{font-size:24px}
   .lah-mbody{padding:12px 20px 28px}
   .lah-mp{font-size:18px}
@@ -582,9 +581,7 @@ MODAL_JS = """
     if(!cur||!cur.photos.length) return;
     idx=(i+cur.photos.length)%cur.photos.length;
     var p=cur.photos[idx];
-    img.src=p.src; img.alt=p.alt||'';
-    img.style.objectFit=(p.w&&p.w<1200)?'contain':'cover';
-    cnt.textContent=(idx+1)+' / '+cur.photos.length;
+    img.src=p.src; img.alt=p.alt||'';    cnt.textContent=(idx+1)+' / '+cur.photos.length;
     var bs=thumbs.querySelectorAll('.lah-thumb');
     for(var k=0;k<bs.length;k++){ bs[k].className='lah-thumb'+(k===idx?' on':''); }
   }
