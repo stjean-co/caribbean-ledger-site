@@ -936,6 +936,56 @@ for _root, _dirs, _files in os.walk(OUT):
             _s = _s.replace("</body>", '<script id="lifestyle-page-js">' + _la_js + '</script></body>', 1)
             open(_p, "w", encoding="utf-8").write(_s); _la_pages += 1
 print("life and arts page added to", _la_pages, "pages")
+
+# The site draws its pages inside the #stage frame from <script type="text/html" id="pg::...">
+# templates, so the Sport and Life & Arts code must also go into those templates. The top-level
+# injections above only reach the shell document. Inside a template the closing script tag is
+# written as <\/script>, which the loader turns back into </script> (see PAGES in app/index.html).
+def _inject_templates(s):
+    n_sport = n_la = 0
+    pos = 0
+    while True:
+        i = s.find('<script type="text/html" id="pg::', pos)
+        if i < 0:
+            break
+        e = s.find('</script>', i)
+        if e < 0:
+            break
+        block = s[i:e]
+        new = block
+        if "sp-page" in new and 'id="sport-middle-css"' not in new and "</head>" in new:
+            new = new.replace("</head>", '<style id="sport-middle-css">' + _sport_css + '</style></head>', 1)
+            n_sport += 1
+        if "function pillarHero" in new and 'id="lifestyle-page-js"' not in new:
+            if "</head>" in new and 'id="lifestyle-page-css"' not in new:
+                new = new.replace("</head>", '<style id="lifestyle-page-css">' + _la_css + '</style></head>', 1)
+            js_safe = _la_js.replace("</script", "<\\/script")
+            if "</body>" in new:
+                new = new.replace("</body>", '<script id="lifestyle-page-js">' + js_safe + '<\\/script></body>', 1)
+            else:
+                new = new + '<script id="lifestyle-page-js">' + js_safe + '<\\/script>'
+            n_la += 1
+        s = s[:i] + new + s[e:]
+        pos = i + len(new)
+    return s, n_sport, n_la
+
+_tpl_pages = 0
+_tpl_sport = _tpl_la = 0
+for _root, _dirs, _files in os.walk(OUT):
+    for _f in _files:
+        if not _f.endswith(".html"):
+            continue
+        _p = os.path.join(_root, _f)
+        _s = open(_p, encoding="utf-8", errors="ignore").read()
+        if 'type="text/html" id="pg::' not in _s:
+            continue
+        _s2, _ns, _nl = _inject_templates(_s)
+        if _ns or _nl:
+            open(_p, "w", encoding="utf-8").write(_s2)
+            _tpl_pages += 1
+            _tpl_sport += _ns
+            _tpl_la += _nl
+print("templates updated:", _tpl_pages, "files;", _tpl_sport, "sport templates;", _tpl_la, "life and arts templates")
 # Live update: every built page carries the build id it came from, and app/ledger-live.js
 # checks dist/version.json (never cached) so open tabs learn when a newer build is live.
 import datetime as _dt
