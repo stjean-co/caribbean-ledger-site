@@ -1,21 +1,27 @@
 """Life & Arts: the landing page and the Lifestyle & Arts section on each Island page.
 
-dist/la/index.html            landing: hero (photo rotates hourly), find-an-island box, then the five sections
-                              in the Stay layout (large photo left, scrolling list right), and the site footer
+dist/la/index.html            landing: hero (a Life & Arts photograph that changes every hour), find-an-island box,
+                              then the five sections in the Stay layout (the hour's photograph on the left, the
+                              sections on the right). Clicking a section opens a popup with its photographs and summary.
+                              The site footer closes the page.
 dist/island/<slug>-island-page.html
-                              a "Lifestyle & Arts" section above the footer, in the same Stay layout:
-                              large photo left, the island's stories and photographs grouped under the five sections
+                              a "Lifestyle & Arts" section above the footer in the same layout, for that island.
 
-Photographs for each island come from pages/img/ (named by island). Each photograph is placed in the
-section its file name points to (festival and carnival images in Carnival & Festivals, music and art in
-Arts & Music, food in Eat & Drink, beaches, falls and forts in Travel & Beaches, the rest in Features & Style).
-Stories are matched to islands by their island tag, or by the single island their headline or standfirst
-clearly names. Nothing here invents facts: the text only counts and names what the Ledger has filed.
+Photographs come from pages/img/ and are used only at least MIN_PX pixels wide, so they stay sharp at full size.
+Each photograph is filed to the section its file name points to (festival and carnival images in Carnival &
+Festivals, music and art in Arts & Music, food in Eat & Drink, beaches, falls and forts in Travel & Beaches, the
+rest in Features & Style). Stories are matched to islands by their island tag, or by the single island their
+headline or standfirst clearly names. Nothing here invents facts: the text only counts and describes what the
+Ledger has filed.
 """
 import html as _html
+import json
 import os
 import re
+import struct
 import unicodedata
+
+MIN_PX = 1600
 
 SECTIONS = [
     ("carnival", "Carnival & Festivals",
@@ -35,6 +41,15 @@ SECTIONS = [
      None),
 ]
 
+# What each section is, for the popup. Plain and high level; no figures.
+SUMMARY = {
+    "carnival": "The festivals and carnivals that carry the region's music, costume and crowds. This is where the calendar of masquerade, steel, soca and parade is reported, from the large carnival stages to the village festivals that keep older traditions alive.",
+    "arts": "Painters, musicians, filmmakers and the sound of the Caribbean. The desk follows the studios, galleries, recording rooms and stages where the region's artists work, and the sound that travels from them.",
+    "eat": "Food, rum, the rum shop and the dining table. Coverage here follows the cook, the farm, the fishing boat and the restaurant, and what each one says about how an island feeds itself and its visitors.",
+    "travel": "Islands to visit, beaches to rank and the trips worth taking. Falls, forts, hot springs, sailing routes and the ferries between islands, reported for readers planning their next trip.",
+    "features": "Features, fashion, style and The Island Lime. Long reads on how people dress, live and gather, and on the Lime itself, the unhurried art of spending time together.",
+}
+
 # Photograph file names (pages/img) that point to a section, checked in this order.
 PHOTO_RULES = [
     ("carnival", re.compile(r"carnival|festival|\bmas\b|regatta|junkanoo|culturama|parade|pageant|spicemas|kadooment|sumfest|stilt|jouvert", re.I)),
@@ -42,6 +57,54 @@ PHOTO_RULES = [
     ("eat", re.compile(r"food|tast|jerk|roti|dish|\brum\b|market|dining|restaurant|cuisine|drink|cook|conch|cafe|table", re.I)),
     ("travel", re.compile(r"beach|falls|waterfall|hot|spring|pitons|fort|bay|coast|bridge|lake|boiling|park|garden|mill|xunantunich|citadelle|staircase|sail|reef|cave|mount|volcano|shore|island|kaieteur|bath", re.I)),
 ]
+
+# Section for each photograph, set by reading the picture itself. Names alone are not enough
+# (a Barbados carnival costume and a Nevis beach can both carry the island name).
+PHOTO_SECTION = {
+    "antigua-and-barbuda-stilt-dancers.jpg": "carnival",
+    "barbados-carnival-full.jpg": "carnival",
+    "barbados.jpg": "carnival",
+    "dominica.jpg": "carnival",
+    "grenada.jpg": "carnival",
+    "jamaica.jpg": "carnival",
+    "barbados-bridgetown-waterfront.jpg": "features",
+    "bonaire-kralendijk-waterfront.jpg": "features",
+    "curacao-willemstad.jpg": "features",
+    "suriname-fort-zeelandia.jpg": "features",
+    "aruba.jpg": "travel",
+    "bahamas-queens-staircase.jpg": "travel",
+    "belize-xunantunich.jpg": "travel",
+    "cayman-islands-pond.jpg": "travel",
+    "cayman-islands-turtle-centre.jpg": "travel",
+    "dominica-boiling-lake.jpg": "travel",
+    "dominican-republic-fortaleza-san-felipe.jpg": "travel",
+    "grenada-annandale-falls.jpg": "travel",
+    "guyana-kaieteur-falls.jpg": "travel",
+    "jamaica-dunns-river-falls.jpg": "travel",
+    "nevis.jpg": "travel",
+    "saint-lucia-pitons-full.jpg": "travel",
+    "sint-maarten.jpg": "travel",
+    "st-kitts.jpg": "travel",
+    "st-maarten-fort.jpg": "travel",
+    "st-vincent-bequia.jpg": "travel",
+}
+
+# Full-size photographs in pages/img that are not Life & Arts: sport (the Curacao squad, a sprinter) and the oil rig.
+NOT_LIFE_ARTS = {"curacao-handelskade.jpg", "saint-lucia.jpg", "guyana.jpg"}
+
+
+def photo_section(f):
+    """The section a photograph is filed to: the picture-by-picture list first, then the file name rules."""
+    if f in PHOTO_SECTION:
+        return PHOTO_SECTION[f]
+    for k, rx in PHOTO_RULES:
+        if rx.search(f):
+            return k
+    return "features"
+
+
+# Files in pages/img that belong to other pages (advertising, sport, the table art), never to Life & Arts.
+PHOTO_EXCLUDE = ("ad-", "s-", "table-", "julien-")
 
 # Island photo prefixes, where a page's slug differs from its photo names.
 PHOTO_PREFIXES = {
@@ -126,9 +189,50 @@ def section_of(a):
 
 
 def photo_pool(root):
+    """The older hand-picked pool in assets/lifestyle-page.js, used only if no photograph qualifies."""
     src = open(os.path.join(root, "assets", "lifestyle-page.js"), encoding="utf-8").read()
     m = re.search(r"var POOL = \[(.*?)\];", src, re.S)
     return re.findall(r"'([^']+)'", m.group(1)) if m else []
+
+
+def image_size(path):
+    """Pixel width and height of a JPEG, PNG or WebP file, read from its header (no imaging library needed)."""
+    try:
+        with open(path, "rb") as f:
+            head = f.read(30)
+            if head[:8] == b"\x89PNG\r\n\x1a\n":
+                w, h = struct.unpack(">II", head[16:24])
+                return w, h
+            if head[:2] == b"\xff\xd8":
+                f.seek(2)
+                while True:
+                    b = f.read(1)
+                    while b and b != b"\xff":
+                        b = f.read(1)
+                    while b == b"\xff":
+                        b = f.read(1)
+                    if not b:
+                        return None
+                    m = b[0]
+                    if m in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                        f.read(3)
+                        h, w = struct.unpack(">HH", f.read(4))
+                        return w, h
+                    ln = struct.unpack(">H", f.read(2))[0]
+                    f.seek(ln - 2, 1)
+            if head[:4] == b"RIFF" and head[8:12] == b"WEBP":
+                f.seek(0)
+                d = f.read(32)
+                if d[12:16] == b"VP8X":
+                    return 1 + int.from_bytes(d[24:27], "little"), 1 + int.from_bytes(d[27:30], "little")
+    except (OSError, struct.error):
+        return None
+    return None
+
+
+def big_enough(path):
+    s = image_size(path)
+    return bool(s) and s[0] >= MIN_PX
 
 
 def img_src(p):
@@ -139,13 +243,8 @@ def img_src(p):
     return "/" + p
 
 
-def story_href(a, slugs):
-    sid = a.get("id")
-    return "/stories/%s.html" % slugs[sid] if sid in slugs else ""
-
-
 def island_photos(img_dir, slug):
-    """Photographs for one island, grouped by section key: {key: [file name, ...]}."""
+    """Photographs of one island at full size, grouped by section key: {key: [file name, ...]}."""
     prefixes = PHOTO_PREFIXES.get(slug, [slug])
     groups = {k: [] for k, _t, _b, _r in SECTIONS}
     if not os.path.isdir(img_dir):
@@ -156,24 +255,48 @@ def island_photos(img_dir, slug):
             continue
         if not any(low.startswith(p + "-") or low.startswith(p + ".") for p in prefixes):
             continue
-        key = "features"
-        for k, rx in PHOTO_RULES:
-            if rx.search(f):
-                key = k
-                break
-        groups[key].append(f)
+        if low in NOT_LIFE_ARTS:
+            continue
+        if not big_enough(os.path.join(img_dir, f)):
+            continue
+        groups[photo_section(f)].append(f)
     return groups
 
 
-def item_html(thumb, eyebrow, title, desc, href="", extra="", anchor=""):
+def landing_photos(img_dir):
+    """Every full-size Life & Arts photograph in pages/img, grouped by section key."""
+    groups = {k: [] for k, _t, _b, _r in SECTIONS}
+    if not os.path.isdir(img_dir):
+        return groups
+    for f in sorted(os.listdir(img_dir)):
+        low = f.lower()
+        if not low.endswith((".jpg", ".jpeg", ".png", ".webp")) or low.startswith(PHOTO_EXCLUDE) or low in NOT_LIFE_ARTS:
+            continue
+        if not big_enough(os.path.join(img_dir, f)):
+            continue
+        groups[photo_section(f)].append(f)
+    return groups
+
+
+def interleave(groups):
+    """Photographs taken in turn from each section, so consecutive hours show different sections."""
+    lists = [groups.get(k, []) for k, _t, _b, _r in SECTIONS]
+    out = []
+    for i in range(max(len(x) for x in lists) if lists else 0):
+        for lst in lists:
+            if i < len(lst):
+                out.append(lst[i])
+    return out
+
+
+def item_html(thumb, eyebrow, title, desc, attrs="", anchor=""):
     """One row of the Stay layout: thumbnail left; eyebrow, serif title and description right."""
-    img = ('<img src="%s" alt="%s" loading="lazy">' % (esc(thumb), esc(title))) if thumb else ""
-    ttl = ('<a href="%s">%s</a>' % (esc(href), esc(title))) if href else esc(title)
+    img = ('<img src="%s" alt="" loading="lazy">' % esc(thumb)) if thumb else ""
     d = ('<p class="lah-ip">%s</p>' % esc(desc)) if desc else ""
     idattr = (' id="%s"' % anchor) if anchor else ""
-    return ('<article class="lah-item"%s><div class="lah-ithumb">%s</div><div class="lah-ibody">'
-            '<div class="lah-ie">%s</div><h4 class="lah-ih">%s</h4>%s%s</div></article>') % (
-        idattr, img, esc(eyebrow), ttl, d, extra)
+    return ('<article class="lah-item"%s %s><div class="lah-ithumb">%s</div><div class="lah-ibody">'
+            '<div class="lah-ie">%s</div><h4 class="lah-ih">%s</h4>%s</div></article>') % (
+        idattr, attrs, img, esc(eyebrow), esc(title), d)
 
 
 def footer_from(out, islands):
@@ -209,21 +332,15 @@ STAY_CSS = """
   padding:6px 0 14px;border-bottom:3px solid var(--ink);font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.16em;text-transform:uppercase}
 .lah-sthead .a{color:#8a6d1f;font-weight:700}
 .lah-sthead .b{color:#7d776b;font-size:12px}
-.lah-grp{padding:22px 0 0}
-.lah-grph{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8a6d1f;margin:0}
-.lah-grpb{font-family:'Source Serif 4',Georgia,serif;font-size:17px;line-height:1.4;color:var(--muted);margin:6px 0 0}
-.lah-item{display:grid;grid-template-columns:260px minmax(0,1fr);gap:26px;padding:22px 0;border-bottom:1px solid #d9cfb9}
+.lah-item{display:grid;grid-template-columns:260px minmax(0,1fr);gap:26px;padding:22px 0;border-bottom:1px solid #d9cfb9;cursor:pointer}
 .lah-item:last-child{border-bottom:0}
+.lah-item:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.lah-item:hover .lah-ih{color:var(--red)}
 .lah-ithumb{aspect-ratio:4/3;background:var(--bronze);overflow:hidden}
 .lah-ithumb img{width:100%;height:100%;object-fit:cover;display:block}
 .lah-ie{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7d776b}
-.lah-ih{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:28px;line-height:1.12;margin:8px 0 0;color:var(--ink)}
-.lah-ih a{color:inherit;text-decoration:none}
-.lah-ih a:hover{color:var(--red)}
-.lah-ip{font-family:'Source Serif 4',Georgia,serif;font-size:18px;line-height:1.45;color:#3c3830;margin:10px 0 0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.lah-links{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px}
-.lah-links a{font-family:'Source Serif 4',Georgia,serif;font-size:17px;line-height:1.35;color:var(--ink);text-decoration:underline;text-decoration-color:rgba(158,27,50,.4);text-underline-offset:3px}
-.lah-links a:hover{color:var(--red)}
+.lah-ih{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:32px;line-height:1.12;margin:8px 0 0;color:var(--ink);transition:color .15s}
+.lah-ip{font-family:'Source Serif 4',Georgia,serif;font-size:20px;line-height:1.5;color:#3c3830;margin:10px 0 0}
 .lah-none{font-family:'Source Serif 4',Georgia,serif;font-size:17px;color:var(--muted);margin:10px 0 0}
 @media(max-width:900px){
   .lah-stay{grid-template-columns:1fr;height:auto}
@@ -233,8 +350,34 @@ STAY_CSS = """
 }
 @media(max-width:560px){
   .lah-item{grid-template-columns:1fr;gap:14px}
-  .lah-ih{font-size:24px}
-  .lah-ip{font-size:17px}
+  .lah-ih{font-size:26px}
+  .lah-ip{font-size:18px}
+}
+.lah-modal{position:fixed;inset:0;z-index:10000;background:rgba(10,22,38,.74);display:flex;align-items:center;justify-content:center;padding:24px}
+.lah-modal[hidden]{display:none}
+.lah-mpanel{position:relative;background:#fff;width:min(1040px,100%);max-height:calc(100vh - 48px);overflow-y:auto;box-shadow:0 24px 80px rgba(0,0,0,.45);font-family:Inter,sans-serif;color:#1b1a17}
+.lah-mclose{position:absolute;top:16px;right:16px;z-index:3;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#13294b;font-size:32px;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.lah-mstage{position:relative;height:min(54vh,560px);background:#0d1b2a}
+.lah-mstage img{width:100%;height:100%;object-fit:cover;display:block}
+.lah-marrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#13294b;font-size:30px;line-height:1;cursor:pointer}
+.lah-mprev{left:14px}
+.lah-mnext{right:14px}
+.lah-mcount{position:absolute;left:18px;bottom:16px;background:rgba(0,0,0,.6);color:#fff;font-family:'JetBrains Mono',monospace;font-size:15px;padding:6px 12px;letter-spacing:.08em}
+.lah-mthumbs{display:flex;gap:10px;padding:14px 18px;overflow-x:auto;background:#fff}
+.lah-thumb{flex:0 0 150px;height:104px;padding:0;border:3px solid transparent;background:#eee;cursor:pointer;overflow:hidden}
+.lah-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.lah-thumb.on{border-color:#c9a24a}
+.lah-mbody{padding:12px 36px 36px}
+.lah-me{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b8903a}
+.lah-mh{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:40px;line-height:1.1;margin:10px 0 14px;color:#13294b}
+.lah-mp{font-family:'Source Serif 4',Georgia,serif;font-size:21px;line-height:1.5;color:#2a2a2a;margin:0}
+@media(max-width:560px){
+  .lah-modal{padding:0}
+  .lah-mpanel{max-height:100vh;height:100vh}
+  .lah-mstage{height:42vh}
+  .lah-mh{font-size:30px}
+  .lah-mbody{padding:12px 20px 28px}
+  .lah-mp{font-size:18px}
 }
 """
 
@@ -291,12 +434,13 @@ JS_ROTATE = """
 <script>
 (function(){
   var POOL=%s;
-  var bg=document.getElementById('lahBg');
-  if(!bg||!POOL.length) return;
+  if(!POOL.length) return;
   var i=Math.floor(Date.now()/3600000)%%POOL.length;
-  bg.style.backgroundImage="url('"+POOL[i]+"')";
+  var src="url('"+POOL[i]+"')";
+  var bg=document.getElementById('lahBg');
+  if(bg) bg.style.backgroundImage=src;
   var f=document.getElementById('lahFeat');
-  if(f){ f.style.backgroundImage="url('"+POOL[(i+1)%%POOL.length]+"')"; }
+  if(f) f.style.backgroundImage=src;
 })();
 </script>
 """
@@ -317,27 +461,132 @@ JS_FIND = """
 </script>
 """
 
+MODAL_HTML = ('<div class="lah-modal" id="lahModal" hidden role="dialog" aria-modal="true" aria-labelledby="lahMTitle">'
+              '<div class="lah-mpanel"><button type="button" class="lah-mclose" aria-label="Close">&times;</button>'
+              '<div class="lah-mstage" id="lahMStage"><img id="lahMImg" alt="">'
+              '<button type="button" class="lah-marrow lah-mprev" aria-label="Previous photograph">&lsaquo;</button>'
+              '<button type="button" class="lah-marrow lah-mnext" aria-label="Next photograph">&rsaquo;</button>'
+              '<div class="lah-mcount" id="lahMCount"></div></div>'
+              '<div class="lah-mthumbs" id="lahMThumbs"></div>'
+              '<div class="lah-mbody"><div class="lah-me" id="lahMEye"></div>'
+              '<h3 class="lah-mh" id="lahMTitle"></h3><p class="lah-mp" id="lahMSum"></p></div>'
+              '</div></div>')
 
-def landing_body(records, slugs):
-    """Landing below the hero: a large photo on the left that spans the full height of the list,
-    and on the right the five sections in the Stay layout, scrolling within the same height."""
+MODAL_JS = """
+(function(){
+  var DATA=__DATA__;
+  var modal=document.getElementById('lahModal');
+  if(!modal) return;
+  var stage=document.getElementById('lahMStage');
+  var img=document.getElementById('lahMImg');
+  var cnt=document.getElementById('lahMCount');
+  var thumbs=document.getElementById('lahMThumbs');
+  var eye=document.getElementById('lahMEye');
+  var ttl=document.getElementById('lahMTitle');
+  var sum=document.getElementById('lahMSum');
+  var cur=null, idx=0, back=null;
+  function show(i){
+    if(!cur||!cur.photos.length) return;
+    idx=(i+cur.photos.length)%cur.photos.length;
+    var p=cur.photos[idx];
+    img.src=p.src; img.alt=p.alt||'';
+    cnt.textContent=(idx+1)+' / '+cur.photos.length;
+    var bs=thumbs.querySelectorAll('.lah-thumb');
+    for(var k=0;k<bs.length;k++){ bs[k].className='lah-thumb'+(k===idx?' on':''); }
+  }
+  function open(key, from){
+    var d=DATA[key];
+    if(!d) return;
+    cur=d; back=from||null;
+    eye.textContent=d.eyebrow; ttl.textContent=d.title; sum.textContent=d.summary;
+    thumbs.innerHTML='';
+    if(d.photos.length){
+      stage.style.display=''; thumbs.style.display='';
+      d.photos.forEach(function(p,i){
+        var b=document.createElement('button');
+        b.type='button'; b.className='lah-thumb'; b.setAttribute('aria-label','Photograph '+(i+1));
+        var t=document.createElement('img'); t.src=p.src; t.alt=''; t.loading='lazy';
+        b.appendChild(t);
+        b.addEventListener('click', function(){ show(i); });
+        thumbs.appendChild(b);
+      });
+      show(0);
+    } else {
+      stage.style.display='none'; thumbs.style.display='none'; img.removeAttribute('src');
+    }
+    modal.hidden=false;
+    document.body.style.overflow='hidden';
+    modal.querySelector('.lah-mclose').focus();
+  }
+  function close(){
+    modal.hidden=true;
+    document.body.style.overflow='';
+    if(back&&back.focus) back.focus();
+  }
+  var rows=document.querySelectorAll('[data-lah-sec]');
+  for(var r=0;r<rows.length;r++){
+    (function(row){
+      row.addEventListener('click', function(){ open(row.getAttribute('data-lah-sec'), row); });
+      row.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(row.getAttribute('data-lah-sec'), row); }
+      });
+    })(rows[r]);
+  }
+  modal.querySelector('.lah-mclose').addEventListener('click', close);
+  modal.querySelector('.lah-mprev').addEventListener('click', function(){ show(idx-1); });
+  modal.querySelector('.lah-mnext').addEventListener('click', function(){ show(idx+1); });
+  modal.addEventListener('click', function(e){ if(e.target===modal) close(); });
+  document.addEventListener('keydown', function(e){
+    if(modal.hidden) return;
+    if(e.key==='Escape') close();
+    else if(e.key==='ArrowRight') show(idx+1);
+    else if(e.key==='ArrowLeft') show(idx-1);
+  });
+})();
+"""
+
+
+def modal_block(data):
+    """The section popup (markup and script), wrapped in markers so a rebuild can replace it."""
+    j = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    return ("<!--lah-modal-start-->" + MODAL_HTML + "<script>" + MODAL_JS.replace("__DATA__", j) +
+            "</script><!--lah-modal-end-->")
+
+
+def count_line(n, where):
+    if n:
+        return "%d %s filed %s so far." % (n, "story" if n == 1 else "stories", where)
+    return "The Life & Arts desk has not filed %s in this section yet." % where
+
+
+def landing_body(records, groups, slugs_unused=None):
+    """Landing below the hero: the hour's photograph on the left, the five sections on the right."""
     rows = []
     for key, title, blurb, _rx in SECTIONS:
-        items = [a for a in records if section_of(a) == key]
-        thumb = next((img_src(a.get("img") or "") for a in items if a.get("img")), "")
-        if items:
-            eyebrow = "%d %s filed" % (len(items), "story" if len(items) == 1 else "stories")
-            links = "".join('<li><a href="%s">%s</a></li>' % (esc(story_href(a, slugs)), esc(a.get("headline")))
-                            for a in items[:3])
-            extra = '<ul class="lah-links">%s</ul>' % links
-        else:
-            eyebrow = "Desk opening"
-            extra = '<p class="lah-none">The Life &amp; Arts desk has not filed in this section yet.</p>'
-        rows.append(item_html(thumb, eyebrow, title, blurb, "", extra, anchor=key))
+        n = len([a for a in records if section_of(a) == key])
+        files = groups.get(key, [])
+        thumb = ("/la/img/" + files[0]) if files else ""
+        eyebrow = ("%d %s filed" % (n, "story" if n == 1 else "stories")) if n else "Desk opening"
+        rows.append(item_html(thumb, eyebrow, title, blurb,
+                              attrs='data-lah-sec="%s" role="button" tabindex="0"' % key, anchor=key))
     return ('<div class="lah-stay"><div class="lah-stayimg" aria-hidden="true"><div class="lah-featimg" id="lahFeat"></div>'
             '<div class="lah-cap">Life &amp; Arts</div></div>'
             '<div class="lah-staylist"><div class="lah-sthead"><span class="a">Life &amp; Arts</span>'
             '<span class="b">Five sections</span></div>%s</div></div>') % "".join(rows)
+
+
+def landing_data(records, groups):
+    data = {}
+    for key, title, _blurb, _rx in SECTIONS:
+        n = len([a for a in records if section_of(a) == key])
+        note = "" if groups.get(key) else " No full-size photograph is on file for this section yet."
+        data[key] = {
+            "eyebrow": "Life & Arts · All islands",
+            "title": title,
+            "summary": SUMMARY[key] + " " + count_line(n, "across the islands") + note,
+            "photos": [{"src": "/la/img/" + f, "alt": title} for f in groups.get(key, [])],
+        }
+    return data
 
 
 def page_shell(title, kick, heading, deck, bg_html, buttons, find_html, body_html, extra_js="", foot_html=""):
@@ -380,38 +629,28 @@ def page_shell(title, kick, heading, deck, bg_html, buttons, find_html, body_htm
            deck=esc(deck), buttons=buttons, find=find_html, body=body_html, foot=foot_html, extra_js=extra_js)
 
 
-def island_block(name, recs, slugs, photos, prefix):
-    """The Lifestyle & Arts section for one island: large photo left, the five sections in a scrolling list right."""
+def island_block(name, recs, photos, prefix):
+    """The Lifestyle & Arts section for one island: the island's photograph on the left, the five sections on the right."""
     n = len(recs)
     if n:
         deck = ("Carnival, music, food, beaches and style in %s, as the Ledger's Life & Arts desk has filed them. "
                 "%d %s so far." % (name, n, "story" if n == 1 else "stories"))
     else:
         deck = "The Life & Arts desk has not filed from %s yet. Check back soon." % name
-    lead = next((img_src(a.get("img")) for a in recs if a.get("img")), "")
-    if not lead:
-        for k, _t, _b, _r in SECTIONS:
-            if photos.get(k):
-                lead = prefix + photos[k][0]
-                break
+    lead = ""
+    for key, _t, _b, _r in SECTIONS:
+        if photos.get(key):
+            lead = prefix + photos[key][0]
+            break
     stay_img = ('<img src="%s" alt="%s">' % (esc(lead), esc(name))) if lead else ""
-    groups = []
+    rows = []
     for key, title, blurb, _rx in SECTIONS:
-        items = [a for a in recs if section_of(a) == key][:6]
-        pics = photos.get(key, [])[:3]
-        body = []
-        for a in items:
-            eyebrow = a.get("eyebrow") or a.get("sub") or "Life & Arts"
-            if name.lower() not in eyebrow.lower():
-                eyebrow = "%s · %s" % (eyebrow, name)
-            body.append(item_html(img_src(a.get("img") or ""), eyebrow, a.get("headline"), a.get("stand") or "",
-                                  story_href(a, slugs)))
-        for p in pics:
-            body.append(item_html(prefix + p, "Photograph · %s" % name, "%s, %s" % (name, title), "", ""))
-        if not body:
-            body.append('<p class="lah-none">Desk opening. The Life &amp; Arts desk has not filed in this section yet.</p>')
-        groups.append('<div class="lah-grp" id="%s"><h3 class="lah-grph">%s</h3><p class="lah-grpb">%s</p>%s</div>'
-                      % (key, esc(title), esc(blurb), "".join(body)))
+        ns = len([a for a in recs if section_of(a) == key])
+        pics = photos.get(key, [])
+        thumb = (prefix + pics[0]) if pics else ""
+        eyebrow = ("%d %s filed" % (ns, "story" if ns == 1 else "stories")) if ns else "Desk opening"
+        rows.append(item_html(thumb, eyebrow, title, blurb,
+                              attrs='data-lah-sec="%s" role="button" tabindex="0"' % key, anchor=key))
     return ('<section class="lah-island" id="lifestyle-and-arts"><style>%s</style><div class="lah-wrap">'
             '<div class="lah-kicker">The Caribbean Ledger &middot; Lifestyle &amp; Arts</div>'
             '<h2 class="lah-intro">Lifestyle &amp; Arts: %s</h2><p class="lah-deck">%s</p>'
@@ -419,7 +658,22 @@ def island_block(name, recs, slugs, photos, prefix):
             '<div class="lah-staylist"><div class="lah-sthead"><span class="a">Lifestyle &amp; Arts</span>'
             '<span class="b">%s &middot; %d %s</span></div>%s</div></div>'
             '</div></section>') % (SECTION_CSS, esc(name), esc(deck), stay_img, esc(name), esc(name), n,
-                                   "story" if n == 1 else "stories", "".join(groups))
+                                   "story" if n == 1 else "stories", "".join(rows))
+
+
+def island_data(name, recs, photos, prefix):
+    data = {}
+    for key, title, _blurb, _rx in SECTIONS:
+        ns = len([a for a in recs if section_of(a) == key])
+        pics = photos.get(key, [])
+        note = "" if pics else " No full-size photograph is on file for this section yet."
+        data[key] = {
+            "eyebrow": "Life & Arts · " + name,
+            "title": title,
+            "summary": SUMMARY[key] + " " + count_line(ns, "from " + name) + note,
+            "photos": [{"src": prefix + f, "alt": "%s, %s" % (name, title)} for f in pics],
+        }
+    return data
 
 
 def island_pages_in(out):
@@ -440,13 +694,18 @@ def island_pages_in(out):
 def build(root, out, arts, story_slugs):
     la_dir = os.path.join(out, "la")
     os.makedirs(la_dir, exist_ok=True)
-    pool = photo_pool(root)
-    islands = island_pages_in(out)
+    # The old per-island landing pages (pages/lifestyle-arts-*.html) are retired; they are not published.
+    for f in os.listdir(la_dir):
+        if f.startswith("lifestyle-arts-") and f.endswith(".html"):
+            os.remove(os.path.join(la_dir, f))
     img_dir = os.path.join(root, "pages", "img")
+    islands = island_pages_in(out)
     la_records = [a for a in arts if a.get("headline") and a.get("sec") in ("Lifestyle", "Life & Arts")]
     la_records.sort(key=lambda a: str(a.get("filed") or ""), reverse=True)
 
-    # Landing: hero (photo changes every hour; find an island to open its page), the five sections, the site footer.
+    # Landing: the hero and the left-hand photograph share one Life & Arts photograph that changes every hour.
+    groups = landing_photos(img_dir)
+    pool = ["/la/img/" + f for f in interleave(groups)] or photo_pool(root)
     first_bg = pool[0] if pool else ""
     bg_landing = '<div class="lah-bg" id="lahBg" style="background-image:url(\'%s\')"></div>' % esc(first_bg)
     find_map = {name: "/island/%s" % f for name, f, _slug in islands}
@@ -456,37 +715,44 @@ def build(root, out, arts, story_slugs):
         '<option value="%s"></option>' % esc(n) for n in sorted(find_map))
     foot_html, foot_css = footer_from(out, islands)
     foot = ('<style>%s</style>\n%s' % (foot_css, foot_html)) if foot_html else ""
+    landing_extra = (JS_ROTATE % ("[" + ",".join(jsq(p) for p in pool) + "]") +
+                     JS_FIND % ("{" + ",".join("%s:%s" % (jsq(k), jsq(v)) for k, v in find_map.items()) + "}") +
+                     modal_block(landing_data(la_records, groups)))
     landing = page_shell(
         "Life & Arts", "The Caribbean Ledger · Culture", "Life & Arts",
         "Art, music, food, travel, style and the culture of the lime, island by island. %d stories filed so far." % len(la_records),
         bg_landing,
         '<a class="lah-btn" href="#sections">Explore Life &amp; Arts &darr;</a>',
         find_html,
-        landing_body(la_records, story_slugs),
-        JS_ROTATE % ("[" + ",".join(jsq(p) for p in pool) + "]") +
-        JS_FIND % ("{" + ",".join("%s:%s" % (jsq(k), jsq(v)) for k, v in find_map.items()) + "}"),
+        landing_body(la_records, groups),
+        landing_extra,
         foot,
     )
     open(os.path.join(la_dir, "index.html"), "w", encoding="utf-8").write(landing)
 
-    # The Lifestyle & Arts section on each Island page, above the footer. Any earlier copy is replaced.
+    # The Lifestyle & Arts section on each Island page, above the footer, with its popup before </body>.
     injected = 0
     for name, f, slug in islands:
         path = os.path.join(out, "island", f)
         s = open(path, encoding="utf-8").read()
+        s = re.sub(r"<!--lah-modal-start-->.*?<!--lah-modal-end-->", "", s, flags=re.S)
         s = re.sub(r'<section class="lah-island" id="lifestyle-and-arts">.*?(?=<footer class="lfoot"|</body>)', "", s, flags=re.S)
         recs = [a for a in la_records if norm(island_of(a)) == norm(name)]
         photos = island_photos(img_dir, slug)
-        block = island_block(name, recs, story_slugs, photos, "../la/img/")
+        block = island_block(name, recs, photos, "../la/img/")
         i = s.find('<footer class="lfoot"')
         if i < 0:
             i = s.find("</body>")
         if i < 0:
             continue
         s = s[:i] + block + s[i:]
+        j = s.rfind("</body>")
+        if j >= 0:
+            s = s[:j] + modal_block(island_data(name, recs, photos, "../la/img/")) + s[j:]
         open(path, "w", encoding="utf-8").write(s)
         injected += 1
-    print("lifestyle and arts: landing page; section added to %d island pages; %d stories filed" % (injected, len(la_records)))
+    print("lifestyle and arts: landing page with %d full-size photographs; section added to %d island pages; %d stories filed"
+          % (len(interleave(groups)), injected, len(la_records)))
 
 
 def patch_menu(out):
