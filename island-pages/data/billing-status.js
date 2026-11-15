@@ -3,6 +3,10 @@
 window.LEDGER_BILLING = {
   "asOf": "2026-10-19",
   "listings": {
+    "dominica-stay-secret-bay-hotel": {
+      "status": "paid",
+      "book": ""
+    },
     "nevis-stay-four-seasons-nevis": {
       "status": "paid",
       "book": ""
