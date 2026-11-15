@@ -754,6 +754,13 @@ if ISLAND_PAGES_LIVE and os.path.isdir(_islands):
         else:
             shutil.copy2(_src, os.path.join(_iout, _f))
 
+# Life & Arts: landing hero (dist/la/index.html) and an expanded Life & Arts section on each Island page.
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lifestyle_pages
+lifestyle_pages.build(ROOT, OUT, arts, _story_slugs)
+lifestyle_pages.patch_menu(OUT)
+
 # Travel insurance page and its QR code (insurance/): published as dist/insurance/
 _insdir = os.path.join(ROOT, "insurance")
 if os.path.isdir(_insdir):
@@ -919,6 +926,7 @@ for _root, _dirs, _files in os.walk(OUT):
             open(_p, "w", encoding="utf-8").write(_s); _sport_pages += 1
 print("sport middle format added to", _sport_pages, "pages")
 
+LIFESTYLE_OVERLAY_LIVE = False  # replaced by lifestyle_pages.py (static pages)
 # Life & Arts page: full hero (photo changes each hour), five sections and an island search.
 # The code lives in assets/lifestyle-page.css and assets/lifestyle-page.js and is written into
 # every page that carries the site's page builder.
@@ -931,7 +939,7 @@ for _root, _dirs, _files in os.walk(OUT):
             continue
         _p = os.path.join(_root, _f)
         _s = open(_p, encoding="utf-8", errors="ignore").read()
-        if "function pillarHero" in _s and 'id="lifestyle-page-css"' not in _s and "</head>" in _s and "</body>" in _s:
+        if LIFESTYLE_OVERLAY_LIVE and "function pillarHero" in _s and 'id="lifestyle-page-css"' not in _s and "</head>" in _s and "</body>" in _s:
             _s = _s.replace("</head>", '<style id="lifestyle-page-css">' + _la_css + '</style></head>', 1)
             _s = _s.replace("</body>", '<script id="lifestyle-page-js">' + _la_js + '</script></body>', 1)
             open(_p, "w", encoding="utf-8").write(_s); _la_pages += 1
@@ -956,7 +964,7 @@ def _inject_templates(s):
         if "sp-page" in new and 'id="sport-middle-css"' not in new and "</head>" in new:
             new = new.replace("</head>", '<style id="sport-middle-css">' + _sport_css + '</style></head>', 1)
             n_sport += 1
-        if "function pillarHero" in new and 'id="lifestyle-page-js"' not in new:
+        if LIFESTYLE_OVERLAY_LIVE and "function pillarHero" in new and 'id="lifestyle-page-js"' not in new:
             if "</head>" in new and 'id="lifestyle-page-css"' not in new:
                 new = new.replace("</head>", '<style id="lifestyle-page-css">' + _la_css + '</style></head>', 1)
             js_safe = _la_js.replace("</script", "<\\/script")
