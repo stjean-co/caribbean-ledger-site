@@ -1,9 +1,10 @@
-"""Life & Arts: the landing hero page and the Lifestyle & Arts section on each Island page.
+"""Life & Arts: the landing page and the Lifestyle & Arts section on each Island page.
 
-dist/la/index.html            landing hero (photo rotates hourly), find-an-island box, all five sections
+dist/la/index.html            landing: hero (photo rotates hourly), find-an-island box, then the five sections
+                              in the Stay layout (large photo left, scrolling list right), and the site footer
 dist/island/<slug>-island-page.html
-                              a "Lifestyle & Arts" section above the footer with the same five sections,
-                              filled from that island's Life & Arts stories and photographs
+                              a "Lifestyle & Arts" section above the footer, in the same Stay layout:
+                              large photo left, the island's stories and photographs grouped under the five sections
 
 Photographs for each island come from pages/img/ (named by island). Each photograph is placed in the
 section its file name points to (festival and carnival images in Carnival & Festivals, music and art in
@@ -11,7 +12,6 @@ Arts & Music, food in Eat & Drink, beaches, falls and forts in Travel & Beaches,
 Stories are matched to islands by their island tag, or by the single island their headline or standfirst
 clearly names. Nothing here invents facts: the text only counts and names what the Ledger has filed.
 """
-import hashlib
 import html as _html
 import os
 import re
@@ -139,6 +139,11 @@ def img_src(p):
     return "/" + p
 
 
+def story_href(a, slugs):
+    sid = a.get("id")
+    return "/stories/%s.html" % slugs[sid] if sid in slugs else ""
+
+
 def island_photos(img_dir, slug):
     """Photographs for one island, grouped by section key: {key: [file name, ...]}."""
     prefixes = PHOTO_PREFIXES.get(slug, [slug])
@@ -160,44 +165,78 @@ def island_photos(img_dir, slug):
     return groups
 
 
-def story_card(a, slugs, fallback=""):
-    sid = a.get("id")
-    href = "/stories/%s.html" % slugs[sid] if sid in slugs else "#"
-    img = img_src(a.get("img") or "") or fallback
-    media = ('<img src="%s" alt="%s" loading="lazy">' % (esc(img), esc(a.get("imgAlt") or a.get("headline")))) if img else ""
-    eyebrow = a.get("eyebrow") or a.get("sub") or ""
-    return ('<a class="lah-card" href="%s"><div class="lah-cv">%s</div><div class="lah-cb">'
-            '<div class="lah-e">%s</div><h3 class="lah-h">%s</h3><p class="lah-p">%s</p></div></a>') % (
-        esc(href), media, esc(eyebrow), esc(a.get("headline")), esc(a.get("stand") or ""))
+def item_html(thumb, eyebrow, title, desc, href="", extra="", anchor=""):
+    """One row of the Stay layout: thumbnail left; eyebrow, serif title and description right."""
+    img = ('<img src="%s" alt="%s" loading="lazy">' % (esc(thumb), esc(title))) if thumb else ""
+    ttl = ('<a href="%s">%s</a>' % (esc(href), esc(title))) if href else esc(title)
+    d = ('<p class="lah-ip">%s</p>' % esc(desc)) if desc else ""
+    idattr = (' id="%s"' % anchor) if anchor else ""
+    return ('<article class="lah-item"%s><div class="lah-ithumb">%s</div><div class="lah-ibody">'
+            '<div class="lah-ie">%s</div><h4 class="lah-ih">%s</h4>%s%s</div></article>') % (
+        idattr, img, esc(eyebrow), ttl, d, extra)
 
 
-def photo_card(src, caption):
-    return ('<div class="lah-card"><div class="lah-cv"><img src="%s" alt="%s" loading="lazy"></div>'
-            '<div class="lah-cb"><p class="lah-p">%s</p></div></div>') % (esc(src), esc(caption), esc(caption))
+def footer_from(out, islands):
+    """The site footer and its styles, copied from an existing island page so every page ends the same way."""
+    for _name, f, _slug in islands:
+        path = os.path.join(out, "island", f)
+        if not os.path.exists(path):
+            continue
+        s = open(path, encoding="utf-8").read()
+        m = re.search(r'<footer class="lfoot".*?</footer>', s, re.S)
+        if not m:
+            continue
+        css = []
+        # Keep rules and @media blocks in their original order, so the footer's responsive rules still win.
+        token = re.compile(r"@media[^{]+\{(?:[^{}]*\{[^{}]*\})*\s*\}|[^{}@]*\{[^{}]*\}")
+        for st in re.findall(r"<style[^>]*>(.*?)</style>", s, re.S):
+            st = re.sub(r"/\*.*?\*/", "", st, flags=re.S)
+            for tok in token.finditer(st):
+                if "lfoot" in tok.group(0):
+                    css.append(tok.group(0).strip())
+        return m.group(0), "\n".join(css)
+    return "", ""
 
 
-def sections_html(records, slugs, photos=None, prefix="", island=None, per=6):
-    """Five sections. Stories fill the cards; with no story, a section shows the island's photographs."""
-    out = []
-    photos = photos or {}
-    every = [p for k, _t, _b, _r in SECTIONS for p in photos.get(k, [])]
-    for key, title, blurb, _rx in SECTIONS:
-        items = [a for a in records if section_of(a) == key][:per]
-        pics = [prefix + p for p in photos.get(key, [])] or [prefix + p for p in every]
-        if items:
-            cards = [story_card(a, slugs, pics[i % len(pics)] if pics else "") for i, a in enumerate(items)]
-            cap = "%s, %s" % (island, title) if island else title
-            cards += [photo_card(prefix + p, cap) for p in photos.get(key, [])[:3]]
-            body = '<div class="lah-grid">' + "".join(cards) + "</div>"
-        elif photos.get(key):
-            cap = "%s, %s" % (island, title) if island else title
-            body = '<div class="lah-grid">' + "".join(photo_card(prefix + p, cap) for p in photos[key][:3]) + "</div>"
-        else:
-            body = '<p class="lah-none">Desk opening. The Life &amp; Arts desk has not filed in this section yet.</p>'
-        out.append('<section class="lah-sec" id="%s"><div class="lah-sh"><div class="lah-st">%s</div>'
-                   '<p class="lah-sb">%s</p></div>%s</section>' % (key, esc(title), esc(blurb), body))
-    return "\n".join(out)
-
+STAY_CSS = """
+.lah-stay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);height:clamp(640px,80vh,840px);color:var(--ink)}
+.lah-stayimg{position:relative;overflow:hidden;background:#0d3b5c;margin-right:40px}
+.lah-stayimg img,.lah-featimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background-size:cover;background-position:center}
+.lah-cap{position:absolute;left:0;right:0;bottom:0;padding:70px 22px 20px;background:linear-gradient(180deg,rgba(6,20,34,0),rgba(6,20,34,.78));
+  color:#F9F4E8;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.lah-staylist{overflow-y:auto;min-width:0;padding-right:14px}
+.lah-sthead{position:sticky;top:0;z-index:2;background:var(--paper);display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
+  padding:6px 0 14px;border-bottom:3px solid var(--ink);font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.16em;text-transform:uppercase}
+.lah-sthead .a{color:#8a6d1f;font-weight:700}
+.lah-sthead .b{color:#7d776b;font-size:12px}
+.lah-grp{padding:22px 0 0}
+.lah-grph{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8a6d1f;margin:0}
+.lah-grpb{font-family:'Source Serif 4',Georgia,serif;font-size:17px;line-height:1.4;color:var(--muted);margin:6px 0 0}
+.lah-item{display:grid;grid-template-columns:260px minmax(0,1fr);gap:26px;padding:22px 0;border-bottom:1px solid #d9cfb9}
+.lah-item:last-child{border-bottom:0}
+.lah-ithumb{aspect-ratio:4/3;background:var(--bronze);overflow:hidden}
+.lah-ithumb img{width:100%;height:100%;object-fit:cover;display:block}
+.lah-ie{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7d776b}
+.lah-ih{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:28px;line-height:1.12;margin:8px 0 0;color:var(--ink)}
+.lah-ih a{color:inherit;text-decoration:none}
+.lah-ih a:hover{color:var(--red)}
+.lah-ip{font-family:'Source Serif 4',Georgia,serif;font-size:18px;line-height:1.45;color:#3c3830;margin:10px 0 0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.lah-links{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.lah-links a{font-family:'Source Serif 4',Georgia,serif;font-size:17px;line-height:1.35;color:var(--ink);text-decoration:underline;text-decoration-color:rgba(158,27,50,.4);text-underline-offset:3px}
+.lah-links a:hover{color:var(--red)}
+.lah-none{font-family:'Source Serif 4',Georgia,serif;font-size:17px;color:var(--muted);margin:10px 0 0}
+@media(max-width:900px){
+  .lah-stay{grid-template-columns:1fr;height:auto}
+  .lah-stayimg{height:300px;margin:0 0 24px}
+  .lah-staylist{overflow:visible}
+  .lah-item{grid-template-columns:200px minmax(0,1fr)}
+}
+@media(max-width:560px){
+  .lah-item{grid-template-columns:1fr;gap:14px}
+  .lah-ih{font-size:24px}
+  .lah-ip{font-size:17px}
+}
+"""
 
 PAGE_CSS = """
 :root{--ink:#1b1a17;--paper:#FBF6E9;--gold:#E9B44C;--cream:#F9F4E8;--bronze:#F4E3D3;--red:#9E1B32;--muted:#4a463d}
@@ -231,39 +270,13 @@ a{color:inherit}
 .lah-bar input{background:rgba(255,255,255,.96);color:var(--ink);border:1px solid rgba(255,255,255,.6);border-radius:10px;padding:10px 14px;
   font-family:Inter,sans-serif;font-size:15px;letter-spacing:0;text-transform:none;min-width:280px}
 .lah-wrap{max-width:1200px;margin:0 auto;padding:56px 24px 40px}
-.lah-sec{margin:0 0 56px;border-top:2px solid var(--ink);padding-top:16px;scroll-margin-top:20px}
-.lah-sh{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 18px}
-.lah-st{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8a6d1f}
-.lah-sb{font-family:'Source Serif 4',Georgia,serif;font-size:16px;color:var(--muted);margin:0}
-.lah-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.lah-card{display:flex;flex-direction:column;background:var(--bronze);text-decoration:none;overflow:hidden}
-.lah-card:hover .lah-h{color:var(--red)}
-.lah-cv{aspect-ratio:16/10;background:#EDE0C4;overflow:hidden}
-.lah-cv img{width:100%;height:100%;object-fit:cover;display:block}
-.lah-cb{padding:18px 20px 22px}
-.lah-e{font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
-.lah-h{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:22px;line-height:1.18;margin:8px 0 0;color:var(--ink)}
-.lah-p{font-family:'Source Serif 4',Georgia,serif;font-size:16px;line-height:1.45;color:var(--muted);margin:10px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.lah-none{font-family:'Source Serif 4',Georgia,serif;font-size:17px;color:var(--muted)}
-.lah-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px;align-items:start}
-.lah-feat{position:sticky;top:24px;height:min(78vh,720px);background:#0d3b5c;overflow:hidden}
-.lah-featimg{position:absolute;inset:0;background-size:cover;background-position:center}
-.lah-row{display:grid;grid-template-columns:168px minmax(0,1fr);gap:22px;padding:22px 0 26px;border-top:2px solid var(--ink)}
-.lah-rimg{aspect-ratio:4/3;background:var(--bronze);overflow:hidden}
-.lah-rimg img{width:100%;height:100%;object-fit:cover;display:block}
-.lah-row h2{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:28px;line-height:1.1;margin:6px 0 0;color:var(--ink)}
-.lah-row .lah-p{-webkit-line-clamp:3}
-.lah-links{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:7px}
-.lah-links a{font-family:'Source Serif 4',Georgia,serif;font-size:16px;line-height:1.35;color:var(--ink);text-decoration:underline;text-decoration-color:rgba(158,27,50,.4);text-underline-offset:3px}
-.lah-links a:hover{color:var(--red)}
-@media(max-width:900px){.lah-split{grid-template-columns:1fr}.lah-feat{display:none}.lah-nav{display:none}}
-@media(max-width:560px){.lah-row{grid-template-columns:1fr;gap:14px}.lah-row h2{font-size:24px}}
+@media(max-width:900px){.lah-nav{display:none}}
 @media(max-width:560px){
   .lah-top{padding:16px 18px}.lah-body{padding:0 18px 28px}.lah-bar{padding:14px 18px}
-  .lah-bar input{min-width:0;width:100%}.lah-grid{grid-template-columns:1fr}.lah-wrap{padding:36px 16px 24px}
+  .lah-bar input{min-width:0;width:100%}.lah-wrap{padding:36px 16px 24px}
   .lah-title{font-size:58px}
 }
-"""
+""" + STAY_CSS
 
 SECTION_CSS = """
 .lah-island{background:#FBF6E9;color:#1b1a17;font-family:Inter,-apple-system,sans-serif;padding:8px 0 0}
@@ -271,22 +284,8 @@ SECTION_CSS = """
 .lah-island .lah-kicker{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#8a6d1f;margin:0 0 10px}
 .lah-island .lah-intro{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:clamp(34px,4.6vw,56px);line-height:1.02;letter-spacing:-.02em;margin:0 0 14px}
 .lah-island .lah-deck{font-family:'Source Serif 4',Georgia,serif;font-size:19px;line-height:1.45;color:#4a463d;max-width:56ch;margin:0 0 36px}
-.lah-island .lah-sec{margin:0 0 56px;border-top:2px solid #1b1a17;padding-top:16px;scroll-margin-top:20px}
-.lah-island .lah-sh{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 18px}
-.lah-island .lah-st{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8a6d1f}
-.lah-island .lah-sb{font-family:'Source Serif 4',Georgia,serif;font-size:16px;color:#4a463d;margin:0}
-.lah-island .lah-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.lah-island .lah-card{display:flex;flex-direction:column;background:#F4E3D3;text-decoration:none;color:inherit;overflow:hidden}
-.lah-island .lah-cv{aspect-ratio:16/10;background:#EDE0C4;overflow:hidden}
-.lah-island .lah-cv img{width:100%;height:100%;object-fit:cover;display:block}
-.lah-island .lah-cb{padding:18px 20px 22px}
-.lah-island .lah-e{font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9E1B32}
-.lah-island .lah-h{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:22px;line-height:1.18;margin:8px 0 0;color:#1b1a17}
-.lah-island .lah-p{font-family:'Source Serif 4',Georgia,serif;font-size:16px;line-height:1.45;color:#4a463d;margin:10px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.lah-island .lah-none{font-family:'Source Serif 4',Georgia,serif;font-size:17px;color:#4a463d}
-@media(max-width:900px){.lah-island .lah-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.lah-island .lah-wrap{padding:36px 16px 24px}.lah-island .lah-grid{grid-template-columns:1fr}}
-"""
+@media(max-width:560px){.lah-island .lah-wrap{padding:36px 16px 24px}}
+""" + STAY_CSS
 
 JS_ROTATE = """
 <script>
@@ -320,32 +319,28 @@ JS_FIND = """
 
 
 def landing_body(records, slugs):
-    """Landing below the hero: a large photo on the left, the five sections stacked on the right.
-    Each section shows its thumbnail, its count and its latest headlines; islands open from the find box."""
+    """Landing below the hero: a large photo on the left that spans the full height of the list,
+    and on the right the five sections in the Stay layout, scrolling within the same height."""
     rows = []
     for key, title, blurb, _rx in SECTIONS:
         items = [a for a in records if section_of(a) == key]
         thumb = next((img_src(a.get("img") or "") for a in items if a.get("img")), "")
         if items:
-            count = "%d %s filed" % (len(items), "story" if len(items) == 1 else "stories")
-            links = []
-            for a in items[:3]:
-                sid = a.get("id")
-                href = "/stories/%s.html" % slugs[sid] if sid in slugs else "#"
-                links.append('<li><a href="%s">%s</a></li>' % (esc(href), esc(a.get("headline"))))
-            lst = '<ul class="lah-links">%s</ul>' % "".join(links)
+            eyebrow = "%d %s filed" % (len(items), "story" if len(items) == 1 else "stories")
+            links = "".join('<li><a href="%s">%s</a></li>' % (esc(story_href(a, slugs)), esc(a.get("headline")))
+                            for a in items[:3])
+            extra = '<ul class="lah-links">%s</ul>' % links
         else:
-            count = "Desk opening"
-            lst = '<p class="lah-none">The Life &amp; Arts desk has not filed in this section yet.</p>'
-        img = ('<img src="%s" alt="%s" loading="lazy">' % (esc(thumb), esc(title))) if thumb else ""
-        rows.append('<article class="lah-row" id="%s"><div class="lah-rimg">%s</div><div class="lah-rbody">'
-                    '<div class="lah-e">%s</div><h2>%s</h2><p class="lah-p">%s</p>%s</div></article>'
-                    % (key, img, esc(count), esc(title), esc(blurb), lst))
-    return ('<div class="lah-split"><aside class="lah-feat" aria-hidden="true"><div class="lah-featimg" id="lahFeat"></div></aside>'
-            '<div class="lah-list">%s</div></div>') % "".join(rows)
+            eyebrow = "Desk opening"
+            extra = '<p class="lah-none">The Life &amp; Arts desk has not filed in this section yet.</p>'
+        rows.append(item_html(thumb, eyebrow, title, blurb, "", extra, anchor=key))
+    return ('<div class="lah-stay"><div class="lah-stayimg" aria-hidden="true"><div class="lah-featimg" id="lahFeat"></div>'
+            '<div class="lah-cap">Life &amp; Arts</div></div>'
+            '<div class="lah-staylist"><div class="lah-sthead"><span class="a">Life &amp; Arts</span>'
+            '<span class="b">Five sections</span></div>%s</div></div>') % "".join(rows)
 
 
-def page_shell(title, kick, heading, deck, bg_html, buttons, find_html, body_html, extra_js=""):
+def page_shell(title, kick, heading, deck, bg_html, buttons, find_html, body_html, extra_js="", foot_html=""):
     return """<!doctype html>
 <html lang="en">
 <head>
@@ -377,25 +372,54 @@ def page_shell(title, kick, heading, deck, bg_html, buttons, find_html, body_htm
 <main class="lah-wrap" id="sections">
 %(body)s
 </main>
+%(foot)s
 %(extra_js)s
 </body>
 </html>
 """ % dict(title=esc(title), desc=esc(deck)[:300], css=PAGE_CSS, bg=bg_html, kick=esc(kick), heading=esc(heading),
-           deck=esc(deck), buttons=buttons, find=find_html, body=body_html, extra_js=extra_js)
+           deck=esc(deck), buttons=buttons, find=find_html, body=body_html, foot=foot_html, extra_js=extra_js)
 
 
 def island_block(name, recs, slugs, photos, prefix):
+    """The Lifestyle & Arts section for one island: large photo left, the five sections in a scrolling list right."""
     n = len(recs)
     if n:
         deck = ("Carnival, music, food, beaches and style in %s, as the Ledger's Life & Arts desk has filed them. "
                 "%d %s so far." % (name, n, "story" if n == 1 else "stories"))
     else:
         deck = "The Life & Arts desk has not filed from %s yet. Check back soon." % name
+    lead = next((img_src(a.get("img")) for a in recs if a.get("img")), "")
+    if not lead:
+        for k, _t, _b, _r in SECTIONS:
+            if photos.get(k):
+                lead = prefix + photos[k][0]
+                break
+    stay_img = ('<img src="%s" alt="%s">' % (esc(lead), esc(name))) if lead else ""
+    groups = []
+    for key, title, blurb, _rx in SECTIONS:
+        items = [a for a in recs if section_of(a) == key][:6]
+        pics = photos.get(key, [])[:3]
+        body = []
+        for a in items:
+            eyebrow = a.get("eyebrow") or a.get("sub") or "Life & Arts"
+            if name.lower() not in eyebrow.lower():
+                eyebrow = "%s · %s" % (eyebrow, name)
+            body.append(item_html(img_src(a.get("img") or ""), eyebrow, a.get("headline"), a.get("stand") or "",
+                                  story_href(a, slugs)))
+        for p in pics:
+            body.append(item_html(prefix + p, "Photograph · %s" % name, "%s, %s" % (name, title), "", ""))
+        if not body:
+            body.append('<p class="lah-none">Desk opening. The Life &amp; Arts desk has not filed in this section yet.</p>')
+        groups.append('<div class="lah-grp" id="%s"><h3 class="lah-grph">%s</h3><p class="lah-grpb">%s</p>%s</div>'
+                      % (key, esc(title), esc(blurb), "".join(body)))
     return ('<section class="lah-island" id="lifestyle-and-arts"><style>%s</style><div class="lah-wrap">'
             '<div class="lah-kicker">The Caribbean Ledger &middot; Lifestyle &amp; Arts</div>'
-            '<h2 class="lah-intro">Lifestyle &amp; Arts: %s</h2><p class="lah-deck">%s</p>%s</div></section>'
-            ) % (SECTION_CSS, esc(name), esc(deck),
-                 sections_html(recs, slugs, photos=photos, prefix=prefix, island=name))
+            '<h2 class="lah-intro">Lifestyle &amp; Arts: %s</h2><p class="lah-deck">%s</p>'
+            '<div class="lah-stay"><div class="lah-stayimg">%s<div class="lah-cap">%s &middot; Lifestyle &amp; Arts</div></div>'
+            '<div class="lah-staylist"><div class="lah-sthead"><span class="a">Lifestyle &amp; Arts</span>'
+            '<span class="b">%s &middot; %d %s</span></div>%s</div></div>'
+            '</div></section>') % (SECTION_CSS, esc(name), esc(deck), stay_img, esc(name), esc(name), n,
+                                   "story" if n == 1 else "stories", "".join(groups))
 
 
 def island_pages_in(out):
@@ -422,7 +446,7 @@ def build(root, out, arts, story_slugs):
     la_records = [a for a in arts if a.get("headline") and a.get("sec") in ("Lifestyle", "Life & Arts")]
     la_records.sort(key=lambda a: str(a.get("filed") or ""), reverse=True)
 
-    # Landing hero: all Life & Arts stories; the photo changes every hour; find an island to open its page.
+    # Landing: hero (photo changes every hour; find an island to open its page), the five sections, the site footer.
     first_bg = pool[0] if pool else ""
     bg_landing = '<div class="lah-bg" id="lahBg" style="background-image:url(\'%s\')"></div>' % esc(first_bg)
     find_map = {name: "/island/%s" % f for name, f, _slug in islands}
@@ -430,6 +454,8 @@ def build(root, out, arts, story_slugs):
                  'placeholder="Type an island, e.g. Nevis" autocomplete="off"></label>'
                  '<datalist id="lahIslands">%s</datalist>') % "".join(
         '<option value="%s"></option>' % esc(n) for n in sorted(find_map))
+    foot_html, foot_css = footer_from(out, islands)
+    foot = ('<style>%s</style>\n%s' % (foot_css, foot_html)) if foot_html else ""
     landing = page_shell(
         "Life & Arts", "The Caribbean Ledger · Culture", "Life & Arts",
         "Art, music, food, travel, style and the culture of the lime, island by island. %d stories filed so far." % len(la_records),
@@ -439,16 +465,16 @@ def build(root, out, arts, story_slugs):
         landing_body(la_records, story_slugs),
         JS_ROTATE % ("[" + ",".join(jsq(p) for p in pool) + "]") +
         JS_FIND % ("{" + ",".join("%s:%s" % (jsq(k), jsq(v)) for k, v in find_map.items()) + "}"),
+        foot,
     )
     open(os.path.join(la_dir, "index.html"), "w", encoding="utf-8").write(landing)
 
-    # The Lifestyle & Arts section on each Island page, above the footer.
+    # The Lifestyle & Arts section on each Island page, above the footer. Any earlier copy is replaced.
     injected = 0
     for name, f, slug in islands:
         path = os.path.join(out, "island", f)
         s = open(path, encoding="utf-8").read()
-        if 'id="lifestyle-and-arts"' in s:
-            continue
+        s = re.sub(r'<section class="lah-island" id="lifestyle-and-arts">.*?(?=<footer class="lfoot"|</body>)', "", s, flags=re.S)
         recs = [a for a in la_records if norm(island_of(a)) == norm(name)]
         photos = island_photos(img_dir, slug)
         block = island_block(name, recs, story_slugs, photos, "../la/img/")
