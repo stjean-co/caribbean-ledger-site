@@ -228,7 +228,7 @@
   }
 
   function check() {
-    var c = document.getElementById('content');
+    var c = document.getElementById('view');
     if (!c) return;
     var h = c.querySelector('.pl-h1');
     if (!h || h.textContent.trim() !== 'Life & Arts') return;
@@ -237,7 +237,7 @@
   }
 
   function start() {
-    var c = document.getElementById('content');
+    var c = document.getElementById('view');
     if (!c) return;
     new MutationObserver(check).observe(c, { childList: true, subtree: true });
     setInterval(refreshHero, 60000);
