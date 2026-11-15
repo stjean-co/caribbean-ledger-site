@@ -245,7 +245,19 @@ a{color:inherit}
 .lah-h{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:22px;line-height:1.18;margin:8px 0 0;color:var(--ink)}
 .lah-p{font-family:'Source Serif 4',Georgia,serif;font-size:16px;line-height:1.45;color:var(--muted);margin:10px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .lah-none{font-family:'Source Serif 4',Georgia,serif;font-size:17px;color:var(--muted)}
-@media(max-width:900px){.lah-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lah-nav{display:none}}
+.lah-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px;align-items:start}
+.lah-feat{position:sticky;top:24px;height:min(78vh,720px);background:#0d3b5c;overflow:hidden}
+.lah-featimg{position:absolute;inset:0;background-size:cover;background-position:center}
+.lah-row{display:grid;grid-template-columns:168px minmax(0,1fr);gap:22px;padding:22px 0 26px;border-top:2px solid var(--ink)}
+.lah-rimg{aspect-ratio:4/3;background:var(--bronze);overflow:hidden}
+.lah-rimg img{width:100%;height:100%;object-fit:cover;display:block}
+.lah-row h2{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:28px;line-height:1.1;margin:6px 0 0;color:var(--ink)}
+.lah-row .lah-p{-webkit-line-clamp:3}
+.lah-links{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.lah-links a{font-family:'Source Serif 4',Georgia,serif;font-size:16px;line-height:1.35;color:var(--ink);text-decoration:underline;text-decoration-color:rgba(158,27,50,.4);text-underline-offset:3px}
+.lah-links a:hover{color:var(--red)}
+@media(max-width:900px){.lah-split{grid-template-columns:1fr}.lah-feat{display:none}.lah-nav{display:none}}
+@media(max-width:560px){.lah-row{grid-template-columns:1fr;gap:14px}.lah-row h2{font-size:24px}}
 @media(max-width:560px){
   .lah-top{padding:16px 18px}.lah-body{padding:0 18px 28px}.lah-bar{padding:14px 18px}
   .lah-bar input{min-width:0;width:100%}.lah-grid{grid-template-columns:1fr}.lah-wrap{padding:36px 16px 24px}
@@ -284,6 +296,8 @@ JS_ROTATE = """
   if(!bg||!POOL.length) return;
   var i=Math.floor(Date.now()/3600000)%%POOL.length;
   bg.style.backgroundImage="url('"+POOL[i]+"')";
+  var f=document.getElementById('lahFeat');
+  if(f){ f.style.backgroundImage="url('"+POOL[(i+1)%%POOL.length]+"')"; }
 })();
 </script>
 """
@@ -303,6 +317,32 @@ JS_FIND = """
 })();
 </script>
 """
+
+
+def landing_body(records, slugs):
+    """Landing below the hero: a large photo on the left, the five sections stacked on the right.
+    Each section shows its thumbnail, its count and its latest headlines; islands open from the find box."""
+    rows = []
+    for key, title, blurb, _rx in SECTIONS:
+        items = [a for a in records if section_of(a) == key]
+        thumb = next((img_src(a.get("img") or "") for a in items if a.get("img")), "")
+        if items:
+            count = "%d %s filed" % (len(items), "story" if len(items) == 1 else "stories")
+            links = []
+            for a in items[:3]:
+                sid = a.get("id")
+                href = "/stories/%s.html" % slugs[sid] if sid in slugs else "#"
+                links.append('<li><a href="%s">%s</a></li>' % (esc(href), esc(a.get("headline"))))
+            lst = '<ul class="lah-links">%s</ul>' % "".join(links)
+        else:
+            count = "Desk opening"
+            lst = '<p class="lah-none">The Life &amp; Arts desk has not filed in this section yet.</p>'
+        img = ('<img src="%s" alt="%s" loading="lazy">' % (esc(thumb), esc(title))) if thumb else ""
+        rows.append('<article class="lah-row" id="%s"><div class="lah-rimg">%s</div><div class="lah-rbody">'
+                    '<div class="lah-e">%s</div><h2>%s</h2><p class="lah-p">%s</p>%s</div></article>'
+                    % (key, img, esc(count), esc(title), esc(blurb), lst))
+    return ('<div class="lah-split"><aside class="lah-feat" aria-hidden="true"><div class="lah-featimg" id="lahFeat"></div></aside>'
+            '<div class="lah-list">%s</div></div>') % "".join(rows)
 
 
 def page_shell(title, kick, heading, deck, bg_html, buttons, find_html, body_html, extra_js=""):
@@ -396,7 +436,7 @@ def build(root, out, arts, story_slugs):
         bg_landing,
         '<a class="lah-btn" href="#sections">Explore Life &amp; Arts &darr;</a>',
         find_html,
-        sections_html(la_records, story_slugs),
+        landing_body(la_records, story_slugs),
         JS_ROTATE % ("[" + ",".join(jsq(p) for p in pool) + "]") +
         JS_FIND % ("{" + ",".join("%s:%s" % (jsq(k), jsq(v)) for k, v in find_map.items()) + "}"),
     )
