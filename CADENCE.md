@@ -129,3 +129,6 @@ Approved by Fletcher St. Jean, 2026-11-11.
 
 ## Photo seal (added 2026-11-14)
 69. Every photo published under The Caribbean Ledger's own credit carries the TCL seal. A photo credited to another outlet, agency or photographer does not carry the seal and keeps its own credit. On a story photo the seal sits in the top-right corner at about one-fifth of the photo's width. On a cover graphic it sits in the bottom-right corner, clear of all text. The seal is assets/tcl-seal.svg. Instructed by Fletcher St. Jean, 2026-11-14.
+
+## Dominica Stay listings (added 2026-11-15)
+72. Dominica Stay: Secret Bay Hotel is the first Stay listing on the Dominica island page, with twelve photos (img/dominica-secret-bay-1.jpg to dominica-secret-bay-12.jpg). The Stay section's left picture is Secret Bay photo 1. The other two Stay slots remain Desk opening placeholders. The booking link is still to come from the hotel, so the Book control reads "Booking link to come from the partner" until one is supplied. All Secret Bay photos are approved for use. Approved by Fletcher St. Jean, 2026-11-15.
