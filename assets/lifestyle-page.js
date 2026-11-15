@@ -18,7 +18,32 @@
     'news-img/dm-festival-stage.jpg',
     'news-img/jm-jcdc-festival-stage.jpg',
     'news-img/jm-treasure-beach-festival-singers.jpg',
-    'news-img/ed1018_a6-cover.jpg'
+    'news-img/ed1018_a6-cover.jpg',
+    '/img/01009933d49f797a.jpg',
+    '/img/07d4fc17648ffe41.jpg',
+    '/img/1a9d8f8d27486358.jpg',
+    '/img/292ce2357fdd8f88.jpg',
+    '/img/31c19188ab78c32f.jpg',
+    '/img/333de8ebcd2bcaf4.jpg',
+    '/img/35ee4e74d01e8ae8.jpg',
+    '/img/4a1728ba775c0a99.jpg',
+    '/img/4cd4ebd06a8901b0.jpg',
+    '/img/4f56461e336fbdd8.jpg',
+    '/img/6fd9a2cbb3461ab9.jpg',
+    '/img/7133ac013fd91475.jpg',
+    '/img/8daf80b99a8642c1.jpg',
+    '/img/92a9b37c33c5e9a2.jpg',
+    '/img/9460aad9aec2b266.jpg',
+    '/img/953fbf87e5bf0212.jpg',
+    '/img/99c33106a0560eef.jpg',
+    '/img/9c2b17a3ccbf5389.jpg',
+    '/img/a5c0a51fb00db734.jpg',
+    '/img/afb3701d2841ef83.jpg',
+    '/img/b63de81189b3f4d6.jpg',
+    '/img/c0e5ee2d8bbe8c4d.jpg',
+    '/img/c214f53753e1bc50.jpg',
+    '/img/e24d4368096501a9.jpg',
+    '/img/f86d4a0d3f489ebb.jpg'
   ];
 
   // Island names and the words that clearly point to them.
