@@ -11,6 +11,10 @@ window.LEDGER_BILLING = {
       "status": "paid",
       "book": ""
     },
+    "dominica-stay-intercontinental-cabrits": {
+      "status": "paid",
+      "book": ""
+    },
     "nevis-stay-four-seasons-nevis": {
       "status": "paid",
       "book": ""
