@@ -87,10 +87,74 @@ PHOTO_SECTION = {
     "st-kitts.jpg": "travel",
     "st-maarten-fort.jpg": "travel",
     "st-vincent-bequia.jpg": "travel",
+    "antigua-and-barbuda-island.jpg": "travel",
+    "antigua-carnival-mas.jpg": "carnival",
+    "aruba-bushiribana-gold-mill.jpg": "travel",
+    "belize.jpg": "travel",
+    "bonaire.jpg": "carnival",
+    "dominica-festival-concert.jpg": "carnival",
+    "dominican-republic.jpg": "carnival",
+    "haiti-citadelle.jpg": "travel",
+    "nevis-mount-nevis.jpg": "travel",
+    "s-cross_dominica.jpg": "travel",
+    "s-food_jerk.jpg": "eat",
+    "s-food_roti.jpg": "eat",
+    "s-lif2.jpg": "arts",
+    "s-lifestyle_miss_grand_jamaica_1008.jpg": "features",
+    "s-tast_dishes.jpg": "eat",
+    "s-tast_street.jpg": "eat",
+    "st-kitts-brimstone-hill.jpg": "travel",
+    "stvincent-bay.jpg": "travel",
+    "suriname.jpg": "features",
+    "the-bahamas.jpg": "carnival",
+    "trinidad-and-tobago.jpg": "carnival",
 }
 
 # Full-size photographs in pages/img that are not Life & Arts: sport (the Curacao squad, a sprinter) and the oil rig.
-NOT_LIFE_ARTS = {"curacao-handelskade.jpg", "saint-lucia.jpg", "guyana.jpg"}
+NOT_LIFE_ARTS = {"curacao-handelskade.jpg", "saint-lucia.jpg", "guyana.jpg",
+                 "s-isl_pr_gomez_1013.jpg", "fletcher-st-jean-grey.jpg"}
+
+# The hand-picked photographs of the earlier hero pool (img/ and news-img/ in the repo), filed to a section by
+# looking at each picture. Their size decides whether they can take the hero; all of them show in the popups.
+LEGACY_SECTION = {
+    "img/01009933d49f797a.jpg": "carnival",
+    "img/07d4fc17648ffe41.jpg": "eat",
+    "img/1a9d8f8d27486358.jpg": "travel",
+    "img/292ce2357fdd8f88.jpg": "travel",
+    "img/31c19188ab78c32f.jpg": "travel",
+    "img/333de8ebcd2bcaf4.jpg": "travel",
+    "img/35ee4e74d01e8ae8.jpg": "eat",
+    "img/4a1728ba775c0a99.jpg": "travel",
+    "img/4cab63cb98a99401.jpg": "carnival",
+    "img/4cd4ebd06a8901b0.jpg": "eat",
+    "img/4f56461e336fbdd8.jpg": "travel",
+    "img/563cb0aa804bd154.jpg": "arts",
+    "img/66af47dad0335fa6.jpg": "carnival",
+    "img/6fd9a2cbb3461ab9.jpg": "eat",
+    "img/7133ac013fd91475.jpg": "travel",
+    "img/8daf80b99a8642c1.jpg": "travel",
+    "img/92a9b37c33c5e9a2.jpg": "eat",
+    "img/9460aad9aec2b266.jpg": "travel",
+    "img/953fbf87e5bf0212.jpg": "travel",
+    "img/99c33106a0560eef.jpg": "eat",
+    "img/9c2b17a3ccbf5389.jpg": "travel",
+    "img/a5c0a51fb00db734.jpg": "travel",
+    "img/afb3701d2841ef83.jpg": "eat",
+    "img/b5d565b70fde05e0.jpg": "carnival",
+    "img/b63de81189b3f4d6.jpg": "carnival",
+    "img/c0e5ee2d8bbe8c4d.jpg": "travel",
+    "img/c214f53753e1bc50.jpg": "travel",
+    "img/e24d4368096501a9.jpg": "eat",
+    "img/f86d4a0d3f489ebb.jpg": "travel",
+    "news-img/dm-festival-crowd.jpg": "carnival",
+    "news-img/dm-festival-stage.jpg": "carnival",
+    "news-img/ed1018_a6-cover.jpg": "arts",
+    "news-img/jm-jcdc-festival-stage.jpg": "carnival",
+    "news-img/jm-treasure-beach-festival-singers.jpg": "arts",
+    "news-img/nevis-blues-festival-hero.jpg": "carnival",
+}
+
+IMG_EXT = (".jpg", ".jpeg", ".png", ".webp")
 
 
 def photo_section(f):
@@ -104,7 +168,7 @@ def photo_section(f):
 
 
 # Files in pages/img that belong to other pages (advertising, sport, the table art), never to Life & Arts.
-PHOTO_EXCLUDE = ("ad-", "s-", "table-", "julien-")
+PHOTO_EXCLUDE = ("ad-", "s-sport", "s-spt", "s-alfred", "table-", "julien-")
 
 # Island photo prefixes, where a page's slug differs from its photo names.
 PHOTO_PREFIXES = {
@@ -243,39 +307,68 @@ def img_src(p):
     return "/" + p
 
 
-def island_photos(img_dir, slug):
-    """Photographs of one island at full size, grouped by section key: {key: [file name, ...]}."""
-    prefixes = PHOTO_PREFIXES.get(slug, [slug])
-    groups = {k: [] for k, _t, _b, _r in SECTIONS}
-    if not os.path.isdir(img_dir):
-        return groups
-    for f in sorted(os.listdir(img_dir)):
-        low = f.lower()
-        if not low.endswith((".jpg", ".jpeg", ".png", ".webp")):
-            continue
-        if not any(low.startswith(p + "-") or low.startswith(p + ".") for p in prefixes):
-            continue
-        if low in NOT_LIFE_ARTS:
-            continue
-        if not big_enough(os.path.join(img_dir, f)):
-            continue
-        groups[photo_section(f)].append(f)
-    return groups
+def island_for_file(f, islands):
+    """The island whose page prefix a photograph's file name starts with (the longest match wins)."""
+    low = f.lower()
+    best, best_len = "", 0
+    for name, _f, slug in islands:
+        for p in PHOTO_PREFIXES.get(slug, [slug]):
+            if (low.startswith(p + "-") or low.startswith(p + ".")) and len(p) > best_len:
+                best, best_len = name, len(p)
+    return best
 
 
-def landing_photos(img_dir):
-    """Every full-size Life & Arts photograph in pages/img, grouped by section key."""
-    groups = {k: [] for k, _t, _b, _r in SECTIONS}
-    if not os.path.isdir(img_dir):
-        return groups
-    for f in sorted(os.listdir(img_dir)):
-        low = f.lower()
-        if not low.endswith((".jpg", ".jpeg", ".png", ".webp")) or low.startswith(PHOTO_EXCLUDE) or low in NOT_LIFE_ARTS:
+def story_photo_rel(img):
+    """The site path of a story's own photograph when it lives in the repo's img/ or news-img/, else ""."""
+    s = str(img or "").lstrip("/")
+    return s if s.startswith(("img/", "news-img/")) else ""
+
+
+def all_photos(root, la_records, islands):
+    """Every Life & Arts photograph once, at any size: {rel, section, island, w}. rel is the path under the site root."""
+    found, seen = [], set()
+    img_dir = os.path.join(root, "pages", "img")
+    if os.path.isdir(img_dir):
+        for f in sorted(os.listdir(img_dir)):
+            low = f.lower()
+            if not low.endswith(IMG_EXT) or low.startswith(PHOTO_EXCLUDE) or low in NOT_LIFE_ARTS:
+                continue
+            s = image_size(os.path.join(img_dir, f))
+            if not s:
+                continue
+            rel = "la/img/" + f
+            found.append({"rel": rel, "section": photo_section(f), "island": island_for_file(f, islands), "w": s[0]})
+            seen.add(rel)
+    for rel, sec in LEGACY_SECTION.items():
+        s = image_size(os.path.join(root, rel))
+        if s and rel not in seen:
+            found.append({"rel": rel, "section": sec, "island": island_for_file(os.path.basename(rel), islands), "w": s[0]})
+            seen.add(rel)
+    # A story's own photograph joins the section its story is filed to, unless it is already placed above.
+    for a in la_records:
+        rel = story_photo_rel(a.get("img"))
+        base = os.path.basename(rel).lower()
+        if not rel or base.startswith(PHOTO_EXCLUDE) or "sport" in base or base in NOT_LIFE_ARTS:
             continue
-        if not big_enough(os.path.join(img_dir, f)):
+        if rel in seen:
+            for p in found:
+                if p["rel"] == rel and not p["island"]:
+                    p["island"] = island_of(a) or island_for_file(base, islands)
             continue
-        groups[photo_section(f)].append(f)
-    return groups
+        s = image_size(os.path.join(root, rel))
+        if not s:
+            continue
+        found.append({"rel": rel, "section": section_of(a), "island": island_of(a) or island_for_file(base, islands), "w": s[0]})
+        seen.add(rel)
+    return found
+
+
+def group(photos):
+    """Photographs grouped by section key, full-width ones first so the lead image is the sharpest one."""
+    g = {k: [] for k, _t, _b, _r in SECTIONS}
+    for p in sorted(photos, key=lambda p: (p["w"] < MIN_PX, p["rel"])):
+        g[p["section"]].append(p)
+    return g
 
 
 def interleave(groups):
@@ -338,9 +431,9 @@ STAY_CSS = """
 .lah-item:hover .lah-ih{color:var(--red)}
 .lah-ithumb{aspect-ratio:4/3;background:var(--bronze);overflow:hidden}
 .lah-ithumb img{width:100%;height:100%;object-fit:cover;display:block}
-.lah-ie{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7d776b}
-.lah-ih{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:32px;line-height:1.12;margin:8px 0 0;color:var(--ink);transition:color .15s}
-.lah-ip{font-family:'Source Serif 4',Georgia,serif;font-size:20px;line-height:1.5;color:#3c3830;margin:10px 0 0}
+.lah-ie{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7d776b}
+.lah-ih{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:26px;line-height:1.12;margin:8px 0 0;color:var(--ink);transition:color .15s}
+.lah-ip{font-family:'Source Serif 4',Georgia,serif;font-size:19px;line-height:1.5;color:#3c3830;margin:10px 0 0}
 .lah-none{font-family:'Source Serif 4',Georgia,serif;font-size:17px;color:var(--muted);margin:10px 0 0}
 @media(max-width:900px){
   .lah-stay{grid-template-columns:1fr;height:auto}
@@ -350,14 +443,14 @@ STAY_CSS = """
 }
 @media(max-width:560px){
   .lah-item{grid-template-columns:1fr;gap:14px}
-  .lah-ih{font-size:26px}
+  .lah-ih{font-size:24px}
   .lah-ip{font-size:18px}
 }
 .lah-modal{position:fixed;inset:0;z-index:10000;background:rgba(10,22,38,.74);display:flex;align-items:center;justify-content:center;padding:24px}
 .lah-modal[hidden]{display:none}
-.lah-mpanel{position:relative;background:#fff;width:min(1040px,100%);max-height:calc(100vh - 48px);overflow-y:auto;box-shadow:0 24px 80px rgba(0,0,0,.45);font-family:Inter,sans-serif;color:#1b1a17}
+.lah-mpanel{position:relative;background:#fff;width:min(880px,100%);max-height:calc(100vh - 48px);overflow-y:auto;box-shadow:0 24px 80px rgba(0,0,0,.45);font-family:Inter,sans-serif;color:#1b1a17}
 .lah-mclose{position:absolute;top:16px;right:16px;z-index:3;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#13294b;font-size:32px;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
-.lah-mstage{position:relative;height:min(54vh,560px);background:#0d1b2a}
+.lah-mstage{position:relative;width:100%;aspect-ratio:16/9;max-height:50vh;background:#0d1b2a}
 .lah-mstage img{width:100%;height:100%;object-fit:cover;display:block}
 .lah-marrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#13294b;font-size:30px;line-height:1;cursor:pointer}
 .lah-mprev{left:14px}
@@ -369,13 +462,13 @@ STAY_CSS = """
 .lah-thumb.on{border-color:#c9a24a}
 .lah-mbody{padding:12px 36px 36px}
 .lah-me{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b8903a}
-.lah-mh{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:40px;line-height:1.1;margin:10px 0 14px;color:#13294b}
+.lah-mh{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:28px;line-height:1.1;margin:10px 0 14px;color:#13294b}
 .lah-mp{font-family:'Source Serif 4',Georgia,serif;font-size:21px;line-height:1.5;color:#2a2a2a;margin:0}
 @media(max-width:560px){
   .lah-modal{padding:0}
   .lah-mpanel{max-height:100vh;height:100vh}
-  .lah-mstage{height:42vh}
-  .lah-mh{font-size:30px}
+  .lah-mstage{aspect-ratio:auto;height:42vh}
+  .lah-mh{font-size:24px}
   .lah-mbody{padding:12px 20px 28px}
   .lah-mp{font-size:18px}
 }
@@ -490,6 +583,7 @@ MODAL_JS = """
     idx=(i+cur.photos.length)%cur.photos.length;
     var p=cur.photos[idx];
     img.src=p.src; img.alt=p.alt||'';
+    img.style.objectFit=(p.w&&p.w<1200)?'contain':'cover';
     cnt.textContent=(idx+1)+' / '+cur.photos.length;
     var bs=thumbs.querySelectorAll('.lah-thumb');
     for(var k=0;k<bs.length;k++){ bs[k].className='lah-thumb'+(k===idx?' on':''); }
@@ -564,8 +658,8 @@ def landing_body(records, groups, slugs_unused=None):
     rows = []
     for key, title, blurb, _rx in SECTIONS:
         n = len([a for a in records if section_of(a) == key])
-        files = groups.get(key, [])
-        thumb = ("/la/img/" + files[0]) if files else ""
+        pics = groups.get(key, [])
+        thumb = ("/" + pics[0]["rel"]) if pics else ""
         eyebrow = ("%d %s filed" % (n, "story" if n == 1 else "stories")) if n else "Desk opening"
         rows.append(item_html(thumb, eyebrow, title, blurb,
                               attrs='data-lah-sec="%s" role="button" tabindex="0"' % key, anchor=key))
@@ -579,12 +673,12 @@ def landing_data(records, groups):
     data = {}
     for key, title, _blurb, _rx in SECTIONS:
         n = len([a for a in records if section_of(a) == key])
-        note = "" if groups.get(key) else " No full-size photograph is on file for this section yet."
+        note = "" if groups.get(key) else " No photograph is on file for this section yet."
         data[key] = {
             "eyebrow": "Life & Arts · All islands",
             "title": title,
             "summary": SUMMARY[key] + " " + count_line(n, "across the islands") + note,
-            "photos": [{"src": "/la/img/" + f, "alt": title} for f in groups.get(key, [])],
+            "photos": [{"src": "/" + p["rel"], "alt": title, "w": p["w"]} for p in groups.get(key, [])],
         }
     return data
 
@@ -640,14 +734,14 @@ def island_block(name, recs, photos, prefix):
     lead = ""
     for key, _t, _b, _r in SECTIONS:
         if photos.get(key):
-            lead = prefix + photos[key][0]
+            lead = prefix + photos[key][0]["rel"]
             break
     stay_img = ('<img src="%s" alt="%s">' % (esc(lead), esc(name))) if lead else ""
     rows = []
     for key, title, blurb, _rx in SECTIONS:
         ns = len([a for a in recs if section_of(a) == key])
         pics = photos.get(key, [])
-        thumb = (prefix + pics[0]) if pics else ""
+        thumb = (prefix + pics[0]["rel"]) if pics else ""
         eyebrow = ("%d %s filed" % (ns, "story" if ns == 1 else "stories")) if ns else "Desk opening"
         rows.append(item_html(thumb, eyebrow, title, blurb,
                               attrs='data-lah-sec="%s" role="button" tabindex="0"' % key, anchor=key))
@@ -666,12 +760,12 @@ def island_data(name, recs, photos, prefix):
     for key, title, _blurb, _rx in SECTIONS:
         ns = len([a for a in recs if section_of(a) == key])
         pics = photos.get(key, [])
-        note = "" if pics else " No full-size photograph is on file for this section yet."
+        note = "" if pics else " No photograph is on file for this section yet."
         data[key] = {
             "eyebrow": "Life & Arts · " + name,
             "title": title,
             "summary": SUMMARY[key] + " " + count_line(ns, "from " + name) + note,
-            "photos": [{"src": prefix + f, "alt": "%s, %s" % (name, title)} for f in pics],
+            "photos": [{"src": prefix + p["rel"], "alt": "%s, %s" % (name, title), "w": p["w"]} for p in pics],
         }
     return data
 
@@ -704,8 +798,10 @@ def build(root, out, arts, story_slugs):
     la_records.sort(key=lambda a: str(a.get("filed") or ""), reverse=True)
 
     # Landing: the hero and the left-hand photograph share one Life & Arts photograph that changes every hour.
-    groups = landing_photos(img_dir)
-    pool = ["/la/img/" + f for f in interleave(groups)] or photo_pool(root)
+    # Every photograph, at any size, fills the popups. Only those at least MIN_PX wide reach the hero rotation.
+    photos = all_photos(root, la_records, islands)
+    groups = group(photos)
+    pool = ["/" + p["rel"] for p in interleave(group([p for p in photos if p["w"] >= MIN_PX]))] or photo_pool(root)
     first_bg = pool[0] if pool else ""
     bg_landing = '<div class="lah-bg" id="lahBg" style="background-image:url(\'%s\')"></div>' % esc(first_bg)
     find_map = {name: "/island/%s" % f for name, f, _slug in islands}
@@ -738,8 +834,8 @@ def build(root, out, arts, story_slugs):
         s = re.sub(r"<!--lah-modal-start-->.*?<!--lah-modal-end-->", "", s, flags=re.S)
         s = re.sub(r'<section class="lah-island" id="lifestyle-and-arts">.*?(?=<footer class="lfoot"|</body>)', "", s, flags=re.S)
         recs = [a for a in la_records if norm(island_of(a)) == norm(name)]
-        photos = island_photos(img_dir, slug)
-        block = island_block(name, recs, photos, "../la/img/")
+        here = group([p for p in photos if norm(p["island"]) == norm(name)])
+        block = island_block(name, recs, here, "../")
         i = s.find('<footer class="lfoot"')
         if i < 0:
             i = s.find("</body>")
@@ -748,11 +844,11 @@ def build(root, out, arts, story_slugs):
         s = s[:i] + block + s[i:]
         j = s.rfind("</body>")
         if j >= 0:
-            s = s[:j] + modal_block(island_data(name, recs, photos, "../la/img/")) + s[j:]
+            s = s[:j] + modal_block(island_data(name, recs, here, "../")) + s[j:]
         open(path, "w", encoding="utf-8").write(s)
         injected += 1
-    print("lifestyle and arts: landing page with %d full-size photographs; section added to %d island pages; %d stories filed"
-          % (len(interleave(groups)), injected, len(la_records)))
+    print("lifestyle and arts: %d photographs (%d in the hero rotation); section added to %d island pages; %d stories filed"
+          % (len(photos), len(pool), injected, len(la_records)))
 
 
 def patch_menu(out):
