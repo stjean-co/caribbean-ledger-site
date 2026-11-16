@@ -366,7 +366,7 @@ for a in arts:
     caribbean_pool.append(_irec)
     for _fs,_fn,_ff,_fp in ISLAND_FEEDS:
         if _fs=='nevis' and str(a.get('island') or '').strip().lower()!='nevis' and (a.get('id') in {'skn_retail_bond_0924','skn_retail_bond_1007','20261024-kn-retail-bond','caribbean_sweep_0926'} or 'kitts' in str(a.get('sub') or '').lower()): continue
-        if a.get("allIslands") or ISLAND_FEED_RX[_fs].search(_ihay) or str(a.get("island") or "").strip().lower()==_fn.lower():
+        if a.get("allIslands") or _fs in (a.get("islands") or []) or ISLAND_FEED_RX[_fs].search(_ihay) or str(a.get("island") or "").strip().lower()==_fn.lower():
             island_pools[_fs].append(_irec)
 lis="\n".join(f"<li><a href='.{u[len('/stories'):]}'>{esc(h)}</a> <span class='m'>{esc(s)}{(' · '+esc(f)) if f else ''}</span></li>" for h,u,s,f in idx)
 open(f"{OUT}/stories/index.html","w",encoding="utf-8").write(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%27100%27%20r%3D%2796%27%20fill%3D%27%23000000%27%2F%3E%3Ctext%20x%3D%27100%27%20y%3D%27129%27%20fill%3D%27%23FFFFFF%27%20font-family%3D%27Georgia%2Cserif%27%20font-weight%3D%27900%27%20font-size%3D%2778%27%20text-anchor%3D%27middle%27%20letter-spacing%3D%27-4%27%3ETCL%3C%2Ftext%3E%3C%2Fsvg%3E">
