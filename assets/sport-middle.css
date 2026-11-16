@@ -24,7 +24,9 @@ body .sp-page .card p{font-family:'Source Serif 4',Georgia,serif!important;font-
 /* middle-column cards: bronze panel under the photograph */
 body .sp-page .h3-center .card{background:#F4E3D3!important;border:0!important;border-radius:0!important;
   box-shadow:none!important;padding:0 0 22px!important;overflow:hidden}
-body .sp-page .h3-center .card .v{margin:0!important;border-radius:0!important}
+body .sp-page .h3-center .card .v{margin:0!important;border-radius:0!important;box-shadow:0 16px 0 0 #F9F4E8}
+/* featured lead: same cream gap between photo and panel */
+body .sp-page .spf-vis{margin-bottom:16px!important}
 body .sp-page .h3-center .card .v img,
 body .sp-page .h3-center .card .v video{display:block;width:100%}
 body .sp-page .h3-center .card > .e,
