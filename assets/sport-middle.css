@@ -25,6 +25,8 @@ body .sp-page .card p{font-family:'Source Serif 4',Georgia,serif!important;font-
 body .sp-page .h3-center .card{background:#F4E3D3!important;border:0!important;border-radius:0!important;
   box-shadow:none!important;padding:0 0 22px!important;overflow:hidden}
 body .sp-page .h3-center .card .v{margin:0!important;border-radius:0!important;box-shadow:0 16px 0 0 #F9F4E8}
+/* title: three lines, left aligned. standfirst: two lines (already clamped above) */
+body .sp-page .h3-center .card h3,body .sp-page .spf-h{text-align:left!important;hyphens:manual!important;display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 /* featured lead: same cream gap between photo and panel */
 body .sp-page .spf-vis{margin-bottom:16px!important}
 body .sp-page .h3-center .card .v img,
