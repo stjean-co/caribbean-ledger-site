@@ -86,7 +86,7 @@ if len(_big) > 1:
     raise SystemExit("BUILD REFUSED: %d stories are marked bigRead in content/articles.json (exactly one allowed): %s" % (len(_big), ", ".join(_big)))
 _front = sync_art(_front, arts, archive)
 # Editor's pick (homepage top-right column). Change EDITORS_PICK_ID to move the slot to another story.
-EDITORS_PICK_ID = "feat-schoolboy-crown-2026-11-14"
+EDITORS_PICK_ID = "20261116-economy-chicos-caribbean-hotel-lenders"
 _ep_old = "var _epArt = ART.filter(function(a){return a&&a.id==='20261113-ht-feature';})[0] || null;"
 _ep_new = "var _epArt = ART.filter(function(a){return a&&a.id==='%s';})[0] || null;" % EDITORS_PICK_ID
 if _front.count(_ep_old) == 1:
