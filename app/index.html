@@ -11663,7 +11663,7 @@ function closeCareersMenu(){var m=document.getElementById('crMenu');if(m)m.class
 function careersBody(){
   const card='background:#fff;border:1px solid var(--rule);border-radius:8px;padding:26px 24px;box-shadow:0 1px 2px rgba(0,0,0,.04)';
   const label='font-family:\'JetBrains Mono\',monospace;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d,#8a6d2b)';
-  const head='font-family:Fraunces,Georgia,serif;font-size:30px;line-height:1.15;margin:0 0 8px;color:#1a1a1a';
+  const head='font-family:Fraunces,Georgia,serif;font-size:26px;line-height:1.15;margin:0 0 8px;color:#1a1a1a';
   const css=`<style>
   html.np-solo:has(.cr-bar),html.np-solo:has(.cr-bar) body{height:auto!important;overflow:visible!important}
   html.np-solo #headerAd,html.np-solo .pillbar,html.np-solo .ad-leaderboard,html.np-solo #topticker,html.np-solo .ticker{display:none!important}
@@ -11675,15 +11675,15 @@ function careersBody(){
   .cr-hero-in{position:relative;padding:48px 6vw 52px;max-width:1180px;width:100%;box-sizing:border-box;margin:0 auto}
   .cr-wrap{max-width:1180px;margin:0 auto;padding:0 6vw}
   .cr-vac{display:grid;grid-template-columns:1fr 1fr;min-height:320px}
-  .cr-vac-l{background:#B89849;color:#1a1a1a;padding:40px;display:flex;align-items:flex-end}
+  .cr-vac-l{background:#EDE0C4;color:#1a1a1a;padding:40px;display:flex;align-items:flex-end}
   .cr-vac-r{background:#FBF6E9;padding:40px;display:flex;flex-direction:column;justify-content:space-between}
   .cr-two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
   .cr-box{display:flex;flex-direction:column;background:#fff}
   .cr-pic{aspect-ratio:16/10;background:#e6dcc4;display:flex;align-items:flex-end;padding:14px;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6b5a2e}
   .cr-pic img{width:100%;height:100%;object-fit:cover;display:block}
-  .cr-bronze{background:#B89849;color:#1a1a1a;padding:28px 28px 30px;flex:1;display:flex;flex-direction:column}
-  .cr-bronze h3{font-family:Fraunces,Georgia,serif;font-size:28px;line-height:1.15;margin:0 0 10px}
-  .cr-bronze p{font-size:15.5px;line-height:1.55;margin:0 0 20px}
+  .cr-bronze{background:#EDE0C4;color:#1a1a1a;padding:28px 28px 30px;flex:1;display:flex;flex-direction:column}
+  .cr-bronze h3{font-family:Fraunces,Georgia,serif;font-size:20px;line-height:1.15;margin:0 0 10px}
+  .cr-bronze p{font-size:14px;line-height:1.55;margin:0 0 20px}
   .cr-link{margin-top:auto;align-self:flex-start;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#1a1a1a;text-decoration:none;border-bottom:2px solid #1a1a1a;padding-bottom:3px}
   .cr-menu{display:none;position:fixed;inset:0;z-index:300;background:rgba(8,12,18,.55)}
   .cr-menu.open{display:block}
@@ -11702,19 +11702,19 @@ function careersBody(){
    {k:"How to apply", b:"Send a short note, your best three pieces of work and the role title to careers@caribbeanledger.com.", href:"mailto:careers@caribbeanledger.com?subject=Careers%20enquiry", cta:"Email the careers desk"}
   ];
   const boxHtml=boxes.map(b=>`<article class="cr-box"><div class="cr-pic"><span>Photo to come</span></div><div class="cr-bronze"><h3>${b.k}</h3><p>${b.b}</p><a class="cr-link" href="${b.href}"${b.href.charAt(0)==='#'?` onclick="${scrollRoles}"`:''}>${b.cta} →</a></div></article>`).join('');
-  const vac=`<section class="cr-vac"><div class="cr-vac-l"><div style="font-family:Fraunces,Georgia,serif;font-size:clamp(30px,3.6vw,44px);line-height:1.1">Build the Ledger with us.</div></div><div class="cr-vac-r"><div><div style="${label}">Latest vacancies</div><div style="height:4px;width:60px;background:#1a1a1a;margin:18px 0 24px"></div><p style="font-size:18px;line-height:1.5;margin:0;color:#1a1a1a">Six roles are open ahead of the November 20, 2026 launch, across the newsroom, business and marketing.</p></div><a class="cr-link" href="#careers-roles" onclick="${scrollRoles}">Find out more →</a></div></section>`;
+  const vac=`<section class="cr-vac"><div class="cr-vac-l"><div style="font-family:Fraunces,Georgia,serif;font-size:clamp(22px,2.4vw,30px);line-height:1.1">Build the Ledger with us.</div></div><div class="cr-vac-r"><div><div style="${label}">Latest vacancies</div><div style="height:4px;width:60px;background:#1a1a1a;margin:18px 0 24px"></div><p style="font-size:15px;line-height:1.55;margin:0;color:#1a1a1a">Six roles are open ahead of the November 20, 2026 launch, across the newsroom, business and marketing.</p></div><a class="cr-link" href="#careers-roles" onclick="${scrollRoles}">Find out more →</a></div></section>`;
   const menu=`<div id="crMenu" class="cr-menu" onclick="if(event.target===this)closeCareersMenu()"><aside class="cr-panel" role="dialog" aria-label="Site menu"><button class="cr-close" onclick="closeCareersMenu()" aria-label="Close menu">&times;</button><nav class="cr-nav"><a onclick="closeCareersMenu();go('home')">Home</a><a onclick="closeCareersMenu();go('about')">About Us</a><a onclick="closeCareersMenu();go('aboutco')">Company</a><a onclick="closeCareersMenu();go('subscribe')">Services</a><a onclick="closeCareersMenu();go('careers')">Careers</a><a onclick="closeCareersMenu();go('news')">News</a><a href="mailto:info@caribbeanledger.com">Contact</a></nav></aside></div>`;
   const bar=`<header class="cr-bar"><button class="cr-burger" onclick="openCareersMenu()" aria-label="Open menu"><i></i><i></i><i></i></button></header>`;
   const hero=`<section class="cr-hero"><div class="cr-hero-in"><div style="${label};font-size:12px;color:#E7CF8E">Careers at The Caribbean Ledger</div><h1 style="font-family:Fraunces,Georgia,serif;font-size:clamp(34px,5vw,62px);line-height:1.04;letter-spacing:-.01em;margin:14px 0 16px;color:#fff;max-width:900px">Build the region's publication of record with us.</h1><p style="font-size:18px;line-height:1.55;max-width:620px;color:rgba(255,255,255,.92);margin:0">The Ledger launches November 20, 2026, starting with the newsroom that will carry it. If you hold yourself to a standard of accuracy and independence, we want to hear from you.</p></div></section>`;
   const roles=`<section id="careers-roles" style="margin-top:56px"><h2 style="${head}">Open roles</h2><p style="color:#5c5c5c;margin:0 0 24px;font-size:15px">Six roles ahead of launch. Each is open to candidates across the Caribbean and its diaspora.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px">${JOBS.map(j=>`<article style="${card};display:flex;flex-direction:column">
      <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><div style="${label}">${j.tag}</div><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;border:1px solid #d9cfb4;border-radius:99px;padding:4px 10px;white-space:nowrap;background:#FBF6E9;color:#1a1a1a">${j.type}</span></div>
-     <h3 style="font-family:Fraunces,Georgia,serif;font-size:23px;line-height:1.2;margin:12px 0 6px;color:#1a1a1a">${j.t}</h3>
+     <h3 style="font-family:Fraunces,Georgia,serif;font-size:19px;line-height:1.25;margin:12px 0 6px;color:#1a1a1a">${j.t}</h3>
      <div style="font-size:13px;color:#5c5c5c;margin-bottom:12px">◍ ${j.loc}</div>
-     <p style="font-size:15px;line-height:1.55;margin:0 0 12px;color:#1a1a1a">${j.lede}</p>
-     <p style="font-size:14px;line-height:1.55;margin:0 0 14px;color:#1a1a1a">${j.role}</p>
+     <p style="font-size:14px;line-height:1.55;margin:0 0 12px;color:#1a1a1a">${j.lede}</p>
+     <p style="font-size:13px;line-height:1.55;margin:0 0 14px;color:#1a1a1a">${j.role}</p>
      <div style="font-size:13px;margin-bottom:4px"><b style="color:#1a1a1a">What we look for</b></div>
-     <ul style="margin:0 0 18px;padding-left:18px;font-size:13.5px;line-height:1.55;color:#1a1a1a">${j.need.map(n=>`<li>${n}</li>`).join('')}</ul>
-     <a href="mailto:careers@caribbeanledger.com?subject=Application: ${encodeURIComponent(j.t)}" style="margin-top:auto;align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#fff;background:#1a2433;padding:12px 18px;border-radius:4px;text-decoration:none">Apply for this role →</a>
+     <ul style="margin:0 0 18px;padding-left:18px;font-size:12.5px;line-height:1.55;color:#1a1a1a">${j.need.map(n=>`<li>${n}</li>`).join('')}</ul>
+     <div style="margin-top:auto;font-size:13px;line-height:1.5;color:#1a1a1a">Send your resume to <a href="mailto:careers@caribbeanledger.com?subject=Application: ${encodeURIComponent(j.t)}" style="font-weight:700;color:#1a1a1a">careers@caribbeanledger.com</a>, with the role title in the subject line.</div>
    </article>`).join('')}</div></section>`;
   return `${css}${menu}${bar}${hero}<div class="cr-wrap"><div style="margin-top:28px">${vac}</div><section class="cr-two" style="margin-top:28px">${boxHtml}</section>${roles}</div>`;
 }
