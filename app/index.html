@@ -17295,12 +17295,12 @@ a{color:inherit;text-decoration:none}
 .hr .d{font-family:var(--serif);font-weight:800;font-size:17px}
 .hr .pp{font-family:var(--mono);font-size:9px;color:var(--cool)}
 .days10{display:flex;flex-direction:column}
-.d10{display:grid;grid-template-columns:62px 26px 1fr 92px;align-items:center;gap:12px;padding:11px 2px;border-top:1px solid var(--rule2)}
+.d10{display:grid;grid-template-columns:62px 26px 56px 1fr 92px;align-items:center;gap:12px;padding:11px 2px;border-top:1px solid var(--rule2);position:relative;overflow:hidden;animation:d10in .5s ease both;animation-delay:calc(var(--i,0)*55ms)}
 .d10:first-child{border-top:0}
 .d10 .dn{font-family:var(--serif);font-weight:700;font-size:15px}
-.d10 .ic{width:22px;height:22px;color:var(--ink2)}
-.d10 .track{position:relative;height:6px;background:var(--rule2);border-radius:3px}
-.d10 .fill{position:absolute;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--cool),#c9a24a,var(--warm))}
+.d10 .ic{width:24px;height:24px;color:var(--ink2);padding:0;margin:0;background:none;border:0;border-radius:0;box-shadow:none}.d10 .dn{color:var(--ink)}.d10 .ic svg{width:100%;height:100%;display:block}
+.d10 .track{position:relative;height:8px;background:var(--rule2);border-radius:4px}
+.d10 .fill{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--cool);transform-origin:left center;animation:growbar .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*55ms + 180ms)}.d10 .fill::before,.d10 .fill::after{content:'';position:absolute;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;border:2px solid #fff;box-sizing:border-box;box-shadow:0 1px 3px rgba(0,0,0,.25)}.d10 .fill::before{left:-7px;background:var(--cool)}.d10 .fill::after{right:-7px;background:var(--warm)}.d10 > *:not(.rain-bg){position:relative;z-index:1}.d10 .rain-bg{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(47,111,143,.08),rgba(47,111,143,.03))}.d10 .rain-bg i{position:absolute;top:-30px;width:2px;height:20px;border-radius:2px;rotate:14deg;background:linear-gradient(180deg,rgba(47,111,143,0),rgba(47,111,143,.85));animation-name:rainfall;animation-timing-function:linear;animation-iteration-count:infinite}.d10-head+.d10{border-top:0}.d10.is-wet .ic svg{animation:bob 2.2s ease-in-out infinite}.d10 .pc{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--cool);letter-spacing:.02em}.d10-cap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--mut);padding:0 2px 12px}.d10-leg{display:inline-flex;gap:14px;align-items:center}.d10-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}.d10-head{display:grid;grid-template-columns:62px 26px 56px 1fr 92px;gap:12px;padding:0 2px 8px;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}@keyframes growbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes d10in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@keyframes rainfall{from{transform:translateY(0)}to{transform:translateY(110px)}}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}@media(max-width:560px){.d10,.d10-head{grid-template-columns:44px 22px 1fr 78px;gap:8px}.d10 .pc,.d10-head span:nth-child(3),.d10-head span:nth-child(4){display:none}.d10 .dn{font-size:14px}.d10 .rng{font-size:14px}.d10 .rng .lo{margin-left:6px}.d10-cap{font-size:10px}}@media (prefers-reduced-motion:reduce){.d10,.d10 .fill,.d10 .rain-bg i,.d10.is-wet .ic svg{animation:none!important}}
 .d10 .rng{font-family:var(--serif);text-align:right;font-weight:700;font-size:15px}
 .d10 .rng .lo{color:var(--mut);font-weight:400;margin-left:8px}
 
@@ -17882,10 +17882,18 @@ function loadDetail(lat,lon,name){
     }
     $('hours').innerHTML='<div class="hr-set">'+rows+'</div><div class="hr-set hr-dup" aria-hidden="true">'+rows+'</div>';
     // 10-day
-    var mins=dy.temperature_2m_min.map(r0),maxs=dy.temperature_2m_max.map(r0),lo=Math.min.apply(null,mins),hi2=Math.max.apply(null,maxs),span=hi2-lo||1,ds='';
-    for(var m=0;m<dy.time.length;m++){var lw=mins[m],hw=maxs[m],l=((lw-lo)/span)*100,w=((hw-lw)/span)*100,di=codeInfo(dy.weather_code[m]);
-      ds+='<div class="d10"><div class="dn">'+dayShort(dy.time[m],m)+'</div><div class="ic">'+icon(di.k,false)+'</div>'+
-        '<div class="track"><div class="fill" style="left:'+l+'%;width:'+Math.max(w,5)+'%"></div></div>'+
+    var mins=dy.temperature_2m_min.map(r0),maxs=dy.temperature_2m_max.map(r0),pps=dy.precipitation_probability_max||[],lo=Math.min.apply(null,mins),hi2=Math.max.apply(null,maxs),span=hi2-lo||1;
+    var ds='<div class="d10-cap"><span>Bars run from each day\'s low to its high, on one scale for all ten days.</span><span class="d10-leg"><span><i style="background:var(--cool)"></i>Low</span><span><i style="background:var(--warm)"></i>High</span></span></div>'+
+      '<div class="d10-head"><span>Day</span><span></span><span>Rain</span><span>Temperature range</span><span style="text-align:right">High / low</span></div>';
+    for(var m=0;m<dy.time.length;m++){
+      var lw=mins[m],hw=maxs[m],l=((lw-lo)/span)*100,w=((hw-lw)/span)*100,di=codeInfo(dy.weather_code[m]),rp=+(pps[m]||0),wet=(di.k==='rain')||rp>=40,n=rp>0?Math.round(rp/100*22)+4:0,rain='';
+      if(wet){for(var q=0;q<n;q++){var sx=(q*37)%100,sd=(0.8+((q*13)%10)/10).toFixed(2),sdl=(-((q*7)%20)/10).toFixed(2);rain+='<i style="left:'+sx+'%;animation-duration:'+sd+'s;animation-delay:'+sdl+'s"></i>';}}
+      ds+='<div class="d10'+(wet?' is-wet':'')+'" style="--i:'+m+'">'+
+        (wet?'<div class="rain-bg" aria-hidden="true">'+rain+'</div>':'')+
+        '<div class="dn">'+dayShort(dy.time[m],m)+'</div>'+
+        '<div class="ic">'+icon(di.k,false)+'</div>'+
+        '<div class="pc" title="Chance of rain">'+(rp>0?rp+'%':'')+'</div>'+
+        '<div class="track"><div class="fill" style="left:'+l+'%;width:'+Math.max(w,4)+'%"></div></div>'+
         '<div class="rng">'+hw+'°<span class="lo">'+lw+'°</span></div></div>';
     }
     $('days10').innerHTML=ds;
