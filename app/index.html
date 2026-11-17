@@ -4145,15 +4145,15 @@ var TV_WATCH=[
   {name:"Guyana's oil boom and its challenges",sub:'Talk to Al Jazeera'},
   {name:'Julien Alfred takes 100m gold, Paris 2024',sub:'St. Lucia, Olympic champion'}
 ];
-var TV_MOST_N=5, TV_LEFT_N=6;
+var TV_MOST_N=8, TV_LEFT_N=8;
 var TV_SLOT={LEDGER:'Ledger TV',OPEN:'Ledger TV',FEATURE:'Features',TOURISM:'Tourism',ECONOMY:'Economy'};
 function tvHomeBand(){
   setTimeout(function(){
     tvLoadText().then(function(t){
       try{
         var f=document.getElementById('tvHomeFrame');
-        if(f&&!f.getAttribute('data-filled')){f.srcdoc=t; f.setAttribute('data-filled','1');}
-        tvFit();
+        if(f&&!f.getAttribute('data-filled')){f.srcdoc=t.replace('<body>','<body class="embed">'); f.setAttribute('data-filled','1');}
+        tvFit(); tvBalance();
       }catch(e){}
     });
   },0);
@@ -4163,7 +4163,7 @@ function tvHomeBand(){
   function mrRow(a,i){return '<div class="mrow"><div class="mrn">'+(i+1)+'</div><div class="bd"><div class="e">'+esc(a.eyebrow||a.sec||'')+'</div><h4 onclick="open_(\''+esc(a.id)+'\')">'+esc(a.headline)+'</h4></div></div>';}
   /* Stories held off the Ledger TV band's Latest list (kept on their section pages). Removing them does not pull replacements in: the list is cut to the five rows first. */
   var _tvSkipL=['20261106-policy-skn-step-permanent-path','20261109-ly-paraguay-ueno-investigation'];
-  var _tvSkipHL=[/^Mia Mottley takes the debt-and-climate/i,/^A Milan court puts Revolut/i];
+  var _tvSkipHL=[/^Mia Mottley takes the debt-and-climate/i,/^A Milan court puts Revolut/i,/^Guyana stands weeks from a million/i,/^A year after Melissa/i,/^Glenmuir and Cornwall set the pace/i];
   var kept=pool.filter(function(a){return _tvSkipL.indexOf(a.id)<0 && !/former state-company|Sint Maarten.s utility/i.test(a.headline||'') && !_tvSkipHL.some(function(re){return re.test(a.headline||'');});});
   var left=kept.slice(0,TV_LEFT_N).map(row).join('');
   var most=kept.slice(6,6+TV_MOST_N).map(mrRow).join('');
@@ -4217,6 +4217,35 @@ function tvHomeBand(){
     '</div>'+
   '</section>';
 }
+function tvBalance(){
+  try{
+    var tv=document.querySelector('.tvb-tv'), l=document.querySelector('.tvb-l'), r=document.querySelector('.tvb-r');
+    if(!tv||!l||!r)return;
+    var lrows=Array.prototype.slice.call(l.querySelectorAll('.tvb-row'));
+    var rrows=Array.prototype.slice.call(r.querySelectorAll('.mrow'));
+    lrows.concat(rrows).forEach(function(x){x.style.display='';x.style.paddingTop='';x.style.paddingBottom='';});
+    if(window.matchMedia&&window.matchMedia('(max-width:900px)').matches)return;
+    var px=function(v){return parseFloat(v)||0;};
+    var pad=function(el){var c=getComputedStyle(el);return px(c.paddingTop)+px(c.paddingBottom);};
+    var outer=function(el){var c=getComputedStyle(el);return el.offsetHeight+px(c.marginTop)+px(c.marginBottom);};
+    var target=pad(tv);
+    Array.prototype.forEach.call(tv.children,function(ch){target+=outer(ch);});
+    var fill=function(col,list){
+      var base=pad(col)+outer(col.querySelector('.tvb-lab'));
+      var used=base, n=0, shown=[];
+      for(var i=0;i<list.length;i++){
+        var h=outer(list[i]);
+        if(n>0 && used+h>target){list[i].style.display='none';continue;}
+        used+=h; n++; shown.push(list[i]);
+      }
+      var per=(target-used)/Math.max(1,shown.length);
+      if(per>0) shown.forEach(function(x){var c=getComputedStyle(x);x.style.paddingTop=(px(c.paddingTop)+per/2)+'px';x.style.paddingBottom=(px(c.paddingBottom)+per/2)+'px';});
+    };
+    fill(l,lrows);
+    fill(r,rrows);
+  }catch(e){}
+}
+
 function tvFit(){
   try{
     var st=document.getElementById('tvStage'), f=document.getElementById('tvHomeFrame');
@@ -4225,7 +4254,8 @@ function tvFit(){
     f.style.transform='scale('+k+')';
   }catch(e){}
 }
-window.addEventListener('resize',function(){try{tvFit();}catch(e){}});
+window.addEventListener('resize',function(){try{tvFit();tvBalance();}catch(e){}});
+try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){tvBalance();});}catch(e){}
 window.addEventListener('message',function(e){
   var d=e.data&&e.data.ledgerTVNow; if(!d)return;
   try{
