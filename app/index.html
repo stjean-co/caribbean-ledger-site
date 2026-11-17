@@ -17276,7 +17276,34 @@ a{color:inherit;text-decoration:none}
 .playrow{display:flex;align-items:center;gap:10px}
 .pbtn{width:34px;height:34px;border-radius:50%;border:1px solid var(--rule);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink)}
 .stime{font-family:var(--mono);font-size:11px;color:var(--mut);min-width:110px;text-align:right}.stime b{color:var(--ink)}
-#stormmap{height:440px;width:100%;background:#dfe7ea;position:relative;overflow:hidden}.wxm-l{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none}.wxm-t{position:absolute;width:256px;height:256px;display:block;max-width:none}.wxm-nhc{width:100%;height:100%;object-fit:fill;transition:opacity .3s}.wxm-dot{position:absolute;left:50%;top:50%;width:13px;height:13px;margin:-6px 0 0 -6px;border-radius:50%;background:#0B2545;border:2px solid #fff;box-shadow:0 0 0 3px rgba(11,37,69,.25);z-index:500}.wxm-zoom{position:absolute;left:10px;top:10px;z-index:600;display:flex;flex-direction:column;border-radius:6px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.25)}.wxm-zoom button{width:30px;height:30px;border:0;background:#fff;color:#0B2545;font:700 18px/1 var(--mono);cursor:pointer}.wxm-zoom button+button{border-top:1px solid #ddd}
+#stormmap{height:440px;width:100%;background:#dfe7ea;position:relative;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}#stormmap.wxm-grab{cursor:grabbing}#stormmap:fullscreen{height:100vh!important;width:100vw!important;border-radius:0}.wxm-l{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none}.wxm-t{position:absolute;width:256px;height:256px;display:block;max-width:none}.wxm-nhc{width:100%;height:100%;object-fit:fill;transition:opacity .3s}.wxm-dot{position:absolute;left:50%;top:50%;width:13px;height:13px;margin:-6px 0 0 -6px;border-radius:50%;background:#0B2545;border:2px solid #fff;box-shadow:0 0 0 3px rgba(11,37,69,.25);z-index:500}.wxm-zoom{position:absolute;left:10px;top:10px;z-index:600;display:flex;flex-direction:column;border-radius:6px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.25)}.wxm-zoom button{width:30px;height:30px;border:0;background:#fff;color:#0B2545;font:700 18px/1 var(--mono);cursor:pointer}.wxm-zoom button+button{border-top:1px solid #ddd}
+
+.wxm-fs{position:absolute;right:10px;top:10px;z-index:600;width:32px;height:32px;border-radius:6px;border:0;background:#fff;color:#0B2545;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.25);padding:0}
+.wxm-city{position:absolute;z-index:560;display:flex;align-items:center;gap:5px;white-space:nowrap;font:600 10px/1 var(--mono);letter-spacing:.02em;color:#0B2545;background:rgba(255,255,255,.9);border:0;border-radius:999px;padding:4px 8px 4px 6px;box-shadow:0 1px 3px rgba(0,0,0,.22);cursor:pointer}
+.wxm-city:before{content:'';width:6px;height:6px;border-radius:50%;background:#0B2545;flex:none}
+.wxm-city:hover{background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.wxtl{position:absolute;left:14px;right:14px;bottom:14px;z-index:620;background:rgba(252,248,238,.95);border:1px solid var(--rule);border-radius:14px;padding:9px 14px 10px;box-shadow:0 4px 16px rgba(11,37,69,.22);font-family:var(--mono);color:var(--ink);cursor:default}
+.wxtl-top{display:flex;align-items:center;gap:8px}
+.wxtl-btn{width:32px;height:32px;flex:none;border-radius:50%;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.wxtl-btn svg{width:12px;height:12px;fill:currentColor}
+.wxtl-prev,.wxtl-next{font:600 18px/1 var(--mono)}
+.wxtl-cur{flex:1;min-width:0;text-align:center;font-size:12px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wxtl-cur b{color:var(--ink);font-weight:700}
+.wxtl-cur .fc{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:#9E1B32;border-radius:999px;padding:3px 8px;margin-right:8px;vertical-align:1px}
+.wxtl-cur .fc.nw{background:#1f7a4d}
+.wxtl-slide{display:flex;align-items:center;gap:10px;margin-top:9px}
+.wxtl-t{font-size:10.5px;color:var(--mut);white-space:nowrap;min-width:72px}
+.wxtl-t.r{text-align:right}
+.wxtl-track{position:relative;flex:1;height:22px;display:flex;align-items:center}
+.wxtl-bar{position:absolute;left:8px;right:8px;top:50%;height:6px;margin-top:-3px;border-radius:3px;background:linear-gradient(90deg,#0B2545 0,#0B2545 var(--nowp,100%),#b9cad8 var(--nowp,100%),#b9cad8 100%);pointer-events:none}
+.wxtl-range{-webkit-appearance:none;appearance:none;position:relative;z-index:1;width:100%;height:22px;margin:0;background:transparent;outline:0;cursor:pointer}
+.wxtl-range::-webkit-slider-runnable-track{background:transparent;height:22px}
+.wxtl-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;margin-top:3px;border-radius:50%;background:#fff;border:3px solid #0B2545;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.wxtl-range::-moz-range-track{background:transparent}
+.wxtl-range::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:#fff;border:3px solid #0B2545}
+.wxtl-tick{position:absolute;top:3px;bottom:3px;width:2px;margin-left:-1px;background:#9E1B32;border-radius:1px;z-index:2;pointer-events:none}
+.wxtl-nowtag{position:absolute;bottom:100%;margin-bottom:1px;transform:translateX(-50%);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9E1B32;white-space:nowrap;pointer-events:none;z-index:2}
+@media(max-width:560px){.wxtl{left:8px;right:8px;bottom:8px;padding:8px 10px}.wxtl-t{display:none}.wxtl-btn{width:28px;height:28px}.wxm-city{font-size:9px}.wxm-fs{width:28px;height:28px}}
 .leaflet-container{font-family:var(--mono)}
 .panel-foot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:11px 15px;border-top:1px solid var(--rule);background:#FCF8EE;font-family:var(--mono);font-size:10px;color:var(--mut)}
 .lg-item{display:inline-flex;align-items:center;gap:6px}
@@ -17659,10 +17686,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space
             <button class="lbtn" id="lb-sat">Satellite</button>
             <button class="lbtn on" id="lb-storm">Storm tracks</button>
           </div>
-          <div class="playrow">
-            <button class="pbtn" id="playbtn" title="Play / pause"><svg id="playicon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
-            <div class="stime" id="stime">Loading radar…</div>
-          </div>
+          <div class="stime" id="radUpd">Auto-refresh every 5 min</div>
         </div>
         <div id="stormmap"></div>
         <div class="panel-foot">
@@ -17670,7 +17694,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space
           <span class="lg-item"><span class="lg-dot" style="background:#2f6f8f"></span> Depression</span>
           <span class="lg-item"><span class="lg-dot" style="background:#e9b200"></span> Tropical storm</span>
           <span class="lg-item"><span class="lg-dot" style="background:#e74c3c"></span> Hurricane</span>
-          <span class="lg-item" style="color:var(--mut)">Map: Esri · Radar: RainViewer</span><span id="sysline" style="margin-left:auto;color:var(--ink2)">Checking the basin…</span>
+          <span class="lg-item" style="color:var(--mut)">Map: Esri · Radar: RainViewer</span><span class="lg-item" style="color:var(--mut)">Drag to pan · double-click or Ctrl + scroll to zoom</span><span id="sysline" style="margin-left:auto;color:var(--ink2)">Checking the basin…</span>
         </div>
       </div>
     </div>
@@ -18121,7 +18145,11 @@ function wxStormInit(){
   var RV_URL='https://api.rainviewer.com/public/weather-maps.json';
   var NHC_EXPORT='https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/NHC_tropical_weather/MapServer/export';
   var M=20037508.342789244;
-  var st=$('stime');
+  var tl=document.createElement('div');tl.className='wxtl';
+  tl.innerHTML='<div class="wxtl-top"><button type="button" class="wxtl-btn wxtl-prev" aria-label="Previous frame">&#8249;</button><button type="button" class="wxtl-btn wxtl-play" aria-label="Play or pause radar"><svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button><button type="button" class="wxtl-btn wxtl-next" aria-label="Next frame">&#8250;</button><div class="wxtl-cur" id="wxtlCur">Loading radar…</div></div>'+
+    '<div class="wxtl-slide"><span class="wxtl-t wxtl-t0"></span><div class="wxtl-track"><span class="wxtl-bar"></span><span class="wxtl-nowtag">Now</span><span class="wxtl-tick"></span><input type="range" class="wxtl-range" min="0" max="0" value="0" aria-label="Radar time"></div><span class="wxtl-t wxtl-t1 r"></span></div>';
+  box.appendChild(tl);
+  var st=tl.querySelector('#wxtlCur'),pbtn=tl.querySelector('.wxtl-play'),rng=tl.querySelector('.wxtl-range'),t0el=tl.querySelector('.wxtl-t0'),t1el=tl.querySelector('.wxtl-t1'),tick=tl.querySelector('.wxtl-tick'),tagEl=tl.querySelector('.wxtl-nowtag'),bar=tl.querySelector('.wxtl-bar');
   var view={lat:15.8,lon:-66,z:4};
   var rvHost='https://tilecache.rainviewer.com',radarF=[],satF=[],pastN=0,mode='radar',idx=0,playing=true,timer=null,retryT=null,loadedOnce=false;
   var onR=true,onS=false,onT=true;
@@ -18133,6 +18161,55 @@ function wxStormInit(){
   var zc=document.createElement('div');zc.className='wxm-zoom';zc.innerHTML='<button type="button" aria-label="Zoom in">+</button><button type="button" aria-label="Zoom out">&minus;</button>';box.appendChild(zc);
   var zb=zc.querySelectorAll('button');
   zb[0].onclick=function(){zoomBy(1);};zb[1].onclick=function(){zoomBy(-1);};
+  // full screen
+  var fsb=document.createElement('button');fsb.type='button';fsb.className='wxm-fs';fsb.setAttribute('aria-label','Full screen radar');fsb.title='Full screen';
+  fsb.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  box.appendChild(fsb);
+  if(!(document.fullscreenEnabled||document.webkitFullscreenEnabled))fsb.style.display='none';
+  fsb.onclick=function(){if(document.fullscreenElement){if(document.exitFullscreen)document.exitFullscreen();}else if(box.requestFullscreen){box.requestFullscreen().catch(function(){});}};
+  document.addEventListener('fullscreenchange',function(){setTimeout(function(){redraw();},60);});
+  // pan (drag), zoom (double-click, Ctrl + wheel)
+  var drag=null,rafP=0;
+  function ptToLL(x,y,z){var n=256*Math.pow(2,z);return {lat:180/Math.PI*Math.atan(Math.sinh(Math.PI*(1-2*y/n))),lon:x/n*360-180};}
+  box.addEventListener('pointerdown',function(e){
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    if(e.target.closest&&e.target.closest('.wxm-zoom,.wxtl,.wxm-fs,.wxm-city'))return;
+    var c=proj(view.lat,view.lon,view.z);
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,cx:c.x,cy:c.y,z:view.z,moved:false};
+  });
+  box.addEventListener('pointermove',function(e){
+    if(!drag||e.pointerId!==drag.id)return;
+    var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(!drag.moved){if(Math.abs(dx)+Math.abs(dy)<5)return;drag.moved=true;box.classList.add('wxm-grab');try{box.setPointerCapture(e.pointerId);}catch(_pc){}}
+    var ll=ptToLL(drag.cx-dx,drag.cy-dy,drag.z);
+    view.lat=Math.max(-70,Math.min(70,ll.lat));view.lon=((ll.lon+540)%360)-180;
+    if(!rafP)rafP=requestAnimationFrame(function(){rafP=0;redraw();});
+  });
+  function endDrag(e){if(!drag)return;if(e&&e.pointerId!==drag.id)return;if(drag.moved)box.__dragT=Date.now();box.classList.remove('wxm-grab');drag=null;}
+  box.addEventListener('pointerup',endDrag);box.addEventListener('pointercancel',endDrag);
+  box.addEventListener('wheel',function(e){if(!e.ctrlKey)return;e.preventDefault();var t=Date.now();if(t-(box.__wz||0)<250)return;box.__wz=t;zoomBy(e.deltaY<0?1:-1);},{passive:false});
+  box.addEventListener('dblclick',function(e){if(e.target.closest&&e.target.closest('.wxm-zoom,.wxtl,.wxm-fs,.wxm-city'))return;zoomBy(1);});
+  // city labels: tap one to load its forecast
+  var cityEls=[];
+  box.addEventListener('click',function(e){
+    var el=e.target.closest?e.target.closest('.wxm-city'):null;if(!el||!el.__p)return;
+    if(Date.now()-(box.__dragT||0)<300)return;
+    var p=el.__p;if(typeof loadDetail==='function')loadDetail(p.lat,p.lon,p.name);window.scrollTo({top:0,behavior:'smooth'});
+  });
+  function drawCities(c,z,left,top,W,H){
+    cityEls.forEach(function(el){if(el.parentNode)el.parentNode.removeChild(el);});cityEls=[];
+    var pool=(typeof WXLOC_POOL!=='undefined'&&WXLOC_POOL)?WXLOC_POOL:[],placed=[];
+    pool.forEach(function(p){
+      var q=proj(p.lat,p.lon,z),x=q.x-left,y=q.y-top,h=20,w=p.name.length*6.4+30;
+      var r={l:x,t:y-h/2,r:x+w+6,b:y+h/2};
+      if(x<8||y<8||x+w+6>W-8||y>H-120)return;
+      for(var i=0;i<placed.length;i++){var o=placed[i];if(r.l<o.r&&r.r>o.l&&r.t<o.b&&r.b>o.t)return;}
+      placed.push(r);
+      var el=document.createElement('button');el.type='button';el.className='wxm-city';el.textContent=p.name;
+      el.style.left=(x+6)+'px';el.style.top=(y-h/2)+'px';el.__p=p;
+      box.appendChild(el);cityEls.push(el);
+    });
+  }
   function zoomBy(d){var nz=Math.max(3,Math.min(7,view.z+d));if(nz!==view.z){view.z=nz;redraw(false);}}
   function proj(lat,lon,z){var n=256*Math.pow(2,z),r=lat*Math.PI/180;return {x:(lon+180)/360*n,y:(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n,n:n};}
   function tiles(parent,z,left,top,W,H,urlFn){
@@ -18157,6 +18234,7 @@ function wxStormInit(){
     var x0=left/c.n*2*M-M,x1=(left+W)/c.n*2*M-M,y1=M-top/c.n*2*M,y0=M-(top+H)/c.n*2*M;
     nhcI.src=NHC_EXPORT+'?bbox='+x0.toFixed(0)+','+y0.toFixed(0)+','+x1.toFixed(0)+','+y1.toFixed(0)+'&bboxSR=3857&imageSR=3857&size='+W+','+H+'&format=png32&transparent=true&f=image';
     nhcI.style.opacity=onT?'1':'0';
+    drawCities(c,z,left,top,W,H);
     apply();
   }
   wxRadarRedraw=function(recenter){
@@ -18165,21 +18243,29 @@ function wxStormInit(){
   };
   function setDot(){dot.title=wxRadarHome&&wxRadarHome.label?wxRadarHome.label:'';}
   function frames(){return mode==='sat'?satF:radarF;}
-  function ft(ts){try{return new Date(ts*1000).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});}catch(e){return '';}}
+  function ft(ts,tz){try{return new Date(ts*1000).toLocaleTimeString([],{hour:'numeric',minute:'2-digit',timeZoneName:tz?'short':undefined});}catch(e){return '';}}
   function show(i){
     var fr=frames();if(!fr.length)return;
     idx=(i+fr.length)%fr.length;
     var grp=mode==='sat'?satL:radL, other=mode==='sat'?radL:satL;
     for(var k=0;k<other.children.length;k++)other.children[k].style.opacity='0';
     for(var j=0;j<grp.children.length;j++)grp.children[j].style.opacity=(j===idx)?(mode==='sat'?'0.9':'0.78'):'0';
-    var tag=(mode==='radar'&&idx>=pastN)?'forecast ':'';
-    st.innerHTML=(mode==='sat'?'Satellite':'Radar')+' · <b>'+tag+ft(fr[idx].time)+'</b>';
+    var N=fr.length,isR=mode==='radar',isFc=isR&&idx>=pastN,isNow=isR&&idx===pastN-1;
+    rng.max=N-1;rng.value=idx;
+    var np=isR?(Math.max(0,pastN-1)/Math.max(1,N-1))*100:100;
+    bar.style.setProperty('--nowp',np+'%');
+    tick.style.left=tagEl.style.left='calc(8px + (100% - 16px) * '+(np/100)+')';
+    t0el.textContent=ft(fr[0].time,false);t1el.textContent=ft(fr[N-1].time,false);
+    st.innerHTML=(isFc?'<span class="fc">Forecast</span>':(isNow?'<span class="fc nw">Now</span>':''))+'<b>'+ft(fr[idx].time,true)+'</b> · '+(mode==='sat'?'Satellite':'Radar');
   }
   function step(){if(onR||onS)show(idx+1);}
-  function setIcon(){$('playicon').innerHTML=playing?'<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>':'<path d="M8 5v14l11-7z"/>';}
+  function setIcon(){pbtn.querySelector('svg').innerHTML=playing?'<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>':'<path d="M8 5v14l11-7z"/>';}
   function play(){playing=true;setIcon();if(timer)clearInterval(timer);timer=setInterval(step,700);}
   function pause(){playing=false;setIcon();if(timer){clearInterval(timer);timer=null;}}
-  $('playbtn').onclick=function(){playing?pause():play();};
+  pbtn.onclick=function(){playing?pause():play();};
+  rng.addEventListener('input',function(){pause();show(+this.value);});
+  tl.querySelector('.wxtl-prev').onclick=function(){pause();show(idx-1);};
+  tl.querySelector('.wxtl-next').onclick=function(){pause();show(idx+1);};
   function apply(){
     mode=onS?'sat':'radar';
     radL.style.display=onR||onS?'':'none';satL.style.display=onS?'':'none';
@@ -18216,6 +18302,7 @@ function wxStormInit(){
   function refresh(){
     loadFrames().then(function(ok){
       redraw();
+      if(ok){var u=document.getElementById('radUpd');if(u)u.textContent='Updated '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});}
       if(ok&&onR&&!timer&&playing)play();
     });
   }
