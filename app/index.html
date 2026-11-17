@@ -6677,7 +6677,7 @@ var capStory=take(1)[0]||null;
     +'<p class="stand">'+esc(lead1.stand||'')+'</p>'
     +'<div class="byl">By '+esc(lead1.byline||'The Caribbean Ledger')+(lead1.filed?' &middot; Filed '+esc(lead1.filed):'')+'</div>'
     +'</article>'
-    +(pair.length?'<div class="h3-secpair">'+pair.map(function(a){return cardHTML(a,true);}).join('')+'</div>':'')):'';
+    +(pair.length?spPairHTML(pair,pair.map(function(a){return a.eyebrow||a.sec||'';})):'')):'';
   var PR_CARD=(ART.filter(function(a){return a&&a.headline&&/Puerto Rico Mourns/.test(a.headline);})[0])||null;var centerMore='<div class="h3-lab" style="margin-top:30px">More in sport</div><div style="display:flex;flex-direction:column;gap:18px">'+centerMore_.map(function(a){return cardHTML(a,true);}).join('')+'</div>';
   var band1='<section class="hero"><div class="hgrid3">'
     +'<div class="h3-left"><div class="h3-lab">Sports stories</div><div class="tstory-wrap">'+leftList.map(ledTstory).join('')+'</div>'
