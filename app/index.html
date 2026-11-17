@@ -4140,6 +4140,12 @@ function tvLoadText(){
   return _tvLoading;
 }
 function tvSrcdoc(){return _tvText||'';}
+var TV_WATCH=[
+  {name:'Governor Timothy Antoine on the ECCB 2026-2031 Strategic Plan',sub:'Eastern Caribbean Central Bank'},
+  {name:"Guyana's oil boom and its challenges",sub:'Talk to Al Jazeera'},
+  {name:'Julien Alfred takes 100m gold, Paris 2024',sub:'St. Lucia, Olympic champion'}
+];
+var TV_SLOT={LEDGER:'Ledger TV',OPEN:'Ledger TV',FEATURE:'Features',TOURISM:'Tourism',ECONOMY:'Economy'};
 function tvHomeBand(){
   setTimeout(function(){
     tvLoadText().then(function(t){
@@ -4153,32 +4159,59 @@ function tvHomeBand(){
   var pool=[];
   try{pool=byRecency(allArticles().filter(function(a){return a&&a.headline&&!a.bigRead;}));}catch(e){}
   function row(a){return '<div class="tvb-row" onclick="open_(\''+esc(a.id)+'\')"><div class="tvb-ey">'+esc(a.sec||'')+'</div><div class="tvb-hl">'+esc(a.headline)+'</div></div>';}
+  function mrRow(a,i){return '<div class="mrow"><div class="mrn">'+(i+1)+'</div><div class="bd"><div class="e">'+esc(a.eyebrow||a.sec||'')+'</div><h4 onclick="open_(\''+esc(a.id)+'\')">'+esc(a.headline)+'</h4></div></div>';}
   /* Stories held off the Ledger TV band's Latest list (kept on their section pages). Removing them does not pull replacements in: the list is cut to the five rows first. */
   var _tvSkipL=['20261106-policy-skn-step-permanent-path','20261109-ly-paraguay-ueno-investigation'];
-  var left=pool.filter(function(a){return _tvSkipL.indexOf(a.id)<0 && !/former state-company|Sint Maarten.s utility/i.test(a.headline||'');}).slice(0,4).map(row).join('');
+  var kept=pool.filter(function(a){return _tvSkipL.indexOf(a.id)<0 && !/former state-company|Sint Maarten.s utility/i.test(a.headline||'');});
+  var left=kept.slice(0,6).map(row).join('');
+  var most=kept.slice(6,10).map(mrRow).join('');
+  var watch=TV_WATCH.map(function(w){return '<div class="tvb-wrow" onclick="tvOpenFull()"><div class="tvb-thumb"><span class="tvb-play">&#9654;</span></div><div class="tvb-ey">'+esc(w.sub)+'</div><div class="tvb-wt">'+esc(w.name)+'</div></div>';}).join('');
+  var follow='<div class="spfollow" style="margin-top:22px"><p>The region’s business, policy and markets, in one free morning email.</p><button class="sbb-follow" onclick="openNewsletter(&#39;The Morning Email&#39;,&#39;The region’s business and markets, in one free morning email.&#39;)">Get the newsletter &rarr;</button></div>';
   return '<section class="tvb">'+
     '<style>'+
       '.tvb{max-width:var(--w);margin:28px auto 0;padding:0 16px 26px;box-sizing:border-box;border-bottom:1px solid var(--rule)}'+
       '.tvb-hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:2px solid var(--ink)}'+
       '.tvb-hd b{font-family:\'JetBrains Mono\',monospace;font-size:11px;font-weight:700;letter-spacing:.2em;color:#8a6d2b}'+
       '.tvb-hd a{font-family:\'JetBrains Mono\',monospace;font-size:10px;letter-spacing:.14em;color:var(--ink);text-decoration:none;cursor:pointer}'+
-      '.tvb-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr)}'+
+      '.tvb-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.8fr) minmax(0,1fr);align-items:stretch}'+
       '.tvb-col{min-width:0;padding:16px 0}'+
-      '.tvb-tv{padding:16px 0 16px 24px;border-left:1px solid var(--rule)}'+
       '.tvb-l{padding-right:22px}'+
+      '.tvb-tv{padding:16px 22px;border-left:1px solid var(--rule);border-right:1px solid var(--rule)}'+
+      '.tvb-r{padding-left:22px}'+
       '.tvb-lab{font-family:\'JetBrains Mono\',monospace;font-size:10px;letter-spacing:.2em;font-weight:700;color:#6b6250;text-transform:uppercase;margin-bottom:6px}'+
       '.tvb-row{padding:12px 0;border-bottom:1px solid var(--rule);cursor:pointer}'+
       '.tvb-row:last-child{border-bottom:0}'+
       '.tvb-ey{font-family:\'JetBrains Mono\',monospace;font-size:9.5px;letter-spacing:.14em;color:#6b6250;text-transform:uppercase}'+
       '.tvb-hl{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:17px;line-height:1.22;margin-top:4px;color:var(--ink)}'+
-      '.tvb-stage{position:relative;width:100%;aspect-ratio:1280/760;overflow:hidden;border-radius:8px;background:#0b1420}'+
+      '.tvb-frame{border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:#fff}'+
+      '.tvb-stage{position:relative;width:100%;aspect-ratio:1280/760;overflow:hidden;background:#0b1420}'+
       '.tvb-stage iframe{position:absolute;left:0;top:0;width:1280px;height:760px;border:0;transform-origin:0 0}'+
-      '@media (max-width:900px){.tvb-grid{grid-template-columns:1fr}.tvb-tv{padding:16px 0;border-left:0;border-top:1px solid var(--rule)}.tvb-l{padding-right:0}}'+
+      '.tvb-strip{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;padding:12px 14px;border-top:1px solid var(--rule)}'+
+      '.tvb-now{min-width:0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}'+
+      '.tvb-now b{font-family:Fraunces,Georgia,serif;font-size:15px;line-height:1.2;color:var(--ink)}'+
+      '.tvb-pres{display:flex;align-items:center;gap:10px;flex-wrap:wrap}'+
+      '.tvb-k{font-family:\'JetBrains Mono\',monospace;font-size:9.5px;letter-spacing:.16em;color:#6b6250;text-transform:uppercase}'+
+      '.tvb-slot{font-family:\'JetBrains Mono\',monospace;font-size:11px;letter-spacing:.04em;color:#8a6d2b;border:1px dashed #B89849;border-radius:4px;padding:5px 9px;cursor:pointer;white-space:nowrap}'+
+      '.tvb-watch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}'+
+      '.tvb-wrow{display:flex;flex-direction:column;gap:7px;cursor:pointer;min-width:0}'+
+      '.tvb-thumb{position:relative;aspect-ratio:16/9;border-radius:6px;background:radial-gradient(120px 80px at 70% 0%,#16233b 0%,#0b1420 70%);display:flex;align-items:center;justify-content:center;overflow:hidden}'+
+      '.tvb-play{width:34px;height:34px;flex:none;border-radius:50%;background:#E8CF88;color:#0b1420;display:flex;align-items:center;justify-content:center;font-size:11px;padding-left:3px}'+
+      '.tvb-wt{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:14.5px;line-height:1.22;color:var(--ink);margin-top:-2px}'+
+      '@media (max-width:900px){.tvb-grid{grid-template-columns:1fr}.tvb-tv{order:-1;padding:16px 0;border-left:0;border-right:0}.tvb-l,.tvb-r{padding-left:0;padding-right:0;border-top:1px solid var(--rule)}.tvb-watch{grid-template-columns:1fr}}'+
     '</style>'+
     '<div class="tvb-hd"><b>LEDGER TV</b><a href="#" onclick="tvOpenFull();return false;">OPEN FULL SCREEN &rarr;</a></div>'+
     '<div class="tvb-grid">'+
       '<div class="tvb-col tvb-l"><div class="tvb-lab">Latest</div>'+left+'</div>'+
-      '<div class="tvb-col tvb-tv"><div class="tvb-stage" id="tvStage"><iframe id="tvHomeFrame" title="Ledger TV: the Caribbean business channel" allow="autoplay; fullscreen"></iframe></div></div>'+
+      '<div class="tvb-col tvb-tv"><div class="tvb-frame">'+
+        '<div class="tvb-stage" id="tvStage"><iframe id="tvHomeFrame" title="Ledger TV: the Caribbean business channel" allow="autoplay; fullscreen"></iframe></div>'+
+        '<div class="tvb-strip">'+
+          '<div class="tvb-now"><span class="tvb-k">Now playing</span><b id="tvNowTitle">Ledger TV</b></div>'+
+          '<div class="tvb-pres"><span class="tvb-k">Presented by</span><a class="tvb-slot" onclick="go(&#39;advertise&#39;)"><span id="tvSlot">Sponsor slot open · Ledger TV</span> &rarr;</a></div>'+
+        '</div>'+
+      '</div>'+
+        '<div class="tvb-lab" style="margin-top:18px">Watch next</div><div class="tvb-watch">'+watch+'</div>'+
+      '</div>'+
+      '<div class="tvb-col tvb-r"><div class="tvb-lab">Most read</div><div class="mread">'+most+'</div>'+follow+'</div>'+
     '</div>'+
   '</section>';
 }
@@ -4191,6 +4224,14 @@ function tvFit(){
   }catch(e){}
 }
 window.addEventListener('resize',function(){try{tvFit();}catch(e){}});
+window.addEventListener('message',function(e){
+  var d=e.data&&e.data.ledgerTVNow; if(!d)return;
+  try{
+    var t=document.getElementById('tvNowTitle'), sl=document.getElementById('tvSlot');
+    if(t) t.textContent=d.name||'Ledger TV';
+    if(sl) sl.textContent='Sponsor slot open · '+(TV_SLOT[d.seg]||'Ledger TV');
+  }catch(err){}
+});
 function tvOpenFull(){
   try{
     var w=window.open('','_blank');
