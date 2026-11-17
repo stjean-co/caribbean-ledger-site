@@ -17232,6 +17232,18 @@ a{color:inherit;text-decoration:none}
 .wxbigsearch svg{width:22px;height:22px;flex:none;color:#71798a}
 .wxbigsearch input{flex:1;min-width:0;border:0;outline:0;background:none;font-family:var(--body);font-size:15.5px;color:var(--ink);padding:11px 0}
 .wxbigsearch .go{flex:none;background:var(--navy);color:#fff;border:0;cursor:pointer;font-family:var(--mono);font-weight:700;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:10px 20px;border-radius:999px}
+.wxsg-anchor{flex:1 1 640px;min-width:260px;max-width:680px;position:relative}
+.wxsg-anchor .wxbigsearch{width:100%;max-width:none;min-width:0;flex:none}
+.wxsg{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:60;background:#fff;border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.3);max-height:min(420px,60vh);overflow-y:auto;text-align:left}
+.wxsg-head{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9E1B32;padding:12px 22px 6px}
+.wxsg-item{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid #efe7d6;padding:11px 22px;cursor:pointer;font-family:var(--body);color:var(--ink)}
+.wxsg-item:hover,.wxsg-item.on{background:#F4E3D3}
+.wxsg-n{display:block;font-family:var(--serif);font-weight:700;font-size:16px;color:var(--ink)}
+.wxsg-s{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:#6b6459;margin-top:2px}
+.wxsg-empty{font-family:var(--mono);font-size:12px;color:#6b6459;padding:14px 22px}
+.wxlc-change{border:0;cursor:pointer;line-height:1.4}
+.wxlc-change:hover{filter:brightness(1.08)}
+.wxlc-change:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .wxhero-unit{display:inline-flex;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.42);border-radius:999px;overflow:hidden}
 .wxhero-unit button{background:none;border:0;cursor:pointer;color:#fff;font-family:var(--mono);font-weight:700;font-size:12px;padding:10px 15px}
 .wxhero-unit button.on{background:#fff;color:var(--navy)}
@@ -17535,11 +17547,14 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space
   <div class="wxhero-in wxhero-in--center">
     <div class="wxhero-kick">The Caribbean Ledger &middot; Weather</div>
     <div class="wxhero-tools">
+      <div class="wxsg-anchor">
       <form class="wxbigsearch" id="srchForm" onsubmit="return false;">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
         <input id="wxsearch" placeholder="Search any city, airport or island worldwide&hellip;" autocomplete="off">
         <button class="go" id="srchGo" type="button">Search</button>
       </form>
+      <div class="wxsg" id="wxsg" hidden></div>
+      </div>
       <div class="wxhero-unit" id="unitToggle" role="group" aria-label="Temperature unit">
         <button type="button" data-u="F" class="on" onclick="wxSetUnit('F')">&deg;F</button>
         <button type="button" data-u="C" onclick="wxSetUnit('C')">&deg;C</button>
@@ -17910,13 +17925,95 @@ function ccTile(kind,label,value,overlay){return '<div class="ccx-stat"><div cla
 $('tabHourly').onclick=function(){this.classList.add('on');$('tab10').classList.remove('on');$('fcHourly').style.display='';$('fc10').style.display='none';};
 $('tab10').onclick=function(){this.classList.add('on');$('tabHourly').classList.remove('on');$('fc10').style.display='';$('fcHourly').style.display='none';};
 
-/* search */
-function doSearch(){var q=$('wxsearch').value.trim();if(!q)return;
+/* search: live suggestions as you type; 'home' mode sets the Your-location card */
+var WXS={mode:'view',items:[],idx:-1,t:null,seq:0,none:false};
+var WX_PH_DEF='Search any city, airport or island worldwide…';
+var WX_PH_HOME='Type your city or island to set your location…';
+function wxSetHome(loc){
+  WXLOC_HOME={name:loc.name,sub:loc.sub||'',lat:loc.lat,lon:loc.lon};
+  try{localStorage.setItem('wxHomeLoc',JSON.stringify(WXLOC_HOME));}catch(e){}
+  WXLOC_SIDES=wxPickSides(WXLOC_HOME);wxRenderLocCards();wxFetchCardTemps();
+  try{wxRadarCenter(loc.lat,loc.lon,loc.name);}catch(e){}
+  if(typeof loadDetail==='function')loadDetail(loc.lat,loc.lon,loc.name);
+}
+function wxGeoItem(){return {geo:true,name:'Use my current location',sub:'Uses your device GPS'};}
+function wxSgClose(){var b=document.getElementById('wxsg');if(b){b.hidden=true;b.innerHTML='';}WXS.idx=-1;}
+function wxSgRender(){
+  var b=document.getElementById('wxsg');if(!b)return;var h='';
+  if(WXS.mode==='home')h+='<div class="wxsg-head">Set your location</div>';
+  WXS.items.forEach(function(it,i){
+    h+='<button type="button" class="wxsg-item'+(i===WXS.idx?' on':'')+'" data-i="'+i+'"><span class="wxsg-n">'+wxEsc(it.name)+'</span><span class="wxsg-s">'+wxEsc(it.sub||'')+'</span></button>';
+  });
+  if(WXS.none&&!WXS.items.some(function(x){return !x.geo;}))h+='<div class="wxsg-empty">No matching places found</div>';
+  b.innerHTML=h;b.hidden=!h;
+}
+function wxUseGeo(){
+  if(!navigator.geolocation)return;
+  navigator.geolocation.getCurrentPosition(function(p){
+    var la=p.coords.latitude,lo=p.coords.longitude;
+    fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+la+'&longitude='+lo+'&localityLanguage=en')
+      .then(function(r){return r.json();})
+      .then(function(g){wxSetHome({name:g.city||g.locality||g.principalSubdivision||'Your location',sub:g.countryName||'',lat:la,lon:lo});})
+      .catch(function(){wxSetHome({name:'Your location',sub:'',lat:la,lon:lo});});
+  },function(){},{timeout:10000,maximumAge:300000});
+}
+function wxSgPick(it){
+  var home=WXS.mode==='home';
+  wxSgClose();WXS.items=[];WXS.none=false;WXS.mode='view';
+  var s=document.getElementById('wxsearch');s.value='';s.placeholder=WX_PH_DEF;
+  if(it.geo){wxUseGeo();return;}
+  if(home)wxSetHome({name:it.name,sub:it.country||it.admin1||'',lat:it.latitude,lon:it.longitude});
+  else if(typeof loadDetail==='function')loadDetail(it.latitude,it.longitude,it.name);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function wxSgInput(){
+  var q=document.getElementById('wxsearch').value.trim();
+  clearTimeout(WXS.t);WXS.none=false;
+  var geo=(WXS.mode==='home'&&navigator.geolocation)?[wxGeoItem()]:[];
+  if(q.length<2){WXS.items=geo;WXS.idx=-1;WXS.seq++;wxSgRender();return;}
+  WXS.t=setTimeout(function(){
+    var my=++WXS.seq;
+    fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=8&language=en&format=json')
+      .then(function(r){return r.json();})
+      .then(function(d){
+        if(my!==WXS.seq)return;
+        var res=(d&&d.results)||[];
+        WXS.none=res.length===0;
+        WXS.items=geo.concat(res.map(function(g){return {name:g.name,sub:[g.admin1,g.country].filter(Boolean).join(', '),country:g.country,admin1:g.admin1,latitude:g.latitude,longitude:g.longitude};}));
+        WXS.idx=-1;wxSgRender();
+      }).catch(function(){});
+  },220);
+}
+function wxSetMode(m){
+  WXS.mode=m;var s=document.getElementById('wxsearch');
+  s.placeholder=m==='home'?WX_PH_HOME:WX_PH_DEF;s.focus();
+}
+function doSearch(){
+  var it=WXS.idx>=0?WXS.items[WXS.idx]:null;
+  if(!it)it=WXS.items.filter(function(x){return !x.geo;})[0];
+  if(it&&!it.geo){wxSgPick(it);return;}
+  var q=document.getElementById('wxsearch').value.trim();if(!q)return;
   fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=1&language=en&format=json').then(function(r){return r.json();}).then(function(d){
-    if(d.results&&d.results.length){var g=d.results[0];loadDetail(g.latitude,g.longitude,g.name);window.scrollTo({top:0,behavior:'smooth'});}
-  }).catch(function(){});}
-$('srchGo').onclick=doSearch;
-$('wxsearch').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
+    if(d.results&&d.results.length){var g=d.results[0];wxSgPick({name:g.name,sub:[g.admin1,g.country].filter(Boolean).join(', '),country:g.country,admin1:g.admin1,latitude:g.latitude,longitude:g.longitude});}
+  }).catch(function(){});
+}
+document.getElementById('srchGo').onclick=doSearch;
+(function(){
+  var s=document.getElementById('wxsearch');
+  s.addEventListener('input',wxSgInput);
+  s.addEventListener('blur',function(){setTimeout(function(){if(document.activeElement===s)return;wxSgClose();WXS.mode='view';s.placeholder=WX_PH_DEF;},150);});
+  s.addEventListener('keydown',function(e){
+    var n=WXS.items.length;
+    if(e.key==='ArrowDown'&&n){e.preventDefault();WXS.idx=(WXS.idx+1)%n;wxSgRender();}
+    else if(e.key==='ArrowUp'&&n){e.preventDefault();WXS.idx=(WXS.idx-1+n)%n;wxSgRender();}
+    else if(e.key==='Enter'){e.preventDefault();doSearch();}
+    else if(e.key==='Escape'){wxSgClose();}
+  });
+  document.getElementById('wxsg').addEventListener('mousedown',function(e){
+    var b=e.target.closest?e.target.closest('.wxsg-item'):null;if(!b)return;
+    e.preventDefault();var it=WXS.items[+b.getAttribute('data-i')];if(it)wxSgPick(it);
+  });
+})();
 
 /* ---------- weather desk + rail (real Ledger pieces, clickable reader) ---------- */
 var WM_SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="#fff"/><g stroke="#fff" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2.4" x2="12" y2="4.8"/><line x1="12" y1="19.2" x2="12" y2="21.6"/><line x1="2.4" y1="12" x2="4.8" y2="12"/><line x1="19.2" y1="12" x2="21.6" y2="12"/><line x1="5" y1="5" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19" y2="19"/><line x1="5" y1="19" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19" y2="5"/></g></svg>';
@@ -18191,7 +18288,7 @@ var WXLOC_POOL=[{name:"The Valley",sub:"Anguilla",lat:18.21,lon:-63.06},{name:"S
 var WXLOC_SIDES=[WXLOC_POOL[0],WXLOC_POOL[1]];
 function wxPickSides(home,prev){var cands=WXLOC_POOL.filter(function(p){if(home&&home.sub&&p.sub===home.sub)return false;if(home&&home.name&&p.name===home.name)return false;return true;});var ready=cands.filter(function(p){return p._tp!=null;});if(ready.length>=2)cands=ready;var out=[],tries=0;while(out.length<2&&cands.length&&tries<200){var c=cands[Math.floor(Math.random()*cands.length)];if(out.indexOf(c)<0&&(!prev||prev.indexOf(c)<0||tries>40))out.push(c);tries++;}while(out.length<2)out.push(WXLOC_POOL[out.length]);return out;}
 function wxCardHTML(loc,isHome){return '<div class="wxloc-card'+(isHome?' home':'')+'" data-lat="'+loc.lat+'" data-lon="'+loc.lon+'" data-nm="'+wxEsc(loc.name)+'" role="button" tabindex="0">'+
-  (isHome?'<span class="wxlc-pill">Your location</span>':'<span class="wxlc-pill" style="visibility:hidden">&nbsp;</span>')+
+  (isHome?'<button type="button" class="wxlc-pill wxlc-change" aria-label="Change your location">Your location &middot; Change</button>':'<span class="wxlc-pill" style="visibility:hidden">&nbsp;</span>')+
   '<div class="wxlc-name">'+wxEsc(loc.name)+'</div>'+
   '<div class="wxlc-sub">'+wxEsc(loc.sub||'')+'</div>'+
   '<div class="wxlc-mid"><div class="wxlc-scene">'+(loc._icon||(typeof ccScene==='function'?ccScene('sun',false,false):''))+'</div><div class="wxlc-temp">'+(loc._tp!=null?(loc._tp+'<span class="u">°'+(typeof WXUNIT!=="undefined"?WXUNIT:"F")+'</span>'):'–°')+'</div></div>'+
@@ -18206,6 +18303,8 @@ function wxFetchCardTemps(){try{var locs=[WXLOC_HOME].concat(WXLOC_POOL);
     arr.forEach(function(o,i){if(!locs[i])return;var c=o.current||{};var inf=codeInfo(c.weather_code||0);locs[i]._tp=r0(c.temperature_2m);locs[i]._feel=r0(c.apparent_temperature);locs[i]._icon=wxRainWrap((typeof ccScene==='function')?ccScene(inf.k,c.is_day===0,(c.weather_code||0)>=95):icon(inf.k,c.is_day===0),wxRainy(inf.k,c.precipitation>0?100:0));});
     wxRenderLocCards();}).catch(function(){});}catch(e){}}
 function wxDetectHome(){try{
+  var saved=null;try{saved=JSON.parse(localStorage.getItem('wxHomeLoc')||'null');}catch(_s){}
+  if(saved&&!isNaN(parseFloat(saved.lat))&&!isNaN(parseFloat(saved.lon))){WXLOC_HOME={name:saved.name||'Your location',sub:saved.sub||'',lat:parseFloat(saved.lat),lon:parseFloat(saved.lon)};WXLOC_SIDES=wxPickSides(WXLOC_HOME);wxRenderLocCards();wxFetchCardTemps();try{wxRadarCenter(WXLOC_HOME.lat,WXLOC_HOME.lon,WXLOC_HOME.name);}catch(_rc){}if(typeof loadDetail==='function')loadDetail(WXLOC_HOME.lat,WXLOC_HOME.lon,WXLOC_HOME.name);return;}
   fetch('https://ipapi.co/json/').then(function(r){return r.json();}).then(function(g){
     var la=parseFloat(g.latitude),lo=parseFloat(g.longitude);
     if(!isNaN(la)&&!isNaN(lo)){var nm=g.city||g.region||g.country_name||'Your location';var sub=g.country_name||g.region||'';WXLOC_HOME={name:nm,sub:sub,lat:la,lon:lo};}
@@ -18214,7 +18313,7 @@ function wxDetectHome(){try{
     if(typeof loadDetail==='function')loadDetail(WXLOC_HOME.lat,WXLOC_HOME.lon,WXLOC_HOME.name);
   }).catch(function(){WXLOC_SIDES=wxPickSides(WXLOC_HOME);wxRenderLocCards();wxFetchCardTemps();if(typeof loadDetail==='function')loadDetail(WXLOC_HOME.lat,WXLOC_HOME.lon,WXLOC_HOME.name);});
 }catch(e){WXLOC_SIDES=wxPickSides(WXLOC_HOME);wxRenderLocCards();wxFetchCardTemps();if(typeof loadDetail==='function')loadDetail(WXLOC_HOME.lat,WXLOC_HOME.lon,WXLOC_HOME.name);}}
-(function(){var el=document.getElementById('wxLocCards');if(el&&!el.__wired){el.__wired=1;el.addEventListener('click',function(e){var t=e.target,card=t&&t.closest?t.closest('.wxloc-card'):null;if(!card)return;var la=parseFloat(card.getAttribute('data-lat')),lo=parseFloat(card.getAttribute('data-lon')),nm=card.getAttribute('data-nm')||'';if(!isNaN(la)&&!isNaN(lo)&&typeof loadDetail==='function'){loadDetail(la,lo,nm);window.scrollTo({top:0,behavior:'smooth'});}});}})();
+(function(){var el=document.getElementById('wxLocCards');if(el&&!el.__wired){el.__wired=1;el.addEventListener('click',function(e){var t=e.target;if(t&&t.closest&&t.closest('.wxlc-change')){wxSetMode('home');wxSgInput();window.scrollTo({top:0,behavior:'smooth'});return;}var card=t&&t.closest?t.closest('.wxloc-card'):null;if(!card)return;var la=parseFloat(card.getAttribute('data-lat')),lo=parseFloat(card.getAttribute('data-lon')),nm=card.getAttribute('data-nm')||'';if(!isNaN(la)&&!isNaN(lo)&&typeof loadDetail==='function'){loadDetail(la,lo,nm);window.scrollTo({top:0,behavior:'smooth'});}});}})();
 (function(){wxSkyByTime();setInterval(wxSkyByTime,60000);setInterval(wxRotateSides,5000);setInterval(wxWorldRotate,5000);setInterval(loadWorld,600000);setInterval(wxFetchCardTemps,600000);try{wxRenderLocCards();wxDetectHome();}catch(_lc){}
  try{var cc=document.getElementById('cc');if(cc&&'MutationObserver' in window){new MutationObserver(wxHeroSync).observe(cc,{childList:true,subtree:true});}}catch(e){}
  setTimeout(wxHeroSync,1500);setInterval(wxHeroSync,60000);})();
