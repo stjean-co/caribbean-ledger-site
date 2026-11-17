@@ -6645,11 +6645,7 @@ var SPORT_FIX_CSS='.sp-page .sp-center .spf-vis{flex:none!important;height:auto!
 +'body.sp-mode .sp-page .sp-pair-h{font-size:17px!important;font-weight:600;line-height:1.2;padding:0;margin:0}'
 +'.sp-page .sp-pair-c{display:flex;flex-direction:column}.sp-page .sp-pair-c>article{display:flex;flex-direction:column;height:100%}.sp-page .sp-pair-h{flex:1 0 auto}.sp-page .sp-pair-c>article>:last-child{min-height:34px}'
 +'.sp-page .sp-pair .card,.sp-page .h3-secpair .card{display:flex;flex-direction:column;height:100%}.sp-page .sp-pair-c{display:flex;flex-direction:column}.sp-page .sp-pair .card .v,.sp-page .h3-secpair .card .v{aspect-ratio:16/9!important;height:auto!important;max-height:none!important;overflow:hidden;margin-bottom:12px}.sp-page .sp-pair .card .v img,.sp-page .h3-secpair .card .v img{width:100%;height:100%;object-fit:cover}.sp-page .sp-pair .card .e,.sp-page .h3-secpair .card .e{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px;letter-spacing:.14em}.sp-page .sp-pair .card h3,.sp-page .h3-secpair .card h3{font-weight:700!important;font-size:19px!important;line-height:1.2!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:3.6em;margin:6px 0 8px!important;padding:0!important}.sp-page .sp-pair .card p,.sp-page .h3-secpair .card p{font-size:15px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.35em;margin:0 0 10px}.sp-page .sp-pair .card .m,.sp-page .h3-secpair .card .m{margin-top:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
-+'.sp-page .h3-center .sp-pair,.sp-page .h3-center .h3-secpair{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;width:100%;max-width:100%;box-sizing:border-box}.sp-page .h3-center .sp-pair>*,.sp-page .h3-center .h3-secpair>*{min-width:0!important;max-width:100%;overflow:hidden;box-sizing:border-box}.sp-page .h3-center .card{min-width:0;max-width:100%}.sp-page .h3-center .card .v{width:100%;max-width:100%}.sp-page .h3-center .card .v img{max-width:100%}'
-+'.sp-page .sp-pair-c,.sp-page .sp-pair .card{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}'
-+'.sp-page .sp-pair .card>:not(.v){background:transparent!important}'
-+'.sp-page .sp-pair .card h3{-webkit-line-clamp:3!important;min-height:3.6em!important}'
-+'.sp-page .sp-pair .card p{-webkit-line-clamp:3!important;min-height:4.35em!important}';
++'.sp-page .h3-center .sp-pair,.sp-page .h3-center .h3-secpair{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;width:100%;max-width:100%;box-sizing:border-box}.sp-page .h3-center .sp-pair>*,.sp-page .h3-center .h3-secpair>*{min-width:0!important;max-width:100%;overflow:hidden;box-sizing:border-box}.sp-page .h3-center .card{min-width:0;max-width:100%}.sp-page .h3-center .card .v{width:100%;max-width:100%}.sp-page .h3-center .card .v img{max-width:100%}';
 function sportBody(){
   var SP=byRecency(ART.filter(isSportArticle));
   var ISLAND_SPORT_IDS=[['isl_slu_14','Saint Lucia'],['isl_bah_14','Bahamas'],['isl_hti_13','Haiti'],['isl_cay_14','Cayman Islands']];
@@ -8184,11 +8180,20 @@ function spPairMedia(a,label){
   var real=has?'<div class="sp-pair-real">'+coverArt(a).replace(/<img /g,'<img onerror="this.style.visibility=&#39;hidden&#39;" ')+'</div>':'';
   return '<div class="sp-pair-img">'+ph+real+'</div>';
 }
+var SP2_CSS='.sp2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:22px;border-top:1px solid var(--rule);padding-top:18px}'
++'.sp2-it{display:block;min-width:0;padding:0 20px;border-left:1px solid var(--rule);cursor:pointer;color:var(--ink)}'
++'.sp2-it:first-child{padding-left:0;border-left:none}.sp2-it:last-child{padding-right:0}'
++'.sp2-cov{width:100%;aspect-ratio:3/2;overflow:hidden;position:relative;margin-bottom:11px;background:#e7dfd0}'
++'.sp2-cov>*{position:absolute;inset:0;width:100%;height:100%}.sp2-cov img{object-fit:cover}'
++'.sp2-eb{font-family:Inter,sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block}'
++'.sp2-it h3{font-family:Fraunces,serif;font-weight:500;font-size:17px;line-height:1.15;color:var(--ink);margin:6px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}'
++'.sp2-it p{font-family:"Source Serif 4",serif;font-size:13.5px;color:#33302a;margin:6px 0 0;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}'
++'@media(max-width:760px){.sp2{grid-template-columns:minmax(0,1fr)}.sp2-it{padding:0;border-left:none;border-top:1px solid var(--rule);margin-top:18px;padding-top:18px}.sp2-it:first-child{border-top:none;margin-top:0;padding-top:0}}';
 function spPairHTML(arr,labels){
   labels=labels||[];
-  var cell=function(a,i){ if(!a) return '<div class="sp-pair-c"></div>';
-    return '<div class="sp-pair-c"><div class="sp-pair-k">'+esc(labels[i]||'')+'</div>'+cardHTML(a,true)+'</div>'; };
-  return '<div class="sp-pair">'+cell(arr[0],0)+cell(arr[1],1)+'</div>';
+  var cell=function(a,i){ if(!a) return '<div class="sp2-it"></div>';
+    return '<a class="sp2-it" onclick="open_(\''+a.id+'\')"><div class="sp2-cov">'+coverArt(a)+'</div><span class="sp2-eb">'+esc(labels[i]||a.sub||a.eyebrow||a.sec||'')+'</span><h3>'+esc(a.headline)+'</h3>'+(a.stand?'<p>'+esc(a.stand)+'</p>':'')+'</a>'; };
+  return '<style>'+SP2_CSS+'</style><div class="sp2">'+cell(arr[0],0)+cell(arr[1],1)+'</div>';
 }
 function spFeatured(a){
   if(!a) return '';
