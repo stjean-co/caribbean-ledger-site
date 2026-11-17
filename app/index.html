@@ -472,6 +472,7 @@ nav{background:var(--paper);border-bottom:1px solid var(--rule)}
 .drawer-x{background:none;border:0;color:#B8C9DD;font-size:28px;line-height:1;cursor:pointer;padding:0 4px}
 .drawer-x:hover{color:#fff}
 .drawer-body{padding:16px 22px 34px}
+#drawer{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .dg{margin-bottom:22px}
 .dg h5{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
 .dg a{display:block;font-size:14px;font-weight:500;letter-spacing:.003em;color:var(--paper);padding:8px 2px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.05);line-height:1.25}
@@ -3343,80 +3344,49 @@ footer{background:var(--ink);color:var(--paper);padding:44px 0 26px}
   </div>
 </aside>
 
-<!-- ===== The Caribbean Ledger subscription block ===== -->
-<style>
-.tcls-wrap{background:#F9F4E8;padding:44px 0 40px}
-.tcls{max-width:1080px;margin:0 auto;background:#1b1a17;border-radius:6px;position:relative;overflow:hidden;padding:58px 40px 62px;box-shadow:0 30px 70px rgba(27,26,23,.28)}
-.tcls::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 90% at 100% 0%,rgba(27,26,23,.16),transparent 58%),radial-gradient(ellipse 60% 80% at 0% 110%,rgba(120,150,190,.12),transparent 60%)}
-.tcls-in{position:relative;z-index:2;max-width:640px;margin:0 auto;text-align:center}
-.tcls-k{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:#1b1a17;margin-bottom:16px}
-.tcls-h{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(24px,3.4vw,34px);line-height:1.18;color:#fff;letter-spacing:-.005em;margin:0}
-.tcls-lead{font-family:'Source Serif 4',Georgia,serif;font-size:15.5px;color:#B9C6D6;margin:14px auto 28px;max-width:48ch;line-height:1.55}
-.tcls-field{display:flex;max-width:560px;margin:0 auto;border-radius:3px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.22)}
-.tcls-field input{flex:1;border:none;outline:none;font-family:'Source Serif 4',Georgia,serif;font-size:16px;color:#1b1a17;background:#fff;padding:17px 20px}
-.tcls-field input::placeholder{color:#8a94a3}
-.tcls-field button{border:none;cursor:pointer;background:#1b1a17;color:#1b1a17;padding:0 26px;display:flex;align-items:center;justify-content:center;transition:.16s}
-.tcls-field button:hover{background:#D8B877}
-.tcls-field button svg{width:22px;height:22px;stroke:#F9F4E8;stroke-width:2.2;fill:none}
-.tcls-or{display:flex;align-items:center;gap:16px;max-width:520px;margin:24px auto 18px;color:#B9C6D6;font-size:14px;font-family:'Source Serif 4',Georgia,serif}
-.tcls-or::before,.tcls-or::after{content:"";height:1px;flex:1;background:rgba(255,255,255,.18)}
-.tcls-socials{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:560px;margin:0 auto}
-.tcls-social{display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 12px;cursor:pointer;border:1px solid rgba(255,255,255,.24);border-radius:3px;background:transparent;color:#fff;font-family:'Source Serif 4',Georgia,serif;font-size:15px;transition:.16s}
-.tcls-social:hover{border-color:#1b1a17;background:rgba(27,26,23,.08)}
-.tcls-social svg{width:18px;height:18px;fill:#fff}
-.tcls-fine{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.05em;color:rgba(185,198,214,.7);text-align:center;margin-top:24px}
-.tcls-fine a{color:#D8B877;cursor:pointer}
-.tcls-done{display:none;font-family:'Fraunces',Georgia,serif;font-size:19px;line-height:1.5;color:#fff;text-align:center;padding:6px 0}
-.tcls-done b{color:#D8B877}
-@media(max-width:560px){.tcls-socials{grid-template-columns:1fr}.tcls{padding:44px 22px 48px}}
-</style>
-<section class="tcls-wrap">
-  <div class="tcls">
-    <div class="tcls-in">
-      <div class="tcls-k">The Caribbean Ledger</div>
-      <h2 class="tcls-h">Subscribe to The Caribbean Ledger on the topics you care about.</h2>
-      <p class="tcls-lead">Every island. One Caribbean. The morning weather, the markets, and the stories that move the region, sent to you on the topics you choose.</p>
-      <form class="tcls-field" onsubmit="event.preventDefault();var t=this.closest('.tcls');var em=(this.querySelector('input').value||'').trim();if(!em)return false;t.querySelector('.tcls-eml').textContent=em;this.style.display='none';t.querySelector('.tcls-or').style.display='none';t.querySelector('.tcls-socials').style.display='none';t.querySelector('.tcls-done').style.display='block';return false;">
-        <input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email">
-        <button type="submit" aria-label="Subscribe"><svg viewBox="0 0 24 24"><line x1="4" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></button>
-      </form>
-      <div class="tcls-done">Thank you. You are on the list, and we will write to <b class="tcls-eml"></b> before launch.</div>
-      
-      
-      <p class="tcls-fine">Free to read. Unsubscribe anytime. See our <a onclick="go('privacy')">privacy notice</a>.</p>
-    </div>
-  </div>
-</section>
-<!-- ===== end subscription block ===== -->
+
 
 <style>
-.lfoot{background:var(--ink);color:#d8cfba;padding:54px 0 0;margin-top:40px}
-.lfoot-in{max-width:var(--w);margin:0 auto;padding:0 var(--g);display:grid;grid-template-columns:2.4fr 1fr 1fr 1fr 1fr;gap:40px}
-.lfoot-brand .wm{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:23px;letter-spacing:-.02em;color:#fff;margin-bottom:14px}
-.lfoot-brand p{font-size:13.5px;line-height:1.6;color:#a49e92;max-width:34ch;margin:0 0 20px}
-.lfoot-brand .contact a{display:block;color:#d8cfba;text-decoration:none;font-size:13px;margin-top:4px}
-.lfoot-brand .contact a:hover{color:#fff}
-.lfoot-brand .contact .who{font-size:12px;color:#8a857a;margin-top:9px;line-height:1.5;max-width:32ch}
-.lfoot-col h4{font-family:Inter,sans-serif;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8a857a;margin:0 0 14px}
-.lfoot-col a{display:block;font-size:13.5px;color:#d8cfba;text-decoration:none;padding:5px 0;cursor:pointer;transition:color .15s}
-.lfoot-col a:hover{color:#fff}
-.lfoot-note{max-width:var(--w);margin:38px auto 0;padding:0 var(--g);font-size:12px;color:#8a857a;line-height:1.65;max-width:var(--w)}
-.lfoot-bar{border-top:1px solid rgba(255,255,255,.12);margin-top:26px}
-.lfoot-bar .in{max-width:var(--w);margin:0 auto;padding:18px var(--g) 30px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:11.5px;color:#8a857a;line-height:1.6}
-.lfoot-bar .in a{color:#8a857a;text-decoration:none;cursor:pointer}
-.lfoot-bar .in a:hover{color:#d8cfba}
-@media(max-width:820px){.lfoot-in{grid-template-columns:1fr 1fr;gap:28px}.lfoot-brand{grid-column:1/-1}.lfoot-bar .in{flex-direction:column;gap:8px}}
+.lfoot{background:#262a33;color:#c3c8d0;margin:56px 0 0;padding:48px 0 0;font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;text-align:left}
+.lfoot *{box-sizing:border-box}
+.lfoot-in{max-width:1200px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:36px}
+.lfoot-brand .wm{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:21px;letter-spacing:-.01em;color:#fff;margin:0 0 12px}
+.lfoot-brand p{margin:0 0 20px;color:#9ea5b0;font-size:13px;max-width:40ch}
+.lfoot-sub h4{font-size:13px;font-weight:700;color:#fff;margin:0 0 8px}
+.lfoot-sub-row{display:flex;max-width:340px;height:38px}
+.lfoot-sub-row input{flex:1;min-width:0;border:1px solid #4a505c;border-right:0;background:#1f2229;color:#fff;font:inherit;font-size:13px;padding:0 12px;border-radius:3px 0 0 3px;outline:0}
+.lfoot-sub-row input::placeholder{color:#7d8593}
+.lfoot-sub-row input:focus{border-color:#8ea3bf}
+.lfoot-sub-row button{border:0;background:#fff;color:#262a33;font:inherit;font-size:13px;font-weight:700;padding:0 16px;border-radius:0 3px 3px 0;cursor:pointer}
+.lfoot-sub-row button:hover{background:#dfe4ec}
+.lfoot-sub-ok{font-size:13px;color:#cfe3c9;margin-top:4px;max-width:340px}
+.lfoot-contact{margin-top:18px}
+.lfoot-contact a{display:block;color:#c3c8d0;text-decoration:none;padding:2px 0}
+.lfoot-contact a:hover{color:#fff;text-decoration:underline}
+.lfoot-who{font-size:12px;color:#7d8593;margin-top:8px;max-width:36ch}
+.lfoot-col h4{font-size:13px;font-weight:700;color:#fff;margin:4px 0 12px}
+.lfoot-col a{display:block;color:#c3c8d0;text-decoration:none;padding:5px 0;cursor:pointer}
+.lfoot-col a:hover{color:#fff;text-decoration:underline}
+.lfoot-note{max-width:1200px;margin:36px auto 0;padding:22px 28px 0;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:#9ea5b0;line-height:1.6}
+.lfoot-note b{color:#c3c8d0;font-weight:600}
+.lfoot-bar{max-width:1200px;margin:0 auto;padding:16px 28px 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:#9ea5b0}
+.lfoot-bar a{color:#9ea5b0;text-decoration:none;cursor:pointer}
+.lfoot-bar a:hover{color:#fff;text-decoration:underline}
+@media(max-width:900px){.lfoot-in{grid-template-columns:1fr 1fr;gap:28px}.lfoot-brand{grid-column:1/-1}}
+@media(max-width:520px){.lfoot-in{padding:0 20px;gap:24px}.lfoot-note{padding:20px 20px 0}.lfoot-bar{padding:16px 20px 28px;flex-direction:column}}
 </style>
-<footer class="lfoot">
+<footer class="lfoot" role="contentinfo">
   <div class="lfoot-in">
     <div class="lfoot-brand">
       <div class="wm">The Caribbean Ledger</div>
       <p>Independent analysis of Caribbean finance, economics, and the forces shaping the region. Launching November 20, 2026.</p>
-      <div class="contact">
-        <a href="mailto:info@stjeanco.com">info@stjeanco.com</a>
-        <a href="tel:+17215875492">+1 (721) 587-5492</a>
-        <div class="who">Fletcher St. Jean, Publisher. Ahead of launch, this reaches us directly.</div>
-      </div>
+      <form class="lfoot-sub" onsubmit="event.preventDefault();this.querySelector('.lfoot-sub-row').hidden=true;this.querySelector('.lfoot-sub-ok').hidden=false;return false;">
+        <h4>Subscribe</h4>
+        <div class="lfoot-sub-row"><input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button></div>
+        <div class="lfoot-sub-ok" hidden>Thank you. You are on the list.</div>
+      </form>
+      <div class="lfoot-contact"><a href="mailto:info@stjeanco.com">info@stjeanco.com</a><a href="tel:+17215875492">+1 (721) 587-5492</a></div>
+      <div class="lfoot-who">Fletcher St. Jean, Publisher. Ahead of launch, this reaches us directly.</div>
     </div>
     <div class="lfoot-col"><h4>News</h4>
       <a onclick="go('markets')">Markets</a><a onclick="go('economy')">Economy</a><a onclick="go('finance')">Finance</a><a onclick="go('companies')">Companies</a><a onclick="go('pfinance')">Personal Finance</a></div>
@@ -3427,11 +3397,8 @@ footer{background:var(--ink);color:var(--paper);padding:44px 0 26px}
     <div class="lfoot-col"><h4>The Ledger</h4>
       <a onclick="go('about')">About Us</a><a onclick="go('leadership')">Leadership</a><a onclick="go('careers')">Careers</a><a onclick="go('advertise')">Advertise</a><a onclick="go('myledger')">My Ledger 360</a></div>
   </div>
-  <div class="lfoot-note"><b style="color:#a49e92">Ownership and independence.</b> The Caribbean Ledger is published by St. Jean &amp; Co, a Caribbean advisory firm. The firm funds the publication; it does not direct it. Editorial decisions rest solely with the Ledger's editors.</div>
-  <div class="lfoot-bar"><div class="in">
-    <span>&copy; 2026 The Caribbean Ledger &middot; caribbeanledger.com</span>
-    <span><a onclick="go('privacy')">Privacy</a> &middot; <a onclick="go('terms')">Terms</a> &middot; <a onclick="go('copyright')">Copyright</a> &middot; Market data by SJMM, delayed</span>
-  </div></div>
+  <div class="lfoot-note"><b>Ownership and independence.</b> The Caribbean Ledger is published by St. Jean &amp; Co, a Caribbean advisory firm. The firm funds the publication; it does not direct it. Editorial decisions rest solely with the Ledger's editors.</div>
+  <div class="lfoot-bar"><span>&copy; 2026 The Caribbean Ledger &middot; caribbeanledger.com</span><span><a onclick="go('privacy')">Privacy</a> &middot; <a onclick="go('terms')">Terms</a> &middot; <a onclick="go('copyright')">Copyright</a> &middot; Market data by SJMM, delayed</span></div>
 </footer>
 
 <script>
@@ -17571,8 +17538,9 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space
 <section class="wxhero" id="wxHero">
   <img class="wxhero-bg" id="wxHeroImg" alt="" aria-hidden="true">
   <div class="sky-stars" id="wxStars"></div><div class="wxsky-scrim"></div>
-  <div class="wxhero-in wxhero-in--center">
+  <style id="wx-homebtn-css">.wx-homerow{width:100%;margin:0 0 14px;display:flex;justify-content:center}.wx-homebtn{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono,'JetBrains Mono',monospace);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;text-decoration:none;background:rgba(10,20,35,.55);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:8px 14px;cursor:pointer}.wx-homebtn:hover{background:rgba(10,20,35,.8)}</style><div class="wxhero-in wxhero-in--center">
     <div class="wxhero-kick">The Caribbean Ledger &middot; Weather</div>
+    <div class="wx-homerow"><a class="wx-homebtn" href="#" onclick="go('home');return false;">&larr; The Ledger home</a></div>
     <div class="wxhero-tools">
       <div class="wxsg-anchor">
       <form class="wxbigsearch" id="srchForm" onsubmit="return false;">
@@ -17768,32 +17736,58 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space
 </div>
 
 <div class="wxrd" id="wxReader"><div class="scrim" onclick="closeWx()"></div><div class="sheet"><button class="xx" onclick="closeWx()" aria-label="Close article">&times;</button><div class="rcov" id="wxRcov"></div><div class="body" id="wxRbody"></div></div></div>
-<footer class="lfoot">
+<style id="lfoot-css">.lfoot{background:#262a33;color:#c3c8d0;margin:56px 0 0;padding:48px 0 0;font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;text-align:left}
+.lfoot *{box-sizing:border-box}
+.lfoot-in{max-width:1200px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:36px}
+.lfoot-brand .wm{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:21px;letter-spacing:-.01em;color:#fff;margin:0 0 12px}
+.lfoot-brand p{margin:0 0 20px;color:#9ea5b0;font-size:13px;max-width:40ch}
+.lfoot-sub h4{font-size:13px;font-weight:700;color:#fff;margin:0 0 8px}
+.lfoot-sub-row{display:flex;max-width:340px;height:38px}
+.lfoot-sub-row input{flex:1;min-width:0;border:1px solid #4a505c;border-right:0;background:#1f2229;color:#fff;font:inherit;font-size:13px;padding:0 12px;border-radius:3px 0 0 3px;outline:0}
+.lfoot-sub-row input::placeholder{color:#7d8593}
+.lfoot-sub-row input:focus{border-color:#8ea3bf}
+.lfoot-sub-row button{border:0;background:#fff;color:#262a33;font:inherit;font-size:13px;font-weight:700;padding:0 16px;border-radius:0 3px 3px 0;cursor:pointer}
+.lfoot-sub-row button:hover{background:#dfe4ec}
+.lfoot-sub-ok{font-size:13px;color:#cfe3c9;margin-top:4px;max-width:340px}
+.lfoot-contact{margin-top:18px}
+.lfoot-contact a{display:block;color:#c3c8d0;text-decoration:none;padding:2px 0}
+.lfoot-contact a:hover{color:#fff;text-decoration:underline}
+.lfoot-who{font-size:12px;color:#7d8593;margin-top:8px;max-width:36ch}
+.lfoot-col h4{font-size:13px;font-weight:700;color:#fff;margin:4px 0 12px}
+.lfoot-col a{display:block;color:#c3c8d0;text-decoration:none;padding:5px 0;cursor:pointer}
+.lfoot-col a:hover{color:#fff;text-decoration:underline}
+.lfoot-note{max-width:1200px;margin:36px auto 0;padding:22px 28px 0;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:#9ea5b0;line-height:1.6}
+.lfoot-note b{color:#c3c8d0;font-weight:600}
+.lfoot-bar{max-width:1200px;margin:0 auto;padding:16px 28px 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:#9ea5b0}
+.lfoot-bar a{color:#9ea5b0;text-decoration:none;cursor:pointer}
+.lfoot-bar a:hover{color:#fff;text-decoration:underline}
+@media(max-width:900px){.lfoot-in{grid-template-columns:1fr 1fr;gap:28px}.lfoot-brand{grid-column:1/-1}}
+@media(max-width:520px){.lfoot-in{padding:0 20px;gap:24px}.lfoot-note{padding:20px 20px 0}.lfoot-bar{padding:16px 20px 28px;flex-direction:column}}
+</style><footer class="lfoot" role="contentinfo">
   <div class="lfoot-in">
     <div class="lfoot-brand">
       <div class="wm">The Caribbean Ledger</div>
       <p>Independent analysis of Caribbean finance, economics, and the forces shaping the region. Launching November 20, 2026.</p>
-      <div class="contact">
-        <a href="mailto:info@stjeanco.com">info@stjeanco.com</a>
-        <a href="tel:+17215875492">+1 (721) 587-5492</a>
-        <div class="who">Fletcher St. Jean, Publisher. Ahead of launch, this reaches us directly.</div>
-      </div>
+      <form class="lfoot-sub" onsubmit="event.preventDefault();this.querySelector('.lfoot-sub-row').hidden=true;this.querySelector('.lfoot-sub-ok').hidden=false;return false;">
+        <h4>Subscribe</h4>
+        <div class="lfoot-sub-row"><input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button></div>
+        <div class="lfoot-sub-ok" hidden>Thank you. You are on the list.</div>
+      </form>
+      <div class="lfoot-contact"><a href="mailto:info@stjeanco.com">info@stjeanco.com</a><a href="tel:+17215875492">+1 (721) 587-5492</a></div>
+      <div class="lfoot-who">Fletcher St. Jean, Publisher. Ahead of launch, this reaches us directly.</div>
     </div>
     <div class="lfoot-col"><h4>News</h4>
-      <a href="ledger-home.html#markets">Markets</a><a href="ledger-home.html#economy">Economy</a><a href="ledger-home.html#finance">Finance</a><a href="ledger-home.html#companies">Companies</a><a href="ledger-home.html#pfinance">Personal Finance</a></div>
+      <a onclick="go('markets')">Markets</a><a onclick="go('economy')">Economy</a><a onclick="go('finance')">Finance</a><a onclick="go('companies')">Companies</a><a onclick="go('pfinance')">Personal Finance</a></div>
     <div class="lfoot-col"><h4>Opinion &amp; World</h4>
-      <a href="ledger-home.html#policy">Policy</a><a href="ledger-home.html#politics">Politics</a><a href="ledger-home.html#global">Global Lens</a><a href="ledger-home.html#climate">Climate</a><a href="ledger-home.html#opinion">Opinion</a></div>
+      <a onclick="go('policy')">Policy</a><a onclick="go('politics')">Politics</a><a onclick="go('global')">Global Lens</a><a onclick="go('africa')">Africa</a><a onclick="go('climate')">Climate</a><a onclick="go('opinion')">Opinion</a></div>
     <div class="lfoot-col"><h4>Life &amp; Sport</h4>
-      <a href="ledger-home.html#lifestyle">Life &amp; Arts</a><a href="ledger-home.html#sport">Sport</a><a href="ledger-home.html#islands">Islands</a></div>
+      <a onclick="go('lifestyle')">Life &amp; Arts</a><a onclick="go('sport')">Sport</a><a onclick="go('islands')">Islands</a></div>
     <div class="lfoot-col"><h4>The Ledger</h4>
-      <a href="ledger-home.html#about">About Us</a><a href="ledger-home.html#leadership">Leadership</a><a href="ledger-home.html#careers">Careers</a><a href="ledger-home.html#advertise">Advertise</a><a href="ledger-home.html#myledger">My Ledger 360</a></div>
+      <a onclick="go('about')">About Us</a><a onclick="go('leadership')">Leadership</a><a onclick="go('careers')">Careers</a><a onclick="go('advertise')">Advertise</a><a onclick="go('myledger')">My Ledger 360</a></div>
   </div>
-  <div class="lfoot-note"><b style="color:#a49e92">Ownership and independence.</b> The Caribbean Ledger is published by St. Jean &amp; Co, a Caribbean advisory firm. The firm funds the publication; it does not direct it. Editorial decisions rest solely with the Ledger&rsquo;s editors.</div>
-  <div class="lfoot-bar"><div class="in">
-    <span>&copy; 2026 The Caribbean Ledger &middot; caribbeanledger.com</span>
-    <span><a href="ledger-home.html#privacy">Privacy</a> &middot; <a href="ledger-home.html#terms">Terms</a> &middot; <a href="ledger-home.html#copyright">Copyright</a> &middot; Market data by SJMM, delayed</span>
-  </div></div>
-</footer>
+  <div class="lfoot-note"><b>Ownership and independence.</b> The Caribbean Ledger is published by St. Jean &amp; Co, a Caribbean advisory firm. The firm funds the publication; it does not direct it. Editorial decisions rest solely with the Ledger's editors.</div>
+  <div class="lfoot-bar"><span>&copy; 2026 The Caribbean Ledger &middot; caribbeanledger.com</span><span><a onclick="go('privacy')">Privacy</a> &middot; <a onclick="go('terms')">Terms</a> &middot; <a onclick="go('copyright')">Copyright</a> &middot; Market data by SJMM, delayed</span></div>
+</footer><script>if(window.parent&&window.parent!==window){document.querySelectorAll('footer').forEach(function(f){f.style.display='none';});}<\/script>
 
 <script>
 var $=function(id){return document.getElementById(id);};
@@ -18907,7 +18901,58 @@ footer .g{color:var(--gold)}
 <g class="leaders"><path class="ldr" d="M 555.6 408.6 L 511 470"/><path class="ldr" d="M 586.1 417.1 L 511 496"/><path class="ldr" d="M 602.8 417.1 L 511 522"/><path class="ldr" d="M 748.6 252.2 L 1000 250"/><path class="ldr" d="M 753 268 L 1000 270"/><path class="ldr" d="M 763 281 L 1000 286"/><path class="ldr" d="M 783.3 273.4 L 1000 304"/><path class="ldr" d="M 795.3 326.9 L 1000 331"/><path class="ldr" d="M 806.1 369.2 L 1000 358"/><path class="ldr" d="M 847.2 391.7 L 1000 385"/><path class="ldr" d="M 800 394.5 L 1000 412"/><path class="ldr" d="M 788.9 419.9 L 1000 439"/><path class="ldr" d="M 800 467.8 L 1000 466"/></g>
 <g class="routes"><line x1="748.6" y1="252.2" x2="758.3" y2="273.4"/><line x1="748.6" y1="252.2" x2="783.3" y2="273.4"/><line x1="748.6" y1="252.2" x2="795.3" y2="326.9"/><line x1="783.3" y1="273.4" x2="847.2" y2="391.7"/><line x1="783.3" y1="273.4" x2="806.1" y2="369.2"/><line x1="783.3" y1="273.4" x2="795.3" y2="326.9"/><line x1="783.3" y1="273.4" x2="758.3" y2="273.4"/><line x1="847.2" y1="391.7" x2="806.1" y2="369.2"/><line x1="847.2" y1="391.7" x2="800" y2="394.5"/><line x1="847.2" y1="391.7" x2="788.9" y2="419.9"/><line x1="847.2" y1="391.7" x2="800" y2="467.8"/><line x1="847.2" y1="391.7" x2="795.3" y2="326.9"/></g><g class="dots"><circle class="imp" cx="383.3" cy="67.6" r="5.4" onclick="tcPick('The Bahamas')"><title>The Bahamas</title></circle><circle class="imp" cx="241.7" cy="217" r="5.4" onclick="tcPick('Cayman Islands')"><title>Cayman Islands</title></circle><circle class="imp" cx="352.8" cy="250.8" r="5.4" onclick="tcPick('Jamaica')"><title>Jamaica</title></circle><circle class="imp" cx="483.3" cy="222.6" r="5.4" onclick="tcPick('Haiti')"><title>Haiti</title></circle><circle class="imp" cx="550" cy="225.5" r="5.4" onclick="tcPick('Dominican Republic')"><title>Dominican Republic</title></circle><circle class="imp" cx="41.7" cy="276.2" r="5.4" onclick="tcPick('Belize')"><title>Belize</title></circle><circle class="imp" cx="555.6" cy="408.6" r="5.4" onclick="tcPick('Aruba')"><title>Aruba</title></circle><circle class="imp" cx="586.1" cy="417.1" r="5.4" onclick="tcPick('Curaçao')"><title>Curaçao</title></circle><circle class="imp" cx="602.8" cy="417.1" r="5.4" onclick="tcPick('Bonaire')"><title>Bonaire</title></circle><circle class="imp" cx="748.6" cy="252.2" r="5.4" onclick="tcPick('Sint Maarten')"><title>Sint Maarten</title></circle><circle class="imp" cx="753" cy="268" r="5.4" onclick="tcPick('St Kitts')"><title>St Kitts</title></circle><circle class="imp" cx="763" cy="281" r="5.4" onclick="tcPick('St Kitts')"><title>Nevis</title></circle><circle class="imp" cx="783.3" cy="273.4" r="5.4" onclick="tcPick('Antigua and Barbuda')"><title>Antigua and Barbuda</title></circle><circle class="imp" cx="795.3" cy="326.9" r="5.4" onclick="tcPick('Dominica')"><title>Dominica</title></circle><circle class="imp" cx="806.1" cy="369.2" r="5.4" onclick="tcPick('Saint Lucia')"><title>Saint Lucia</title></circle><circle class="imp" cx="847.2" cy="391.7" r="5.4" onclick="tcPick('Barbados')"><title>Barbados</title></circle><circle class="imp" cx="800" cy="394.5" r="5.4" onclick="tcPick('St Vincent and the Grenadines')"><title>St Vincent and the Grenadines</title></circle><circle class="imp" cx="788.9" cy="419.9" r="5.4" onclick="tcPick('Grenada')"><title>Grenada</title></circle><circle class="imp" cx="800" cy="467.8" r="5.4" onclick="tcPick('Trinidad and Tobago')"><title>Trinidad and Tobago</title></circle><circle class="imp" cx="877.8" cy="574.9" r="5.4" onclick="tcPick('Guyana')"><title>Guyana</title></circle><circle class="imp" cx="947.2" cy="597.5" r="5.4" onclick="tcPick('Suriname')"><title>Suriname</title></circle></g>
 <g class="labels"><text class="ilbl start" x="393.3" y="67.6" dy="4" text-anchor="start" onclick="tcPick('The Bahamas')">The Bahamas</text><text class="ilbl end" x="231.7" y="217" dy="4" text-anchor="end" onclick="tcPick('Cayman Islands')">Cayman Islands</text><text class="ilbl middle" x="352.8" y="268.8" dy="0" text-anchor="middle" onclick="tcPick('Jamaica')">Jamaica</text><text class="ilbl end" x="473.3" y="222.6" dy="4" text-anchor="end" onclick="tcPick('Haiti')">Haiti</text><text class="ilbl start" x="560" y="225.5" dy="4" text-anchor="start" onclick="tcPick('Dominican Republic')">Dominican Republic</text><text class="ilbl start" x="51.7" y="276.2" dy="4" text-anchor="start" onclick="tcPick('Belize')">Belize</text><text class="ilbl abc" x="505" y="470" onclick="tcPick('Aruba')">Aruba</text><text class="ilbl abc" x="505" y="496" onclick="tcPick('Curaçao')">Curaçao</text><text class="ilbl abc" x="505" y="522" onclick="tcPick('Bonaire')">Bonaire</text><text class="ilbl col" x="1008" y="250" onclick="tcPick('Sint Maarten')">Sint Maarten</text><text class="ilbl col" x="1008" y="270" onclick="tcPick('St Kitts')">St Kitts</text><text class="ilbl col" x="1008" y="286" onclick="tcPick('St Kitts')">Nevis</text><text class="ilbl col" x="1008" y="304" onclick="tcPick('Antigua and Barbuda')">Antigua &amp; Barbuda</text><text class="ilbl col" x="1008" y="331" onclick="tcPick('Dominica')">Dominica</text><text class="ilbl col" x="1008" y="358" onclick="tcPick('Saint Lucia')">Saint Lucia</text><text class="ilbl col" x="1008" y="385" onclick="tcPick('Barbados')">Barbados</text><text class="ilbl col" x="1008" y="412" onclick="tcPick('St Vincent and the Grenadines')">St Vincent &amp; the Grenadines</text><text class="ilbl col" x="1008" y="439" onclick="tcPick('Grenada')">Grenada</text><text class="ilbl col" x="1008" y="466" onclick="tcPick('Trinidad and Tobago')">Trinidad &amp; Tobago</text><text class="ilbl middle" x="877.8" y="563.9" dy="0" text-anchor="middle" onclick="tcPick('Guyana')">Guyana</text><text class="ilbl middle" x="947.2" y="586.5" dy="0" text-anchor="middle" onclick="tcPick('Suriname')">Suriname</text></g>
-</svg><div class="tmap-hint" id="mapHint">Tap any island to see who flies or sails from it.</div></div></div><div class="sec"><div class="sec-h"><h2>Route finder</h2><span class="c">Who flies or sails each island pair</span></div><div class="rf3"><div class="rf-left"><div class="rail-h">From the desk</div><div class="rail-art" onclick="openTA('lead')"><div class="e">Aviation · New routes</div><div class="h">WinAir links Barbados and St Kitts, and the Eastern Caribbean gains a short hop</div></div><div class="rail-art" onclick="openTA('a2')"><div class="e">Guide · Island-hopping</div><div class="h">The island-hopper's loop: five islands, one week</div></div><div class="rail-art" onclick="openTA('a3')"><div class="e">Sea · The crossing</div><div class="h">The ferries that still matter: L'Express des Îles and the Guadeloupe crossing</div></div><div class="rail-ad"><div class="rail-ad-lbl">Advertisement</div><div class="rail-ad-box"><div class="k">Advertise with the Ledger</div><div class="h">Reach the travelers moving through the region.</div><a class="c" href="ledger-home.html#advertise">Get the media kit &rarr;</a></div></div></div><div class="rf-mid"><div class="finder"><div class="finder-in"><div class="loc"><div class="loc-field"><label>From</label><div class="box"><select id="from" onchange="find()"></select><svg class="mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="18" height="18"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div></div><button class="loc-swap" onclick="swap()" aria-label="Swap" title="Swap">&#8646;</button><div class="loc-field to"><label>To</label><div class="box"><select id="to" onchange="find()"></select><svg class="mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="18" height="18"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div></div><button class="loc-go" onclick="find()">Find routes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><div class="result" id="result"></div><div class="finder-foot">Results show the operators that serve the market, not a timetable. Book with the operator. <a href="#network">See the full network below.</a></div></div></div><div class="stats" id="stats"></div></div><div class="rf-right"><div class="ad-rail-lbl">Advertisement</div><a class="promo" href="#" onclick="return false" aria-label="WinAir advertisement"><div class="ph"><img src="/img/84250d626d4f1b5d.jpg" alt="WinAir"><div class="ov"><span class="wm">WIN<b>AIR</b></span><div class="price"><span class="f">Daily from</span><span class="v">SXM</span></div></div></div><div class="pb"><h4>Island-hop the Caribbean</h4><p>Saba, St Barths, Anguilla and beyond. The short hops from Sint Maarten.</p><span class="more">Book with WinAir &rarr;</span></div></a><a class="promo house" href="#" onclick="return false" aria-label="The Ledger Club"><div class="ph"><div class="ov"><span class="tag">Members</span><span class="wm">The Ledger Club</span></div></div><div class="pb"><h4>Member fares on regional airlines</h4><p>Ledger subscribers get negotiated discounts with WinAir, interCaribbean and partner hotels. One membership, the whole region.</p><span class="more">Join the Club &rarr;</span></div></a></div></div></div><div class="sec"><div class="sec-h"><h2>New this season</h2><span class="c">Routes added or expanding</span></div><div class="nr-grid"><div class="nr"><span class="badge">New &middot; Jan 2026</span><div class="rt">Barbados<span class="a">&#8646;</span>St Kitts</div><div class="op">WinAir &middot; direct, year-round</div><div class="src">Source: WinAir</div></div><div class="nr"><span class="badge">New &middot; 2026</span><div class="rt">Sint Maarten<span class="a">&#8646;</span>San Juan</div><div class="op">Winair interline, onward US links</div><div class="src">Source: WinAir / interCaribbean</div></div><div class="nr"><span class="badge">Expanding</span><div class="rt">Providenciales<span class="a">&#8646;</span>the region</div><div class="op">interCaribbean &middot; hub buildout from PLS</div><div class="src">Source: interCaribbean Airways</div></div></div></div><div class="sec"><div class="sec-h"><h2>From the travel desk</h2><span class="c">How the Caribbean moves</span></div><div class="tfeat" onclick="openTA('lead')"><div class="cov"><svg class="mfx" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff" opacity=".10"><circle cx="58" cy="52" r="3"/><circle cx="342" cy="178" r="3"/><circle cx="96" cy="190" r="2.3"/><circle cx="312" cy="46" r="2.3"/></g><path d="M44 184 Q200 34 360 76" fill="none" stroke="#6cb7ef" stroke-width="2.2" stroke-dasharray="1.5 8" stroke-linecap="round" opacity=".9"/><circle cx="44" cy="184" r="3.8" fill="#6cb7ef"/><g transform="translate(352,72) rotate(-18)" fill="#fff"><path d="M-11 0 L7 -4 L7 -1.4 L-2 0 L7 1.4 L7 4 Z"/></g></svg><div class="motif"><div class="code">BGI<span class="a">&#8646;</span>SKB</div><div class="mk">WinAir · new route</div></div></div><div><div class="e">Aviation · New routes</div><h3>WinAir links Barbados and St Kitts, and the Eastern Caribbean gains a short hop</h3><p>The Sint Maarten flag carrier added the Barbados to St Kitts market in January, a direct turboprop hop that used to mean a connection through Antigua or San Juan.</p><div class="m">The Caribbean Ledger, Travel desk · January 2026</div></div></div><div class="tgrid"><article class="tcard" onclick="openTA('a1')"><div class="cov"><svg class="mfx" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff" opacity=".10"><circle cx="58" cy="52" r="3"/><circle cx="342" cy="178" r="3"/><circle cx="96" cy="190" r="2.3"/><circle cx="312" cy="46" r="2.3"/></g><path d="M44 184 Q200 34 360 76" fill="none" stroke="#6cb7ef" stroke-width="2.2" stroke-dasharray="1.5 8" stroke-linecap="round" opacity=".9"/><circle cx="44" cy="184" r="3.8" fill="#6cb7ef"/><g transform="translate(352,72) rotate(-18)" fill="#fff"><path d="M-11 0 L7 -4 L7 -1.4 L-2 0 L7 1.4 L7 4 Z"/></g></svg><div class="motif"><div class="code">SXM<span class="a">&#8646;</span>SJU</div><div class="mk">WinAir interline</div></div></div><div class="e">Aviation · Partnerships</div><h3>One booking from Sint Maarten to San Juan, and onward</h3><p>A new Winair interline turns the hop through SXM into a single ticket to San Juan, opening the US connection for the northern islands that the big carriers never served directly.</p><div class="m">Travel desk · May 2026</div></article><article class="tcard" onclick="openTA('a2')"><div class="cov"><svg class="mfx" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff" opacity=".10"><circle cx="58" cy="52" r="3"/><circle cx="342" cy="178" r="3"/><circle cx="96" cy="190" r="2.3"/><circle cx="312" cy="46" r="2.3"/></g><ellipse cx="200" cy="110" rx="132" ry="66" fill="none" stroke="#f2994a" stroke-width="2.2" stroke-dasharray="2 8" opacity=".85"/><path d="M330 92 l12 14 l-17 3 z" fill="#f2994a"/></svg><div class="motif"><div class="code">THE LOOP</div><div class="mk">5 islands · 1 week</div></div></div><div class="e">Guide · Island-hopping</div><h3>The island-hopper's loop: five islands, one week</h3><p>How to string Sint Maarten, St Barths, Saba, St Kitts and Anguilla into one trip without backtracking, which hops are by air and which by sea, and what each costs you in time.</p><div class="m">Travel desk</div></article><article class="tcard" onclick="openTA('a3')"><div class="cov"><svg class="mfx" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff" opacity=".10"><circle cx="58" cy="52" r="3"/><circle cx="342" cy="178" r="3"/><circle cx="96" cy="190" r="2.3"/><circle cx="312" cy="46" r="2.3"/></g><path d="M24 150 q24 -15 48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0" fill="none" stroke="#35c0b3" stroke-width="2.2" stroke-dasharray="2 7" opacity=".85"/><g transform="translate(300,92)" fill="#fff"><path d="M-12 12 h24 l-5 7 h-14 z"/><path d="M0 12 V-11 L13 10 Z"/></g></svg><div class="motif"><div class="code">&#9973; FERRY</div><div class="mk">The French Antilles</div></div></div><div class="e">Sea · The crossing</div><h3>The ferries that still matter: L'Express des Îles and the Guadeloupe crossing</h3><p>Between Guadeloupe, Dominica, Martinique and St Lucia, the fast ferry is often the better connection than the plane. A rider’s guide to the crossing, and when to take it.</p><div class="m">Travel desk</div></article><article class="tcard" onclick="openTA('a4')"><div class="cov"><svg class="mfx" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff" opacity=".10"><circle cx="58" cy="52" r="3"/><circle cx="342" cy="178" r="3"/><circle cx="96" cy="190" r="2.3"/><circle cx="312" cy="46" r="2.3"/></g><path d="M52 120 h118" stroke="#e2654b" stroke-width="2.4" stroke-dasharray="2 7" opacity=".85"/><path d="M230 120 h118" stroke="#e2654b" stroke-width="2.4" stroke-dasharray="2 7" opacity=".85"/><g stroke="#e2654b" stroke-width="3" opacity=".9"><path d="M188 108 l24 24 M212 108 l-24 24"/></g><circle cx="52" cy="120" r="4" fill="#e2654b"/><circle cx="348" cy="120" r="4" fill="#e2654b"/></svg><div class="motif"><div class="code">BGI &#10005;</div><div class="mk">No sea link</div></div></div><div class="e">Analysis · The gaps</div><h3>Why Barbados has no ferry, and what that costs the Grenadines</h3><p>The region’s busiest southern gateway connects to its neighbors by air alone. The long-studied, never-built case for a sea link, and who pays for its absence.</p><div class="m">Travel desk</div></article><article class="tcard" onclick="openTA('a5')"><div class="cov"><svg class="mfx" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff" opacity=".10"><circle cx="58" cy="52" r="3"/><circle cx="342" cy="178" r="3"/><circle cx="96" cy="190" r="2.3"/><circle cx="312" cy="46" r="2.3"/></g><path d="M44 184 Q200 34 360 76" fill="none" stroke="#6cb7ef" stroke-width="2.2" stroke-dasharray="1.5 8" stroke-linecap="round" opacity=".9"/><circle cx="44" cy="184" r="3.8" fill="#6cb7ef"/><g transform="translate(352,72) rotate(-18)" fill="#fff"><path d="M-11 0 L7 -4 L7 -1.4 L-2 0 L7 1.4 L7 4 Z"/></g></svg><div class="motif"><div class="code">MNI<span class="a">&#8594;</span>ANU</div><div class="mk">The lifeline</div></div></div><div class="e">Lifeline · Montserrat</div><h3>Montserrat by air only, and the 20-minute hop that holds the island together</h3><p>With the ferry intermittent, the short flights to Antigua are the island’s reliable door to the region. Who flies it, how often, and why the link matters beyond tourism.</p><div class="m">Travel desk</div></article><article class="tcard" onclick="openTA('a6')"><div class="cov"><svg class="mfx" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff" opacity=".10"><circle cx="58" cy="52" r="3"/><circle cx="342" cy="178" r="3"/><circle cx="96" cy="190" r="2.3"/><circle cx="312" cy="46" r="2.3"/></g><path d="M40 168 Q200 72 360 168" fill="none" stroke="#f4b740" stroke-width="2.2" stroke-dasharray="2 9" opacity=".75"/><g stroke="#f4b740" stroke-width="2.4" opacity=".92" fill="none"><circle cx="200" cy="92" r="15"/><path d="M200 64 v-11 M200 120 v11 M172 92 h-11 M228 92 h11 M181 73 l-8 -8 M219 73 l8 -8 M181 111 l-8 8 M219 111 l8 8"/></g></svg><div class="motif"><div class="code">SEASON</div><div class="mk">High vs low season</div></div></div><div class="e">Guide · The calendar</div><h3>When to book the hops: the Caribbean travel calendar</h3><p>Carnival, hurricane season and the holiday peak move seats and fares more than distance does. The desk’s month-by-month guide to the inter-island calendar.</p><div class="m">Travel desk</div></article></div></div><div class="sec" id="network"><div class="sec-h"><h2>The network, by hub</h2><span class="c" id="netCount"></span></div><div class="hubwrap" id="net"></div></div><div class="sec"><div class="sec-h"><h2>Who operates the region</h2><span class="c">Verified operating &middot; August 2026</span></div><div class="rost-two"><div><div class="rt-h">By air</div><div class="carwrap" id="airRoster"></div></div><div><div class="rt-h sea">By sea</div><div class="carwrap" id="seaRoster"></div></div></div></div><div class="sec"><div class="ys"><div class="ys-top"><div><h3>Your Travel Stories</h3><p>The best Caribbean journeys are the ones people tell afterward. We are collecting readers&rsquo; own stories of getting around the region, the good ones.</p></div><span class="ov">Reader submissions</span></div><div class="ys-grid"><div class="ys-c"><div class="q">The hop that made the wedding</div><div class="by">Share the flight, ferry or pilot that got you there against the odds.</div></div><div class="ys-c"><div class="q">The crossing at dawn</div><div class="by">The ferry rides, the sea days and the arrivals that stayed with you.</div></div><div class="ys-c"><div class="q">The island that surprised you</div><div class="by">The stop you almost skipped, and the reason you went back.</div></div></div><div class="ys-cta"><div><div class="t">Flown, sailed or hopped somewhere worth telling? <span>Write to the travel desk.</span></div><div class="s">A paragraph is plenty. Tell us the route, the operator and what happened. The best run in the Ledger.</div></div><a href="mailto:travel@caribbeanledger.com?subject=My%20Caribbean%20travel%20story">Share your story &rarr;</a></div></div></div><div class="gaps"><h2>The gaps, told straight</h2><p>A record shows the missing links as clearly as the connections. Some journeys that look short on a map have no direct scheduled service, and mean a connection through a hub such as Barbados, Antigua, Sint Maarten or Providenciales.</p><ul><li><b>No scheduled ferry</b> between Grenada and St Vincent and the Grenadines. The crossing is served by air.</li><li><b>No passenger ferry</b> serving Barbados. It connects to the Eastern Caribbean by air only.</li><li><b>No regular ferry</b> between Aruba, Bonaire and Cura&ccedil;ao. The ABC islands connect by air.</li><li><b>Antigua to Montserrat</b> by sea runs only when the government ferry is in service. Air is the reliable link.</li></ul></div><div class="method"><div class="panel"><div class="k">How the Ledger keeps this right</div><h3>Markets, verified and dated</h3><p>The network is maintained from filed airline schedules where operators file them, reviewed on the calendar the industry itself changes, and from operator and reader reports for the small carriers and ferries that do not. Carriers are checked as operating; defunct ones are excluded. Because the Ledger maps markets rather than times, the picture stays stable and honest between reviews.</p></div><div class="panel"><div class="k">For operators and tourism boards</div><h3>Keep your market on the map</h3><p>Airlines, ferry operators, airports and tourism authorities can send the Ledger route changes so the region sees them accurately. Editorial and any advertising are kept separate, per the Ledger&rsquo;s standards.</p></div></div><div class="cx-ad lb"><div class="lbl">Advertisement</div><a class="cx-lb" onclick="return false" aria-label="EZirates advertisement"><div class="mk"><div class="ez">EZ<b>irates</b></div><div class="sub">Caribbean money, moving</div></div><div class="bd"><div class="cp"><div class="h">The smarter way to move Caribbean money is coming back.</div><div class="s">Cross-border transfers and FX, built for the region.</div></div><span class="bg">Relaunching February 2027</span></div></a></div><div class="disc">A directory of the markets that scheduled inter-island air and ferry operators serve across the Caribbean. Not a schedule, a timetable, a fare service or a booking system. Operator status verified August 2026. Routes and service change; confirm with the operator before you travel.</div></div><div class="ta-ov" id="taOv" onclick="if(event.target===this)closeTA()"><div class="ta-doc" id="taDoc"></div></div><footer><div class="fin"><span>THE CARIBBEAN LEDGER <span class="g">&middot;</span> Travel Connection <span class="g">&middot;</span> Who links the islands</span><span>We map markets, not schedules. Confirm with the operator.</span></div></footer>
+</svg><div class="tmap-hint" id="mapHint">Tap any island to see who flies or sails from it.</div></div></div><div class="sec"><div class="sec-h"><h2>Route finder</h2><span class="c">Who flies or sails each island pair</span></div><div class="rf3"><div class="rf-left"><div class="rail-h">From the desk</div><div class="rail-art" onclick="openTA('lead')"><div class="e">Aviation · New routes</div><div class="h">WinAir links Barbados and St Kitts, and the Eastern Caribbean gains a short hop</div></div><div class="rail-art" onclick="openTA('a2')"><div class="e">Guide · Island-hopping</div><div class="h">The island-hopper's loop: five islands, one week</div></div><div class="rail-art" onclick="openTA('a3')"><div class="e">Sea · The crossing</div><div class="h">The ferries that still matter: L'Express des Îles and the Guadeloupe crossing</div></div><div class="rail-ad"><div class="rail-ad-lbl">Advertisement</div><div class="rail-ad-box"><div class="k">Advertise with the Ledger</div><div class="h">Reach the travelers moving through the region.</div><a class="c" href="ledger-home.html#advertise">Get the media kit &rarr;</a></div></div></div><div class="rf-mid"><div class="finder"><div class="finder-in"><div class="loc"><div class="loc-field"><label>From</label><div class="box"><select id="from" onchange="find()"></select><svg class="mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="18" height="18"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div></div><button class="loc-swap" onclick="swap()" aria-label="Swap" title="Swap">&#8646;</button><div class="loc-field to"><label>To</label><div class="box"><select id="to" onchange="find()"></select><svg class="mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="18" height="18"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div></div><button class="loc-go" onclick="find()">Find routes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><div class="result" id="result"></div><div class="finder-foot">Results show the operators that serve the market, not a timetable. Book with the operator. <a href="#network">See the full network below.</a></div></div></div><div class="stats" id="stats"></div></div><div class="rf-right"><div class="ad-rail-lbl">Advertisement</div><a class="promo" href="#" onclick="return false" aria-label="WinAir advertisement"><div class="ph"><img src="/img/84250d626d4f1b5d.jpg" alt="WinAir"><div class="ov"><span class="wm">WIN<b>AIR</b></span><div class="price"><span class="f">Daily from</span><span class="v">SXM</span></div></div></div><div class="pb"><h4>Island-hop the Caribbean</h4><p>Saba, St Barths, Anguilla and beyond. The short hops from Sint Maarten.</p><span class="more">Book with WinAir &rarr;</span></div></a><a class="promo house" href="#" onclick="return false" aria-label="The Ledger Club"><div class="ph"><div class="ov"><span class="tag">Members</span><span class="wm">The Ledger Club</span></div></div><div class="pb"><h4>Member fares on regional airlines</h4><p>Ledger subscribers get negotiated discounts with WinAir, interCaribbean and partner hotels. One membership, the whole region.</p><span class="more">Join the Club &rarr;</span></div></a></div></div></div><div class="sec"><div class="sec-h"><h2>New this season</h2><span class="c">Routes added or expanding</span></div><div class="nr-grid"><div class="nr"><span class="badge">New &middot; Jan 2026</span><div class="rt">Barbados<span class="a">&#8646;</span>St Kitts</div><div class="op">WinAir &middot; direct, year-round</div><div class="src">Source: WinAir</div></div><div class="nr"><span class="badge">New &middot; 2026</span><div class="rt">Sint Maarten<span class="a">&#8646;</span>San Juan</div><div class="op">Winair interline, onward US links</div><div class="src">Source: WinAir / interCaribbean</div></div><div class="nr"><span class="badge">Expanding</span><div class="rt">Providenciales<span class="a">&#8646;</span>the region</div><div class="op">interCaribbean &middot; hub buildout from PLS</div><div class="src">Source: interCaribbean Airways</div></div></div></div><div class="sec"><div class="sec-h"><h2>From the travel desk</h2><span class="c">How the Caribbean moves</span></div><div class="tfeat" onclick="openTA('lead')"><div class="cov"><svg class="mfx" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff" opacity=".10"><circle cx="58" cy="52" r="3"/><circle cx="342" cy="178" r="3"/><circle cx="96" cy="190" r="2.3"/><circle cx="312" cy="46" r="2.3"/></g><path d="M44 184 Q200 34 360 76" fill="none" stroke="#6cb7ef" stroke-width="2.2" stroke-dasharray="1.5 8" stroke-linecap="round" opacity=".9"/><circle cx="44" cy="184" r="3.8" fill="#6cb7ef"/><g transform="translate(352,72) rotate(-18)" fill="#fff"><path d="M-11 0 L7 -4 L7 -1.4 L-2 0 L7 1.4 L7 4 Z"/></g></svg><div class="motif"><div class="code">BGI<span class="a">&#8646;</span>SKB</div><div class="mk">WinAir · new route</div></div></div><div><div class="e">Aviation · New routes</div><h3>WinAir links Barbados and St Kitts, and the Eastern Caribbean gains a short hop</h3><p>The Sint Maarten flag carrier added the Barbados to St Kitts market in January, a direct turboprop hop that used to mean a connection through Antigua or San Juan.</p><div class="m">The Caribbean Ledger, Travel desk · January 2026</div></div></div><div class="tgrid"><article class="tcard" onclick="openTA('a1')"><div class="cov"><svg class="mfx" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff" opacity=".10"><circle cx="58" cy="52" r="3"/><circle cx="342" cy="178" r="3"/><circle cx="96" cy="190" r="2.3"/><circle cx="312" cy="46" r="2.3"/></g><path d="M44 184 Q200 34 360 76" fill="none" stroke="#6cb7ef" stroke-width="2.2" stroke-dasharray="1.5 8" stroke-linecap="round" opacity=".9"/><circle cx="44" cy="184" r="3.8" fill="#6cb7ef"/><g transform="translate(352,72) rotate(-18)" fill="#fff"><path d="M-11 0 L7 -4 L7 -1.4 L-2 0 L7 1.4 L7 4 Z"/></g></svg><div class="motif"><div class="code">SXM<span class="a">&#8646;</span>SJU</div><div class="mk">WinAir interline</div></div></div><div class="e">Aviation · Partnerships</div><h3>One booking from Sint Maarten to San Juan, and onward</h3><p>A new Winair interline turns the hop through SXM into a single ticket to San Juan, opening the US connection for the northern islands that the big carriers never served directly.</p><div class="m">Travel desk · May 2026</div></article><article class="tcard" onclick="openTA('a2')"><div class="cov"><svg class="mfx" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff" opacity=".10"><circle cx="58" cy="52" r="3"/><circle cx="342" cy="178" r="3"/><circle cx="96" cy="190" r="2.3"/><circle cx="312" cy="46" r="2.3"/></g><ellipse cx="200" cy="110" rx="132" ry="66" fill="none" stroke="#f2994a" stroke-width="2.2" stroke-dasharray="2 8" opacity=".85"/><path d="M330 92 l12 14 l-17 3 z" fill="#f2994a"/></svg><div class="motif"><div class="code">THE LOOP</div><div class="mk">5 islands · 1 week</div></div></div><div class="e">Guide · Island-hopping</div><h3>The island-hopper's loop: five islands, one week</h3><p>How to string Sint Maarten, St Barths, Saba, St Kitts and Anguilla into one trip without backtracking, which hops are by air and which by sea, and what each costs you in time.</p><div class="m">Travel desk</div></article><article class="tcard" onclick="openTA('a3')"><div class="cov"><svg class="mfx" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff" opacity=".10"><circle cx="58" cy="52" r="3"/><circle cx="342" cy="178" r="3"/><circle cx="96" cy="190" r="2.3"/><circle cx="312" cy="46" r="2.3"/></g><path d="M24 150 q24 -15 48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0" fill="none" stroke="#35c0b3" stroke-width="2.2" stroke-dasharray="2 7" opacity=".85"/><g transform="translate(300,92)" fill="#fff"><path d="M-12 12 h24 l-5 7 h-14 z"/><path d="M0 12 V-11 L13 10 Z"/></g></svg><div class="motif"><div class="code">&#9973; FERRY</div><div class="mk">The French Antilles</div></div></div><div class="e">Sea · The crossing</div><h3>The ferries that still matter: L'Express des Îles and the Guadeloupe crossing</h3><p>Between Guadeloupe, Dominica, Martinique and St Lucia, the fast ferry is often the better connection than the plane. A rider’s guide to the crossing, and when to take it.</p><div class="m">Travel desk</div></article><article class="tcard" onclick="openTA('a4')"><div class="cov"><svg class="mfx" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff" opacity=".10"><circle cx="58" cy="52" r="3"/><circle cx="342" cy="178" r="3"/><circle cx="96" cy="190" r="2.3"/><circle cx="312" cy="46" r="2.3"/></g><path d="M52 120 h118" stroke="#e2654b" stroke-width="2.4" stroke-dasharray="2 7" opacity=".85"/><path d="M230 120 h118" stroke="#e2654b" stroke-width="2.4" stroke-dasharray="2 7" opacity=".85"/><g stroke="#e2654b" stroke-width="3" opacity=".9"><path d="M188 108 l24 24 M212 108 l-24 24"/></g><circle cx="52" cy="120" r="4" fill="#e2654b"/><circle cx="348" cy="120" r="4" fill="#e2654b"/></svg><div class="motif"><div class="code">BGI &#10005;</div><div class="mk">No sea link</div></div></div><div class="e">Analysis · The gaps</div><h3>Why Barbados has no ferry, and what that costs the Grenadines</h3><p>The region’s busiest southern gateway connects to its neighbors by air alone. The long-studied, never-built case for a sea link, and who pays for its absence.</p><div class="m">Travel desk</div></article><article class="tcard" onclick="openTA('a5')"><div class="cov"><svg class="mfx" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff" opacity=".10"><circle cx="58" cy="52" r="3"/><circle cx="342" cy="178" r="3"/><circle cx="96" cy="190" r="2.3"/><circle cx="312" cy="46" r="2.3"/></g><path d="M44 184 Q200 34 360 76" fill="none" stroke="#6cb7ef" stroke-width="2.2" stroke-dasharray="1.5 8" stroke-linecap="round" opacity=".9"/><circle cx="44" cy="184" r="3.8" fill="#6cb7ef"/><g transform="translate(352,72) rotate(-18)" fill="#fff"><path d="M-11 0 L7 -4 L7 -1.4 L-2 0 L7 1.4 L7 4 Z"/></g></svg><div class="motif"><div class="code">MNI<span class="a">&#8594;</span>ANU</div><div class="mk">The lifeline</div></div></div><div class="e">Lifeline · Montserrat</div><h3>Montserrat by air only, and the 20-minute hop that holds the island together</h3><p>With the ferry intermittent, the short flights to Antigua are the island’s reliable door to the region. Who flies it, how often, and why the link matters beyond tourism.</p><div class="m">Travel desk</div></article><article class="tcard" onclick="openTA('a6')"><div class="cov"><svg class="mfx" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff" opacity=".10"><circle cx="58" cy="52" r="3"/><circle cx="342" cy="178" r="3"/><circle cx="96" cy="190" r="2.3"/><circle cx="312" cy="46" r="2.3"/></g><path d="M40 168 Q200 72 360 168" fill="none" stroke="#f4b740" stroke-width="2.2" stroke-dasharray="2 9" opacity=".75"/><g stroke="#f4b740" stroke-width="2.4" opacity=".92" fill="none"><circle cx="200" cy="92" r="15"/><path d="M200 64 v-11 M200 120 v11 M172 92 h-11 M228 92 h11 M181 73 l-8 -8 M219 73 l8 -8 M181 111 l-8 8 M219 111 l8 8"/></g></svg><div class="motif"><div class="code">SEASON</div><div class="mk">High vs low season</div></div></div><div class="e">Guide · The calendar</div><h3>When to book the hops: the Caribbean travel calendar</h3><p>Carnival, hurricane season and the holiday peak move seats and fares more than distance does. The desk’s month-by-month guide to the inter-island calendar.</p><div class="m">Travel desk</div></article></div></div><div class="sec" id="network"><div class="sec-h"><h2>The network, by hub</h2><span class="c" id="netCount"></span></div><div class="hubwrap" id="net"></div></div><div class="sec"><div class="sec-h"><h2>Who operates the region</h2><span class="c">Verified operating &middot; August 2026</span></div><div class="rost-two"><div><div class="rt-h">By air</div><div class="carwrap" id="airRoster"></div></div><div><div class="rt-h sea">By sea</div><div class="carwrap" id="seaRoster"></div></div></div></div><div class="sec"><div class="ys"><div class="ys-top"><div><h3>Your Travel Stories</h3><p>The best Caribbean journeys are the ones people tell afterward. We are collecting readers&rsquo; own stories of getting around the region, the good ones.</p></div><span class="ov">Reader submissions</span></div><div class="ys-grid"><div class="ys-c"><div class="q">The hop that made the wedding</div><div class="by">Share the flight, ferry or pilot that got you there against the odds.</div></div><div class="ys-c"><div class="q">The crossing at dawn</div><div class="by">The ferry rides, the sea days and the arrivals that stayed with you.</div></div><div class="ys-c"><div class="q">The island that surprised you</div><div class="by">The stop you almost skipped, and the reason you went back.</div></div></div><div class="ys-cta"><div><div class="t">Flown, sailed or hopped somewhere worth telling? <span>Write to the travel desk.</span></div><div class="s">A paragraph is plenty. Tell us the route, the operator and what happened. The best run in the Ledger.</div></div><a href="mailto:travel@caribbeanledger.com?subject=My%20Caribbean%20travel%20story">Share your story &rarr;</a></div></div></div><div class="gaps"><h2>The gaps, told straight</h2><p>A record shows the missing links as clearly as the connections. Some journeys that look short on a map have no direct scheduled service, and mean a connection through a hub such as Barbados, Antigua, Sint Maarten or Providenciales.</p><ul><li><b>No scheduled ferry</b> between Grenada and St Vincent and the Grenadines. The crossing is served by air.</li><li><b>No passenger ferry</b> serving Barbados. It connects to the Eastern Caribbean by air only.</li><li><b>No regular ferry</b> between Aruba, Bonaire and Cura&ccedil;ao. The ABC islands connect by air.</li><li><b>Antigua to Montserrat</b> by sea runs only when the government ferry is in service. Air is the reliable link.</li></ul></div><div class="method"><div class="panel"><div class="k">How the Ledger keeps this right</div><h3>Markets, verified and dated</h3><p>The network is maintained from filed airline schedules where operators file them, reviewed on the calendar the industry itself changes, and from operator and reader reports for the small carriers and ferries that do not. Carriers are checked as operating; defunct ones are excluded. Because the Ledger maps markets rather than times, the picture stays stable and honest between reviews.</p></div><div class="panel"><div class="k">For operators and tourism boards</div><h3>Keep your market on the map</h3><p>Airlines, ferry operators, airports and tourism authorities can send the Ledger route changes so the region sees them accurately. Editorial and any advertising are kept separate, per the Ledger&rsquo;s standards.</p></div></div><div class="cx-ad lb"><div class="lbl">Advertisement</div><a class="cx-lb" onclick="return false" aria-label="EZirates advertisement"><div class="mk"><div class="ez">EZ<b>irates</b></div><div class="sub">Caribbean money, moving</div></div><div class="bd"><div class="cp"><div class="h">The smarter way to move Caribbean money is coming back.</div><div class="s">Cross-border transfers and FX, built for the region.</div></div><span class="bg">Relaunching February 2027</span></div></a></div><div class="disc">A directory of the markets that scheduled inter-island air and ferry operators serve across the Caribbean. Not a schedule, a timetable, a fare service or a booking system. Operator status verified August 2026. Routes and service change; confirm with the operator before you travel.</div></div><div class="ta-ov" id="taOv" onclick="if(event.target===this)closeTA()"><div class="ta-doc" id="taDoc"></div></div><style id="lfoot-css">.lfoot{background:#262a33;color:#c3c8d0;margin:56px 0 0;padding:48px 0 0;font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;text-align:left}
+.lfoot *{box-sizing:border-box}
+.lfoot-in{max-width:1200px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:36px}
+.lfoot-brand .wm{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:21px;letter-spacing:-.01em;color:#fff;margin:0 0 12px}
+.lfoot-brand p{margin:0 0 20px;color:#9ea5b0;font-size:13px;max-width:40ch}
+.lfoot-sub h4{font-size:13px;font-weight:700;color:#fff;margin:0 0 8px}
+.lfoot-sub-row{display:flex;max-width:340px;height:38px}
+.lfoot-sub-row input{flex:1;min-width:0;border:1px solid #4a505c;border-right:0;background:#1f2229;color:#fff;font:inherit;font-size:13px;padding:0 12px;border-radius:3px 0 0 3px;outline:0}
+.lfoot-sub-row input::placeholder{color:#7d8593}
+.lfoot-sub-row input:focus{border-color:#8ea3bf}
+.lfoot-sub-row button{border:0;background:#fff;color:#262a33;font:inherit;font-size:13px;font-weight:700;padding:0 16px;border-radius:0 3px 3px 0;cursor:pointer}
+.lfoot-sub-row button:hover{background:#dfe4ec}
+.lfoot-sub-ok{font-size:13px;color:#cfe3c9;margin-top:4px;max-width:340px}
+.lfoot-contact{margin-top:18px}
+.lfoot-contact a{display:block;color:#c3c8d0;text-decoration:none;padding:2px 0}
+.lfoot-contact a:hover{color:#fff;text-decoration:underline}
+.lfoot-who{font-size:12px;color:#7d8593;margin-top:8px;max-width:36ch}
+.lfoot-col h4{font-size:13px;font-weight:700;color:#fff;margin:4px 0 12px}
+.lfoot-col a{display:block;color:#c3c8d0;text-decoration:none;padding:5px 0;cursor:pointer}
+.lfoot-col a:hover{color:#fff;text-decoration:underline}
+.lfoot-note{max-width:1200px;margin:36px auto 0;padding:22px 28px 0;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:#9ea5b0;line-height:1.6}
+.lfoot-note b{color:#c3c8d0;font-weight:600}
+.lfoot-bar{max-width:1200px;margin:0 auto;padding:16px 28px 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:#9ea5b0}
+.lfoot-bar a{color:#9ea5b0;text-decoration:none;cursor:pointer}
+.lfoot-bar a:hover{color:#fff;text-decoration:underline}
+@media(max-width:900px){.lfoot-in{grid-template-columns:1fr 1fr;gap:28px}.lfoot-brand{grid-column:1/-1}}
+@media(max-width:520px){.lfoot-in{padding:0 20px;gap:24px}.lfoot-note{padding:20px 20px 0}.lfoot-bar{padding:16px 20px 28px;flex-direction:column}}
+</style><footer class="lfoot" role="contentinfo">
+  <div class="lfoot-in">
+    <div class="lfoot-brand">
+      <div class="wm">The Caribbean Ledger</div>
+      <p>Independent analysis of Caribbean finance, economics, and the forces shaping the region. Launching November 20, 2026.</p>
+      <form class="lfoot-sub" onsubmit="event.preventDefault();this.querySelector('.lfoot-sub-row').hidden=true;this.querySelector('.lfoot-sub-ok').hidden=false;return false;">
+        <h4>Subscribe</h4>
+        <div class="lfoot-sub-row"><input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button></div>
+        <div class="lfoot-sub-ok" hidden>Thank you. You are on the list.</div>
+      </form>
+      <div class="lfoot-contact"><a href="mailto:info@stjeanco.com">info@stjeanco.com</a><a href="tel:+17215875492">+1 (721) 587-5492</a></div>
+      <div class="lfoot-who">Fletcher St. Jean, Publisher. Ahead of launch, this reaches us directly.</div>
+    </div>
+    <div class="lfoot-col"><h4>News</h4>
+      <a onclick="go('markets')">Markets</a><a onclick="go('economy')">Economy</a><a onclick="go('finance')">Finance</a><a onclick="go('companies')">Companies</a><a onclick="go('pfinance')">Personal Finance</a></div>
+    <div class="lfoot-col"><h4>Opinion &amp; World</h4>
+      <a onclick="go('policy')">Policy</a><a onclick="go('politics')">Politics</a><a onclick="go('global')">Global Lens</a><a onclick="go('africa')">Africa</a><a onclick="go('climate')">Climate</a><a onclick="go('opinion')">Opinion</a></div>
+    <div class="lfoot-col"><h4>Life &amp; Sport</h4>
+      <a onclick="go('lifestyle')">Life &amp; Arts</a><a onclick="go('sport')">Sport</a><a onclick="go('islands')">Islands</a></div>
+    <div class="lfoot-col"><h4>The Ledger</h4>
+      <a onclick="go('about')">About Us</a><a onclick="go('leadership')">Leadership</a><a onclick="go('careers')">Careers</a><a onclick="go('advertise')">Advertise</a><a onclick="go('myledger')">My Ledger 360</a></div>
+  </div>
+  <div class="lfoot-note"><b>Ownership and independence.</b> The Caribbean Ledger is published by St. Jean &amp; Co, a Caribbean advisory firm. The firm funds the publication; it does not direct it. Editorial decisions rest solely with the Ledger's editors.</div>
+  <div class="lfoot-bar"><span>&copy; 2026 The Caribbean Ledger &middot; caribbeanledger.com</span><span><a onclick="go('privacy')">Privacy</a> &middot; <a onclick="go('terms')">Terms</a> &middot; <a onclick="go('copyright')">Copyright</a> &middot; Market data by SJMM, delayed</span></div>
+</footer><script>if(window.parent&&window.parent!==window){document.querySelectorAll('footer').forEach(function(f){f.style.display='none';});}<\/script>
 <script>
 const R = [
   ['Sint Maarten','Saba','air','Winair'],['Sint Maarten','St Barthélemy','air','Winair · St Barth Commuter'],
@@ -19259,10 +19304,58 @@ footer .g{color:var(--gold)}
   <div class="backrow"><a href="ledger-home.html">&larr; Return to the front page</a></div>
 </div>
 
-<footer><div class="fin">
-  <span>THE CARIBBEAN LEDGER <span class="g">·</span> Sport <span class="g">·</span> The business of athletics</span>
-  <span>Independent analysis of Caribbean business, policy and lifestyle.</span>
-</div></footer>
+<style id="lfoot-css">.lfoot{background:#262a33;color:#c3c8d0;margin:56px 0 0;padding:48px 0 0;font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;text-align:left}
+.lfoot *{box-sizing:border-box}
+.lfoot-in{max-width:1200px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:36px}
+.lfoot-brand .wm{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:21px;letter-spacing:-.01em;color:#fff;margin:0 0 12px}
+.lfoot-brand p{margin:0 0 20px;color:#9ea5b0;font-size:13px;max-width:40ch}
+.lfoot-sub h4{font-size:13px;font-weight:700;color:#fff;margin:0 0 8px}
+.lfoot-sub-row{display:flex;max-width:340px;height:38px}
+.lfoot-sub-row input{flex:1;min-width:0;border:1px solid #4a505c;border-right:0;background:#1f2229;color:#fff;font:inherit;font-size:13px;padding:0 12px;border-radius:3px 0 0 3px;outline:0}
+.lfoot-sub-row input::placeholder{color:#7d8593}
+.lfoot-sub-row input:focus{border-color:#8ea3bf}
+.lfoot-sub-row button{border:0;background:#fff;color:#262a33;font:inherit;font-size:13px;font-weight:700;padding:0 16px;border-radius:0 3px 3px 0;cursor:pointer}
+.lfoot-sub-row button:hover{background:#dfe4ec}
+.lfoot-sub-ok{font-size:13px;color:#cfe3c9;margin-top:4px;max-width:340px}
+.lfoot-contact{margin-top:18px}
+.lfoot-contact a{display:block;color:#c3c8d0;text-decoration:none;padding:2px 0}
+.lfoot-contact a:hover{color:#fff;text-decoration:underline}
+.lfoot-who{font-size:12px;color:#7d8593;margin-top:8px;max-width:36ch}
+.lfoot-col h4{font-size:13px;font-weight:700;color:#fff;margin:4px 0 12px}
+.lfoot-col a{display:block;color:#c3c8d0;text-decoration:none;padding:5px 0;cursor:pointer}
+.lfoot-col a:hover{color:#fff;text-decoration:underline}
+.lfoot-note{max-width:1200px;margin:36px auto 0;padding:22px 28px 0;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:#9ea5b0;line-height:1.6}
+.lfoot-note b{color:#c3c8d0;font-weight:600}
+.lfoot-bar{max-width:1200px;margin:0 auto;padding:16px 28px 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:#9ea5b0}
+.lfoot-bar a{color:#9ea5b0;text-decoration:none;cursor:pointer}
+.lfoot-bar a:hover{color:#fff;text-decoration:underline}
+@media(max-width:900px){.lfoot-in{grid-template-columns:1fr 1fr;gap:28px}.lfoot-brand{grid-column:1/-1}}
+@media(max-width:520px){.lfoot-in{padding:0 20px;gap:24px}.lfoot-note{padding:20px 20px 0}.lfoot-bar{padding:16px 20px 28px;flex-direction:column}}
+</style><footer class="lfoot" role="contentinfo">
+  <div class="lfoot-in">
+    <div class="lfoot-brand">
+      <div class="wm">The Caribbean Ledger</div>
+      <p>Independent analysis of Caribbean finance, economics, and the forces shaping the region. Launching November 20, 2026.</p>
+      <form class="lfoot-sub" onsubmit="event.preventDefault();this.querySelector('.lfoot-sub-row').hidden=true;this.querySelector('.lfoot-sub-ok').hidden=false;return false;">
+        <h4>Subscribe</h4>
+        <div class="lfoot-sub-row"><input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button></div>
+        <div class="lfoot-sub-ok" hidden>Thank you. You are on the list.</div>
+      </form>
+      <div class="lfoot-contact"><a href="mailto:info@stjeanco.com">info@stjeanco.com</a><a href="tel:+17215875492">+1 (721) 587-5492</a></div>
+      <div class="lfoot-who">Fletcher St. Jean, Publisher. Ahead of launch, this reaches us directly.</div>
+    </div>
+    <div class="lfoot-col"><h4>News</h4>
+      <a onclick="go('markets')">Markets</a><a onclick="go('economy')">Economy</a><a onclick="go('finance')">Finance</a><a onclick="go('companies')">Companies</a><a onclick="go('pfinance')">Personal Finance</a></div>
+    <div class="lfoot-col"><h4>Opinion &amp; World</h4>
+      <a onclick="go('policy')">Policy</a><a onclick="go('politics')">Politics</a><a onclick="go('global')">Global Lens</a><a onclick="go('africa')">Africa</a><a onclick="go('climate')">Climate</a><a onclick="go('opinion')">Opinion</a></div>
+    <div class="lfoot-col"><h4>Life &amp; Sport</h4>
+      <a onclick="go('lifestyle')">Life &amp; Arts</a><a onclick="go('sport')">Sport</a><a onclick="go('islands')">Islands</a></div>
+    <div class="lfoot-col"><h4>The Ledger</h4>
+      <a onclick="go('about')">About Us</a><a onclick="go('leadership')">Leadership</a><a onclick="go('careers')">Careers</a><a onclick="go('advertise')">Advertise</a><a onclick="go('myledger')">My Ledger 360</a></div>
+  </div>
+  <div class="lfoot-note"><b>Ownership and independence.</b> The Caribbean Ledger is published by St. Jean &amp; Co, a Caribbean advisory firm. The firm funds the publication; it does not direct it. Editorial decisions rest solely with the Ledger's editors.</div>
+  <div class="lfoot-bar"><span>&copy; 2026 The Caribbean Ledger &middot; caribbeanledger.com</span><span><a onclick="go('privacy')">Privacy</a> &middot; <a onclick="go('terms')">Terms</a> &middot; <a onclick="go('copyright')">Copyright</a> &middot; Market data by SJMM, delayed</span></div>
+</footer><script>if(window.parent&&window.parent!==window){document.querySelectorAll('footer').forEach(function(f){f.style.display='none';});}<\/script>
 
 <script>
 function openDrawer(){var d=document.getElementById('drawer');var onAbout=!!document.querySelector('.ab2,.lp2-grid');d.classList.toggle('drawer-right',onAbout);d.classList.add('open');document.getElementById('drawerBack').classList.add('on');}
@@ -19560,7 +19653,58 @@ nav{background:var(--paper);border-top:1px solid var(--rule);border-bottom:1px s
   </div>
 </div></div></section>
 
-<footer class="footer"><div class="wrap">THE CARIBBEAN LEDGER <span class="g">·</span> In the Chair <span class="g">·</span> The long conversation, on the record <span class="g">·</span> Premieres 15 January 2027</div></footer>
+<style id="lfoot-css">.lfoot{background:#262a33;color:#c3c8d0;margin:56px 0 0;padding:48px 0 0;font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;text-align:left}
+.lfoot *{box-sizing:border-box}
+.lfoot-in{max-width:1200px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:36px}
+.lfoot-brand .wm{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:21px;letter-spacing:-.01em;color:#fff;margin:0 0 12px}
+.lfoot-brand p{margin:0 0 20px;color:#9ea5b0;font-size:13px;max-width:40ch}
+.lfoot-sub h4{font-size:13px;font-weight:700;color:#fff;margin:0 0 8px}
+.lfoot-sub-row{display:flex;max-width:340px;height:38px}
+.lfoot-sub-row input{flex:1;min-width:0;border:1px solid #4a505c;border-right:0;background:#1f2229;color:#fff;font:inherit;font-size:13px;padding:0 12px;border-radius:3px 0 0 3px;outline:0}
+.lfoot-sub-row input::placeholder{color:#7d8593}
+.lfoot-sub-row input:focus{border-color:#8ea3bf}
+.lfoot-sub-row button{border:0;background:#fff;color:#262a33;font:inherit;font-size:13px;font-weight:700;padding:0 16px;border-radius:0 3px 3px 0;cursor:pointer}
+.lfoot-sub-row button:hover{background:#dfe4ec}
+.lfoot-sub-ok{font-size:13px;color:#cfe3c9;margin-top:4px;max-width:340px}
+.lfoot-contact{margin-top:18px}
+.lfoot-contact a{display:block;color:#c3c8d0;text-decoration:none;padding:2px 0}
+.lfoot-contact a:hover{color:#fff;text-decoration:underline}
+.lfoot-who{font-size:12px;color:#7d8593;margin-top:8px;max-width:36ch}
+.lfoot-col h4{font-size:13px;font-weight:700;color:#fff;margin:4px 0 12px}
+.lfoot-col a{display:block;color:#c3c8d0;text-decoration:none;padding:5px 0;cursor:pointer}
+.lfoot-col a:hover{color:#fff;text-decoration:underline}
+.lfoot-note{max-width:1200px;margin:36px auto 0;padding:22px 28px 0;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:#9ea5b0;line-height:1.6}
+.lfoot-note b{color:#c3c8d0;font-weight:600}
+.lfoot-bar{max-width:1200px;margin:0 auto;padding:16px 28px 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:#9ea5b0}
+.lfoot-bar a{color:#9ea5b0;text-decoration:none;cursor:pointer}
+.lfoot-bar a:hover{color:#fff;text-decoration:underline}
+@media(max-width:900px){.lfoot-in{grid-template-columns:1fr 1fr;gap:28px}.lfoot-brand{grid-column:1/-1}}
+@media(max-width:520px){.lfoot-in{padding:0 20px;gap:24px}.lfoot-note{padding:20px 20px 0}.lfoot-bar{padding:16px 20px 28px;flex-direction:column}}
+</style><footer class="lfoot" role="contentinfo">
+  <div class="lfoot-in">
+    <div class="lfoot-brand">
+      <div class="wm">The Caribbean Ledger</div>
+      <p>Independent analysis of Caribbean finance, economics, and the forces shaping the region. Launching November 20, 2026.</p>
+      <form class="lfoot-sub" onsubmit="event.preventDefault();this.querySelector('.lfoot-sub-row').hidden=true;this.querySelector('.lfoot-sub-ok').hidden=false;return false;">
+        <h4>Subscribe</h4>
+        <div class="lfoot-sub-row"><input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button></div>
+        <div class="lfoot-sub-ok" hidden>Thank you. You are on the list.</div>
+      </form>
+      <div class="lfoot-contact"><a href="mailto:info@stjeanco.com">info@stjeanco.com</a><a href="tel:+17215875492">+1 (721) 587-5492</a></div>
+      <div class="lfoot-who">Fletcher St. Jean, Publisher. Ahead of launch, this reaches us directly.</div>
+    </div>
+    <div class="lfoot-col"><h4>News</h4>
+      <a onclick="go('markets')">Markets</a><a onclick="go('economy')">Economy</a><a onclick="go('finance')">Finance</a><a onclick="go('companies')">Companies</a><a onclick="go('pfinance')">Personal Finance</a></div>
+    <div class="lfoot-col"><h4>Opinion &amp; World</h4>
+      <a onclick="go('policy')">Policy</a><a onclick="go('politics')">Politics</a><a onclick="go('global')">Global Lens</a><a onclick="go('africa')">Africa</a><a onclick="go('climate')">Climate</a><a onclick="go('opinion')">Opinion</a></div>
+    <div class="lfoot-col"><h4>Life &amp; Sport</h4>
+      <a onclick="go('lifestyle')">Life &amp; Arts</a><a onclick="go('sport')">Sport</a><a onclick="go('islands')">Islands</a></div>
+    <div class="lfoot-col"><h4>The Ledger</h4>
+      <a onclick="go('about')">About Us</a><a onclick="go('leadership')">Leadership</a><a onclick="go('careers')">Careers</a><a onclick="go('advertise')">Advertise</a><a onclick="go('myledger')">My Ledger 360</a></div>
+  </div>
+  <div class="lfoot-note"><b>Ownership and independence.</b> The Caribbean Ledger is published by St. Jean &amp; Co, a Caribbean advisory firm. The firm funds the publication; it does not direct it. Editorial decisions rest solely with the Ledger's editors.</div>
+  <div class="lfoot-bar"><span>&copy; 2026 The Caribbean Ledger &middot; caribbeanledger.com</span><span><a onclick="go('privacy')">Privacy</a> &middot; <a onclick="go('terms')">Terms</a> &middot; <a onclick="go('copyright')">Copyright</a> &middot; Market data by SJMM, delayed</span></div>
+</footer><script>if(window.parent&&window.parent!==window){document.querySelectorAll('footer').forEach(function(f){f.style.display='none';});}<\/script>
 
 <script>
 /* Sections drawer */
@@ -19861,7 +20005,58 @@ nav.main{background:var(--paper);border-top:1px solid var(--rule);border-bottom:
 <div class="wrap" id="comps"></div>
 
 <div class="note">Photography via Wikimedia Commons, loaded live. Confirm the licence and credit on each image page before publication.</div>
-<footer class="foot"><div class="wrap">THE CARIBBEAN LEDGER <span class="g">·</span> Carnival, every island, all year <span class="g">·</span> Come for the score, stay for the mas</div></footer>
+<style id="lfoot-css">.lfoot{background:#262a33;color:#c3c8d0;margin:56px 0 0;padding:48px 0 0;font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;text-align:left}
+.lfoot *{box-sizing:border-box}
+.lfoot-in{max-width:1200px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:36px}
+.lfoot-brand .wm{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:21px;letter-spacing:-.01em;color:#fff;margin:0 0 12px}
+.lfoot-brand p{margin:0 0 20px;color:#9ea5b0;font-size:13px;max-width:40ch}
+.lfoot-sub h4{font-size:13px;font-weight:700;color:#fff;margin:0 0 8px}
+.lfoot-sub-row{display:flex;max-width:340px;height:38px}
+.lfoot-sub-row input{flex:1;min-width:0;border:1px solid #4a505c;border-right:0;background:#1f2229;color:#fff;font:inherit;font-size:13px;padding:0 12px;border-radius:3px 0 0 3px;outline:0}
+.lfoot-sub-row input::placeholder{color:#7d8593}
+.lfoot-sub-row input:focus{border-color:#8ea3bf}
+.lfoot-sub-row button{border:0;background:#fff;color:#262a33;font:inherit;font-size:13px;font-weight:700;padding:0 16px;border-radius:0 3px 3px 0;cursor:pointer}
+.lfoot-sub-row button:hover{background:#dfe4ec}
+.lfoot-sub-ok{font-size:13px;color:#cfe3c9;margin-top:4px;max-width:340px}
+.lfoot-contact{margin-top:18px}
+.lfoot-contact a{display:block;color:#c3c8d0;text-decoration:none;padding:2px 0}
+.lfoot-contact a:hover{color:#fff;text-decoration:underline}
+.lfoot-who{font-size:12px;color:#7d8593;margin-top:8px;max-width:36ch}
+.lfoot-col h4{font-size:13px;font-weight:700;color:#fff;margin:4px 0 12px}
+.lfoot-col a{display:block;color:#c3c8d0;text-decoration:none;padding:5px 0;cursor:pointer}
+.lfoot-col a:hover{color:#fff;text-decoration:underline}
+.lfoot-note{max-width:1200px;margin:36px auto 0;padding:22px 28px 0;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:#9ea5b0;line-height:1.6}
+.lfoot-note b{color:#c3c8d0;font-weight:600}
+.lfoot-bar{max-width:1200px;margin:0 auto;padding:16px 28px 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:#9ea5b0}
+.lfoot-bar a{color:#9ea5b0;text-decoration:none;cursor:pointer}
+.lfoot-bar a:hover{color:#fff;text-decoration:underline}
+@media(max-width:900px){.lfoot-in{grid-template-columns:1fr 1fr;gap:28px}.lfoot-brand{grid-column:1/-1}}
+@media(max-width:520px){.lfoot-in{padding:0 20px;gap:24px}.lfoot-note{padding:20px 20px 0}.lfoot-bar{padding:16px 20px 28px;flex-direction:column}}
+</style><footer class="lfoot" role="contentinfo">
+  <div class="lfoot-in">
+    <div class="lfoot-brand">
+      <div class="wm">The Caribbean Ledger</div>
+      <p>Independent analysis of Caribbean finance, economics, and the forces shaping the region. Launching November 20, 2026.</p>
+      <form class="lfoot-sub" onsubmit="event.preventDefault();this.querySelector('.lfoot-sub-row').hidden=true;this.querySelector('.lfoot-sub-ok').hidden=false;return false;">
+        <h4>Subscribe</h4>
+        <div class="lfoot-sub-row"><input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button></div>
+        <div class="lfoot-sub-ok" hidden>Thank you. You are on the list.</div>
+      </form>
+      <div class="lfoot-contact"><a href="mailto:info@stjeanco.com">info@stjeanco.com</a><a href="tel:+17215875492">+1 (721) 587-5492</a></div>
+      <div class="lfoot-who">Fletcher St. Jean, Publisher. Ahead of launch, this reaches us directly.</div>
+    </div>
+    <div class="lfoot-col"><h4>News</h4>
+      <a onclick="go('markets')">Markets</a><a onclick="go('economy')">Economy</a><a onclick="go('finance')">Finance</a><a onclick="go('companies')">Companies</a><a onclick="go('pfinance')">Personal Finance</a></div>
+    <div class="lfoot-col"><h4>Opinion &amp; World</h4>
+      <a onclick="go('policy')">Policy</a><a onclick="go('politics')">Politics</a><a onclick="go('global')">Global Lens</a><a onclick="go('africa')">Africa</a><a onclick="go('climate')">Climate</a><a onclick="go('opinion')">Opinion</a></div>
+    <div class="lfoot-col"><h4>Life &amp; Sport</h4>
+      <a onclick="go('lifestyle')">Life &amp; Arts</a><a onclick="go('sport')">Sport</a><a onclick="go('islands')">Islands</a></div>
+    <div class="lfoot-col"><h4>The Ledger</h4>
+      <a onclick="go('about')">About Us</a><a onclick="go('leadership')">Leadership</a><a onclick="go('careers')">Careers</a><a onclick="go('advertise')">Advertise</a><a onclick="go('myledger')">My Ledger 360</a></div>
+  </div>
+  <div class="lfoot-note"><b>Ownership and independence.</b> The Caribbean Ledger is published by St. Jean &amp; Co, a Caribbean advisory firm. The firm funds the publication; it does not direct it. Editorial decisions rest solely with the Ledger's editors.</div>
+  <div class="lfoot-bar"><span>&copy; 2026 The Caribbean Ledger &middot; caribbeanledger.com</span><span><a onclick="go('privacy')">Privacy</a> &middot; <a onclick="go('terms')">Terms</a> &middot; <a onclick="go('copyright')">Copyright</a> &middot; Market data by SJMM, delayed</span></div>
+</footer><script>if(window.parent&&window.parent!==window){document.querySelectorAll('footer').forEach(function(f){f.style.display='none';});}<\/script>
 
 <div class="lightbox" id="lb">
   <span class="lb-x" onclick="closeLb()">&times;</span>
@@ -20284,7 +20479,58 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;text-align:center;fo
     <div class="blk"><h4>Also in Sport</h4><div class="list" id="morelist"></div></div>
   </aside>
 </div>
-<footer>THE CARIBBEAN LEDGER &middot; SPORTS &nbsp;|&nbsp; Scores, then the story. Every score verified and refreshed by the nightly run.</footer>
+<style id="lfoot-css">.lfoot{background:#262a33;color:#c3c8d0;margin:56px 0 0;padding:48px 0 0;font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;text-align:left}
+.lfoot *{box-sizing:border-box}
+.lfoot-in{max-width:1200px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:36px}
+.lfoot-brand .wm{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:21px;letter-spacing:-.01em;color:#fff;margin:0 0 12px}
+.lfoot-brand p{margin:0 0 20px;color:#9ea5b0;font-size:13px;max-width:40ch}
+.lfoot-sub h4{font-size:13px;font-weight:700;color:#fff;margin:0 0 8px}
+.lfoot-sub-row{display:flex;max-width:340px;height:38px}
+.lfoot-sub-row input{flex:1;min-width:0;border:1px solid #4a505c;border-right:0;background:#1f2229;color:#fff;font:inherit;font-size:13px;padding:0 12px;border-radius:3px 0 0 3px;outline:0}
+.lfoot-sub-row input::placeholder{color:#7d8593}
+.lfoot-sub-row input:focus{border-color:#8ea3bf}
+.lfoot-sub-row button{border:0;background:#fff;color:#262a33;font:inherit;font-size:13px;font-weight:700;padding:0 16px;border-radius:0 3px 3px 0;cursor:pointer}
+.lfoot-sub-row button:hover{background:#dfe4ec}
+.lfoot-sub-ok{font-size:13px;color:#cfe3c9;margin-top:4px;max-width:340px}
+.lfoot-contact{margin-top:18px}
+.lfoot-contact a{display:block;color:#c3c8d0;text-decoration:none;padding:2px 0}
+.lfoot-contact a:hover{color:#fff;text-decoration:underline}
+.lfoot-who{font-size:12px;color:#7d8593;margin-top:8px;max-width:36ch}
+.lfoot-col h4{font-size:13px;font-weight:700;color:#fff;margin:4px 0 12px}
+.lfoot-col a{display:block;color:#c3c8d0;text-decoration:none;padding:5px 0;cursor:pointer}
+.lfoot-col a:hover{color:#fff;text-decoration:underline}
+.lfoot-note{max-width:1200px;margin:36px auto 0;padding:22px 28px 0;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:#9ea5b0;line-height:1.6}
+.lfoot-note b{color:#c3c8d0;font-weight:600}
+.lfoot-bar{max-width:1200px;margin:0 auto;padding:16px 28px 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:#9ea5b0}
+.lfoot-bar a{color:#9ea5b0;text-decoration:none;cursor:pointer}
+.lfoot-bar a:hover{color:#fff;text-decoration:underline}
+@media(max-width:900px){.lfoot-in{grid-template-columns:1fr 1fr;gap:28px}.lfoot-brand{grid-column:1/-1}}
+@media(max-width:520px){.lfoot-in{padding:0 20px;gap:24px}.lfoot-note{padding:20px 20px 0}.lfoot-bar{padding:16px 20px 28px;flex-direction:column}}
+</style><footer class="lfoot" role="contentinfo">
+  <div class="lfoot-in">
+    <div class="lfoot-brand">
+      <div class="wm">The Caribbean Ledger</div>
+      <p>Independent analysis of Caribbean finance, economics, and the forces shaping the region. Launching November 20, 2026.</p>
+      <form class="lfoot-sub" onsubmit="event.preventDefault();this.querySelector('.lfoot-sub-row').hidden=true;this.querySelector('.lfoot-sub-ok').hidden=false;return false;">
+        <h4>Subscribe</h4>
+        <div class="lfoot-sub-row"><input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button></div>
+        <div class="lfoot-sub-ok" hidden>Thank you. You are on the list.</div>
+      </form>
+      <div class="lfoot-contact"><a href="mailto:info@stjeanco.com">info@stjeanco.com</a><a href="tel:+17215875492">+1 (721) 587-5492</a></div>
+      <div class="lfoot-who">Fletcher St. Jean, Publisher. Ahead of launch, this reaches us directly.</div>
+    </div>
+    <div class="lfoot-col"><h4>News</h4>
+      <a onclick="go('markets')">Markets</a><a onclick="go('economy')">Economy</a><a onclick="go('finance')">Finance</a><a onclick="go('companies')">Companies</a><a onclick="go('pfinance')">Personal Finance</a></div>
+    <div class="lfoot-col"><h4>Opinion &amp; World</h4>
+      <a onclick="go('policy')">Policy</a><a onclick="go('politics')">Politics</a><a onclick="go('global')">Global Lens</a><a onclick="go('africa')">Africa</a><a onclick="go('climate')">Climate</a><a onclick="go('opinion')">Opinion</a></div>
+    <div class="lfoot-col"><h4>Life &amp; Sport</h4>
+      <a onclick="go('lifestyle')">Life &amp; Arts</a><a onclick="go('sport')">Sport</a><a onclick="go('islands')">Islands</a></div>
+    <div class="lfoot-col"><h4>The Ledger</h4>
+      <a onclick="go('about')">About Us</a><a onclick="go('leadership')">Leadership</a><a onclick="go('careers')">Careers</a><a onclick="go('advertise')">Advertise</a><a onclick="go('myledger')">My Ledger 360</a></div>
+  </div>
+  <div class="lfoot-note"><b>Ownership and independence.</b> The Caribbean Ledger is published by St. Jean &amp; Co, a Caribbean advisory firm. The firm funds the publication; it does not direct it. Editorial decisions rest solely with the Ledger's editors.</div>
+  <div class="lfoot-bar"><span>&copy; 2026 The Caribbean Ledger &middot; caribbeanledger.com</span><span><a onclick="go('privacy')">Privacy</a> &middot; <a onclick="go('terms')">Terms</a> &middot; <a onclick="go('copyright')">Copyright</a> &middot; Market data by SJMM, delayed</span></div>
+</footer><script>if(window.parent&&window.parent!==window){document.querySelectorAll('footer').forEach(function(f){f.style.display='none';});}<\/script>
 </div>
 
 <script>
@@ -20855,7 +21101,58 @@ nav.main{background:var(--paper);border-top:1px solid var(--rule);border-bottom:
 <section class="feature"><div class="wrap"><div class="grid"><div><div class="k">Inaugural conversation</div><h2>The operator who scaled a Caribbean champion</h2><p>The first CEO Corner sits down with a chief executive who has taken a regional company across borders, for a candid hour on growth, hard-currency earnings, and building an institution that outlasts a cycle.</p><p>Filmed and published with a full transcript and the Ledger's on-the-record standard, with the commercial and editorial sides kept fully separate.</p></div><div class="frame"><div class="cap"><div class="g">CEO Corner · No. 001</div><div class="n">A leading regional chief executive</div><div class="r">In conversation with the Ledger</div></div></div></div></div></section>
 <section class="eps"><div class="wrap"><div class="h"><h2>The first season</h2><span class="s">Monthly · cross-sector</span></div><div class="eps-grid"><div class="ent"><div class="ent-top"><div class="n">No. 01 · January</div><div class="g">Finance</div></div><div class="b"><p>A regional bank chief on scale, de-risking, and the price of trust.</p><span class="w">Premieres 15 Jan 2027</span></div></div><div class="ent"><div class="ent-top"><div class="n">No. 02 · February</div><div class="g">Energy</div></div><div class="b"><p>A Guyana operator on the oil decade and what comes after it.</p><span class="w">February 2027</span></div></div><div class="ent"><div class="ent-top"><div class="n">No. 03 · March</div><div class="g">Consumer</div></div><div class="b"><p>A conglomerate leader on hard currency and the diaspora market.</p><span class="w">March 2027</span></div></div></div></div></section>
 <section class="note"><div class="wrap"><div class="k">How it works</div><p>CEO Corner is a monthly, long-form interview with the people who run the region's companies. Guests appear on the record. The Ledger keeps a firm wall between its journalism and any commercial interest, and any conversation touching an entity in which the Publisher holds an interest carries a disclosure.</p></div></section>
-<footer class="footer">THE CARIBBEAN LEDGER <span class="g">·</span> CEO Corner <span class="g">·</span> The region's leaders, on the record · Premieres January 2027</footer>
+<style id="lfoot-css">.lfoot{background:#262a33;color:#c3c8d0;margin:56px 0 0;padding:48px 0 0;font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;text-align:left}
+.lfoot *{box-sizing:border-box}
+.lfoot-in{max-width:1200px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:36px}
+.lfoot-brand .wm{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:21px;letter-spacing:-.01em;color:#fff;margin:0 0 12px}
+.lfoot-brand p{margin:0 0 20px;color:#9ea5b0;font-size:13px;max-width:40ch}
+.lfoot-sub h4{font-size:13px;font-weight:700;color:#fff;margin:0 0 8px}
+.lfoot-sub-row{display:flex;max-width:340px;height:38px}
+.lfoot-sub-row input{flex:1;min-width:0;border:1px solid #4a505c;border-right:0;background:#1f2229;color:#fff;font:inherit;font-size:13px;padding:0 12px;border-radius:3px 0 0 3px;outline:0}
+.lfoot-sub-row input::placeholder{color:#7d8593}
+.lfoot-sub-row input:focus{border-color:#8ea3bf}
+.lfoot-sub-row button{border:0;background:#fff;color:#262a33;font:inherit;font-size:13px;font-weight:700;padding:0 16px;border-radius:0 3px 3px 0;cursor:pointer}
+.lfoot-sub-row button:hover{background:#dfe4ec}
+.lfoot-sub-ok{font-size:13px;color:#cfe3c9;margin-top:4px;max-width:340px}
+.lfoot-contact{margin-top:18px}
+.lfoot-contact a{display:block;color:#c3c8d0;text-decoration:none;padding:2px 0}
+.lfoot-contact a:hover{color:#fff;text-decoration:underline}
+.lfoot-who{font-size:12px;color:#7d8593;margin-top:8px;max-width:36ch}
+.lfoot-col h4{font-size:13px;font-weight:700;color:#fff;margin:4px 0 12px}
+.lfoot-col a{display:block;color:#c3c8d0;text-decoration:none;padding:5px 0;cursor:pointer}
+.lfoot-col a:hover{color:#fff;text-decoration:underline}
+.lfoot-note{max-width:1200px;margin:36px auto 0;padding:22px 28px 0;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:#9ea5b0;line-height:1.6}
+.lfoot-note b{color:#c3c8d0;font-weight:600}
+.lfoot-bar{max-width:1200px;margin:0 auto;padding:16px 28px 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:#9ea5b0}
+.lfoot-bar a{color:#9ea5b0;text-decoration:none;cursor:pointer}
+.lfoot-bar a:hover{color:#fff;text-decoration:underline}
+@media(max-width:900px){.lfoot-in{grid-template-columns:1fr 1fr;gap:28px}.lfoot-brand{grid-column:1/-1}}
+@media(max-width:520px){.lfoot-in{padding:0 20px;gap:24px}.lfoot-note{padding:20px 20px 0}.lfoot-bar{padding:16px 20px 28px;flex-direction:column}}
+</style><footer class="lfoot" role="contentinfo">
+  <div class="lfoot-in">
+    <div class="lfoot-brand">
+      <div class="wm">The Caribbean Ledger</div>
+      <p>Independent analysis of Caribbean finance, economics, and the forces shaping the region. Launching November 20, 2026.</p>
+      <form class="lfoot-sub" onsubmit="event.preventDefault();this.querySelector('.lfoot-sub-row').hidden=true;this.querySelector('.lfoot-sub-ok').hidden=false;return false;">
+        <h4>Subscribe</h4>
+        <div class="lfoot-sub-row"><input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button></div>
+        <div class="lfoot-sub-ok" hidden>Thank you. You are on the list.</div>
+      </form>
+      <div class="lfoot-contact"><a href="mailto:info@stjeanco.com">info@stjeanco.com</a><a href="tel:+17215875492">+1 (721) 587-5492</a></div>
+      <div class="lfoot-who">Fletcher St. Jean, Publisher. Ahead of launch, this reaches us directly.</div>
+    </div>
+    <div class="lfoot-col"><h4>News</h4>
+      <a onclick="go('markets')">Markets</a><a onclick="go('economy')">Economy</a><a onclick="go('finance')">Finance</a><a onclick="go('companies')">Companies</a><a onclick="go('pfinance')">Personal Finance</a></div>
+    <div class="lfoot-col"><h4>Opinion &amp; World</h4>
+      <a onclick="go('policy')">Policy</a><a onclick="go('politics')">Politics</a><a onclick="go('global')">Global Lens</a><a onclick="go('africa')">Africa</a><a onclick="go('climate')">Climate</a><a onclick="go('opinion')">Opinion</a></div>
+    <div class="lfoot-col"><h4>Life &amp; Sport</h4>
+      <a onclick="go('lifestyle')">Life &amp; Arts</a><a onclick="go('sport')">Sport</a><a onclick="go('islands')">Islands</a></div>
+    <div class="lfoot-col"><h4>The Ledger</h4>
+      <a onclick="go('about')">About Us</a><a onclick="go('leadership')">Leadership</a><a onclick="go('careers')">Careers</a><a onclick="go('advertise')">Advertise</a><a onclick="go('myledger')">My Ledger 360</a></div>
+  </div>
+  <div class="lfoot-note"><b>Ownership and independence.</b> The Caribbean Ledger is published by St. Jean &amp; Co, a Caribbean advisory firm. The firm funds the publication; it does not direct it. Editorial decisions rest solely with the Ledger's editors.</div>
+  <div class="lfoot-bar"><span>&copy; 2026 The Caribbean Ledger &middot; caribbeanledger.com</span><span><a onclick="go('privacy')">Privacy</a> &middot; <a onclick="go('terms')">Terms</a> &middot; <a onclick="go('copyright')">Copyright</a> &middot; Market data by SJMM, delayed</span></div>
+</footer><script>if(window.parent&&window.parent!==window){document.querySelectorAll('footer').forEach(function(f){f.style.display='none';});}<\/script>
 <script>function openDrawer(){var d=document.getElementById('drawer');var onAbout=!!document.querySelector('.ab2,.lp2-grid');d.classList.toggle('drawer-right',onAbout);d.classList.add('open');document.getElementById('drawerBack').classList.add('on');}function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('drawerBack').classList.remove('on');}<\/script>
 
 <script>(function(){
@@ -20972,7 +21269,58 @@ nav.main{background:var(--paper);border-top:1px solid var(--rule);border-bottom:
 <section class="feature"><div class="wrap"><div class="grid"><div><div class="k">The opening column</div><h2>Why the price of money is the region's defining question</h2><p>The inaugural column takes up the theme that runs through every Caribbean balance sheet: the cost of capital in small, open, currency-diverse economies, and the strategic choices that follow from it.</p><p>Each column is signed by a sitting governor and published in the governor's own words, with the Ledger providing the platform, not the position.</p></div><div class="frame"><div class="cap"><div class="g">The Governor's Column · Inaugural</div><div class="n">A sitting central bank governor</div><div class="r">In their own words</div></div></div></div></div></section>
 <section class="eps"><div class="wrap"><div class="h"><h2>In rotation</h2><span class="s">Monthly · the region's monetary authorities</span></div><div class="eps-grid"><div class="ent"><div class="ent-top"><div class="n">Column · I</div><div class="g">Monetary policy</div></div><div class="b"><p>The rate decision, the reasoning behind it, and what it asks of the region.</p><span class="w">At launch</span></div></div><div class="ent"><div class="ent-top"><div class="n">Column · II</div><div class="g">The currency union</div></div><div class="b"><p>Forty years of the EC dollar, and the discipline it demands.</p><span class="w">Rotation</span></div></div><div class="ent"><div class="ent-top"><div class="n">Column · III</div><div class="g">Correspondent banking</div></div><div class="b"><p>De-risking, settlement, and building the region's own financial infrastructure.</p><span class="w">Rotation</span></div></div></div></div></section>
 <section class="note"><div class="wrap"><div class="k">How it works</div><p>The Governor's Column is a signed opinion franchise. Columns carry the named byline of a sitting central bank governor and reflect that author's views, not the Ledger's. Invitations are extended to the region's monetary authorities in rotation.</p></div></section>
-<footer class="footer">THE CARIBBEAN LEDGER <span class="g">·</span> The Governor's Column <span class="g">·</span> The region's monetary authorities, in their own words</footer>
+<style id="lfoot-css">.lfoot{background:#262a33;color:#c3c8d0;margin:56px 0 0;padding:48px 0 0;font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;text-align:left}
+.lfoot *{box-sizing:border-box}
+.lfoot-in{max-width:1200px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:36px}
+.lfoot-brand .wm{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:21px;letter-spacing:-.01em;color:#fff;margin:0 0 12px}
+.lfoot-brand p{margin:0 0 20px;color:#9ea5b0;font-size:13px;max-width:40ch}
+.lfoot-sub h4{font-size:13px;font-weight:700;color:#fff;margin:0 0 8px}
+.lfoot-sub-row{display:flex;max-width:340px;height:38px}
+.lfoot-sub-row input{flex:1;min-width:0;border:1px solid #4a505c;border-right:0;background:#1f2229;color:#fff;font:inherit;font-size:13px;padding:0 12px;border-radius:3px 0 0 3px;outline:0}
+.lfoot-sub-row input::placeholder{color:#7d8593}
+.lfoot-sub-row input:focus{border-color:#8ea3bf}
+.lfoot-sub-row button{border:0;background:#fff;color:#262a33;font:inherit;font-size:13px;font-weight:700;padding:0 16px;border-radius:0 3px 3px 0;cursor:pointer}
+.lfoot-sub-row button:hover{background:#dfe4ec}
+.lfoot-sub-ok{font-size:13px;color:#cfe3c9;margin-top:4px;max-width:340px}
+.lfoot-contact{margin-top:18px}
+.lfoot-contact a{display:block;color:#c3c8d0;text-decoration:none;padding:2px 0}
+.lfoot-contact a:hover{color:#fff;text-decoration:underline}
+.lfoot-who{font-size:12px;color:#7d8593;margin-top:8px;max-width:36ch}
+.lfoot-col h4{font-size:13px;font-weight:700;color:#fff;margin:4px 0 12px}
+.lfoot-col a{display:block;color:#c3c8d0;text-decoration:none;padding:5px 0;cursor:pointer}
+.lfoot-col a:hover{color:#fff;text-decoration:underline}
+.lfoot-note{max-width:1200px;margin:36px auto 0;padding:22px 28px 0;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:#9ea5b0;line-height:1.6}
+.lfoot-note b{color:#c3c8d0;font-weight:600}
+.lfoot-bar{max-width:1200px;margin:0 auto;padding:16px 28px 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:#9ea5b0}
+.lfoot-bar a{color:#9ea5b0;text-decoration:none;cursor:pointer}
+.lfoot-bar a:hover{color:#fff;text-decoration:underline}
+@media(max-width:900px){.lfoot-in{grid-template-columns:1fr 1fr;gap:28px}.lfoot-brand{grid-column:1/-1}}
+@media(max-width:520px){.lfoot-in{padding:0 20px;gap:24px}.lfoot-note{padding:20px 20px 0}.lfoot-bar{padding:16px 20px 28px;flex-direction:column}}
+</style><footer class="lfoot" role="contentinfo">
+  <div class="lfoot-in">
+    <div class="lfoot-brand">
+      <div class="wm">The Caribbean Ledger</div>
+      <p>Independent analysis of Caribbean finance, economics, and the forces shaping the region. Launching November 20, 2026.</p>
+      <form class="lfoot-sub" onsubmit="event.preventDefault();this.querySelector('.lfoot-sub-row').hidden=true;this.querySelector('.lfoot-sub-ok').hidden=false;return false;">
+        <h4>Subscribe</h4>
+        <div class="lfoot-sub-row"><input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button></div>
+        <div class="lfoot-sub-ok" hidden>Thank you. You are on the list.</div>
+      </form>
+      <div class="lfoot-contact"><a href="mailto:info@stjeanco.com">info@stjeanco.com</a><a href="tel:+17215875492">+1 (721) 587-5492</a></div>
+      <div class="lfoot-who">Fletcher St. Jean, Publisher. Ahead of launch, this reaches us directly.</div>
+    </div>
+    <div class="lfoot-col"><h4>News</h4>
+      <a onclick="go('markets')">Markets</a><a onclick="go('economy')">Economy</a><a onclick="go('finance')">Finance</a><a onclick="go('companies')">Companies</a><a onclick="go('pfinance')">Personal Finance</a></div>
+    <div class="lfoot-col"><h4>Opinion &amp; World</h4>
+      <a onclick="go('policy')">Policy</a><a onclick="go('politics')">Politics</a><a onclick="go('global')">Global Lens</a><a onclick="go('africa')">Africa</a><a onclick="go('climate')">Climate</a><a onclick="go('opinion')">Opinion</a></div>
+    <div class="lfoot-col"><h4>Life &amp; Sport</h4>
+      <a onclick="go('lifestyle')">Life &amp; Arts</a><a onclick="go('sport')">Sport</a><a onclick="go('islands')">Islands</a></div>
+    <div class="lfoot-col"><h4>The Ledger</h4>
+      <a onclick="go('about')">About Us</a><a onclick="go('leadership')">Leadership</a><a onclick="go('careers')">Careers</a><a onclick="go('advertise')">Advertise</a><a onclick="go('myledger')">My Ledger 360</a></div>
+  </div>
+  <div class="lfoot-note"><b>Ownership and independence.</b> The Caribbean Ledger is published by St. Jean &amp; Co, a Caribbean advisory firm. The firm funds the publication; it does not direct it. Editorial decisions rest solely with the Ledger's editors.</div>
+  <div class="lfoot-bar"><span>&copy; 2026 The Caribbean Ledger &middot; caribbeanledger.com</span><span><a onclick="go('privacy')">Privacy</a> &middot; <a onclick="go('terms')">Terms</a> &middot; <a onclick="go('copyright')">Copyright</a> &middot; Market data by SJMM, delayed</span></div>
+</footer><script>if(window.parent&&window.parent!==window){document.querySelectorAll('footer').forEach(function(f){f.style.display='none';});}<\/script>
 <script>function openDrawer(){var d=document.getElementById('drawer');var onAbout=!!document.querySelector('.ab2,.lp2-grid');d.classList.toggle('drawer-right',onAbout);d.classList.add('open');document.getElementById('drawerBack').classList.add('on');}function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('drawerBack').classList.remove('on');}<\/script>
 
 <script>(function(){
@@ -21089,7 +21437,58 @@ nav.main{background:var(--paper);border-top:1px solid var(--rule);border-bottom:
 <section class="feature"><div class="wrap"><div class="grid"><div><div class="k">The first sitting</div><h2>The questions a currency union cannot avoid</h2><p>The opening Q and A puts the questions that matter, on inflation, reserves, the exchange rate regime, and correspondent banking, to a regional monetary authority, and publishes the answers in full.</p><p>A structured, on-the-record exchange, edited only for length and clarity, so readers hear the position directly rather than through a communique.</p></div><div class="frame"><div class="cap"><div class="g">Central Bank Q&amp;A · No. 001</div><div class="n">A regional monetary authority</div><div class="r">On the record with the Ledger</div></div></div></div></div></section>
 <section class="eps"><div class="wrap"><div class="h"><h2>The quarterly cycle</h2><span class="s">Quarterly · rotating authorities</span></div><div class="eps-grid"><div class="ent"><div class="ent-top"><div class="n">Q1</div><div class="g">ECCB</div></div><div class="b"><p>The Eastern Caribbean Currency Union, the Big Push, and the EC dollar at forty.</p><span class="w">Quarter one</span></div></div><div class="ent"><div class="ent-top"><div class="n">Q2</div><div class="g">Bank of Jamaica</div></div><div class="b"><p>Inflation, the policy rate, and rebuilding after Melissa.</p><span class="w">Quarter two</span></div></div><div class="ent"><div class="ent-top"><div class="n">Q3</div><div class="g">Central Bank of T&T</div></div><div class="b"><p>Foreign exchange, energy revenue, and the road to diversification.</p><span class="w">Quarter three</span></div></div></div></div></section>
 <section class="note"><div class="wrap"><div class="k">How it works</div><p>Central Bank Q&amp;A is a quarterly, on-the-record exchange with the region's monetary authorities. Answers are published in the authority's own words, edited only for length and clarity. The franchise is editorial and carries no commercial sponsorship of its content.</p></div></section>
-<footer class="footer">THE CARIBBEAN LEDGER <span class="g">·</span> Central Bank Q&A <span class="g">·</span> The region's monetary authorities, on the record</footer>
+<style id="lfoot-css">.lfoot{background:#262a33;color:#c3c8d0;margin:56px 0 0;padding:48px 0 0;font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;text-align:left}
+.lfoot *{box-sizing:border-box}
+.lfoot-in{max-width:1200px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:36px}
+.lfoot-brand .wm{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:21px;letter-spacing:-.01em;color:#fff;margin:0 0 12px}
+.lfoot-brand p{margin:0 0 20px;color:#9ea5b0;font-size:13px;max-width:40ch}
+.lfoot-sub h4{font-size:13px;font-weight:700;color:#fff;margin:0 0 8px}
+.lfoot-sub-row{display:flex;max-width:340px;height:38px}
+.lfoot-sub-row input{flex:1;min-width:0;border:1px solid #4a505c;border-right:0;background:#1f2229;color:#fff;font:inherit;font-size:13px;padding:0 12px;border-radius:3px 0 0 3px;outline:0}
+.lfoot-sub-row input::placeholder{color:#7d8593}
+.lfoot-sub-row input:focus{border-color:#8ea3bf}
+.lfoot-sub-row button{border:0;background:#fff;color:#262a33;font:inherit;font-size:13px;font-weight:700;padding:0 16px;border-radius:0 3px 3px 0;cursor:pointer}
+.lfoot-sub-row button:hover{background:#dfe4ec}
+.lfoot-sub-ok{font-size:13px;color:#cfe3c9;margin-top:4px;max-width:340px}
+.lfoot-contact{margin-top:18px}
+.lfoot-contact a{display:block;color:#c3c8d0;text-decoration:none;padding:2px 0}
+.lfoot-contact a:hover{color:#fff;text-decoration:underline}
+.lfoot-who{font-size:12px;color:#7d8593;margin-top:8px;max-width:36ch}
+.lfoot-col h4{font-size:13px;font-weight:700;color:#fff;margin:4px 0 12px}
+.lfoot-col a{display:block;color:#c3c8d0;text-decoration:none;padding:5px 0;cursor:pointer}
+.lfoot-col a:hover{color:#fff;text-decoration:underline}
+.lfoot-note{max-width:1200px;margin:36px auto 0;padding:22px 28px 0;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:#9ea5b0;line-height:1.6}
+.lfoot-note b{color:#c3c8d0;font-weight:600}
+.lfoot-bar{max-width:1200px;margin:0 auto;padding:16px 28px 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:#9ea5b0}
+.lfoot-bar a{color:#9ea5b0;text-decoration:none;cursor:pointer}
+.lfoot-bar a:hover{color:#fff;text-decoration:underline}
+@media(max-width:900px){.lfoot-in{grid-template-columns:1fr 1fr;gap:28px}.lfoot-brand{grid-column:1/-1}}
+@media(max-width:520px){.lfoot-in{padding:0 20px;gap:24px}.lfoot-note{padding:20px 20px 0}.lfoot-bar{padding:16px 20px 28px;flex-direction:column}}
+</style><footer class="lfoot" role="contentinfo">
+  <div class="lfoot-in">
+    <div class="lfoot-brand">
+      <div class="wm">The Caribbean Ledger</div>
+      <p>Independent analysis of Caribbean finance, economics, and the forces shaping the region. Launching November 20, 2026.</p>
+      <form class="lfoot-sub" onsubmit="event.preventDefault();this.querySelector('.lfoot-sub-row').hidden=true;this.querySelector('.lfoot-sub-ok').hidden=false;return false;">
+        <h4>Subscribe</h4>
+        <div class="lfoot-sub-row"><input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button></div>
+        <div class="lfoot-sub-ok" hidden>Thank you. You are on the list.</div>
+      </form>
+      <div class="lfoot-contact"><a href="mailto:info@stjeanco.com">info@stjeanco.com</a><a href="tel:+17215875492">+1 (721) 587-5492</a></div>
+      <div class="lfoot-who">Fletcher St. Jean, Publisher. Ahead of launch, this reaches us directly.</div>
+    </div>
+    <div class="lfoot-col"><h4>News</h4>
+      <a onclick="go('markets')">Markets</a><a onclick="go('economy')">Economy</a><a onclick="go('finance')">Finance</a><a onclick="go('companies')">Companies</a><a onclick="go('pfinance')">Personal Finance</a></div>
+    <div class="lfoot-col"><h4>Opinion &amp; World</h4>
+      <a onclick="go('policy')">Policy</a><a onclick="go('politics')">Politics</a><a onclick="go('global')">Global Lens</a><a onclick="go('africa')">Africa</a><a onclick="go('climate')">Climate</a><a onclick="go('opinion')">Opinion</a></div>
+    <div class="lfoot-col"><h4>Life &amp; Sport</h4>
+      <a onclick="go('lifestyle')">Life &amp; Arts</a><a onclick="go('sport')">Sport</a><a onclick="go('islands')">Islands</a></div>
+    <div class="lfoot-col"><h4>The Ledger</h4>
+      <a onclick="go('about')">About Us</a><a onclick="go('leadership')">Leadership</a><a onclick="go('careers')">Careers</a><a onclick="go('advertise')">Advertise</a><a onclick="go('myledger')">My Ledger 360</a></div>
+  </div>
+  <div class="lfoot-note"><b>Ownership and independence.</b> The Caribbean Ledger is published by St. Jean &amp; Co, a Caribbean advisory firm. The firm funds the publication; it does not direct it. Editorial decisions rest solely with the Ledger's editors.</div>
+  <div class="lfoot-bar"><span>&copy; 2026 The Caribbean Ledger &middot; caribbeanledger.com</span><span><a onclick="go('privacy')">Privacy</a> &middot; <a onclick="go('terms')">Terms</a> &middot; <a onclick="go('copyright')">Copyright</a> &middot; Market data by SJMM, delayed</span></div>
+</footer><script>if(window.parent&&window.parent!==window){document.querySelectorAll('footer').forEach(function(f){f.style.display='none';});}<\/script>
 <script>function openDrawer(){var d=document.getElementById('drawer');var onAbout=!!document.querySelector('.ab2,.lp2-grid');d.classList.toggle('drawer-right',onAbout);d.classList.add('open');document.getElementById('drawerBack').classList.add('on');}function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('drawerBack').classList.remove('on');}<\/script>
 
 <script>(function(){
