@@ -3386,8 +3386,8 @@ footer{background:var(--ink);color:var(--paper);padding:44px 0 26px}
         <div class="lfoot-sub-row"><input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button></div>
         <div class="lfoot-sub-ok" hidden>Thank you. You are on the list.</div>
       </form>
-      <div class="lfoot-contact"><a href="mailto:info@stjeanco.com">info@stjeanco.com</a><a href="tel:+17215875492">+1 (721) 587-5492</a></div>
-      <div class="lfoot-who">Fletcher St. Jean, Publisher. Ahead of launch, this reaches us directly.</div>
+      <div class="lfoot-contact"><a href="mailto:info@caribbeanledger.com">info@caribbeanledger.com</a><a href="tel:+17215875492">+1 (721) 587-5492</a></div>
+      
     </div>
     <div class="lfoot-col"><h4>News</h4>
       <a onclick="go('markets')">Markets</a><a onclick="go('economy')">Economy</a><a onclick="go('finance')">Finance</a><a onclick="go('companies')">Companies</a><a onclick="go('pfinance')">Personal Finance</a></div>
@@ -11188,7 +11188,7 @@ function _h3(){return 'font-size:21px;font-weight:800;letter-spacing:-.01em;marg
    composes a mailto to the advertising desk, so it works with no
    backend now and can post to the backend at launch.
    ============================================================ */
-var AD_DESK_EMAIL='info@stjeanco.com';
+var AD_DESK_EMAIL='advertising@caribbeanledger.com';
 function advertiseSend(ev){
   try{ if(ev&&ev.preventDefault) ev.preventDefault(); }catch(e){}
   var g=function(id){var el=document.getElementById(id);return el?(el.value||'').trim():'';};
@@ -11246,7 +11246,7 @@ function fpSearch(){
   var pr=(document.getElementById('fpProf')||{}).value||'';
   var il=(document.getElementById('fpIsle')||{}).value||'';
   var who=(pr||'Every profession')+(il?(' in '+il):', across every island');
-  r.innerHTML='<div class="fp-launch"><b>'+esc(who)+': opening at launch.</b> Verified listings go live on November 20, 2026, once primary-source verification with the regulator is complete. We never show a name we have not checked. <a href="mailto:info@stjeanco.com?subject=Notify%20me%20when%20the%20directory%20opens&body='+encodeURIComponent('Please tell me when the directory opens for: '+who)+'" style="color:var(--gold);font-weight:700;border-bottom:1px solid var(--gold)">Notify me when it opens &rarr;</a></div>';
+  r.innerHTML='<div class="fp-launch"><b>'+esc(who)+': opening at launch.</b> Verified listings go live on November 20, 2026, once primary-source verification with the regulator is complete. We never show a name we have not checked. <a href="mailto:info@caribbeanledger.com?subject=Notify%20me%20when%20the%20directory%20opens&body='+encodeURIComponent('Please tell me when the directory opens for: '+who)+'" style="color:var(--gold);font-weight:700;border-bottom:1px solid var(--gold)">Notify me when it opens &rarr;</a></div>';
 }
 function fpPick(prof){var s=document.getElementById('fpProf');if(s){for(var i=0;i<s.options.length;i++){if(s.options[i].value===prof){s.selectedIndex=i;break;}}}fpSearch();try{document.getElementById('fp-top').scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}}
 function findProView(){
@@ -11285,8 +11285,8 @@ function findProView(){
     +'<div class="stycode"><div class="stycode-h">A firewall on payment</div><p>Money can buy a clearly labeled featured placement. It can never buy a verified badge, a higher position, or a clean record.</p></div>'
     +'</div></section>';
   var forpros='<section class="sec"><div class="op-letters">'
-    +'<div class="op-letterbox"><div class="op-eyebrow">For professionals</div><h3>Claim your profile.</h3><p style="font-size:14px;line-height:1.6;color:var(--ink2);margin:0 0 12px">Your registration is listed from your regulator&rsquo;s public register, so you do not have to do anything to appear once your desk is live. To add your practice details, a photo and booking, claim your profile: we confirm it is you, and those extras show only with your consent. To correct or remove your listing, tell us and we will act.</p><a href="mailto:info@stjeanco.com?subject=Claim%20my%20profile" style="display:inline-block;font-family:JetBrains Mono,monospace;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-d);border-bottom:1px solid var(--gold)">Claim your listing &rarr;</a></div>'
-    +'<div class="op-letterbox" style="background:#fff"><div class="op-eyebrow">For firms</div><h3>Reach the people searching for you.</h3><p style="font-size:14px;line-height:1.6;color:var(--ink2);margin:0 0 12px">This is where the region looks for a doctor, a lawyer or an engineer. Featured placement and category sponsorship are available, always labeled as advertising, and always kept separate from verification.</p><a href="mailto:info@stjeanco.com?subject=Directory%20advertising" style="display:inline-block;font-family:JetBrains Mono,monospace;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-d);border-bottom:1px solid var(--gold)">Advertise with the Ledger &rarr;</a></div>'
+    +'<div class="op-letterbox"><div class="op-eyebrow">For professionals</div><h3>Claim your profile.</h3><p style="font-size:14px;line-height:1.6;color:var(--ink2);margin:0 0 12px">Your registration is listed from your regulator&rsquo;s public register, so you do not have to do anything to appear once your desk is live. To add your practice details, a photo and booking, claim your profile: we confirm it is you, and those extras show only with your consent. To correct or remove your listing, tell us and we will act.</p><a href="mailto:info@caribbeanledger.com?subject=Claim%20my%20profile" style="display:inline-block;font-family:JetBrains Mono,monospace;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-d);border-bottom:1px solid var(--gold)">Claim your listing &rarr;</a></div>'
+    +'<div class="op-letterbox" style="background:#fff"><div class="op-eyebrow">For firms</div><h3>Reach the people searching for you.</h3><p style="font-size:14px;line-height:1.6;color:var(--ink2);margin:0 0 12px">This is where the region looks for a doctor, a lawyer or an engineer. Featured placement and category sponsorship are available, always labeled as advertising, and always kept separate from verification.</p><a href="mailto:info@caribbeanledger.com?subject=Directory%20advertising" style="display:inline-block;font-family:JetBrains Mono,monospace;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-d);border-bottom:1px solid var(--gold)">Advertise with the Ledger &rarr;</a></div>'
     +'</div></section>';
   return '<div class="wrap"><div style="margin:2px 0 3px"><a class="all" onclick="go(&#39;home&#39;)" style="cursor:pointer">&larr; Back to the front page</a></div>'+hero+tiles+anatomy+board+trust+forpros+'</div>';
 }
@@ -11498,7 +11498,7 @@ function tvView(){
   var shows='<section class="sec"><div class="sec-h"><div class="t">The shows<span>What runs on the channel</span></div></div><div class="g3">'
     +TV_SHOWS.filter(function(s){return s.k!=='data';}).map(function(s){var act=(s.k==='chair')?'tvGoChair()':'go(&#39;tv&#39;)';return '<a class="tv-show" onclick="'+act+'"><div class="tv-show-tag">'+esc(s.tag)+(s.flag?' &middot; Flagship':'')+'</div><h4>'+esc(s.t)+'</h4><p>'+esc(s.desc)+'</p><div class="tv-show-when">'+esc(s.when)+'</div></a>';}).join('')
     +'</div></section>';
-  var advertise='<section class="sec"><div class="tv-adband"><div class="tv-adband-l"><div style="'+mono+';font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)">Advertise on Ledger TV</div><h2 class="tv-adband-h">Run your commercial across the channel.</h2><p class="tv-adband-p">Video sells. A spot on Ledger TV plays between and within the shows the region’s decision-makers watch, at a fraction of what regional television costs and with none of the waste. Send us a 15, 30 or 60 second commercial, or let our team produce one. Deliver MP4 (H.264), 1080p or 720p, 16:9, sound optional. Rates are by daypart, and every spot is clearly a commercial.</p><a class="tv-adband-cta" href="mailto:info@stjeanco.com?subject=Ledger%20TV%20commercial&body=We%20would%20like%20to%20run%20a%20commercial%20on%20Ledger%20TV.%0A%0ACompany%3A%20%0AContact%3A%20%0ASpot%20length%20(15%2F30%2F60s)%3A%20%0AWe%20will%20attach%20our%20MP4%20(1080p%20or%20720p%2C%2016%3A9).">Submit a commercial &rarr;</a> <a class="tv-adband-cta2" onclick="go(&#39;advertise&#39;)">See the media kit</a></div><div class="tv-adband-r"><div class="tv-adslotbox"><div class="tv-adslot-lab">Advertisement</div><div class="tv-adslot-inner"><span>Your 30-second spot, here</span></div></div></div></div></section>';
+  var advertise='<section class="sec"><div class="tv-adband"><div class="tv-adband-l"><div style="'+mono+';font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)">Advertise on Ledger TV</div><h2 class="tv-adband-h">Run your commercial across the channel.</h2><p class="tv-adband-p">Video sells. A spot on Ledger TV plays between and within the shows the region’s decision-makers watch, at a fraction of what regional television costs and with none of the waste. Send us a 15, 30 or 60 second commercial, or let our team produce one. Deliver MP4 (H.264), 1080p or 720p, 16:9, sound optional. Rates are by daypart, and every spot is clearly a commercial.</p><a class="tv-adband-cta" href="mailto:info@caribbeanledger.com?subject=Ledger%20TV%20commercial&body=We%20would%20like%20to%20run%20a%20commercial%20on%20Ledger%20TV.%0A%0ACompany%3A%20%0AContact%3A%20%0ASpot%20length%20(15%2F30%2F60s)%3A%20%0AWe%20will%20attach%20our%20MP4%20(1080p%20or%20720p%2C%2016%3A9).">Submit a commercial &rarr;</a> <a class="tv-adband-cta2" onclick="go(&#39;advertise&#39;)">See the media kit</a></div><div class="tv-adband-r"><div class="tv-adslotbox"><div class="tv-adslot-lab">Advertisement</div><div class="tv-adslot-inner"><span>Your 30-second spot, here</span></div></div></div></div></section>';
   var chair='<section class="sec"><a class="ledview" onclick="tvGoChair()" style="cursor:pointer"><div class="ledview-k">A Ledger Franchise</div><h2 class="ledview-h">In the Chair</h2><p class="ledview-s">The region’s most consequential leaders, one hour, on the record. The anchor programme of Ledger TV, with a single curated sponsor above the title for the season.</p><div class="ledview-m">Watch the trailer &rarr;</div></a></section>';
   return '<div class="wrap">'+head+stage+guide+shows+advertise+chair+'</div>';
 }
@@ -14997,8 +14997,8 @@ function jobsView(){
            es_employers -> employers, es_register -> register.
    ===================================================================== */
 
-var ES_MAIL='mailto:info@stjeanco.com?subject=Ledger%20Executive%20Search%2C%20in%20confidence&body=Please%20tell%20us%2C%20in%20confidence%3A%20the%20role%20or%20mandate%2C%20the%20institution%2C%20and%20the%20timing.';
-function esMailRole(t){return 'mailto:info@stjeanco.com?subject='+encodeURIComponent('Ledger Executive Search, in confidence: '+t)+'&body='+encodeURIComponent('I should like to enquire, in confidence, about this appointment: '+t+'.');}
+var ES_MAIL='mailto:info@caribbeanledger.com?subject=Ledger%20Executive%20Search%2C%20in%20confidence&body=Please%20tell%20us%2C%20in%20confidence%3A%20the%20role%20or%20mandate%2C%20the%20institution%2C%20and%20the%20timing.';
+function esMailRole(t){return 'mailto:info@caribbeanledger.com?subject='+encodeURIComponent('Ledger Executive Search, in confidence: '+t)+'&body='+encodeURIComponent('I should like to enquire, in confidence, about this appointment: '+t+'.');}
 
 var ES_EDGE=[
  ['Known from the inside','The newsroom that reports the region every day knows who is rising, who is ready, and who is quietly willing to move. That judgment is our starting point, not a database we bought.'],
@@ -16389,7 +16389,7 @@ var TCBOT_KB=[
  {k:["vip","access code","code","preview"],a:"If you have a VIP preview code, tap Access code at the top, paste it, and your personal Ledger 360 dashboard opens. No card needed for preview.",go:null},
  {k:["universit","course","learn","class"],a:"Ledger University has short, practical courses built for Caribbean money: saving, investing, sou-sou, credit and more. The first courses are free.",go:"university",got:"Open University"},
  {k:["360","tool","budget","dashboard","track"],a:"Ledger 360 is your private money page: budget, savings, debt and investments across 14 regional currencies. It is included with membership.",go:"myledger",got:"Open Ledger 360"},
- {k:["editor","contact","reach","email","pitch","tip"],a:"To reach the newsroom, use the contact page or write to editor@caribbeanledger.com. Story tips are always welcome and kept in confidence.",go:null},
+ {k:["editor","contact","reach","email","pitch","tip"],a:"To reach the newsroom, use the contact page or write to newsroom@caribbeanledger.com. Story tips are always welcome and kept in confidence.",go:null},
  {k:["market","stock","jse","invest","yield"],a:"Market Watch is a research desk, not a broker. It tracks regional listings, yields and the read that matters. Prices shown in the demo are illustrative.",go:"markets",got:"Open Market Watch"},
  {k:["global lens","world","hsbc","bank"],a:"Global Lens is our world desk, read through a Caribbean eye. The latest looks at HSBC cutting senior bankers and what shrinking global banks mean for the region.",go:"global",got:"Open Global Lens"},
  {k:["cancel","refund","unsubscribe"],a:"You can manage or cancel a membership any time from your account settings. A preview code carries no charge, so there is nothing to cancel.",go:null}
@@ -17857,8 +17857,8 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space
         <div class="lfoot-sub-row"><input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button></div>
         <div class="lfoot-sub-ok" hidden>Thank you. You are on the list.</div>
       </form>
-      <div class="lfoot-contact"><a href="mailto:info@stjeanco.com">info@stjeanco.com</a><a href="tel:+17215875492">+1 (721) 587-5492</a></div>
-      <div class="lfoot-who">Fletcher St. Jean, Publisher. Ahead of launch, this reaches us directly.</div>
+      <div class="lfoot-contact"><a href="mailto:info@caribbeanledger.com">info@caribbeanledger.com</a><a href="tel:+17215875492">+1 (721) 587-5492</a></div>
+      
     </div>
     <div class="lfoot-col"><h4>News</h4>
       <a onclick="go('markets')">Markets</a><a onclick="go('economy')">Economy</a><a onclick="go('finance')">Finance</a><a onclick="go('companies')">Companies</a><a onclick="go('pfinance')">Personal Finance</a></div>
@@ -19022,8 +19022,8 @@ footer .g{color:var(--gold)}
         <div class="lfoot-sub-row"><input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button></div>
         <div class="lfoot-sub-ok" hidden>Thank you. You are on the list.</div>
       </form>
-      <div class="lfoot-contact"><a href="mailto:info@stjeanco.com">info@stjeanco.com</a><a href="tel:+17215875492">+1 (721) 587-5492</a></div>
-      <div class="lfoot-who">Fletcher St. Jean, Publisher. Ahead of launch, this reaches us directly.</div>
+      <div class="lfoot-contact"><a href="mailto:info@caribbeanledger.com">info@caribbeanledger.com</a><a href="tel:+17215875492">+1 (721) 587-5492</a></div>
+      
     </div>
     <div class="lfoot-col"><h4>News</h4>
       <a onclick="go('markets')">Markets</a><a onclick="go('economy')">Economy</a><a onclick="go('finance')">Finance</a><a onclick="go('companies')">Companies</a><a onclick="go('pfinance')">Personal Finance</a></div>
@@ -19425,8 +19425,8 @@ footer .g{color:var(--gold)}
         <div class="lfoot-sub-row"><input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button></div>
         <div class="lfoot-sub-ok" hidden>Thank you. You are on the list.</div>
       </form>
-      <div class="lfoot-contact"><a href="mailto:info@stjeanco.com">info@stjeanco.com</a><a href="tel:+17215875492">+1 (721) 587-5492</a></div>
-      <div class="lfoot-who">Fletcher St. Jean, Publisher. Ahead of launch, this reaches us directly.</div>
+      <div class="lfoot-contact"><a href="mailto:info@caribbeanledger.com">info@caribbeanledger.com</a><a href="tel:+17215875492">+1 (721) 587-5492</a></div>
+      
     </div>
     <div class="lfoot-col"><h4>News</h4>
       <a onclick="go('markets')">Markets</a><a onclick="go('economy')">Economy</a><a onclick="go('finance')">Finance</a><a onclick="go('companies')">Companies</a><a onclick="go('pfinance')">Personal Finance</a></div>
@@ -19774,8 +19774,8 @@ nav{background:var(--paper);border-top:1px solid var(--rule);border-bottom:1px s
         <div class="lfoot-sub-row"><input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button></div>
         <div class="lfoot-sub-ok" hidden>Thank you. You are on the list.</div>
       </form>
-      <div class="lfoot-contact"><a href="mailto:info@stjeanco.com">info@stjeanco.com</a><a href="tel:+17215875492">+1 (721) 587-5492</a></div>
-      <div class="lfoot-who">Fletcher St. Jean, Publisher. Ahead of launch, this reaches us directly.</div>
+      <div class="lfoot-contact"><a href="mailto:info@caribbeanledger.com">info@caribbeanledger.com</a><a href="tel:+17215875492">+1 (721) 587-5492</a></div>
+      
     </div>
     <div class="lfoot-col"><h4>News</h4>
       <a onclick="go('markets')">Markets</a><a onclick="go('economy')">Economy</a><a onclick="go('finance')">Finance</a><a onclick="go('companies')">Companies</a><a onclick="go('pfinance')">Personal Finance</a></div>
@@ -20126,8 +20126,8 @@ nav.main{background:var(--paper);border-top:1px solid var(--rule);border-bottom:
         <div class="lfoot-sub-row"><input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button></div>
         <div class="lfoot-sub-ok" hidden>Thank you. You are on the list.</div>
       </form>
-      <div class="lfoot-contact"><a href="mailto:info@stjeanco.com">info@stjeanco.com</a><a href="tel:+17215875492">+1 (721) 587-5492</a></div>
-      <div class="lfoot-who">Fletcher St. Jean, Publisher. Ahead of launch, this reaches us directly.</div>
+      <div class="lfoot-contact"><a href="mailto:info@caribbeanledger.com">info@caribbeanledger.com</a><a href="tel:+17215875492">+1 (721) 587-5492</a></div>
+      
     </div>
     <div class="lfoot-col"><h4>News</h4>
       <a onclick="go('markets')">Markets</a><a onclick="go('economy')">Economy</a><a onclick="go('finance')">Finance</a><a onclick="go('companies')">Companies</a><a onclick="go('pfinance')">Personal Finance</a></div>
@@ -20600,8 +20600,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;text-align:center;fo
         <div class="lfoot-sub-row"><input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button></div>
         <div class="lfoot-sub-ok" hidden>Thank you. You are on the list.</div>
       </form>
-      <div class="lfoot-contact"><a href="mailto:info@stjeanco.com">info@stjeanco.com</a><a href="tel:+17215875492">+1 (721) 587-5492</a></div>
-      <div class="lfoot-who">Fletcher St. Jean, Publisher. Ahead of launch, this reaches us directly.</div>
+      <div class="lfoot-contact"><a href="mailto:info@caribbeanledger.com">info@caribbeanledger.com</a><a href="tel:+17215875492">+1 (721) 587-5492</a></div>
+      
     </div>
     <div class="lfoot-col"><h4>News</h4>
       <a onclick="go('markets')">Markets</a><a onclick="go('economy')">Economy</a><a onclick="go('finance')">Finance</a><a onclick="go('companies')">Companies</a><a onclick="go('pfinance')">Personal Finance</a></div>
@@ -21222,8 +21222,8 @@ nav.main{background:var(--paper);border-top:1px solid var(--rule);border-bottom:
         <div class="lfoot-sub-row"><input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button></div>
         <div class="lfoot-sub-ok" hidden>Thank you. You are on the list.</div>
       </form>
-      <div class="lfoot-contact"><a href="mailto:info@stjeanco.com">info@stjeanco.com</a><a href="tel:+17215875492">+1 (721) 587-5492</a></div>
-      <div class="lfoot-who">Fletcher St. Jean, Publisher. Ahead of launch, this reaches us directly.</div>
+      <div class="lfoot-contact"><a href="mailto:info@caribbeanledger.com">info@caribbeanledger.com</a><a href="tel:+17215875492">+1 (721) 587-5492</a></div>
+      
     </div>
     <div class="lfoot-col"><h4>News</h4>
       <a onclick="go('markets')">Markets</a><a onclick="go('economy')">Economy</a><a onclick="go('finance')">Finance</a><a onclick="go('companies')">Companies</a><a onclick="go('pfinance')">Personal Finance</a></div>
@@ -21390,8 +21390,8 @@ nav.main{background:var(--paper);border-top:1px solid var(--rule);border-bottom:
         <div class="lfoot-sub-row"><input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button></div>
         <div class="lfoot-sub-ok" hidden>Thank you. You are on the list.</div>
       </form>
-      <div class="lfoot-contact"><a href="mailto:info@stjeanco.com">info@stjeanco.com</a><a href="tel:+17215875492">+1 (721) 587-5492</a></div>
-      <div class="lfoot-who">Fletcher St. Jean, Publisher. Ahead of launch, this reaches us directly.</div>
+      <div class="lfoot-contact"><a href="mailto:info@caribbeanledger.com">info@caribbeanledger.com</a><a href="tel:+17215875492">+1 (721) 587-5492</a></div>
+      
     </div>
     <div class="lfoot-col"><h4>News</h4>
       <a onclick="go('markets')">Markets</a><a onclick="go('economy')">Economy</a><a onclick="go('finance')">Finance</a><a onclick="go('companies')">Companies</a><a onclick="go('pfinance')">Personal Finance</a></div>
@@ -21558,8 +21558,8 @@ nav.main{background:var(--paper);border-top:1px solid var(--rule);border-bottom:
         <div class="lfoot-sub-row"><input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button></div>
         <div class="lfoot-sub-ok" hidden>Thank you. You are on the list.</div>
       </form>
-      <div class="lfoot-contact"><a href="mailto:info@stjeanco.com">info@stjeanco.com</a><a href="tel:+17215875492">+1 (721) 587-5492</a></div>
-      <div class="lfoot-who">Fletcher St. Jean, Publisher. Ahead of launch, this reaches us directly.</div>
+      <div class="lfoot-contact"><a href="mailto:info@caribbeanledger.com">info@caribbeanledger.com</a><a href="tel:+17215875492">+1 (721) 587-5492</a></div>
+      
     </div>
     <div class="lfoot-col"><h4>News</h4>
       <a onclick="go('markets')">Markets</a><a onclick="go('economy')">Economy</a><a onclick="go('finance')">Finance</a><a onclick="go('companies')">Companies</a><a onclick="go('pfinance')">Personal Finance</a></div>
