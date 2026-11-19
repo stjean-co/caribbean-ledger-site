@@ -27138,7 +27138,23 @@ window.addEventListener('message', function(e){
   var d = e.data;
   if (d && d.__ledgerNav){ load(d.__ledgerNav); }
 });
+var __ftHash = (location.hash || '').replace('#', '');
+// Footer and section links from other pages arrive as /#key. Open the front page on that section.
 load('ledger-home.html');
+if (/^[a-z_]{2,30}$/.test(__ftHash)) {
+  var __ftTries = 0;
+  var __ftTimer = setInterval(function(){
+    __ftTries++;
+    try {
+      var __ftW = stage.contentWindow;
+      if (__ftW && typeof __ftW.go === 'function' && __ftW.document && __ftW.document.readyState === 'complete' && __ftW.document.getElementById('view')) {
+        clearInterval(__ftTimer);
+        __ftW.go(__ftHash);
+      }
+    } catch(e) {}
+    if (__ftTries > 300) clearInterval(__ftTimer);
+  }, 150);
+}
 </script>
 <!--tickgov--><script>(function(){function g(){try{document.querySelectorAll('.ttrack,.sctape-track,.wxtick-track,.hr-track,.tkr-in').forEach(function(el){var d=el.scrollWidth/2;if(d>8)el.style.animationDuration=(d/45).toFixed(1)+'s';});document.querySelectorAll('.tape .track').forEach(function(el){var d=el.offsetWidth;if(d>8)el.style.animationDuration=(d/45).toFixed(1)+'s';});}catch(e){}}if(document.readyState!=='loading')g();else document.addEventListener('DOMContentLoaded',g);window.addEventListener('load',g);window.addEventListener('resize',function(){clearTimeout(window.__tg);window.__tg=setTimeout(g,180);});setTimeout(g,800);setTimeout(g,2200);try{window.__tickgov=g;var _mo=new MutationObserver(function(){clearTimeout(window.__tgm);window.__tgm=setTimeout(g,160);});var _st=function(){try{_mo.observe(document.body,{childList:true,subtree:true});}catch(_e){}};if(document.body)_st();else document.addEventListener('DOMContentLoaded',_st);}catch(_e){}})();</script>
 <style id="brk-strip-style">.brk-strip{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:9px 16px;background:#0B2545;color:#FBF6E9;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.3;white-space:nowrap;overflow:hidden}.brk-strip .brk-tag{flex:0 0 auto;background:#B89849;color:#0B2545;font-size:11px;font-weight:bold;letter-spacing:.08em;padding:4px 8px;border-radius:3px}.brk-strip .brk-text{overflow:hidden;text-overflow:ellipsis;font-weight:bold}.brk-strip:hover .brk-text{text-decoration:underline}</style>
