@@ -11483,7 +11483,7 @@ function advertiseView(){
     ['Partnerships','Built with you','Bespoke, clearly labeled programs for institutions that want a deeper presence, held to our editorial wall.']
   ];
   var fcards=formats.map(function(f){return '<div class="pfcard"><div style="'+mono+';font-size:9px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--gold-d);margin-bottom:6px">'+esc(f[1])+'</div><h4>'+esc(f[0])+'</h4><p>'+esc(f[2])+'</p></div>';}).join('');
-  var head='<div class="land-hd"><div style="'+mono+';font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-d);margin-bottom:3px">Advertise</div><h1>Advertise with The Caribbean Ledger</h1><p>Put your brand in front of the people who run the region: the boardrooms, the ministries, the central banks and the markets of the Caribbean, and the diaspora that invests back home.</p></div>';
+  var head=crCss()+crBarMenu()+crHero('Advertise','Advertise with The Caribbean Ledger','Put your brand in front of the people who run the region: the boardrooms, the ministries, the central banks and the markets of the Caribbean, and the diaspora that invests back home.');
   var why='<section class="sec"><div class="styhero"><div class="styhero-bd"><div class="e">Why the Ledger</div><h2>One paper, the whole basin, the right readers.</h2><p>The Caribbean Ledger is built as the region’s paper of record for business, policy and the life around it. It reaches decision-makers across every island and the diaspora in one place, in an environment that is trusted, premium and free to read. Your message sits beside serious journalism, never lost in a feed. The full audience profile and rates are in the media kit.</p></div></div></section>';
   var note='<section class="sec"><div class="srcstrip"><b>Founding advertisers, now.</b> The Ledger launches November 20, 2026. Launch-edition placements and the first In the Chair season sponsorship are open now, and every placement is clearly labeled and kept separate from the journalism. See our <a onclick="go(&#39;advertising&#39;)" style="color:var(--gold-d);cursor:pointer;font-weight:700">advertising guidelines</a>.</div></section>';
   var fmt='<section class="sec"><div class="sec-h"><div class="t">The placements<span>Where your brand can sit</span></div></div><div class="pfgrid">'+fcards+'</div></section>';
@@ -11507,7 +11507,7 @@ function advertiseView(){
     +'<button type="submit" class="nbtn" style="width:100%">Send inquiry</button>'
     +'<div id="adv-sent" style="display:none;margin-top:12px;font-size:12.5px;color:var(--ink2);line-height:1.5">Thank you. Your email app should open with your note ready to send to '+AD_DESK_EMAIL+'. If it does not, write to us at that address directly.</div>'
     +'</form></div></div></section>';
-  return '<div class="wrap">'+backHome()+head+why+note+fmt+contact+'</div>';
+  return head+'<div class="wrap">'+backHome()+why+note+fmt+contact+'</div>';
 }
 function advertisingBody(){var h3=_h3();return legalPage('Advertising Guidelines','How commercial content works at The Caribbean Ledger, and the wall that keeps it separate from the journalism.',`
   <p class="abtlede" style="margin-bottom:18px">Advertising keeps the Ledger free to read across the region. It also sits on the far side of a firm wall from the newsroom, and it always will.</p>
@@ -15910,7 +15910,7 @@ function go(key){
   try{__ltChrome(key==='ledgertable');}catch(e){}
   try{if(typeof lplayStop==='function')lplayStop();}catch(e){}
   const v=document.getElementById('view');
-  try{document.documentElement.classList.toggle('np-solo',key==='jobs'||key==='jobs_search'||key==='resume_builder'||key==='resume_builder_edit'||key==='search'||key==='resume_templates'||key==='resume_checker'||key==='salary_tools'||key==='employer_inbox'||key==='careers_review'||key==='weather'||key==='careers'||key==='about'||key==='leadership');}catch(e){}
+  try{document.documentElement.classList.toggle('np-solo',key==='jobs'||key==='jobs_search'||key==='resume_builder'||key==='resume_builder_edit'||key==='search'||key==='resume_templates'||key==='resume_checker'||key==='salary_tools'||key==='employer_inbox'||key==='careers_review'||key==='weather'||key==='careers'||key==='about'||key==='leadership'||key==='advertise');}catch(e){}
   try{document.documentElement.classList.toggle('wx-solo',key==='weather');}catch(e){}
   if(key==='home'||(typeof LAND!=='undefined'&&LAND[key])) LAST_SECTION=key;
   if(key==='home'){v.innerHTML=homeView();try{tvStart();}catch(e){}try{sjFilmMount();}catch(e){}try{requestAnimationFrame(sjFilmMount);}catch(e){}}
