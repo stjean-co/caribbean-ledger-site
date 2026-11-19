@@ -11125,7 +11125,7 @@ function aboutBody(){
   ];
   const boxHtml=boxes.map(b=>`<article class="cr-box"><div class="cr-pic"><span>Photo to come</span></div><div class="cr-bronze"><h3>${b.k}</h3><p>${b.b}</p></div></article>`).join('');
   const vac=`<section class="cr-vac"><div class="cr-vac-l"><div style="font-family:Fraunces,Georgia,serif;font-size:clamp(22px,2.4vw,30px);line-height:1.1">Independent. Sourced. Launching November 20, 2026.</div></div><div class="cr-vac-r"><div><div style="${label}">Get in touch</div><div style="height:4px;width:60px;background:#1a1a1a;margin:18px 0 24px"></div><p style="font-size:15px;line-height:1.55;margin:0;color:#1a1a1a">Reach the Ledger at info@caribbeanledger.com, the newsroom at newsroom@caribbeanledger.com, or advertising at advertising@caribbeanledger.com.</p></div><a class="cr-link" href="mailto:info@caribbeanledger.com">Email the Ledger →</a></div></section>`;
-  return crCss()+crBarMenu()+crHero('About','About The Caribbean Ledger','Independent analysis of the Caribbean, built by the people and the islands it covers. Our ownership, our standard and our newsroom are set out below.')+`<div class="cr-wrap" style="margin-top:56px"><div class="cr-two">${boxHtml}</div></div><div class="cr-wrap" style="margin:56px auto 0">${vac}</div>`;
+  return crCss()+crBarMenu()+crHero('About','About The Caribbean Ledger','Independent analysis of the Caribbean, built by the people and the islands it covers. Our ownership, our standard and our newsroom are set out below.','/img/about-hero-bridgetown.jpg')+`<div class="cr-wrap" style="margin-top:56px"><div class="cr-two">${boxHtml}</div></div><div class="cr-wrap" style="margin:56px auto 0">${vac}</div>`;
 }
 
 function aboutCoBody(){
