@@ -10555,7 +10555,7 @@ function leadershipBody(){
   const advisors=LEADERS.map(leaderCard).join('')
     +[1,2,3].map(()=>soonCard('Board of Advisors seat','An independent advisor, to be named once the appointment is confirmed.')).join('');
   const management=LEADERS.map(leaderCard).join('')+soon.map(s=>soonCard(s.t,s.n)).join('');
-  return crCss()+css+crBarMenu()+crHero('Leadership','The people leading The Caribbean Ledger.',"The publisher, the editors and the team building the region's publication of record. Biographies open from each card below.")
+  return crCss()+css+crBarMenu()+crHero('Leadership','The people leading The Caribbean Ledger.',"The President and CEO, the editors and the team building the region's publication of record. Biographies open from each card below.",'/img/leadership-hero-team-hands.jpg')
    +'<div class="lp3-wrap"><div class="lp3-inner">'
    +'<section class="lp3-sec"><h2 class="lp2-h2">Board of Advisors</h2><div class="lp2-grid">'+advisors+'</div></section>'
    +'<section class="lp3-sec"><h2 class="lp2-h2">Management Team</h2><div class="lp2-grid">'+management+'</div></section>'
@@ -11672,9 +11672,11 @@ function crBarMenu(){
   return `<header class="cr-bar"><button class="cr-burger" onclick="openCareersMenu()" aria-label="Open menu"><i></i><i></i><i></i></button></header>`
   +`<div id="crMenu" class="cr-menu" onclick="if(event.target===this)closeCareersMenu()"><aside class="cr-panel" role="dialog" aria-label="Site menu"><button class="cr-close" onclick="closeCareersMenu()" aria-label="Close menu">&times;</button><nav class="cr-nav"><a onclick="closeCareersMenu();go('home')">Home</a><a onclick="closeCareersMenu();go('about')">About Us</a><a onclick="closeCareersMenu();go('aboutco')">Company</a><a onclick="closeCareersMenu();go('investors')">Investors</a><a onclick="closeCareersMenu();go('subscribe')">Services</a><a onclick="closeCareersMenu();go('careers')">Careers</a><a onclick="closeCareersMenu();go('news')">News</a><a href="mailto:info@caribbeanledger.com">Contact</a></nav></aside></div>`;
 }
-function crHero(eyebrow,h1,lede){
+function crHero(eyebrow,h1,lede,bg,caption){
   const label="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d,#8a6d2b)";
-  return `<section class="cr-hero"><div class="cr-hero-in"><div style="${label};font-size:12px;color:#E7CF8E">${eyebrow}</div><h1 style="font-family:Fraunces,Georgia,serif;font-size:clamp(34px,5vw,62px);line-height:1.04;letter-spacing:-.01em;margin:14px 0 16px;color:#fff;max-width:900px">${h1}</h1><p style="font-size:18px;line-height:1.55;max-width:620px;color:rgba(255,255,255,.92);margin:0">${lede}</p></div></section>`;
+  const sty=bg?` style="background:url('${bg}') center/cover no-repeat"`:'';
+  const cap=caption?`<div style="position:absolute;right:16px;bottom:12px;z-index:1;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.85)">${caption}</div>`:'';
+  return `<section class="cr-hero"${sty}>${cap}<div class="cr-hero-in"><div style="${label};font-size:12px;color:#E7CF8E">${eyebrow}</div><h1 style="font-family:Fraunces,Georgia,serif;font-size:clamp(34px,5vw,62px);line-height:1.04;letter-spacing:-.01em;margin:14px 0 16px;color:#fff;max-width:900px">${h1}</h1><p style="font-size:18px;line-height:1.55;max-width:620px;color:rgba(255,255,255,.92);margin:0">${lede}</p></div></section>`;
 }
 function careersBody(){
   const card='background:#fff;border:1px solid var(--rule);border-radius:8px;padding:26px 24px;box-shadow:0 1px 2px rgba(0,0,0,.04)';
