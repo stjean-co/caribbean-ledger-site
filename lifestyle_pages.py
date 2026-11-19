@@ -392,6 +392,32 @@ def item_html(thumb, eyebrow, title, desc, attrs="", anchor=""):
         idattr, attrs, img, esc(eyebrow), esc(title), d)
 
 
+_SITE_FOOT = {}
+def site_footer(root):
+    """The home page footer (app/index.html) with its styles. Every other page ends with this footer.
+    Its navigation links become /#section links, as the island pages already use."""
+    if root in _SITE_FOOT:
+        return _SITE_FOOT[root]
+    path = os.path.join(root, "app", "index.html")
+    out = ""
+    if os.path.exists(path):
+        s = open(path, encoding="utf-8", errors="ignore").read()
+        i = s.find('<footer class="lfoot"')
+        if i >= 0:
+            j = s.find("</footer>", i) + len("</footer>")
+            foot = re.sub(r"onclick=\"go\('([^']+)'\)\"", lambda m: 'href="/#%s"' % m.group(1), s[i:j])
+            token = re.compile(r"@media[^{]+\{(?:[^{}]*\{[^{}]*\})*\s*\}|[^{}@]*\{[^{}]*\}")
+            css = []
+            for st in re.findall(r"<style[^>]*>(.*?)</style>", s, re.S):
+                st = re.sub(r"/\*.*?\*/", "", st, flags=re.S)
+                for tok in token.finditer(st):
+                    if "lfoot" in tok.group(0):
+                        css.append(tok.group(0).strip())
+            out = "<style>%s</style>\n%s" % ("\n".join(css), foot)
+    _SITE_FOOT[root] = out
+    return out
+
+
 def footer_from(out, islands):
     """The site footer and its styles, copied from an existing island page so every page ends the same way."""
     for _name, f, _slug in islands:
@@ -806,8 +832,7 @@ def build(root, out, arts, story_slugs):
                  'placeholder="Type an island, e.g. Nevis" autocomplete="off"></label>'
                  '<datalist id="lahIslands">%s</datalist>') % "".join(
         '<option value="%s"></option>' % esc(n) for n in sorted(find_map))
-    foot_html, foot_css = footer_from(out, islands)
-    foot = ('<style>%s</style>\n%s' % (foot_css, foot_html)) if foot_html else ""
+    foot = site_footer(root)
     landing_extra = (JS_ROTATE % ("[" + ",".join(jsq(p) for p in pool) + "]") +
                      JS_FIND % ("{" + ",".join("%s:%s" % (jsq(k), jsq(v)) for k, v in find_map.items()) + "}") +
                      modal_block(landing_data(la_records, groups)))
@@ -823,29 +848,21 @@ def build(root, out, arts, story_slugs):
     )
     open(os.path.join(la_dir, "index.html"), "w", encoding="utf-8").write(landing)
 
-    # The Lifestyle & Arts section on each Island page, above the footer, with its popup before </body>.
-    injected = 0
+    # Island pages do not carry a Life & Arts section. Any left from earlier builds is removed here.
+    cleaned = 0
     for name, f, slug in islands:
         path = os.path.join(out, "island", f)
-        s = open(path, encoding="utf-8").read()
-        s = re.sub(r"<!--lah-modal-start-->.*?<!--lah-modal-end-->", "", s, flags=re.S)
-        s = re.sub(r'<section class="lah-island" id="lifestyle-and-arts">.*?(?=<footer class="lfoot"|</body>)', "", s, flags=re.S)
-        recs = [a for a in la_records if norm(island_of(a)) == norm(name)]
-        here = group([p for p in photos if norm(p["island"]) == norm(name)])
-        block = island_block(name, recs, here, "../")
-        i = s.find('<footer class="lfoot"')
-        if i < 0:
-            i = s.find("</body>")
-        if i < 0:
+        if not os.path.exists(path):
             continue
-        s = s[:i] + block + s[i:]
-        j = s.rfind("</body>")
-        if j >= 0:
-            s = s[:j] + modal_block(island_data(name, recs, here, "../")) + s[j:]
-        open(path, "w", encoding="utf-8").write(s)
-        injected += 1
-    print("lifestyle and arts: %d photographs (%d in the hero rotation); section added to %d island pages; %d stories filed"
-          % (len(photos), len(pool), injected, len(la_records)))
+        s = open(path, encoding="utf-8").read()
+        s2 = re.sub(r"<!--lah-modal-start-->.*?<!--lah-modal-end-->", "", s, flags=re.S)
+        s2 = re.sub(r'<section class="lah-island" id="lifestyle-and-arts">.*?(?=<footer class="lfoot"|</body>)', "", s2, flags=re.S)
+        if s2 != s:
+            open(path, "w", encoding="utf-8").write(s2)
+            cleaned += 1
+    injected = 0
+    print("lifestyle and arts: %d photographs (%d in the hero rotation); Life & Arts section removed from %d island pages; %d stories filed"
+          % (len(photos), len(pool), cleaned, len(la_records)))
 
 
 def patch_menu(out):

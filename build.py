@@ -38,6 +38,10 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT  = os.path.join(ROOT, "dist")
 if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT + "/stories"); os.makedirs(OUT + "/images")
+import sys as _sys0
+_sys0.path.insert(0, ROOT)
+import lifestyle_pages as _lp0
+SITE_FOOT = _lp0.site_footer(ROOT)  # home page footer, used on every other page
 
 arts = json.load(open(os.path.join(ROOT, "content", "articles.json"), encoding="utf-8"))
 
@@ -351,7 +355,7 @@ for a in arts:
 <div class="wrap"><style>.back{{display:inline-block;margin:18px 0 6px;padding:8px 14px;border:1px solid #1d1b16;font:600 12px Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#1d1b16;text-decoration:none}}.back:hover{{background:#1d1b16;color:#fff}}</style><a class="back" href="{BASE}/" onclick="if(history.length>1&&document.referrer){{history.back();return false}}">&lsaquo; Back</a><article><div class="eyebrow">{esc(eye)}</div><h1>{esc(hd)}</h1>{f'<p class="stand">{esc(stand)}</p>' if stand else ''}
 <div class="byline">{('<img class="auth" src="'+a.get('authorImg')+'" alt="" width="44" height="44">') if a.get('authorImg') else ''}{esc(by)}{(' · '+esc(filed)) if filed else ''}</div>{hero}{blocks(a.get('blocks'))}
 <a class="readapp" href="{BASE}/">Read more at The Caribbean Ledger &rsaquo;</a></article>
-<footer><div>The Caribbean Ledger · Published by St. Jean &amp; Co.</div><div><a href="{BASE}/">Home</a> · <a href="{BASE}/stories/">All stories</a></div></footer></div>{SPORT_POP_HTML if sec=='Sports' else ''}</body></html>"""
+</div>{SITE_FOOT}{SPORT_POP_HTML if sec=='Sports' else ''}</body></html>"""
     open(f"{OUT}/stories/{slug}.html","w",encoding="utf-8").write(doc)
     sm.append((f"/stories/{slug}.html","0.8",pub)); idx.append((hd,f"/stories/{slug}.html",sec,filed))
     if pub:
@@ -373,7 +377,7 @@ open(f"{OUT}/stories/index.html","w",encoding="utf-8").write(f"""<!doctype html>
 <title>All stories | The Caribbean Ledger</title><meta name="description" content="Every story from The Caribbean Ledger."><link rel="canonical" href="{BASE}/stories/">
 <style>{CSS} li{{margin:8px 0;list-style:none}}ul{{padding:0}}.m{{font-family:Arial;font-size:12px;color:var(--muted)}}</style></head><body>
 <header class="mast"><div class="wrap"><a class="brand" href="{BASE}/">The Caribbean Ledger</a><span class="tag">All stories</span></div></header>
-<div class="wrap"><h1>All stories</h1><ul>{lis}</ul><footer><a href="{BASE}/">Home</a></footer></div></body></html>""")
+<div class="wrap"><h1>All stories</h1><ul>{lis}</ul></div>{SITE_FOOT}</body></html>""")
 sm.append(("/stories/","0.6",None))
 
 # --- Country and topic hubs: SEO landing pages for the searches people actually type ---
@@ -440,7 +444,7 @@ for hslug,hname,hdesc,pat in HUBS:
 <style>{CSS} li{{margin:9px 0;list-style:none}}ul{{padding:0}}.m{{font-family:Arial;font-size:12px;color:var(--muted)}}h1{{margin-top:6px}}.lead{{font-size:18px;color:var(--ink2);margin:0 0 22px}}</style></head><body>
 <header class="mast"><div class="wrap"><a class="brand" href="{BASE}/">The Caribbean Ledger</a><span class="tag">{esc(hname)}</span></div></header>
 <div class="wrap"><div class="eyebrow">Caribbean Ledger · Topic</div><h1>{esc(hname)} news</h1><p class="lead">{esc(hdesc)}</p><ul>{items}</ul>
-<footer><div>The Caribbean Ledger · Published by St. Jean &amp; Co.</div><div><a href="{BASE}/">Home</a> · <a href="{BASE}/stories/">All stories</a></div></footer></div></body></html>"""
+</div>{SITE_FOOT}</body></html>"""
     open(f"{OUT}/topics/{hslug}.html","w",encoding="utf-8").write(hdoc)
     sm.append((f"/topics/{hslug}.html","0.7",today_d.isoformat()))
     hub_nav.append((hname,hurl,len(ms)))
