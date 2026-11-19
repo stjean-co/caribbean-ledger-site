@@ -10559,7 +10559,7 @@ function leadershipBody(){
   const advisors=LEADERS.map(leaderCard).join('')
     +[1,2,3].map(()=>soonCard('Board of Advisors seat','An independent advisor, to be named once the appointment is confirmed.')).join('');
   const management=LEADERS.map(leaderCard).join('')+soon.map(s=>soonCard(s.t,s.n)).join('');
-  return css
+  return crCss()+css+crBarMenu()+crHero('Leadership','The people leading The Caribbean Ledger.',"The publisher, the editors and the team building the region's publication of record. Biographies open from each card below.")
    +'<div class="lp3-wrap"><div class="lp3-inner">'
    +'<section class="lp3-sec"><h2 class="lp2-h2">Board of Advisors</h2><div class="lp2-grid">'+advisors+'</div></section>'
    +'<section class="lp3-sec"><h2 class="lp2-h2">Management Team</h2><div class="lp2-grid">'+management+'</div></section>'
@@ -11120,37 +11120,18 @@ function affordCheck(){
 var ABOUT_IMG={"The Newsroom":"/img/7e27faf216d0fdf3.jpg"};
 ABOUT_IMG["Careers"]="/img/5c38af49e5f88655.jpg";ABOUT_IMG["Leadership"]="/img/2c3f904a8f7921de.jpg";ABOUT_IMG["Standards"]="/img/173623ef9be96066.jpg";
 function aboutBody(){
-  const cards=[
-   {k:'The Newsroom',t:'Who we are, and what we cover',d:'An independent publication of record for the Caribbean, built for the people who run its companies and set its policy.',go:"go('aboutco')"},
-   {k:'Leadership',t:'The people who lead the Ledger',d:'Meet the Publisher and the team building the region\'s publication of record.',go:"go('leadership')"},
-   {k:'Careers',t:'Build the Ledger with us',d:'We are hiring a Chief Editor, staff writers, and correspondents across the region ahead of launch.',go:"go('careers')"},
-   {k:'Standards',t:'Independence and the firewall',d:'How the Ledger reports on the record, corrects openly, and separates its journalism from any interest.',go:"go('standards')"}
+  const label="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d,#8a6d2b)";
+  const boxes=[
+   {k:"What the Ledger is", b:"Independent analysis of Caribbean finance, economics, and the forces shaping the region. Launching November 20, 2026."},
+   {k:"Ownership and independence", b:"The Caribbean Ledger is published by St. Jean & Co, a Caribbean advisory firm. The firm funds the publication; it does not direct it. Editorial decisions rest solely with the Ledger's editors."},
+   {k:"Our standard", b:"Every figure sourced, and every correction made in the open."},
+   {k:"Where we cover", b:"Island pages across the Caribbean, with markets, economy, policy, business and sport for each one."}
   ];
-  const css='<style>'
-   +'.ab2{background:#262A33;color:#FBF6E9;margin:-8px calc(50% - 50vw) 0;padding:44px 0 64px}'
-   +'.ab2-in{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}'
-   +'.ab2-eb{font-family:JetBrains Mono,monospace;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#D9B66A;margin:0 0 14px}'
-   +'.ab2-lede{font-family:Fraunces,Georgia,serif;font-size:clamp(24px,3.4vw,38px);font-weight:700;line-height:1.22;letter-spacing:-.01em;max-width:880px;margin:0 0 56px}'
-   +'.ab2-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}'
-   +'.ab2-card{background:#FBF1E3;color:#1b1a17;cursor:pointer;padding:0 clamp(20px,5vw,64px) 36px;position:relative;display:block}'
-   +'.ab2-img{height:230px;margin:-56px clamp(0px,4vw,60px) 0;position:relative;overflow:hidden;background:#4F4E4B}'
-   +'.ab2-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}'
-   +'.ab2-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Fraunces,Georgia,serif;font-size:26px;color:#D9B66A}'
-   +'.ab2-h{font-family:Inter,sans-serif;font-size:clamp(20px,2.4vw,26px);font-weight:900;text-transform:uppercase;letter-spacing:-.005em;margin:30px 0 0}'
-   +'.ab2-rule{width:56px;height:3px;background:#1b1a17;margin:18px 0 18px}'
-   +'.ab2-d{font-family:Inter,sans-serif;font-size:16px;line-height:1.55;margin:0 0 18px;color:#2a2823}'
-   +'.ab2-more{font-family:Inter,sans-serif;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8a6d2b}'
-   +'.ab2-card:hover .ab2-more{text-decoration:underline}'
-   +'@media(max-width:760px){.ab2-grid{grid-template-columns:1fr}.ab2-img{height:200px;margin:-40px 0 0}}'
-   +'</style>';
-  return css+'<div class="ab2"><div class="ab2-in">'
-   +'<div class="ab2-eb">About the Ledger</div>'
-   +'<p class="ab2-lede">The Caribbean Ledger connects the region\'s decision-makers to the information, people, and ideas that move Caribbean business, policy, and public life. We launch on November 20, 2026.</p>'
-   +'<div class="ab2-grid">'+cards.map(c=>{
-      const img=(typeof ABOUT_IMG!=='undefined'&&ABOUT_IMG[c.k])?'<img src="'+ABOUT_IMG[c.k]+'" alt="'+esc(c.k)+'">':'<span class="ab2-ph">'+esc(c.k)+'</span>';
-      return '<a class="ab2-card" onclick="'+c.go+'"><div class="ab2-img">'+img+'</div><h3 class="ab2-h">'+c.t+'</h3><div class="ab2-rule"></div><p class="ab2-d">'+c.d+'</p><span class="ab2-more">Find out more &rarr;</span></a>';
-    }).join('')+'</div></div></div>';
+  const boxHtml=boxes.map(b=>`<article class="cr-box"><div class="cr-pic"><span>Photo to come</span></div><div class="cr-bronze"><h3>${b.k}</h3><p>${b.b}</p></div></article>`).join('');
+  const vac=`<section class="cr-vac"><div class="cr-vac-l"><div style="font-family:Fraunces,Georgia,serif;font-size:clamp(22px,2.4vw,30px);line-height:1.1">Independent. Sourced. Launching November 20, 2026.</div></div><div class="cr-vac-r"><div><div style="${label}">Get in touch</div><div style="height:4px;width:60px;background:#1a1a1a;margin:18px 0 24px"></div><p style="font-size:15px;line-height:1.55;margin:0;color:#1a1a1a">Reach the Ledger at info@caribbeanledger.com, the newsroom at newsroom@caribbeanledger.com, or advertising at advertising@caribbeanledger.com.</p></div><a class="cr-link" href="mailto:info@caribbeanledger.com">Email the Ledger →</a></div></section>`;
+  return crCss()+crBarMenu()+crHero('About','About The Caribbean Ledger','Independent analysis of the Caribbean, built by the people and the islands it covers. Our ownership, our standard and our newsroom are set out below.')+`<div class="cr-wrap" style="margin-top:56px"><div class="cr-two">${boxHtml}</div></div><div class="cr-wrap" style="margin:56px auto 0">${vac}</div>`;
 }
+
 function aboutCoBody(){
   const h3='font-size:21px;font-weight:800;letter-spacing:-.01em;margin:30px 0 11px;padding-bottom:7px;border-bottom:1px solid var(--rule)';
   return `<div style="max-width:760px">
@@ -11649,11 +11630,7 @@ const JOBS=[
 ];
 function openCareersMenu(){var m=document.getElementById('crMenu');if(m)m.classList.add('open');}
 function closeCareersMenu(){var m=document.getElementById('crMenu');if(m)m.classList.remove('open');}
-function careersBody(){
-  const card='background:#fff;border:1px solid var(--rule);border-radius:8px;padding:26px 24px;box-shadow:0 1px 2px rgba(0,0,0,.04)';
-  const label='font-family:\'JetBrains Mono\',monospace;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d,#8a6d2b)';
-  const head='font-family:Fraunces,Georgia,serif;font-size:26px;line-height:1.15;margin:0 0 8px;color:#1a1a1a';
-  const css=`<style>
+function crCss(){ return `<style>
   html.np-solo:has(.cr-bar),html.np-solo:has(.cr-bar) body{height:auto!important;overflow:visible!important}
   html.np-solo #headerAd,html.np-solo .pillbar,html.np-solo .ad-leaderboard,html.np-solo #topticker,html.np-solo .ticker{display:none!important}
   .cr-bar{position:sticky;top:0;z-index:60;background:#1f2630;height:64px;display:flex;align-items:center;justify-content:flex-end;padding:0 18px}
@@ -11682,7 +11659,20 @@ function careersBody(){
   .cr-nav a{display:block;background:transparent;color:#fff;text-decoration:none;font-family:Inter,Arial,sans-serif;font-size:20px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.14);cursor:pointer}
   .cr-nav a:hover{color:#E7CF8E}
   @media(max-width:820px){.cr-two,.cr-vac{grid-template-columns:1fr}.cr-hero{min-height:460px}.cr-vac-l,.cr-vac-r{padding:28px}.cr-wrap{padding:0 16px}.cr-hero-in{padding:36px 18px 40px}}
-  </style>`;
+  </style>`; }
+function crBarMenu(){
+  return `<header class="cr-bar"><button class="cr-burger" onclick="openCareersMenu()" aria-label="Open menu"><i></i><i></i><i></i></button></header>`
+  +`<div id="crMenu" class="cr-menu" onclick="if(event.target===this)closeCareersMenu()"><aside class="cr-panel" role="dialog" aria-label="Site menu"><button class="cr-close" onclick="closeCareersMenu()" aria-label="Close menu">&times;</button><nav class="cr-nav"><a onclick="closeCareersMenu();go('home')">Home</a><a onclick="closeCareersMenu();go('about')">About Us</a><a onclick="closeCareersMenu();go('aboutco')">Company</a><a onclick="closeCareersMenu();go('subscribe')">Services</a><a onclick="closeCareersMenu();go('careers')">Careers</a><a onclick="closeCareersMenu();go('news')">News</a><a href="mailto:info@caribbeanledger.com">Contact</a></nav></aside></div>`;
+}
+function crHero(eyebrow,h1,lede){
+  const label="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d,#8a6d2b)";
+  return `<section class="cr-hero"><div class="cr-hero-in"><div style="${label};font-size:12px;color:#E7CF8E">${eyebrow}</div><h1 style="font-family:Fraunces,Georgia,serif;font-size:clamp(34px,5vw,62px);line-height:1.04;letter-spacing:-.01em;margin:14px 0 16px;color:#fff;max-width:900px">${h1}</h1><p style="font-size:18px;line-height:1.55;max-width:620px;color:rgba(255,255,255,.92);margin:0">${lede}</p></div></section>`;
+}
+function careersBody(){
+  const card='background:#fff;border:1px solid var(--rule);border-radius:8px;padding:26px 24px;box-shadow:0 1px 2px rgba(0,0,0,.04)';
+  const label='font-family:\'JetBrains Mono\',monospace;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d,#8a6d2b)';
+  const head='font-family:Fraunces,Georgia,serif;font-size:26px;line-height:1.15;margin:0 0 8px;color:#1a1a1a';
+  const css=crCss();
   const scrollRoles="event.preventDefault();document.getElementById('careers-roles').scrollIntoView({behavior:'smooth'})";
   const boxes=[
    {k:"What we do", img:"/img/careers-what-we-do.jpg", alt:"Reporters and editors working together at a computer", b:"Report, edit and publish the region's business, economy, policy and sport, for readers at home and across the diaspora.", href:"#careers-roles", cta:"See the roles"},
@@ -15920,7 +15910,7 @@ function go(key){
   try{__ltChrome(key==='ledgertable');}catch(e){}
   try{if(typeof lplayStop==='function')lplayStop();}catch(e){}
   const v=document.getElementById('view');
-  try{document.documentElement.classList.toggle('np-solo',key==='jobs'||key==='jobs_search'||key==='resume_builder'||key==='resume_builder_edit'||key==='search'||key==='resume_templates'||key==='resume_checker'||key==='salary_tools'||key==='employer_inbox'||key==='careers_review'||key==='weather'||key==='careers');}catch(e){}
+  try{document.documentElement.classList.toggle('np-solo',key==='jobs'||key==='jobs_search'||key==='resume_builder'||key==='resume_builder_edit'||key==='search'||key==='resume_templates'||key==='resume_checker'||key==='salary_tools'||key==='employer_inbox'||key==='careers_review'||key==='weather'||key==='careers'||key==='about'||key==='leadership');}catch(e){}
   try{document.documentElement.classList.toggle('wx-solo',key==='weather');}catch(e){}
   if(key==='home'||(typeof LAND!=='undefined'&&LAND[key])) LAST_SECTION=key;
   if(key==='home'){v.innerHTML=homeView();try{tvStart();}catch(e){}try{sjFilmMount();}catch(e){}try{requestAnimationFrame(sjFilmMount);}catch(e){}}
