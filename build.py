@@ -301,6 +301,8 @@ ISLAND_FEEDS=[
  ("anguilla","Anguilla","anguilla-island-page.html", r"anguilla"),
  ("montserrat","Montserrat","montserrat-island-page.html", r"montserrat|plymouth"),
  ("us-virgin-islands","US Virgin Islands","us-virgin-islands-island-page.html", r"virgin islands|\busvi\b|st\.? thomas|st\.? croix|charlotte amalie"),
+ ("st-croix","St. Croix","st-croix-island-page.html", r"st\.? croix|christiansted|frederiksted"),
+ ("st-thomas","St. Thomas","st-thomas-island-page.html", r"st\.? thomas|charlotte amalie"),
  ("british-virgin-islands","British Virgin Islands","british-virgin-islands-island-page.html", r"british virgin|\bbvi\b|road town|tortola"),
  ("puerto-rico","Puerto Rico","puerto-rico-island-page.html", r"puerto rico|san juan|puerto rican"),
  ("cuba","Cuba","cuba-island-page.html", r"\bcuba\b|havana|cuban"),
