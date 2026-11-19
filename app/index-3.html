@@ -3288,9 +3288,11 @@ footer{background:var(--ink);color:var(--paper);padding:44px 0 26px}
       <div class="wm lfoot-wm"><svg class="seal lfoot-seal" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="seal"><defs><path id="lfs-t" d="M28,100 a72,72 0 0 1 144,0"/><path id="lfs-b" d="M40,104 a60,60 0 0 0 120,0"/></defs><circle cx="100" cy="100" r="96" fill="#1b1a17"/><circle cx="100" cy="100" r="90" fill="none" stroke="#1b1a17" stroke-width="2"/><circle cx="100" cy="100" r="82" fill="none" stroke="#1b1a17" stroke-width="0.7" opacity="0.5"/><text fill="#1b1a17" font-family="'JetBrains Mono',monospace" font-size="13.5" letter-spacing="2.3" font-weight="600"><textPath href="#lfs-t" startOffset="50%" text-anchor="middle">THE CARIBBEAN LEDGER</textPath></text><text fill="#1b1a17" font-family="'JetBrains Mono',monospace" font-size="12" letter-spacing="3.2" font-weight="600"><textPath href="#lfs-b" startOffset="50%" text-anchor="middle">EST · 2026</textPath></text><text x="100" y="120" fill="#F9F4E8" font-family="'Fraunces',serif" font-weight="900" font-size="56" text-anchor="middle" letter-spacing="-3">TCL</text></svg><span>The Caribbean Ledger</span></div>
       <p>Independent analysis of Caribbean finance, economics, and the forces shaping the region. Launching November 20, 2026.</p>
       <div class="contact">
-        <a href="mailto:info@stjeanco.com">info@stjeanco.com</a>
+        <a href="mailto:info@caribbeanledger.com">info@caribbeanledger.com</a>
+        <a href="mailto:newsroom@caribbeanledger.com">newsroom@caribbeanledger.com</a>
+        <a href="mailto:advertising@caribbeanledger.com">advertising@caribbeanledger.com</a>
+        <a href="mailto:careers@caribbeanledger.com">careers@caribbeanledger.com</a>
         <a href="tel:+17215875492">+1 (721) 587-5492</a>
-        <div class="who">Fletcher St. Jean, Publisher. Ahead of launch, this reaches us directly.</div>
       </div>
     </div>
     <div class="lfoot-col"><h4>News</h4>
@@ -9047,17 +9049,6 @@ function leadershipBody(){
    +'@media(max-width:600px){.lp2-port{height:240px}}'
    +'@media(prefers-reduced-motion:reduce){.lp3-slide{animation:none}.lp3-slide:nth-child(1){opacity:1}}'
    +'</style>';
-  const slides=[
-    ['BIGREAD','The Caribbean Ledger home page'],
-    ['/img/leadership-hero-stjean.jpg','St. Jean & Company home page'],
-    ['/img/leadership-hero-boardroom.jpg','Boardroom']
-  ];
-  const hero='<section class="lp3-hero" aria-label="Leadership">'
-    +slides.map(function(s){var br=s[0]==='BIGREAD'?(ART.filter(function(a){return a&&a.bigRead&&a.headline;})[0]||null):null;var src=s[0]==='BIGREAD'?(br&&br.img?br.img:'/img/leadership-hero-ledger.jpg'):s[0];var clk=br?' onclick="open_(\''+br.id+'\')"':'';var sty=(br?'cursor:pointer;':'')+'background-image:url(\''+src+'\')';return '<div class="lp3-slide" role="img" aria-label="'+esc(s[1])+'"'+clk+' style="'+sty+'"></div>';}).join('')
-    +'<div class="lp3-shade"></div>'
-    +'<div class="lp3-top"><span>The Caribbean <b>Ledger</b></span><a onclick="go(\'about\')">&larr; About</a></div>'
-    +'<div class="lp3-in"><div class="lp3-eb">Leadership</div><p class="lp3-stmt">The Ledger\'s leadership is responsible for editorial independence, the Ledger\'s strategy, and the day-to-day management of the business.</p></div>'
-    +'</section>';
   const leaderCard=l=>{
     const port=l.img?'<img src="'+l.img+'" alt="'+esc(l.name)+'">':'<span class="lp2-mono">'+l.mono+'</span>';
     return '<button class="lp2-card" onclick="openLeader(\''+l.id+'\')"><div class="lp2-port">'+port+'</div><div class="lp2-cap"><div class="lp2-nm">'+l.name+'</div><div class="lp2-ti">'+l.title+'</div><span class="lp2-more">Read biography &rarr;</span></div></button>';
@@ -9072,7 +9063,7 @@ function leadershipBody(){
   const advisors=LEADERS.map(leaderCard).join('')
     +[1,2,3].map(()=>soonCard('Board of Advisors seat','An independent advisor, to be named once the appointment is confirmed.')).join('');
   const management=LEADERS.map(leaderCard).join('')+soon.map(s=>soonCard(s.t,s.n)).join('');
-  return css+hero
+  return css
    +'<div class="lp3-wrap"><div class="lp3-inner">'
    +'<section class="lp3-sec"><h2 class="lp2-h2">Board of Advisors</h2><div class="lp2-grid">'+advisors+'</div></section>'
    +'<section class="lp3-sec"><h2 class="lp2-h2">Management Team</h2><div class="lp2-grid">'+management+'</div></section>'
@@ -16524,9 +16515,11 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space
       <div class="wm">The Caribbean Ledger</div>
       <p>Independent analysis of Caribbean finance, economics, and the forces shaping the region. Launching November 20, 2026.</p>
       <div class="contact">
-        <a href="mailto:info@stjeanco.com">info@stjeanco.com</a>
+        <a href="mailto:info@caribbeanledger.com">info@caribbeanledger.com</a>
+        <a href="mailto:newsroom@caribbeanledger.com">newsroom@caribbeanledger.com</a>
+        <a href="mailto:advertising@caribbeanledger.com">advertising@caribbeanledger.com</a>
+        <a href="mailto:careers@caribbeanledger.com">careers@caribbeanledger.com</a>
         <a href="tel:+17215875492">+1 (721) 587-5492</a>
-        <div class="who">Fletcher St. Jean, Publisher. Ahead of launch, this reaches us directly.</div>
       </div>
     </div>
     <div class="lfoot-col"><h4>News</h4>
