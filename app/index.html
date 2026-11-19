@@ -3396,7 +3396,7 @@ footer{background:var(--ink);color:var(--paper);padding:44px 0 26px}
     <div class="lfoot-col"><h4>Life &amp; Sport</h4>
       <a onclick="go('lifestyle')">Life &amp; Arts</a><a onclick="go('sport')">Sport</a><a onclick="go('islands')">Islands</a></div>
     <div class="lfoot-col"><h4>The Ledger</h4>
-      <a onclick="go('about')">About Us</a><a onclick="go('leadership')">Leadership</a><a onclick="go('careers')">Careers</a><a onclick="go('advertise')">Advertise</a><a onclick="go('myledger')">My Ledger 360</a></div>
+      <a onclick="go('about')">About Us</a><a onclick="go('leadership')">Leadership</a><a onclick="go('investors')">Investors</a><a onclick="go('careers')">Careers</a><a onclick="go('advertise')">Advertise</a><a onclick="go('myledger')">My Ledger 360</a></div>
   </div>
   <div class="lfoot-note"><b>Ownership and independence.</b> The Caribbean Ledger is published by St. Jean &amp; Co, a Caribbean advisory firm. The firm funds the publication; it does not direct it. Editorial decisions rest solely with the Ledger's editors.</div>
   <div class="lfoot-bar"><span>&copy; 2026 The Caribbean Ledger &middot; caribbeanledger.com</span><span><a onclick="go('privacy')">Privacy</a> &middot; <a onclick="go('terms')">Terms</a> &middot; <a onclick="go('copyright')">Copyright</a> &middot; Market data by SJMM, delayed</span></div>
@@ -10537,7 +10537,7 @@ function leadershipBody(){
    +'.ldmodal-eb{font-family:JetBrains Mono,monospace;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8a6d2b}'
    +'.ldmodal h2{font-family:Inter,sans-serif;font-size:clamp(24px,3vw,30px);font-weight:900;letter-spacing:-.02em;margin:8px 0 6px;line-height:1.1}'
    +'.ldmodal p{font-family:Inter,sans-serif;font-size:16px;line-height:1.6;margin:0 0 14px;color:#2a2823}'
-   +'.ldmodal p,.ldbio p{text-align:justify;text-justify:inter-word;hyphens:auto}'
+   +'.ldmodal p,.ldbio p{text-align:justify;text-justify:inter-word;hyphens:manual}'
    +'@media(max-width:600px){.lp2-port{height:240px}}'
    +'@media(prefers-reduced-motion:reduce){.lp3-slide{animation:none}.lp3-slide:nth-child(1){opacity:1}}'
    +'</style>';
@@ -11468,6 +11468,18 @@ function tvView(){
   var chair='<section class="sec"><a class="ledview" onclick="tvGoChair()" style="cursor:pointer"><div class="ledview-k">A Ledger Franchise</div><h2 class="ledview-h">In the Chair</h2><p class="ledview-s">The region’s most consequential leaders, one hour, on the record. The anchor programme of Ledger TV, with a single curated sponsor above the title for the season.</p><div class="ledview-m">Watch the trailer &rarr;</div></a></section>';
   return '<div class="wrap">'+head+stage+guide+shows+advertise+chair+'</div>';
 }
+function investorsView(){
+  var label="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d,#8a6d2b)";
+  var boxes=[
+   {k:"Ownership", b:"St. Jean & Company, a Caribbean corporate finance and strategic advisory firm, owns the publishing rights to The Caribbean Ledger."},
+   {k:"Editorial independence", b:"Editorial decisions rest solely with the Ledger's editors. Commercial content is labeled as advertising and kept separate from the newsroom."},
+   {k:"Governance", b:"Under the Ledger's Editorial Standards, any leader with an interest in an entity under coverage is recused, and any such coverage carries a disclosure."},
+   {k:"Enquiries", b:"Investor enquiries are handled by info@caribbeanledger.com. Nothing on this page is an offer of securities or investment advice."}
+  ];
+  var boxHtml=boxes.map(function(b){return '<article class="cr-box"><div class="cr-pic"><span>Photo to come</span></div><div class="cr-bronze"><h3>'+b.k+'</h3><p>'+b.b+'</p></div></article>';}).join('');
+  var vac='<section class="cr-vac"><div class="cr-vac-l"><div style="font-family:Fraunces,Georgia,serif;font-size:clamp(22px,2.4vw,30px);line-height:1.1">For information only.</div></div><div class="cr-vac-r"><div><div style="'+label+'">Contact</div><div style="height:4px;width:60px;background:#1a1a1a;margin:18px 0 24px"></div><p style="font-size:15px;line-height:1.55;margin:0;color:#1a1a1a">Write to info@caribbeanledger.com with your enquiry.</p></div><a class="cr-link" href="mailto:info@caribbeanledger.com">Email investor enquiries →</a></div></section>';
+  return crCss()+crBarMenu()+crHero('Investors','Ownership, governance and independence at The Caribbean Ledger','Information on how The Caribbean Ledger is owned, governed and kept editorially independent.')+'<div class="cr-wrap" style="margin-top:56px"><div class="cr-two">'+boxHtml+'</div></div><div class="cr-wrap" style="margin:56px auto 0">'+vac+'</div>';
+}
 function advertiseView(){
   var mono='font-family:JetBrains Mono,monospace';
   var formats=[
@@ -11658,7 +11670,7 @@ function crCss(){ return `<style>
   </style>`; }
 function crBarMenu(){
   return `<header class="cr-bar"><button class="cr-burger" onclick="openCareersMenu()" aria-label="Open menu"><i></i><i></i><i></i></button></header>`
-  +`<div id="crMenu" class="cr-menu" onclick="if(event.target===this)closeCareersMenu()"><aside class="cr-panel" role="dialog" aria-label="Site menu"><button class="cr-close" onclick="closeCareersMenu()" aria-label="Close menu">&times;</button><nav class="cr-nav"><a onclick="closeCareersMenu();go('home')">Home</a><a onclick="closeCareersMenu();go('about')">About Us</a><a onclick="closeCareersMenu();go('aboutco')">Company</a><a onclick="closeCareersMenu();go('subscribe')">Services</a><a onclick="closeCareersMenu();go('careers')">Careers</a><a onclick="closeCareersMenu();go('news')">News</a><a href="mailto:info@caribbeanledger.com">Contact</a></nav></aside></div>`;
+  +`<div id="crMenu" class="cr-menu" onclick="if(event.target===this)closeCareersMenu()"><aside class="cr-panel" role="dialog" aria-label="Site menu"><button class="cr-close" onclick="closeCareersMenu()" aria-label="Close menu">&times;</button><nav class="cr-nav"><a onclick="closeCareersMenu();go('home')">Home</a><a onclick="closeCareersMenu();go('about')">About Us</a><a onclick="closeCareersMenu();go('aboutco')">Company</a><a onclick="closeCareersMenu();go('investors')">Investors</a><a onclick="closeCareersMenu();go('subscribe')">Services</a><a onclick="closeCareersMenu();go('careers')">Careers</a><a onclick="closeCareersMenu();go('news')">News</a><a href="mailto:info@caribbeanledger.com">Contact</a></nav></aside></div>`;
 }
 function crHero(eyebrow,h1,lede){
   const label="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d,#8a6d2b)";
@@ -11678,7 +11690,7 @@ function careersBody(){
   ];
   const boxHtml=boxes.map(b=>`<article class="cr-box"><div class="cr-pic">${b.img?`<img src="${b.img}" alt="${b.alt}" loading="lazy">`:'<span>Photo to come</span>'}</div><div class="cr-bronze"><h3>${b.k}</h3><p>${b.b}</p><a class="cr-link" href="${b.href}"${b.href.charAt(0)==='#'?` onclick="${scrollRoles}"`:''}>${b.cta} →</a></div></article>`).join('');
   const vac=`<section class="cr-vac"><div class="cr-vac-l"><div style="font-family:Fraunces,Georgia,serif;font-size:clamp(22px,2.4vw,30px);line-height:1.1">Build the Ledger with us.</div></div><div class="cr-vac-r"><div><div style="${label}">Latest vacancies</div><div style="height:4px;width:60px;background:#1a1a1a;margin:18px 0 24px"></div><p style="font-size:15px;line-height:1.55;margin:0;color:#1a1a1a">Six roles are open ahead of the November 20, 2026 launch, across the newsroom, business and marketing.</p></div><a class="cr-link" href="#careers-roles" onclick="${scrollRoles}">Find out more →</a></div></section>`;
-  const menu=`<div id="crMenu" class="cr-menu" onclick="if(event.target===this)closeCareersMenu()"><aside class="cr-panel" role="dialog" aria-label="Site menu"><button class="cr-close" onclick="closeCareersMenu()" aria-label="Close menu">&times;</button><nav class="cr-nav"><a onclick="closeCareersMenu();go('home')">Home</a><a onclick="closeCareersMenu();go('about')">About Us</a><a onclick="closeCareersMenu();go('aboutco')">Company</a><a onclick="closeCareersMenu();go('subscribe')">Services</a><a onclick="closeCareersMenu();go('careers')">Careers</a><a onclick="closeCareersMenu();go('news')">News</a><a href="mailto:info@caribbeanledger.com">Contact</a></nav></aside></div>`;
+  const menu=`<div id="crMenu" class="cr-menu" onclick="if(event.target===this)closeCareersMenu()"><aside class="cr-panel" role="dialog" aria-label="Site menu"><button class="cr-close" onclick="closeCareersMenu()" aria-label="Close menu">&times;</button><nav class="cr-nav"><a onclick="closeCareersMenu();go('home')">Home</a><a onclick="closeCareersMenu();go('about')">About Us</a><a onclick="closeCareersMenu();go('aboutco')">Company</a><a onclick="closeCareersMenu();go('investors')">Investors</a><a onclick="closeCareersMenu();go('subscribe')">Services</a><a onclick="closeCareersMenu();go('careers')">Careers</a><a onclick="closeCareersMenu();go('news')">News</a><a href="mailto:info@caribbeanledger.com">Contact</a></nav></aside></div>`;
   const bar=`<header class="cr-bar"><button class="cr-burger" onclick="openCareersMenu()" aria-label="Open menu"><i></i><i></i><i></i></button></header>`;
   const hero=`<section class="cr-hero"><div class="cr-hero-in"><div style="${label};font-size:12px;color:#E7CF8E">Careers at The Caribbean Ledger</div><h1 style="font-family:Fraunces,Georgia,serif;font-size:clamp(34px,5vw,62px);line-height:1.04;letter-spacing:-.01em;margin:14px 0 16px;color:#fff;max-width:900px">Build the region's publication of record with us.</h1><p style="font-size:18px;line-height:1.55;max-width:620px;color:rgba(255,255,255,.92);margin:0">The Ledger launches November 20, 2026, starting with the newsroom that will carry it. If you hold yourself to a standard of accuracy and independence, we want to hear from you.</p></div></section>`;
   const roles=`<section id="careers-roles" style="margin-top:56px"><h2 style="${head}">Open roles</h2><p style="color:#5c5c5c;margin:0 0 24px;font-size:15px">Six roles ahead of launch. Each is open to candidates across the Caribbean and its diaspora.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px">${JOBS.map(j=>`<article style="${card};display:flex;flex-direction:column">
@@ -15899,6 +15911,7 @@ function setAdHue(key){
 }
 function setHeaderAd(key){}
 function go(key){
+  try{if(typeof closeLb==='function')closeLb();}catch(e){}
   try{window.__curKey=key;}catch(e){}
   if(key==='business')key='economy';if(key==='overview'||key==='reports'||key==='plan')key='myledger';if(key==='plan360'||key==='budget')key='pfinance';if(key==='marketwatch')key='mk_terminal';try{__lgPush({v:'section',k:key});}catch(e){}
   try{setAdHue(key);}catch(e){}
@@ -15906,7 +15919,7 @@ function go(key){
   try{__ltChrome(key==='ledgertable');}catch(e){}
   try{if(typeof lplayStop==='function')lplayStop();}catch(e){}
   const v=document.getElementById('view');
-  try{document.documentElement.classList.toggle('np-solo',key==='jobs'||key==='jobs_search'||key==='resume_builder'||key==='resume_builder_edit'||key==='search'||key==='resume_templates'||key==='resume_checker'||key==='salary_tools'||key==='employer_inbox'||key==='careers_review'||key==='weather'||key==='careers'||key==='about'||key==='leadership'||key==='advertise');}catch(e){}
+  try{document.documentElement.classList.toggle('np-solo',key==='jobs'||key==='jobs_search'||key==='resume_builder'||key==='resume_builder_edit'||key==='search'||key==='resume_templates'||key==='resume_checker'||key==='salary_tools'||key==='employer_inbox'||key==='careers_review'||key==='weather'||key==='careers'||key==='about'||key==='leadership'||key==='advertise'||key==='investors');}catch(e){}
   try{document.documentElement.classList.toggle('wx-solo',key==='weather');}catch(e){}
   if(key==='home'||(typeof LAND!=='undefined'&&LAND[key])) LAST_SECTION=key;
   if(key==='home'){v.innerHTML=homeView();try{tvStart();}catch(e){}try{sjFilmMount();}catch(e){}try{requestAnimationFrame(sjFilmMount);}catch(e){}}
@@ -15932,7 +15945,7 @@ function go(key){
   else if(key==='academy') v.innerHTML=academyBody();
   else if(key==='schools') v.innerHTML=schoolsBody();
   else if(key==='advertising') v.innerHTML=advertisingBody();
-  else if(key==='advertise') v.innerHTML=advertiseView();
+  else if(key==='investors') v.innerHTML=investorsView();   else if(key==='advertise') v.innerHTML=advertiseView();
   else if(key==='directory') v.innerHTML=findProView();
   else if(key==='ledgertable') v.innerHTML=ledgerTableView();
   else if(key==='weather'){v.innerHTML=weatherView();weatherFill();}
@@ -16190,7 +16203,7 @@ function srchSuggest(){
     +'<div class="srch-chips">'+ch.map(function(c){return '<button class="srch-chip" onclick="srchFill(\''+jsq(c)+'\')">'+esc(c)+'</button>';}).join('')+'</div>';
 }
 function runSearch(q){q=(q||'').trim();var el=document.getElementById('srchRes');if(!el)return;if(!q){el.innerHTML=srchSuggest();return;}var out='';var dests=srchDests(q);dests.slice(0,5).forEach(function(n,i){out+='<a class="srch-dest'+(i===0?' top':'')+'" onclick="'+n.act+'">'+(i===0?'<span class="srch-jump">Enter \u21b5</span>':'')+'<span class="se">'+esc(n.e)+'</span><span class="sh">'+esc(n.h)+'</span></a>';});var arts=(typeof ledgerSearch==='function')?ledgerSearch(q,7):[];if(arts.length){out+='<div class="srch-sec">Stories</div>';arts.forEach(function(a){out+='<a onclick="closeSearch();open_(\''+a.id+'\')"><span class="se">'+esc(a.eyebrow||'Story')+'</span><span class="sh">'+esc(a.headline)+'</span></a>';});out+='<a class="srch-all" onclick="openSearchResults(\''+jsq(q)+'\')"><span class="sh">See all results for &ldquo;'+esc(q)+'&rdquo; &rarr;</span></a>';}if(!dests.length&&!arts.length)out='<div class="srch-hint" style="margin-top:8px">No matches yet. Try a place, a person, or a topic.</div>';el.innerHTML=out;}
-var VALID=['home','latest','business','news','markets','economy','companies','finance','politics','policy','opinion','global','sport','university','budget','climate','lifestyle','life_style','life_food','life_travel','life_arts','life_lime','pfinance','work','about','careers','leadership','standards','aboutco','myledger','plan360','subscribe','academy','schools','advertising','advertise','directory','ledgertable','weather','tv','copyright','privacy','terms','data','feedback','employers','employer_post','employer_orders','employer_done','dining','dining_advertise'];
+var VALID=['home','latest','business','news','markets','economy','companies','finance','politics','policy','opinion','global','sport','university','budget','climate','lifestyle','life_style','life_food','life_travel','life_arts','life_lime','pfinance','work','about','careers','leadership','investors','islands','standards','aboutco','myledger','plan360','subscribe','academy','schools','advertising','advertise','directory','ledgertable','weather','tv','copyright','privacy','terms','data','feedback','employers','employer_post','employer_orders','employer_done','dining','dining_advertise'];
 var __fromPop=false, __lgDepth=0;
 function __lgPush(st){
   if(__fromPop)return;
@@ -17891,7 +17904,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space
     <div class="lfoot-col"><h4>Life &amp; Sport</h4>
       <a onclick="go('lifestyle')">Life &amp; Arts</a><a onclick="go('sport')">Sport</a><a onclick="go('islands')">Islands</a></div>
     <div class="lfoot-col"><h4>The Ledger</h4>
-      <a onclick="go('about')">About Us</a><a onclick="go('leadership')">Leadership</a><a onclick="go('careers')">Careers</a><a onclick="go('advertise')">Advertise</a><a onclick="go('myledger')">My Ledger 360</a></div>
+      <a onclick="go('about')">About Us</a><a onclick="go('leadership')">Leadership</a><a onclick="go('investors')">Investors</a><a onclick="go('careers')">Careers</a><a onclick="go('advertise')">Advertise</a><a onclick="go('myledger')">My Ledger 360</a></div>
   </div>
   <div class="lfoot-note"><b>Ownership and independence.</b> The Caribbean Ledger is published by St. Jean &amp; Co, a Caribbean advisory firm. The firm funds the publication; it does not direct it. Editorial decisions rest solely with the Ledger's editors.</div>
   <div class="lfoot-bar"><span>&copy; 2026 The Caribbean Ledger &middot; caribbeanledger.com</span><span><a onclick="go('privacy')">Privacy</a> &middot; <a onclick="go('terms')">Terms</a> &middot; <a onclick="go('copyright')">Copyright</a> &middot; Market data by SJMM, delayed</span></div>
@@ -19056,7 +19069,7 @@ footer .g{color:var(--gold)}
     <div class="lfoot-col"><h4>Life &amp; Sport</h4>
       <a onclick="go('lifestyle')">Life &amp; Arts</a><a onclick="go('sport')">Sport</a><a onclick="go('islands')">Islands</a></div>
     <div class="lfoot-col"><h4>The Ledger</h4>
-      <a onclick="go('about')">About Us</a><a onclick="go('leadership')">Leadership</a><a onclick="go('careers')">Careers</a><a onclick="go('advertise')">Advertise</a><a onclick="go('myledger')">My Ledger 360</a></div>
+      <a onclick="go('about')">About Us</a><a onclick="go('leadership')">Leadership</a><a onclick="go('investors')">Investors</a><a onclick="go('careers')">Careers</a><a onclick="go('advertise')">Advertise</a><a onclick="go('myledger')">My Ledger 360</a></div>
   </div>
   <div class="lfoot-note"><b>Ownership and independence.</b> The Caribbean Ledger is published by St. Jean &amp; Co, a Caribbean advisory firm. The firm funds the publication; it does not direct it. Editorial decisions rest solely with the Ledger's editors.</div>
   <div class="lfoot-bar"><span>&copy; 2026 The Caribbean Ledger &middot; caribbeanledger.com</span><span><a onclick="go('privacy')">Privacy</a> &middot; <a onclick="go('terms')">Terms</a> &middot; <a onclick="go('copyright')">Copyright</a> &middot; Market data by SJMM, delayed</span></div>
@@ -19459,7 +19472,7 @@ footer .g{color:var(--gold)}
     <div class="lfoot-col"><h4>Life &amp; Sport</h4>
       <a onclick="go('lifestyle')">Life &amp; Arts</a><a onclick="go('sport')">Sport</a><a onclick="go('islands')">Islands</a></div>
     <div class="lfoot-col"><h4>The Ledger</h4>
-      <a onclick="go('about')">About Us</a><a onclick="go('leadership')">Leadership</a><a onclick="go('careers')">Careers</a><a onclick="go('advertise')">Advertise</a><a onclick="go('myledger')">My Ledger 360</a></div>
+      <a onclick="go('about')">About Us</a><a onclick="go('leadership')">Leadership</a><a onclick="go('investors')">Investors</a><a onclick="go('careers')">Careers</a><a onclick="go('advertise')">Advertise</a><a onclick="go('myledger')">My Ledger 360</a></div>
   </div>
   <div class="lfoot-note"><b>Ownership and independence.</b> The Caribbean Ledger is published by St. Jean &amp; Co, a Caribbean advisory firm. The firm funds the publication; it does not direct it. Editorial decisions rest solely with the Ledger's editors.</div>
   <div class="lfoot-bar"><span>&copy; 2026 The Caribbean Ledger &middot; caribbeanledger.com</span><span><a onclick="go('privacy')">Privacy</a> &middot; <a onclick="go('terms')">Terms</a> &middot; <a onclick="go('copyright')">Copyright</a> &middot; Market data by SJMM, delayed</span></div>
@@ -19808,7 +19821,7 @@ nav{background:var(--paper);border-top:1px solid var(--rule);border-bottom:1px s
     <div class="lfoot-col"><h4>Life &amp; Sport</h4>
       <a onclick="go('lifestyle')">Life &amp; Arts</a><a onclick="go('sport')">Sport</a><a onclick="go('islands')">Islands</a></div>
     <div class="lfoot-col"><h4>The Ledger</h4>
-      <a onclick="go('about')">About Us</a><a onclick="go('leadership')">Leadership</a><a onclick="go('careers')">Careers</a><a onclick="go('advertise')">Advertise</a><a onclick="go('myledger')">My Ledger 360</a></div>
+      <a onclick="go('about')">About Us</a><a onclick="go('leadership')">Leadership</a><a onclick="go('investors')">Investors</a><a onclick="go('careers')">Careers</a><a onclick="go('advertise')">Advertise</a><a onclick="go('myledger')">My Ledger 360</a></div>
   </div>
   <div class="lfoot-note"><b>Ownership and independence.</b> The Caribbean Ledger is published by St. Jean &amp; Co, a Caribbean advisory firm. The firm funds the publication; it does not direct it. Editorial decisions rest solely with the Ledger's editors.</div>
   <div class="lfoot-bar"><span>&copy; 2026 The Caribbean Ledger &middot; caribbeanledger.com</span><span><a onclick="go('privacy')">Privacy</a> &middot; <a onclick="go('terms')">Terms</a> &middot; <a onclick="go('copyright')">Copyright</a> &middot; Market data by SJMM, delayed</span></div>
@@ -20160,7 +20173,7 @@ nav.main{background:var(--paper);border-top:1px solid var(--rule);border-bottom:
     <div class="lfoot-col"><h4>Life &amp; Sport</h4>
       <a onclick="go('lifestyle')">Life &amp; Arts</a><a onclick="go('sport')">Sport</a><a onclick="go('islands')">Islands</a></div>
     <div class="lfoot-col"><h4>The Ledger</h4>
-      <a onclick="go('about')">About Us</a><a onclick="go('leadership')">Leadership</a><a onclick="go('careers')">Careers</a><a onclick="go('advertise')">Advertise</a><a onclick="go('myledger')">My Ledger 360</a></div>
+      <a onclick="go('about')">About Us</a><a onclick="go('leadership')">Leadership</a><a onclick="go('investors')">Investors</a><a onclick="go('careers')">Careers</a><a onclick="go('advertise')">Advertise</a><a onclick="go('myledger')">My Ledger 360</a></div>
   </div>
   <div class="lfoot-note"><b>Ownership and independence.</b> The Caribbean Ledger is published by St. Jean &amp; Co, a Caribbean advisory firm. The firm funds the publication; it does not direct it. Editorial decisions rest solely with the Ledger's editors.</div>
   <div class="lfoot-bar"><span>&copy; 2026 The Caribbean Ledger &middot; caribbeanledger.com</span><span><a onclick="go('privacy')">Privacy</a> &middot; <a onclick="go('terms')">Terms</a> &middot; <a onclick="go('copyright')">Copyright</a> &middot; Market data by SJMM, delayed</span></div>
@@ -20634,7 +20647,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;text-align:center;fo
     <div class="lfoot-col"><h4>Life &amp; Sport</h4>
       <a onclick="go('lifestyle')">Life &amp; Arts</a><a onclick="go('sport')">Sport</a><a onclick="go('islands')">Islands</a></div>
     <div class="lfoot-col"><h4>The Ledger</h4>
-      <a onclick="go('about')">About Us</a><a onclick="go('leadership')">Leadership</a><a onclick="go('careers')">Careers</a><a onclick="go('advertise')">Advertise</a><a onclick="go('myledger')">My Ledger 360</a></div>
+      <a onclick="go('about')">About Us</a><a onclick="go('leadership')">Leadership</a><a onclick="go('investors')">Investors</a><a onclick="go('careers')">Careers</a><a onclick="go('advertise')">Advertise</a><a onclick="go('myledger')">My Ledger 360</a></div>
   </div>
   <div class="lfoot-note"><b>Ownership and independence.</b> The Caribbean Ledger is published by St. Jean &amp; Co, a Caribbean advisory firm. The firm funds the publication; it does not direct it. Editorial decisions rest solely with the Ledger's editors.</div>
   <div class="lfoot-bar"><span>&copy; 2026 The Caribbean Ledger &middot; caribbeanledger.com</span><span><a onclick="go('privacy')">Privacy</a> &middot; <a onclick="go('terms')">Terms</a> &middot; <a onclick="go('copyright')">Copyright</a> &middot; Market data by SJMM, delayed</span></div>
@@ -21256,7 +21269,7 @@ nav.main{background:var(--paper);border-top:1px solid var(--rule);border-bottom:
     <div class="lfoot-col"><h4>Life &amp; Sport</h4>
       <a onclick="go('lifestyle')">Life &amp; Arts</a><a onclick="go('sport')">Sport</a><a onclick="go('islands')">Islands</a></div>
     <div class="lfoot-col"><h4>The Ledger</h4>
-      <a onclick="go('about')">About Us</a><a onclick="go('leadership')">Leadership</a><a onclick="go('careers')">Careers</a><a onclick="go('advertise')">Advertise</a><a onclick="go('myledger')">My Ledger 360</a></div>
+      <a onclick="go('about')">About Us</a><a onclick="go('leadership')">Leadership</a><a onclick="go('investors')">Investors</a><a onclick="go('careers')">Careers</a><a onclick="go('advertise')">Advertise</a><a onclick="go('myledger')">My Ledger 360</a></div>
   </div>
   <div class="lfoot-note"><b>Ownership and independence.</b> The Caribbean Ledger is published by St. Jean &amp; Co, a Caribbean advisory firm. The firm funds the publication; it does not direct it. Editorial decisions rest solely with the Ledger's editors.</div>
   <div class="lfoot-bar"><span>&copy; 2026 The Caribbean Ledger &middot; caribbeanledger.com</span><span><a onclick="go('privacy')">Privacy</a> &middot; <a onclick="go('terms')">Terms</a> &middot; <a onclick="go('copyright')">Copyright</a> &middot; Market data by SJMM, delayed</span></div>
@@ -21424,7 +21437,7 @@ nav.main{background:var(--paper);border-top:1px solid var(--rule);border-bottom:
     <div class="lfoot-col"><h4>Life &amp; Sport</h4>
       <a onclick="go('lifestyle')">Life &amp; Arts</a><a onclick="go('sport')">Sport</a><a onclick="go('islands')">Islands</a></div>
     <div class="lfoot-col"><h4>The Ledger</h4>
-      <a onclick="go('about')">About Us</a><a onclick="go('leadership')">Leadership</a><a onclick="go('careers')">Careers</a><a onclick="go('advertise')">Advertise</a><a onclick="go('myledger')">My Ledger 360</a></div>
+      <a onclick="go('about')">About Us</a><a onclick="go('leadership')">Leadership</a><a onclick="go('investors')">Investors</a><a onclick="go('careers')">Careers</a><a onclick="go('advertise')">Advertise</a><a onclick="go('myledger')">My Ledger 360</a></div>
   </div>
   <div class="lfoot-note"><b>Ownership and independence.</b> The Caribbean Ledger is published by St. Jean &amp; Co, a Caribbean advisory firm. The firm funds the publication; it does not direct it. Editorial decisions rest solely with the Ledger's editors.</div>
   <div class="lfoot-bar"><span>&copy; 2026 The Caribbean Ledger &middot; caribbeanledger.com</span><span><a onclick="go('privacy')">Privacy</a> &middot; <a onclick="go('terms')">Terms</a> &middot; <a onclick="go('copyright')">Copyright</a> &middot; Market data by SJMM, delayed</span></div>
@@ -21592,7 +21605,7 @@ nav.main{background:var(--paper);border-top:1px solid var(--rule);border-bottom:
     <div class="lfoot-col"><h4>Life &amp; Sport</h4>
       <a onclick="go('lifestyle')">Life &amp; Arts</a><a onclick="go('sport')">Sport</a><a onclick="go('islands')">Islands</a></div>
     <div class="lfoot-col"><h4>The Ledger</h4>
-      <a onclick="go('about')">About Us</a><a onclick="go('leadership')">Leadership</a><a onclick="go('careers')">Careers</a><a onclick="go('advertise')">Advertise</a><a onclick="go('myledger')">My Ledger 360</a></div>
+      <a onclick="go('about')">About Us</a><a onclick="go('leadership')">Leadership</a><a onclick="go('investors')">Investors</a><a onclick="go('careers')">Careers</a><a onclick="go('advertise')">Advertise</a><a onclick="go('myledger')">My Ledger 360</a></div>
   </div>
   <div class="lfoot-note"><b>Ownership and independence.</b> The Caribbean Ledger is published by St. Jean &amp; Co, a Caribbean advisory firm. The firm funds the publication; it does not direct it. Editorial decisions rest solely with the Ledger's editors.</div>
   <div class="lfoot-bar"><span>&copy; 2026 The Caribbean Ledger &middot; caribbeanledger.com</span><span><a onclick="go('privacy')">Privacy</a> &middot; <a onclick="go('terms')">Terms</a> &middot; <a onclick="go('copyright')">Copyright</a> &middot; Market data by SJMM, delayed</span></div>
