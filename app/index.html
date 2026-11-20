@@ -6203,7 +6203,7 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
   var HERO_EXCL = ['20261104-gl-italy-exit-tax-proposal','20261104-islands-eccb-antoine-third-term','20261104-spt-jesus-de-miguel-death','20261104-islands-stlucia-ebola-advisory','20261104-islands-anguilla-fort-lauderdale-boat-show'];
   var _heroSkip = [bigRead&&bigRead.id, _bigCov&&_bigCov.id, (_epArt&&_epArt.id), '20261106-markets-bahamas-suspicious-transactions', '20261107-policy-barbados-eccu-cbi', '20261109-ly-paraguay-ueno-investigation', '20261113-ht-feature'].concat(HERO_EXCL);
   var _heroPool = byRecency(allArticles().filter(function(a){return a&&a.headline&&!a.bigRead&&_heroSkip.indexOf(a.id)<0;}));
-  var _photoFirst = _heroPool.filter(function(a){return String(a.img||'').length>20000;})[0] || null;
+  var _photoFirst = ART.filter(function(a){return a&&a.id==='20261120-jm-boj-rate'&&a.headline;})[0] || _heroPool[0] || null;
   var heroLeftArts = _photoFirst ? [_photoFirst] : _heroPool.slice(0,1);
   var heroRightArts = _heroPool.filter(function(a){return heroLeftArts.indexOf(a)<0;}).slice(0,3);
   var _ltFirst = heroLeftArts[0];
