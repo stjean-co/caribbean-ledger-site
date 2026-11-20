@@ -10971,7 +10971,7 @@ var CURRENT_USER=null;
 var SB_URL="https://fxiwvlnjbccmqjcnjvlh.supabase.co";
 var SB_KEY="sb_publishable_ytWfHGjWBq2O_sJzC2MOIA_eXvfAG90";
 var SB_SESSION_KEY="clj_sb_session";
-function sbHeaders(token){return {"apikey":SB_KEY,"Authorization":"Bearer "+(token||SB_KEY),"Content-Type":"application/json"};}
+function sbHeaders(token){var h={"apikey":SB_KEY,"Content-Type":"application/json"};if(token)h["Authorization"]="Bearer "+token;return h;}
 function sbReadJson(r){return r.json().catch(function(){return {};});}
 function sbMsg(j,fallback){return (j&&(j.msg||j.error_description||j.message||j.error))||fallback;}
 function sbSaveSession(s){try{localStorage.setItem(SB_SESSION_KEY,JSON.stringify(s));}catch(e){}}
