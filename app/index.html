@@ -6204,8 +6204,8 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
   var _heroSkip = [bigRead&&bigRead.id, _bigCov&&_bigCov.id, (_epArt&&_epArt.id), '20261106-markets-bahamas-suspicious-transactions', '20261107-policy-barbados-eccu-cbi', '20261109-ly-paraguay-ueno-investigation', '20261113-ht-feature'].concat(HERO_EXCL);
   var _heroPool = byRecency(allArticles().filter(function(a){return a&&a.headline&&!a.bigRead&&_heroSkip.indexOf(a.id)<0;}));
   var _photoFirst = _heroPool.filter(function(a){return String(a.img||'').length>20000;})[0] || null;
-  var heroLeftArts = _photoFirst ? [_photoFirst].concat(_heroPool.filter(function(a){return a!==_photoFirst;}).slice(0,1)) : _heroPool.slice(0,2);
-  var heroRightArts = _heroPool.filter(function(a){return heroLeftArts.indexOf(a)<0;}).slice(0,2);
+  var heroLeftArts = _photoFirst ? [_photoFirst] : _heroPool.slice(0,1);
+  var heroRightArts = _heroPool.filter(function(a){return heroLeftArts.indexOf(a)<0;}).slice(0,3);
   var _ltFirst = heroLeftArts[0];
   var _ltFirstHTML = _ltFirst ? ('<div class="fth-first"><div class="fth-ep-cov" onclick="open_(\''+_ltFirst.id+'\')">'+coverArt(_ltFirst)+'</div><span class="fth-eb">'+esc2(_ltFirst.sec||'Feature')+'</span><h3 onclick="open_(\''+_ltFirst.id+'\')">'+esc2(_ltFirst.headline)+'</h3></div>') : '';
   var editorsPicksHTML = '<style>.fth-ep-cov{position:relative;aspect-ratio:4/3;overflow:hidden;background:#e7dfd0;cursor:pointer;margin-top:12px}.fth-ep-cov>*{position:absolute;inset:0;width:100%;height:100%}.fth-ep-cov img{object-fit:cover}.fth-ep h3{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:19px;line-height:1.16;color:var(--ink);margin:10px 0 0;cursor:pointer}.fth-ep .fth-eb{margin-top:12px}.fth-inchair{margin:26px 0 8px}</style>'
@@ -6213,7 +6213,7 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
     + '<div class="fth-h" style="margin-top:26px">Most read</div>' + heroRightArts.map(mrRow).join('');
   return CSS + extraCSS + '<style>.fthome .fth-hero .fth-ltext .fth-subpair{display:block!important}.fthome .fth-hero .fth-lead .fth-bigread{margin-top:22px!important}.fthome .fth-hero .fth-lead .fth-lead-cov{flex:0 0 auto!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important}</style><div class="fthome">'
     + '<section class="fth-hero">'
-    +   '<div class="fth-col fth-ltext"><style>.fth-ltext .fth-first h3{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:19px;line-height:1.16;color:var(--ink);margin:10px 0 0;cursor:pointer}.fth-ltext .fth-first .fth-eb{display:block;margin-top:12px}</style><div class="fth-h">Top stories</div>'+_ltFirstHTML+heroLeftArts.slice(1).map(tstory).join('')+sportBracketPanel()+'</div>'
+    +   '<div class="fth-col fth-ltext"><style>.fth-ltext .fth-first h3{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:19px;line-height:1.16;color:var(--ink);margin:10px 0 0;cursor:pointer}.fth-ltext .fth-first .fth-eb{display:block;margin-top:12px}.fth-ltext .spbk{margin-top:22px}.fth-ltext .fth-first .fth-ep-cov{width:calc(clamp(228px,22vw,270px) - clamp(14px,1.6vw,26px));max-width:100%}@media(max-width:1000px){.fth-ltext .fth-first .fth-ep-cov{width:100%}}</style><div class="fth-h">Top stories</div>'+_ltFirstHTML+heroLeftArts.slice(1).map(tstory).join('')+sportBracketPanel()+'</div>'
     +   '<div class="fth-col fth-lead">'+leadMediaHTML+'</div>'
     +   '<div class="fth-col fth-ep">'+editorsPicksHTML+'</div>'
     + '</section>'
