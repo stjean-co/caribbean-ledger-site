@@ -824,6 +824,8 @@ def _qc_failures():
     app_src = open(os.path.join(ROOT, "app", "index.html"), encoding="utf-8", errors="ignore").read()
     if "margin:-52px -40px 22px" in app_src:
         fails.append("homepage Big Read overlap CSS is back (margin:-52px -40px 22px)")
+    if "Read free. Pay for the tools." in app_src:
+        fails.append("retired subscription page is back in app/index.html (Read free. Pay for the tools.). It was permanently removed; do not restore it")
     if "ISLE_LA_PAGE" in app_src or "TC_LA_PAGE" in app_src:
         fails.append("old island page map is back in app/index.html")
     # 3. Story text rules: no em dashes, no banned word "flag", no competitor outlet names (Yahoo Finance is allowed as a credit).
