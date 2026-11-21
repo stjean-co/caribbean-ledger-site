@@ -10609,7 +10609,7 @@ function myLedgerBody(){
   const saved=['finlead','boom','cross','guy','op1'].filter(id=>byId[id]);
   const follows=['Markets','Finance','Guyana','Correspondent Banking','Carnival','Central Banks'];
   const nls=[['Daily Pulse','The morning brief, weekday mornings',true],['Markets Rundown','The regional close, every trading day',true],['The Compliance Brief','De-risking and regulation, weekly',false],['Weekend Read','The long view, Saturdays',true]];
-  return `<p class="abtlede" style="margin-bottom:6px">Welcome back${CURRENT_USER?', '+esc(CURRENT_USER.name.split(' ')[0]):''}. Your saved reports, the topics you follow, and your newsletters, in one place.${CURRENT_USER?'':' <a onclick="openAuth(\'in\')" style="color:var(--gold-d);cursor:pointer;font-weight:700">Sign in</a> to sync across your devices.'}</p>
+  return `<div class="myl-hero" style="background:#0F1B2D;color:#FBF6E9;padding:26px 28px;margin-bottom:22px;border-top:3px solid #B89849"><div style="font-family:Arial,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#C8A356">My Ledger 360</div><h2 style="font-family:Georgia,serif;font-size:30px;margin:8px 0 6px;color:#FBF6E9">${CURRENT_USER?'Welcome back, '+esc(CURRENT_USER.name.split(' ')[0]):'Your Ledger, in one place'}</h2><p style="margin:0 0 18px;font-size:15px;color:#d8dbe2">Your reading, your topics, your newsletters and your account, all in one place.</p><div style="display:flex;gap:28px;flex-wrap:wrap"><div><div style="font-size:26px;font-weight:700">${saved.length}</div><div style="font-size:12px;color:#c3c8d0">Saved reports</div></div><div><div style="font-size:26px;font-weight:700">${follows.length}</div><div style="font-size:12px;color:#c3c8d0">Topics followed</div></div><div><div style="font-size:26px;font-weight:700">${nls.filter(function(n){return n[2];}).length}</div><div style="font-size:12px;color:#c3c8d0">Newsletters on</div></div></div></div><p class="abtlede" style="margin-bottom:6px">Welcome back${CURRENT_USER?', '+esc(CURRENT_USER.name.split(' ')[0]):''}. Your saved reports, the topics you follow, and your newsletters, in one place.${CURRENT_USER?'':' <a onclick="openAuth(\'in\')" style="color:var(--gold-d);cursor:pointer;font-weight:700">Sign in</a> to sync across your devices.'}</p>
    <div class="myl-grid">
     <div class="myl-card myl-acct"><div class="k">Account</div><h3>${CURRENT_USER?esc(CURRENT_USER.name):'Not signed in'}</h3><p>${CURRENT_USER?'Plan, billing and sign-out are managed here.':'Sign in to manage your plan, billing and devices.'}</p>${CURRENT_USER?'<span class="btn" onclick="go(\'subscribe\')">Manage plan</span> <span class="btn" onclick="signOut();crAuthRefresh();go(\'myledger\')">Sign out</span>':'<span class="btn" onclick="openAuth(\'in\')">Sign in</span>'}</div>
     <div class="myl-card"><div class="k">Saved reports</div><h3>Reading list</h3>
@@ -27134,4 +27134,29 @@ load(/^[a-z_]{2,30}$/.test(__startHash) ? 'ledger-home.html#' + __startHash : 'l
 .tcls-field input{background:#fff!important}
 .ft-sub-btn,.pcta,.tcls-field button,.nbtn{background:var(--ink)!important;color:var(--paper)!important;border:1px solid var(--ink)!important}
 </style>
+<script>
+(function(){
+  var key='tcl_home_dismissed';
+  try{ if(localStorage.getItem(key)==='1') return; }catch(e){}
+  var b=document.createElement('div');
+  b.id='tclHomeBanner';
+  b.setAttribute('role','region');
+  b.setAttribute('aria-label','Make The Caribbean Ledger your home page');
+  b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:9998;background:#0F1B2D;color:#FBF6E9;font-family:Arial,sans-serif;font-size:14px;line-height:1.5;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 -2px 12px rgba(0,0,0,.2)';
+  function dismiss(){ try{ localStorage.setItem(key,'1'); }catch(e){} b.remove(); }
+  function ask(){
+    b.innerHTML='<span>Make The Caribbean Ledger your home page, so your browser opens to the Ledger every time.</span>'
+      +'<span style="display:flex;gap:10px;flex-wrap:wrap"><button id="tclHow" style="background:#C8A356;color:#0F1B2D;border:0;padding:9px 16px;font:600 13px Arial,sans-serif;cursor:pointer">Show me how</button><button id="tclNo" style="background:transparent;color:#FBF6E9;border:1px solid #FBF6E9;padding:9px 16px;font:600 13px Arial,sans-serif;cursor:pointer">Not now</button></span>';
+    b.querySelector('#tclHow').onclick=howto;
+    b.querySelector('#tclNo').onclick=dismiss;
+  }
+  function howto(){
+    b.innerHTML='<span>Chrome or Edge: Settings, then On startup or Appearance, and set the Ledger as your home page. Safari: Settings, then General, then Homepage. Firefox: Settings, then Home. A website cannot change your browser setting for you, so these steps are yours to take.</span>'
+      +'<span style="display:flex;gap:10px"><button id="tclDone" style="background:#C8A356;color:#0F1B2D;border:0;padding:9px 16px;font:600 13px Arial,sans-serif;cursor:pointer">Done</button></span>';
+    b.querySelector('#tclDone').onclick=dismiss;
+  }
+  ask();
+  setTimeout(function(){ if(document.body){ document.body.appendChild(b); } else { document.addEventListener('DOMContentLoaded',function(){ document.body.appendChild(b); }); } }, 4000);
+})();
+</script>
 </html>
