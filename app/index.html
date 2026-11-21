@@ -10605,9 +10605,34 @@ function closeLeader(){
 document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeLeader(); });
 
 /* ---------- myLedger dashboard ---------- */
+var MYL_RAIL_CSS=".myl3 .irow{border-bottom:1px solid #d8cfba;padding-bottom:0!important;margin-bottom:0!important}\n.myl3 .irow .iv2-bh{align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:0}\n.myl3 .irow .iv2-bh .t{font-family:Fraunces,Georgia,serif;font-size:22px;line-height:1.25;font-weight:700;color:#1d1b16}\n.myl3 .irow-tools{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-left:auto;min-width:0}\n.myl3 .irow-search{position:relative;display:flex;align-items:center;flex:0 1 340px;width:340px;min-width:240px;max-width:100%;height:44px;box-sizing:border-box;padding:0 8px 0 16px;background:#fff;border:1px solid #d8cfba;border-radius:999px;box-shadow:0 1px 2px rgba(40,30,10,.05);transition:border-color .2s ease,box-shadow .2s ease;cursor:text}\n.myl3 .irow-search:hover{border-color:#c9bd9d}\n.myl3 .irow-search:focus-within{border-color:#B89849;box-shadow:0 0 0 4px rgba(184,152,73,.16)}\n.myl3 .irow-search svg{flex:0 0 auto;width:16px;height:16px;margin-right:10px;color:#8a8273;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}\n.myl3 .irow-q{flex:1 1 auto;min-width:0;height:100%;border:0;outline:0;background:transparent;font-family:Inter,sans-serif;font-size:14px;color:#1d1b16;padding:0;margin:0;-webkit-appearance:none;appearance:none}\n.myl3 .irow-q::placeholder{color:#8a8273;opacity:1}\n.myl3 .irow-q::-webkit-search-cancel-button,.myl3 .irow-q::-webkit-search-decoration{-webkit-appearance:none;display:none}\n.myl3 .irow-clear{flex:0 0 auto;width:26px;height:26px;margin-left:6px;border:0;border-radius:50%;background:#f1ebdc;color:#6f6656;font-size:16px;line-height:1;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center}\n.myl3 .irow-clear[hidden]{display:none}\n.myl3 .irow-clear:hover{background:#e7dfd0;color:#1d1b16}\n.myl3 .irow-count{font-family:Inter,sans-serif;font-size:12px;letter-spacing:.04em;color:#6f6656;white-space:nowrap}\n.myl3 .irow-count[hidden]{display:none}\n.myl3 .irail-ctl{display:inline-flex;align-items:center;gap:12px}\n.myl3 .irail-ctl button{width:40px;height:40px;border-radius:50%;border:1px solid #d8cfba;background:#fff;color:#1d1b16;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;margin:0;box-shadow:0 1px 2px rgba(40,30,10,.05);transition:background .2s ease,border-color .2s ease,color .2s ease,opacity .2s ease}\n.myl3 .irail-ctl button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.myl3 .irail-ctl button:hover:not(:disabled){background:#1d1b16;border-color:#1d1b16;color:#F9F4E8}\n.myl3 .irail-ctl button:focus-visible,.myl3 .irow-clear:focus-visible{outline:2px solid #B89849;outline-offset:2px}\n.myl3 .irail-ctl button:disabled{opacity:.35;cursor:default}\n.myl3 .irail-bar{position:relative;width:72px;height:2px;border-radius:2px;background:#e4dccb;overflow:hidden}\n.myl3 .irail-bar i{position:absolute;left:0;top:0;bottom:0;width:30%;background:#B89849;border-radius:2px;transition:left .3s ease,width .3s ease}\n.myl3 .irow .irail{display:flex!important;flex-wrap:nowrap!important;grid-template-columns:none!important;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin:24px 0 0;padding:0;scrollbar-width:none;-ms-overflow-style:none}\n.myl3 .irow .irail::-webkit-scrollbar{display:none}\n.myl3 .irow .irail .iv2-c{flex:0 0 calc((100% - 72px)/4);width:calc((100% - 72px)/4);min-width:0;padding:0;border:0;scroll-snap-align:start;display:flex;flex-direction:column;align-items:stretch;color:inherit;text-decoration:none!important;cursor:pointer;position:relative}\n.myl3 .irow .irail .iv2-c[hidden]{display:none!important}\n.myl3 .myl3 .irow .irail .iv2-c+.iv2-c::before{content:\"\";position:absolute;left:-12px;top:0;bottom:0;width:1px;background:#d8cfba}\n.myl3 .irow .irail .iv2-cov{aspect-ratio:16/9;overflow:hidden;background:#e7dfd0}\n.myl3 .irow .irail .iv2-cov img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}\n.myl3 .irow .irail .iv2-c:hover .iv2-cov img{transform:scale(1.03)}\n.myl3 .irow .irail .iv2-eb{display:block;margin-top:14px;font-family:Inter,sans-serif;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6f6656;line-height:1.4}\n.myl3 .irow .irail .iv2-c h3{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:21px;line-height:1.18;margin:8px 0 0;color:#1d1b16}\n.myl3 .irow .irail .iv2-c p{font-family:Georgia,serif;font-size:15px;line-height:1.5;margin:10px 0 0;color:#3a372f;text-align:left;hyphens:manual;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}\n.myl3 .irow,.myl3 .irow *{text-align:left!important}\n.myl3 .irow .irail .iv2-c,.myl3 .irow .irail .iv2-c *{text-decoration:none!important}\n.myl3 .irow-none{font-family:Georgia,serif;font-style:italic;color:#6f6656;margin:24px 0 0;font-size:15px}\n.myl3 .irow-none[hidden]{display:none}\n.myl3 .irow-empty{font-family:Georgia,serif;color:#6b6457;margin:14px 0}\n@media (max-width:900px){.myl3 .irow .irail .iv2-c{flex-basis:calc((100% - 24px)/2);width:calc((100% - 24px)/2)}}\n@media (max-width:520px){.myl3 .irow .irail .iv2-c{flex-basis:100%;width:100%}.myl3 .irow-search{width:100%}.myl3 .irow-tools{width:100%;margin-left:0}}";
+var MYL3_CSS="\n.myl3{--bg:#FBF6E9;--card:#ffffff;--ink:#14213d;--ink2:#1d1b16;--muted:#6b6457;--line:#e4dccb;--gold:#B89849;--gold2:#C8A356;--tint:#f4eedc;background:var(--bg);color:var(--ink);padding:8px 0 24px}\n.myl3.dark{--bg:#0A1220;--card:#111B2E;--ink:#EDE7D6;--ink2:#EDE7D6;--muted:#93A0B5;--line:#22314F;--gold:#C8A356;--gold2:#E0BE6E;--tint:#15213A;background:radial-gradient(1200px 500px at 80% -10%,rgba(200,163,86,.10),transparent 60%),var(--bg)}\n.myl3 .myl3-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin:0 0 20px}\n.myl3 .myl3-k{font:600 11px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}\n.myl3 .myl3-h{font:700 30px/1.15 Georgia,serif;margin:6px 0 4px;color:var(--ink)}\n.myl3 .myl3-sub{margin:0;font:14px Arial,sans-serif;color:var(--muted)}\n.myl3 .myl3-acts{display:flex;gap:12px;align-items:center;flex-wrap:wrap}\n.myl3 .myl3-seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card)}\n.myl3 .myl3-seg button{border:0;background:transparent;color:var(--muted);font:600 12px Arial,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer}\n.myl3 .myl3-seg button.on{background:var(--gold);color:#0A1220}\n.myl3 .myl3-btn{display:inline-block;background:var(--gold);color:#0A1220;border:0;padding:10px 16px;font:700 13px Arial,sans-serif;cursor:pointer;border-radius:999px;margin:4px 6px 4px 0}\n.myl3 .myl3-btn.sm{padding:7px 12px;font-size:12px;margin:0}\n.myl3 .myl3-btn:disabled{opacity:.45;cursor:default}\n.myl3 .myl3-link{background:none;border:0;color:var(--gold);font:700 13px Arial,sans-serif;cursor:pointer;padding:6px 4px}\n.myl3 .myl3-link:disabled{color:var(--muted);cursor:default}\n.myl3 .myl3-gate{border:1px solid var(--gold);background:var(--tint);color:var(--ink);padding:16px 18px;border-radius:14px;margin:0 0 18px;font:14px/1.5 Arial,sans-serif}\n.myl3 .myl3-gate-acts{margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}\n.myl3 .myl3-add{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 20px}\n.myl3 .myl3-addh{font:700 17px Georgia,serif;margin:0 0 12px;color:var(--ink)}\n.myl3 .myl3-addg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}\n.myl3 .myl3-opt{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}\n.myl3 .myl3-opt b{display:block;font:700 14px Arial,sans-serif;color:var(--ink)}\n.myl3 .myl3-opt span{display:block;font:12px/1.4 Arial,sans-serif;color:var(--muted);margin-top:2px}\n.myl3 .myl3-opt.is-on{border-color:var(--gold)}\n.myl3 .myl3-opt-r{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:0 0 auto}\n.myl3 .myl3-opt-r em{font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-style:normal}\n.myl3 .myl3-opt-r em.lock{color:var(--gold)}\n.myl3 .myl3-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 18px}\n.myl3 .myl3-kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;position:relative;overflow:hidden}\n.myl3 .myl3-kpi:before{content:\"\";position:absolute;left:0;top:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}\n.myl3 .myl3-kpi span{display:block;font:600 10px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}\n.myl3 .myl3-kpi b{display:block;font:700 30px/1.1 Georgia,serif;color:var(--ink);margin-top:8px}\n.myl3 .myl3-kpi b.sm{font-size:17px;font-family:Arial,sans-serif;margin-top:14px}\n.myl3 .myl3-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin:0 0 30px}\n.myl3 .myl3-w{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}\n.myl3 .myl3-wh{display:flex;justify-content:space-between;align-items:center;gap:10px;font:700 12px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}\n.myl3 .myl3-wh em{font-style:normal;color:var(--muted)}\n.myl3 .myl3-x2{background:none;border:0;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;padding:0 2px}\n.myl3 .myl3-muted{font:13px/1.5 Arial,sans-serif;color:var(--muted);margin:0 0 12px}\n.myl3 .myl3-big{display:block;font:700 20px Georgia,serif;color:var(--ink);margin:0 0 4px}\n.myl3 .myl3-li{padding:8px 0;border-bottom:1px solid var(--line)}\n.myl3 .myl3-li b{display:block;font:700 14px Arial,sans-serif;color:var(--ink)}\n.myl3 .myl3-li span{font:12px Arial,sans-serif;color:var(--muted)}\n.myl3 .myl3-bar{display:flex;height:8px;border-radius:999px;overflow:hidden;background:var(--tint);margin:4px 0 12px}\n.myl3 .myl3-bar i{display:block;height:100%}\n.myl3 .myl3-bar i.s0{background:var(--gold)}.myl3 .myl3-bar i.s1{background:#5BB7C9}.myl3 .myl3-bar i.s2{background:#8FD694}.myl3 .myl3-bar i.s3{background:#C98BD6}.myl3 .myl3-bar i.s4{background:#7C8CFF}\n.myl3 .myl3-rows{list-style:none;margin:0;padding:0}\n.myl3 .myl3-rows li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font:14px Arial,sans-serif;color:var(--ink)}\n.myl3 .myl3-rows li b{font-family:Georgia,serif}\n.myl3 .myl3-total{display:flex;justify-content:space-between;padding:10px 0 0;font:700 14px Arial,sans-serif;color:var(--ink)}\n.myl3 .myl3-total b{font:700 22px Georgia,serif;color:var(--gold)}\n.myl3 .myl3-banks{display:grid;gap:8px;margin:0 0 10px}\n.myl3 .myl3-bank{display:flex;justify-content:space-between;align-items:center;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font:14px Arial,sans-serif;color:var(--ink)}\n.myl3 .myl3-bank b{color:var(--muted)}\n.myl3 .myl3-tips{margin:0;padding-left:18px;color:var(--ink);font:14px/1.6 Arial,sans-serif}\n.myl3 .myl3-arts{margin:10px 0 30px}\n.myl3 .myl3-settings{margin:10px 0 0}\n.myl3 .myl3-secttl{margin:0 0 4px}\n.myl3 .myl3-setg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:14px}\n.myl3 .myl3-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}\n.myl3 .myl3-chip{display:inline-flex;align-items:center;gap:6px;background:var(--tint);border:1px solid var(--line);border-radius:999px;padding:5px 6px 5px 12px;font:600 13px Arial,sans-serif;color:var(--ink)}\n.myl3 .myl3-chip button{background:none;border:0;color:var(--muted);font-size:15px;cursor:pointer;line-height:1;padding:0 4px}\n.myl3 .myl3-add-row{display:flex;gap:8px;flex-wrap:wrap}\n.myl3 select{padding:8px 10px;font:14px Arial,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;min-width:180px}\n.myl3 .myl3-nl{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}\n.myl3 .myl3-nl b{display:block;font:700 14px Georgia,serif;color:var(--ink)}\n.myl3 .myl3-nl span{font:12px Arial,sans-serif;color:var(--muted)}\n.myl3 .myl3-tg{flex:0 0 44px;height:24px;border-radius:12px;border:0;background:var(--line);position:relative;cursor:pointer}\n.myl3 .myl3-tg:after{content:\"\";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}\n.myl3 .myl3-tg.on{background:var(--gold)}.myl3 .myl3-tg.on:after{left:23px}\n.myl3 .myl3-note{font:12px/1.5 Arial,sans-serif;color:var(--muted);margin:14px 0 0}\n.myl3 .myl3-flash{color:var(--gold)}\n.myl3 .myl3-x{position:absolute;top:8px;right:8px;z-index:2;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(10,18,32,.72);color:#fff;font:700 18px/1 Arial,sans-serif;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}\n.myl3 .myl3-x.myl3-add{background:var(--gold);border-color:var(--gold);color:#0A1220}\n.myl3 .myl3-nocov{width:100%;height:100%;background:var(--tint)}\n.myl3 .irow{border-bottom:1px solid var(--line)!important}\n.myl3 .irow+.irow{margin-top:36px}\n.myl3 .irow{padding-bottom:28px}\n.myl3 .irow .iv2-bh .t{color:var(--ink)!important}\n.myl3 .irow .iv2-c h3{color:var(--ink)!important}\n.myl3 .irow .iv2-c p{color:var(--muted)!important}\n.myl3 .irow .iv2-eb{color:var(--gold)!important}\n.myl3 .irow .iv2-by{font:600 11px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px}\n.myl3 .irow .irail .iv2-c+.iv2-c::before{background:var(--line)!important}\n.myl3 .irail-ctl button{background:var(--card)!important;color:var(--ink)!important;border-color:var(--line)!important}\n.myl3 .irail-ctl button:hover:not(:disabled){background:var(--gold)!important;border-color:var(--gold)!important;color:#0A1220!important}\n.myl3 .irail-bar{background:var(--line)!important}\n.myl3 .irow-count{color:var(--muted)!important}\n@media (max-width:900px){.myl3 .myl3-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}\n@media (max-width:520px){.myl3 .myl3-h{font-size:24px}}\n.myl3 .myl3-in{padding:8px 10px;font:14px Arial,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;min-width:0;flex:1 1 140px;box-sizing:border-box}\n.myl3 .myl3-goal{padding:10px 0;border-bottom:1px solid var(--line)}\n.myl3 .myl3-goal-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline;color:var(--ink)}\n.myl3 .myl3-goal-h b{font:700 14px Georgia,serif}\n.myl3 .myl3-goal-h span{font:12px Arial,sans-serif;color:var(--muted)}\n.myl3 .myl3-prog{height:6px;border-radius:999px;background:var(--tint);overflow:hidden;margin:8px 0}\n.myl3 .myl3-prog i{display:block;height:100%;background:var(--gold)}\n.myl3 .myl3-goal-f,.myl3 .myl3-goal-new,.myl3 .myl3-fx,.myl3 .myl3-al-new{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}\n.myl3 .myl3-goal-new{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}\n.myl3 .myl3-arrow{font:600 12px Arial,sans-serif;color:var(--muted)}\n.myl3 .myl3-fxo{margin:12px 0 4px;font:15px Arial,sans-serif;color:var(--ink)}\n.myl3 .myl3-fxo b{font-family:Georgia,serif;color:var(--gold)}\n.myl3 .myl3-wl{display:grid;grid-template-columns:1fr auto auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font:14px Arial,sans-serif;color:var(--ink)}\n.myl3 .myl3-wv{font:13px ui-monospace,Menlo,monospace;color:var(--ink)}\n.myl3 .myl3-wl em{font:600 12px ui-monospace,Menlo,monospace;font-style:normal;color:var(--muted)}\n.myl3 .myl3-wl em.up{color:#2E9E5B}\n.myl3 .myl3-wl em.dn{color:#C0463B}\n.myl3 .myl3-al{display:flex;justify-content:space-between;gap:10px;align-items:center}\n";
 var MYL_KEY='tclMyLedger';
+var MYL_PREF_KEY='tclMylPrefs';
 var MYL_TOPICS=['Markets','Finance','Economy','Policy','Central Banks','Correspondent Banking','Guyana','Jamaica','Trinidad & Tobago','Barbados','Carnival','Travel','Sports','Life & Arts'];
 var MYL_NL=[['Daily Pulse','The morning brief, weekday mornings',true],['Markets Rundown','The regional close, every trading day',true],['The Compliance Brief','De-risking and regulation, weekly',false],['Weekend Read','The long view, Saturdays',true]];
+var MYL_LVL_NAME=['Ledger Free','Ledger Plus','Ledger Premium Digital','Ledger Pro'];
+var MYL_MODS=[
+ {id:'pillars',name:'Articles by pillar',lvl:0,desc:'Your saved stories counted by pillar, with a running total.',go:null},
+ {id:'university',name:'Ledger University',lvl:1,desc:'Short practical courses on saving, budgeting, credit and investing.',go:'university'},
+ {id:'budget',name:'Budget Builder',lvl:1,desc:'Plan your monthly budget and see what is left to save.',go:'pfinance'},
+ {id:'banking',name:'Bank accounts on one screen',lvl:2,desc:'Every bank account, card and savings pot in one view.',go:null},
+ {id:'terminal',name:'SJMM Terminal',lvl:2,desc:'Live regional market data across the exchanges we cover.',go:'marketwatch'},
+ {id:'jobs',name:'Jobs applied',lvl:0,desc:'Every application you send from the Ledger Job Board.',go:'jobs'},
+ {id:'employers',name:'Employer replies',lvl:0,desc:'Replies from employers to the applications you send.',go:null},
+ {id:'messages',name:'Messages with employers',lvl:1,desc:'Talk to employers about your applications, in one thread.',go:null},
+ {id:'fitness',name:'Fitness tips',lvl:0,desc:'Short, practical habits for health and energy.',go:null},
+ {id:'weather',name:'Weather',lvl:0,desc:'Forecast for the islands you follow.',go:'weather'},
+ {id:'goals',name:'Goals and savings',lvl:0,desc:'Set a savings goal, add to it as you save, and watch the progress.',go:null},
+ {id:'fx',name:'Currency converter',lvl:0,desc:'Convert between Caribbean and major currencies at the rates used on Money Tools.',go:null},
+ {id:'watchlist',name:'Markets watchlist',lvl:1,desc:'Follow the stocks, indices and rates you choose, from SJMM Terminal.',go:null},
+ {id:'tv',name:'Ledger TV continue-watching',lvl:0,desc:'Pick up where you left off on Ledger TV.',go:null},
+ {id:'alerts',name:'Price, rate and weather alerts',lvl:1,desc:'Set a threshold for a price, an exchange rate, or the weather.',go:null}
+];
+var MYL_DEFAULT_MODS=['pillars','jobs','weather','fitness'];
+function mylModById(id){ return MYL_MODS.filter(function(m){return m.id===id;})[0]||null; }
+function mylPrefs(){ try{ return JSON.parse(localStorage.getItem(MYL_PREF_KEY)||'null')||{}; }catch(e){ return {}; } }
+function mylSetPrefs(p){ try{ localStorage.setItem(MYL_PREF_KEY,JSON.stringify(p)); }catch(e){} }
 function mylLoad(){
   var d=null; try{d=JSON.parse(localStorage.getItem(MYL_KEY)||'null');}catch(e){d=null;}
   if(!d||typeof d!=='object') d={saved:['finlead','boom','cross','guy','op1'],follows:['Markets','Finance','Guyana','Correspondent Banking','Carnival','Central Banks'],nl:{}};
@@ -10617,96 +10642,211 @@ function mylLoad(){
 function mylSave(d){ try{localStorage.setItem(MYL_KEY,JSON.stringify(d));}catch(e){} }
 function mylRefresh(){ var y=window.scrollY||0; go('myledger'); setTimeout(function(){ window.scrollTo(0,y); },60); }
 function mylArt(id){ if(typeof byId!=='undefined'&&byId&&byId[id]) return byId[id]; var f=ART.filter(function(a){return a&&a.id===id;}); return f[0]||null; }
+function mylPillar(a){ var p=String(a.sub||a.sec||'News').trim(); return p.charAt(0).toUpperCase()+p.slice(1); }
+function mylPlanLevel(){
+  var lv={free:0,plus:1,premium:2,pro:3};
+  if(!CURRENT_USER) return 0;
+  if(CURRENT_USER.plan && lv[CURRENT_USER.plan]!=null) return lv[CURRENT_USER.plan];
+  return 1;
+}
 function mylToggle(id){ var d=mylLoad(); var i=d.saved.indexOf(id); if(i>=0) d.saved.splice(i,1); else d.saved.unshift(id); mylSave(d); mylRefresh(); }
 function mylFollow(t){ var d=mylLoad(); if(t&&d.follows.indexOf(t)<0) d.follows.push(t); mylSave(d); mylRefresh(); }
 function mylAddFromSelect(){ var s=document.getElementById('mylTopic'); if(s&&s.value) mylFollow(s.value); }
 function mylUnfollow(t){ t=decodeURIComponent(t); var d=mylLoad(); d.follows=d.follows.filter(function(x){return x!==t;}); mylSave(d); mylRefresh(); }
 function mylNlOn(d,n){ return (n[0] in d.nl)?!!d.nl[n[0]]:!!n[2]; }
 function mylNlToggle(name){ name=decodeURIComponent(name); var d=mylLoad(); var n=MYL_NL.filter(function(x){return x[0]===name;})[0]; if(!n) return; d.nl[name]=!mylNlOn(d,n); mylSave(d); mylRefresh(); }
-function mylCard(a){
-  return '<div class="myl2-item">'+cardHTML(a,true).replace(/<\/article>\s*$/,'<button class="myl2-rm" onclick="mylToggle(\''+a.id+'\')" aria-label="Remove from My Ledger 360">&minus; Remove from My Ledger 360</button></article>')+'</div>';
+function mylSetTheme(t){ var p=mylPrefs(); p.theme=t; mylSetPrefs(p); mylRefresh(); }
+function mylToggleAdd(){ var p=mylPrefs(); p.addOpen=!p.addOpen; p.gate=null; mylSetPrefs(p); mylRefresh(); }
+function mylGateDismiss(){ var p=mylPrefs(); p.gate=null; mylSetPrefs(p); mylRefresh(); }
+function mylAddMod(id){
+  var m=mylModById(id); if(!m) return;
+  var p=mylPrefs();
+  if(m.lvl>mylPlanLevel()){ p.gate=id; p.addOpen=true; mylSetPrefs(p); mylRefresh(); return; }
+  var mods=(p.mods||MYL_DEFAULT_MODS.slice()).slice();
+  if(mods.indexOf(id)<0) mods.push(id);
+  p.mods=mods; p.gate=null; p.addOpen=false; mylSetPrefs(p); mylRefresh();
 }
+function mylRemoveMod(id){ var p=mylPrefs(); p.mods=(p.mods||MYL_DEFAULT_MODS.slice()).filter(function(x){return x!==id;}); mylSetPrefs(p); mylRefresh(); }
+function mylComing(what){ var el=document.getElementById('mylNote'); if(el){ el.textContent=what+' opens with the launch of subscriptions on December 1, 2026.'; el.hidden=false; } }
+function mylRail(btn,dir){
+  var band=btn.closest('.irow'); if(!band) return;
+  var rail=band.querySelector('.irail'); if(!rail) return;
+  var card=rail.querySelector('.iv2-c'); var step=card?card.getBoundingClientRect().width+24:300;
+  rail.scrollBy({left:dir*step,behavior:'smooth'});
+}
+function mylCardRail(a,mode){
+  var ctl=mode==='remove'
+    ?'<button type="button" class="myl3-x" onclick="mylToggle(\''+a.id+'\')" aria-label="Remove from My Ledger 360" title="Remove from My Ledger 360">&minus;</button>'
+    :'<button type="button" class="myl3-x myl3-add" onclick="mylToggle(\''+a.id+'\')" aria-label="Add to My Ledger 360" title="Add to My Ledger 360">+</button>';
+  var cov=(a.img?'<img src="'+esc(a.img)+'" alt="" loading="lazy">':'');
+  return '<div class="iv2-c" data-id="'+esc(a.id)+'"><div class="iv2-cov">'+(cov||'<div class="myl3-nocov"></div>')+ctl+'</div>'
+    +'<span class="iv2-eb">'+esc(a.eyebrow||mylPillar(a))+'</span>'
+    +'<h3 onclick="open_(\''+a.id+'\')" style="cursor:pointer">'+esc(a.headline)+'</h3>'
+    +'<p>'+esc(a.stand||'')+'</p>'
+    +'<div class="iv2-by">'+esc(a.byline||'The Caribbean Ledger')+'</div></div>';
+}
+function mylBand(title,count,cards,empty){
+  var ctl='<span class="irail-ctl"><button type="button" class="irail-prev" aria-label="Previous stories" onclick="mylRail(this,-1)">'+ICON_L+'</button><span class="irail-bar" aria-hidden="true"><i></i></span><button type="button" class="irail-next" aria-label="Next stories" onclick="mylRail(this,1)">'+ICON_R+'</button></span>';
+  var body=cards?'<div class="iv2-g irail">'+cards+'</div>':'<p class="irow-empty">'+empty+'</p>';
+  return '<section class="iv2-band irow"><div class="iv2-bh"><span class="t">'+title+'</span><span class="irow-tools"><span class="irow-count">'+count+'</span>'+ctl+'</span></div>'+body+'</section>';
+}
+var ICON_L="<svg viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path d='M15 5l-7 7 7 7'/></svg>";
+var ICON_R="<svg viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path d='M9 5l7 7-7 7'/></svg>";
+function mylWidget(id,saved){
+  var m=mylModById(id); if(!m) return '';
+  var body='';
+  if(id==='pillars'){
+    var counts={}; saved.forEach(function(a){var k=mylPillar(a); counts[k]=(counts[k]||0)+1;});
+    var keys=Object.keys(counts).sort(function(x,y){return counts[y]-counts[x];});
+    var total=saved.length;
+    body=total?('<div class="myl3-bar">'+keys.map(function(k,i){return '<i class="s'+(i%5)+'" style="width:'+(counts[k]/total*100).toFixed(1)+'%"></i>';}).join('')+'</div>'
+      +'<ul class="myl3-rows">'+keys.map(function(k){return '<li><span>'+esc(k)+'</span><b>'+counts[k]+'</b></li>';}).join('')+'</ul>'
+      +'<div class="myl3-total"><span>Total</span><b>'+total+'</b></div>')
+      :'<p class="myl3-muted">Save stories to see them counted by pillar.</p>';
+  } else if(id==='university'){
+    var list=(typeof UNI!=='undefined'&&UNI.length)?UNI.slice(0,3):[];
+    body=list.map(function(c){return '<div class="myl3-li"><b>'+esc(c.t)+'</b><span>'+esc(c.lv)+' · '+c.n+' lessons</span></div>';}).join('')
+      +'<button class="myl3-btn" onclick="go(\'university\')">Open Ledger University</button>';
+  } else if(id==='budget'){
+    body='<p class="myl3-muted">Set your monthly income and spending, then see what is left to save.</p><button class="myl3-btn" onclick="go(\'pfinance\')">Open Budget Builder</button>';
+  } else if(id==='banking'){
+    body='<div class="myl3-banks">'
+      +['Checking','Savings','Credit card'].map(function(n){return '<div class="myl3-bank"><span>'+n+'</span><b>Not linked</b><button class="myl3-link" onclick="mylComing(\'Bank linking\')">Connect</button></div>';}).join('')
+      +'</div><p class="myl3-muted">Balances appear here once you connect an account. This is the layout preview.</p>';
+  } else if(id==='terminal'){
+    body='<p class="myl3-muted">Regional indices, currencies and commodities on one screen.</p><button class="myl3-btn" onclick="go(\'marketwatch\')">Open SJMM Terminal</button>';
+  } else if(id==='jobs'){
+    body='<p class="myl3-muted">Applications you send through the Ledger Job Board are tracked here.</p><button class="myl3-btn" onclick="go(\'jobs\')">Browse jobs</button>';
+  } else if(id==='employers'){
+    body='<p class="myl3-muted">No replies yet. Employer replies to your applications will appear here.</p>';
+  } else if(id==='messages'){
+    body='<p class="myl3-muted">Messaging with employers opens with the Job Board launch.</p><button class="myl3-btn" disabled>Coming with launch</button>';
+  } else if(id==='fitness'){
+    body='<ul class="myl3-tips"><li>Walk for 20 minutes after your main meal.</li><li>Keep a regular sleep time, even on weekends.</li><li>Drink water before you reach for a snack.</li></ul>';
+  } else if(id==='weather'){
+    body='<p class="myl3-muted">Forecast and alerts for the islands you follow.</p><button class="myl3-btn" onclick="go(\'weather\')">Open the weather page</button>';
+  }
+  else if(id==='goals'){
+    var G=mylStore(MYL_GOAL_KEY,[]);
+    body=G.length?G.map(function(g,i){var pct=g.t?Math.min(100,g.s/g.t*100):0;
+      return '<div class="myl3-goal"><div class="myl3-goal-h"><b>'+esc(g.n)+'</b><span>'+mylMoney(g.s)+' of '+mylMoney(g.t)+'</span></div>'
+        +'<div class="myl3-prog"><i style="width:'+pct.toFixed(1)+'%"></i></div>'
+        +'<div class="myl3-goal-f"><input id="mylGA'+i+'" class="myl3-in" type="number" min="0" step="any" placeholder="Add amount (US$)"><button class="myl3-btn sm" onclick="mylGoalSave('+i+')">Add</button><button class="myl3-link" onclick="mylGoalDel('+i+')">Remove</button></div></div>';}).join('')
+      :'<p class="myl3-muted">No goals yet. Name one below, such as an emergency fund or a school fee.</p>';
+    body+='<div class="myl3-goal-new"><input id="mylGN" class="myl3-in" type="text" maxlength="60" placeholder="Goal, e.g. Emergency fund"><input id="mylGT" class="myl3-in" type="number" min="0" step="any" placeholder="Target (US$)"><button class="myl3-btn sm" onclick="mylGoalAdd()">Set goal</button></div>';
+  }
+  else if(id==='fx'){
+    var fo=function(sel){return MYL_FX.map(function(f,i){return '<option value="'+i+'"'+(i===sel?' selected':'')+'>'+esc(f[0])+' · '+esc(f[1])+'</option>';}).join('');};
+    body='<div class="myl3-fx"><input id="mylFxA" class="myl3-in" type="number" min="0" step="any" value="100" oninput="mylFxCalc()"><select id="mylFxF" class="myl3-in" onchange="mylFxCalc()">'+fo(1)+'</select><span class="myl3-arrow">to</span><select id="mylFxT" class="myl3-in" onchange="mylFxCalc()">'+fo(0)+'</select></div>'
+      +'<div class="myl3-fxo" id="mylFxO">'+mylFxText(100,1,0)+'</div>'
+      +'<p class="myl3-muted">Indicative rates, as used on Money Tools. Live conversion arrives with the FX feed.</p>';
+  }
+  else if(id==='watchlist'){
+    var W=mylStore(MYL_WATCH_KEY,MYL_WATCH_DEFAULT.slice()); var src=MYL_TICK;
+    body=W.map(function(nm,i){var q=src.filter(function(x){return x.n===nm;})[0]; if(!q) return '';
+      var dp=(q.dp!=null)?q.dp:(q.v>=10000?0:2);
+      return '<div class="myl3-wl"><b>'+esc(q.n)+'</b><span class="myl3-wv">'+q.v.toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp})+'</span><em class="'+(q.d>0?'up':(q.d<0?'dn':''))+'">'+(q.d>0?'+':'')+q.d.toFixed(2)+'%</em><button class="myl3-x2" onclick="mylWatchDel('+i+')" aria-label="Remove '+esc(nm)+'">&times;</button></div>';}).join('')
+      +'<div class="myl3-goal-f"><select id="mylWA" class="myl3-in">'+src.filter(function(x){return W.indexOf(x.n)<0;}).map(function(x){return '<option value="'+esc(x.n)+'">'+esc(x.n)+'</option>';}).join('')+'</select><button class="myl3-btn sm" onclick="mylWatchAdd()">Add</button></div>'
+      +'<p class="myl3-muted">Figures as shown on SJMM Terminal.</p>';
+  }
+  else if(id==='tv'){
+    var tvl=(typeof TV_WATCH!=='undefined')?TV_WATCH.slice(0,3):[];
+    body=tvl.map(function(s){return '<div class="myl3-li"><b>'+esc(s.name)+'</b><span>'+esc(s.sub)+'</span></div>';}).join('')
+      +'<button class="myl3-btn" onclick="go(\'tv\')">Open Ledger TV</button>'
+      +'<p class="myl3-muted">Your place in each show will be remembered once accounts are live.</p>';
+  }
+  else if(id==='alerts'){
+    var AL=mylStore(MYL_ALERT_KEY,[]); var LB={price:'Price',rate:'Exchange rate',weather:'Weather'};
+    body=AL.length?AL.map(function(a,i){return '<div class="myl3-li myl3-al"><div><b>'+esc(LB[a.t]||a.t)+' · '+esc(a.item)+'</b><span>Alert when '+esc(a.op)+' '+esc(String(a.v))+(a.t==='weather'?' mm of rain':'')+'</span></div><button class="myl3-x2" onclick="mylAlertDel('+i+')" aria-label="Remove alert">&times;</button></div>';}).join('')
+      :'<p class="myl3-muted">No alerts set. Choose a price, an exchange rate, or a weather threshold.</p>';
+    body+='<div class="myl3-al-new"><select id="mylAlT" class="myl3-in"><option value="price">Price</option><option value="rate">Exchange rate</option><option value="weather">Weather</option></select><input id="mylAlI" class="myl3-in" type="text" maxlength="40" placeholder="Item, e.g. JSE or XCD/USD"><select id="mylAlO" class="myl3-in"><option value="above">above</option><option value="below">below</option></select><input id="mylAlV" class="myl3-in" type="number" step="any" placeholder="Value"><button class="myl3-btn sm" onclick="mylAlertAdd()">Set alert</button></div>'
+      +'<p class="myl3-muted">Alerts are saved on this device for now. Delivery by email or push turns on with accounts.</p>';
+  }
+  return '<div class="myl3-w"><div class="myl3-wh"><span>'+esc(m.name)+'</span><button class="myl3-x2" onclick="mylRemoveMod(\''+id+'\')" aria-label="Remove '+esc(m.name)+' from dashboard">&times;</button></div>'+body+'</div>';
+}
+var MYL_FX=[['USD','US Dollar',1],['XCD','East Caribbean',2.70],['BBD','Barbados',2.00],['BSD','Bahamas',1.00],['KYD','Cayman',0.82],['TTD','Trinidad & Tobago',6.78],['JMD','Jamaica',156],['GYD','Guyana',209],['DOP','Dominican Rep',60],['HTG','Haiti',132],['SRD','Suriname',37],['AWG','Aruba',1.79]];
+var MYL_TICK=[{n:'JSE',v:371153,d:0.61},{n:'TTSE',v:1186.4,d:-0.18},{n:'BSE',v:2847.8,d:0.31},{n:'GASCI',v:1502.6,d:1.04},{n:'DR Bond',v:146.9,d:0.22},{n:'CXNI',v:1004.5,d:0.34},{n:'NCBFG',v:78.4,d:0.9},{n:'GK',v:92.1,d:-0.4},{n:'MASSY',v:4.85,d:0.6},{n:'GHL',v:22.3,d:-0.2},{n:'SFC',v:41.7,d:1.2},{n:'XCD/USD',v:2.7000,d:0,dp:4},{n:'JMD/USD',v:156.8,d:-0.12,dp:1},{n:'TTD/USD',v:6.78,d:0.01,dp:2},{n:'GYD/USD',v:209.5,d:0,dp:1},{n:'Brent',v:78.4,d:0.9,dp:1},{n:'Gold',v:2340,d:0.4}];
+var MYL_WATCH_DEFAULT=['JSE','GASCI','NCBFG','XCD/USD','JMD/USD'];
+var MYL_GOAL_KEY='tclMylGoals', MYL_WATCH_KEY='tclMylWatch', MYL_ALERT_KEY='tclMylAlerts';
+function mylStore(k,def){ try{ var v=JSON.parse(localStorage.getItem(k)||'null'); return v==null?def:v; }catch(e){ return def; } }
+function mylPut(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+function mylNum(n){ return n.toLocaleString('en-US',{maximumFractionDigits:2,minimumFractionDigits:2}); }
+function mylMoney(n){ return 'US$'+n.toLocaleString('en-US',{maximumFractionDigits:0}); }
+function mylGoalAdd(){
+  var n=(document.getElementById('mylGN').value||'').trim(), t=parseFloat(document.getElementById('mylGT').value)||0;
+  if(!n||t<=0) return;
+  var g=mylStore(MYL_GOAL_KEY,[]); g.push({n:n,t:t,s:0}); mylPut(MYL_GOAL_KEY,g); mylRefresh();
+}
+function mylGoalSave(i){
+  var inp=document.getElementById('mylGA'+i); var a=parseFloat(inp&&inp.value)||0; if(a<=0) return;
+  var g=mylStore(MYL_GOAL_KEY,[]); if(!g[i]) return; g[i].s=Math.min(g[i].t,g[i].s+a); mylPut(MYL_GOAL_KEY,g); mylRefresh();
+}
+function mylGoalDel(i){ var g=mylStore(MYL_GOAL_KEY,[]); g.splice(i,1); mylPut(MYL_GOAL_KEY,g); mylRefresh(); }
+function mylFxText(a,fi,ti){ var usd=a/MYL_FX[fi][2], res=usd*MYL_FX[ti][2]; return '<b>'+mylNum(a)+' '+MYL_FX[fi][0]+'</b> = <b>'+mylNum(res)+' '+MYL_FX[ti][0]+'</b>'; }
+function mylFxCalc(){ var a=parseFloat(document.getElementById('mylFxA').value)||0; var fi=+document.getElementById('mylFxF').value, ti=+document.getElementById('mylFxT').value; document.getElementById('mylFxO').innerHTML=mylFxText(a,fi,ti); }
+function mylWatchAdd(){ var v=document.getElementById('mylWA').value; var W=mylStore(MYL_WATCH_KEY,MYL_WATCH_DEFAULT.slice()); if(v&&W.indexOf(v)<0){ W.push(v); mylPut(MYL_WATCH_KEY,W); mylRefresh(); } }
+function mylWatchDel(i){ var W=mylStore(MYL_WATCH_KEY,MYL_WATCH_DEFAULT.slice()); W.splice(i,1); mylPut(MYL_WATCH_KEY,W); mylRefresh(); }
+function mylAlertAdd(){
+  var t=document.getElementById('mylAlT').value, it=(document.getElementById('mylAlI').value||'').trim(), o=document.getElementById('mylAlO').value, v=parseFloat(document.getElementById('mylAlV').value);
+  if(!it||isNaN(v)) return;
+  var A=mylStore(MYL_ALERT_KEY,[]); A.push({t:t,item:it,op:o,v:v}); mylPut(MYL_ALERT_KEY,A); mylRefresh();
+}
+function mylAlertDel(i){ var A=mylStore(MYL_ALERT_KEY,[]); A.splice(i,1); mylPut(MYL_ALERT_KEY,A); mylRefresh(); }
 function myLedgerBody(){
-  var D=mylLoad();
+  var D=mylLoad(); var P=mylPrefs();
+  var theme=(P.theme==='dark')?'dark':'light';
+  var level=mylPlanLevel();
   var saved=D.saved.map(mylArt).filter(Boolean);
   var follows=D.follows;
   var nlCount=MYL_NL.filter(function(n){return mylNlOn(D,n);}).length;
-  var first=saved[0];
-  var candidates=byRecency(ART.filter(function(a){return a&&a.headline&&a.id;})).filter(function(a){return D.saved.indexOf(a.id)<0;}).slice(0,9);
-  var css='<style>'
-   +'.myl2-hero{background:#0F1B2D;color:#FBF6E9;padding:28px 28px 24px;border-top:3px solid #B89849;margin-bottom:24px}'
-   +'.myl2-hero .k{font:600 12px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#C8A356}'
-   +'.myl2-hero h2{font:700 30px Georgia,serif;margin:8px 0 6px;color:#FBF6E9}'
-   +'.myl2-hero p{margin:0 0 18px;font-size:15px;color:#d8dbe2}'
-   +'.myl2-stats{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-end;margin-bottom:6px}'
-   +'.myl2-stats{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-end;margin:0 0 22px}.myl2-stats b{display:block;font:700 26px Arial,sans-serif;color:#14213d}'
-   +'.myl2-stats span{font-size:12px;color:#6b6457}'
-   +'.myl2-btn{display:inline-block;background:#B89849;color:#0F1B2D;border:0;padding:10px 16px;font:700 13px Arial,sans-serif;cursor:pointer;border-radius:2px;margin:4px 6px 4px 0}'
-   +'.myl2-btn.ghost{background:transparent;color:inherit;border:1px solid currentColor}'
-   +'.myl2-sec{margin:0 0 30px}'
-   +'.myl2-sh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #B89849;padding-bottom:6px;margin-bottom:14px;gap:12px}'
-   +'.myl2-sh h2{font:700 22px Georgia,serif;margin:0}'
-   +'.myl2-sh span{font:12px Arial,sans-serif;color:#6b6457}'
-   +'.myl2-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}'
-   +'.myl2-rm{margin-top:8px;background:none;border:1px solid #B89849;color:#7a5f22;font:600 12px Arial,sans-serif;padding:6px 10px;cursor:pointer;border-radius:2px}'
-   +'.myl2-empty{padding:18px;background:#fbf6e9;border:1px dashed #B89849;color:#4b4638;font-size:15px}'
-   +'.myl2-prow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #e6dfcb}'
-   +'.myl2-prow .e{font:600 11px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7a5f22}'
-   +'.myl2-prow .t{font:700 17px Georgia,serif;cursor:pointer;margin-top:2px}'
-   +'.myl2-plus{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:1px solid #14213d;background:#fff;color:#14213d;font:700 20px Arial,sans-serif;cursor:pointer;line-height:1}'
-   +'.myl2-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}'
-   +'.myl2-chip{background:#fff;border:1px solid #d8cfb4;border-radius:16px;padding:6px 6px 6px 12px;font:600 13px Arial,sans-serif;display:inline-flex;align-items:center;gap:6px}'
-   +'.myl2-chip button{background:none;border:0;font-size:16px;cursor:pointer;color:#6b6457;line-height:1;padding:0 4px}'
-   +'.myl2-add{display:flex;gap:8px;flex-wrap:wrap}'
-   +'.myl2-add select{padding:9px 12px;font:14px Arial,sans-serif;border:1px solid #d8cfb4;background:#fff;min-width:220px}'
-   +'.myl2-nl{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #e6dfcb}'
-   +'.myl2-nl .nm{font:700 16px Georgia,serif}'
-   +'.myl2-nl .d{font:13px Arial,sans-serif;color:#6b6457;margin-top:2px}'
-   +'.myl2-tg{flex:0 0 46px;height:26px;border-radius:13px;border:0;background:#cfc7b0;position:relative;cursor:pointer}'
-   +'.myl2-tg:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}'
-   +'.myl2-tg.on{background:#B89849}.myl2-tg.on:after{left:23px}'
-   +'.myl2-acct{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center;border:1px solid #d8cfb4;background:#fff;padding:18px;margin-bottom:30px}'
-   +'.myl2-acct .k{font:600 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7a5f22}'
-   +'.myl2-acct h3{font:700 20px Georgia,serif;margin:4px 0}'
-   +'.myl2-acct p{margin:0;font:14px Arial,sans-serif;color:#4b4638}'
-   +'.myl2-note{font:13px Arial,sans-serif;color:#6b6457;margin-top:8px}'
-   +'@media (max-width:600px){.myl2-hero h2{font-size:24px}.myl2-stats{gap:18px}}'
-   +'.myl2-dash{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:start}.myl2-side .myl2-sec{margin-bottom:26px}.myl2-side .myl2-acct{margin-bottom:26px;display:block}.myl2-side .myl2-acct>div+div{margin-top:10px}@media (max-width:900px){.myl2-dash{grid-template-columns:1fr}}'
-   +'</style>';
-  var heroTitle=CURRENT_USER?'Welcome back, '+esc(CURRENT_USER.name.split(' ')[0]):'Your Ledger, in one place';
-  var hero='<div class="myl2-stats">'
-   +'<div><b>'+saved.length+'</b><span>Saved stories</span></div>'
-   +'<div><b>'+follows.length+'</b><span>Topics followed</span></div>'
-   +'<div><b>'+nlCount+'</b><span>Newsletters on</span></div>'
-   +'<div><b>'+(isMember()?'Member':'Free')+'</b><span>Your plan</span></div>'
-   +'</div><div style="margin:0 0 30px">'
-   +(first?'<button class="myl2-btn" onclick="open_(\''+first.id+'\')">Continue reading</button>':'')
-   +'<button class="myl2-btn ghost" onclick="go(\'subscribe\')">Plans and billing</button></div>';
-  var acct='<div class="myl2-acct"><div><div class="k">Account</div><h3>'+(CURRENT_USER?esc(CURRENT_USER.name):'Not signed in')+'</h3>'
-   +'<p>'+(CURRENT_USER?'Your plan, billing and devices are managed here. Paid subscriptions begin December 1, 2026.':'Sign in to sync your reading, topics and newsletters to your account. Paid subscriptions begin December 1, 2026.')+'</p></div>'
-   +'<div>'+(CURRENT_USER?'<button class="myl2-btn" onclick="go(\'subscribe\')">Manage plan</button><button class="myl2-btn ghost" onclick="signOut();crAuthRefresh();go(\'myledger\')">Sign out</button>':'<button class="myl2-btn" onclick="openAuth(\'in\')">Sign in</button>')+'</div></div>';
-  var savedBlock='<div class="myl2-sec"><div class="myl2-sh"><h2>Saved stories</h2><span>'+saved.length+' saved</span></div>'
-   +(saved.length?'<div class="myl2-grid">'+saved.map(mylCard).join('')+'</div>':'<div class="myl2-empty">Nothing saved yet. Tap the plus on any story below to add it here.</div>')+'</div>';
-  var addBlock='<div class="myl2-sec"><div class="myl2-sh"><h2>Add stories</h2><span>Latest from the Ledger</span></div>'
-   +(candidates.length?candidates.map(function(a){return '<div class="myl2-prow"><div><div class="e">'+esc(a.eyebrow||'')+'</div><div class="t" onclick="open_(\''+a.id+'\')">'+esc(a.headline)+'</div></div><button class="myl2-plus" onclick="mylToggle(\''+a.id+'\')" aria-label="Add to My Ledger 360" title="Add to My Ledger 360">+</button></div>';}).join(''):'<div class="myl2-empty">Every latest story is already in your Ledger 360.</div>')+'</div>';
-  var opts=MYL_TOPICS.filter(function(t){return follows.indexOf(t)<0;}).map(function(t){return '<option value="'+esc(t)+'">'+esc(t)+'</option>';}).join('');
-  var topicsBlock='<div class="myl2-sec"><div class="myl2-sh"><h2>Topics you follow</h2><span>'+follows.length+' topics</span></div>'
-   +'<div class="myl2-chips">'+follows.map(function(t){return '<span class="myl2-chip">'+esc(t)+'<button onclick="mylUnfollow(\''+encodeURIComponent(t)+'\')" aria-label="Stop following '+esc(t)+'">&times;</button></span>';}).join('')+'</div>'
-   +(opts?'<div class="myl2-add"><select id="mylTopic" aria-label="Choose a topic">'+opts+'</select><button class="myl2-btn" onclick="mylAddFromSelect()">Follow topic</button></div>':'')+'</div>';
-  var nlBlock='<div class="myl2-sec"><div class="myl2-sh"><h2>Newsletters</h2><span>'+nlCount+' on</span></div>'
-   +MYL_NL.map(function(n){var on=mylNlOn(D,n);return '<div class="myl2-nl"><div><div class="nm">'+esc(n[0])+'</div><div class="d">'+esc(n[1])+'</div></div><button class="myl2-tg'+(on?' on':'')+'" onclick="mylNlToggle(\''+encodeURIComponent(n[0])+'\')" aria-pressed="'+(on?'true':'false')+'" aria-label="'+esc(n[0])+'"></button></div>';}).join('')
-   +'</div>';
-  var note='<p class="myl2-note">Your saved stories, topics and newsletter choices are kept on this device for now. Account sync and VIP access codes connect to your account when subscriptions begin.</p>';
-  function mylRow(a){ return '<div class="myl2-prow"><div><div class="e">'+esc(a.eyebrow||'')+'</div><div class="t" onclick="open_(\''+a.id+'\')">'+esc(a.headline)+'</div></div><button class="myl2-plus" onclick="mylToggle(\''+a.id+'\')" aria-label="Add to My Ledger 360" title="Add to My Ledger 360">+</button></div>'; }
+  var mods=(P.mods||MYL_DEFAULT_MODS.slice());
   var pool=byRecency(ART.filter(function(a){return a&&a.headline&&a.id&&D.saved.indexOf(a.id)<0;}));
-  var tpicks=pool.filter(function(a){var h=((a.eyebrow||'')+' '+(a.sec||'')+' '+(a.sub||'')).toLowerCase();return follows.some(function(t){return h.indexOf(String(t).toLowerCase())>=0;});}).slice(0,5);
+  var tpicks=pool.filter(function(a){var h=((a.eyebrow||'')+' '+(a.sec||'')+' '+(a.sub||'')).toLowerCase();return follows.some(function(t){return h.indexOf(String(t).toLowerCase())>=0;});}).slice(0,8);
   var tIds=tpicks.map(function(a){return a.id;});
-  var topicsSec='<div class="myl2-sec"><div class="myl2-sh"><h2>Latest on your topics</h2><span>'+tpicks.length+' new</span></div>'+(tpicks.length?tpicks.map(mylRow).join(''):'<div class="myl2-empty">No new stories on your topics yet. Follow more topics to see them here.</div>')+'</div>';
-  var more=pool.filter(function(a){return tIds.indexOf(a.id)<0;}).slice(0,6);
-  addBlock='<div class="myl2-sec"><div class="myl2-sh"><h2>More from the Ledger</h2><span>Add any story to your 360</span></div>'+(more.length?more.map(mylRow).join(''):'<div class="myl2-empty">Every latest story is already in your Ledger 360.</div>')+'</div>';
-  var side='<aside class="myl2-side">'+acct+topicsBlock+nlBlock+note+'</aside>';
-  var main='<div class="myl2-main">'+savedBlock+topicsSec+addBlock+'</div>';
-  return crCss()+crBarMenu()+'<div class="about-hero-wrap">'+crHero('My Ledger 360',heroTitle,'Your saved stories, the topics you follow, your newsletters and your account, all in one place.','/img/subscribe-hero.jpg')+'</div><div class="cr-wrap" style="margin-top:28px">'+hero+'<div class="myl2-dash">'+main+side+'</div></div>'+css;
+  var more=pool.filter(function(a){return tIds.indexOf(a.id)<0;}).slice(0,8);
+  var first=(CURRENT_USER&&CURRENT_USER.name)?String(CURRENT_USER.name).split(' ')[0]:'there';
+  var who=CURRENT_USER?esc(CURRENT_USER.name):'Your';
+  var hr=new Date().getHours();
+  var greet=hr<12?'morning':(hr<18?'afternoon':'evening');
+  var dateStr=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  var gate=P.gate?mylModById(P.gate):null;
+  var css='<style>'+MYL_RAIL_CSS+MYL3_CSS+'</style>';
+  var top='<div class="myl3-top"><div><div class="myl3-k">My Ledger 360 · Dashboard</div><h2 class="myl3-h">Good '+greet+', '+esc(first)+'</h2><p class="myl3-sub">'+esc(dateStr)+' · '+esc(MYL_LVL_NAME[level])+'</p></div>'
+    +'<div class="myl3-acts"><div class="myl3-seg" role="group" aria-label="Dashboard theme"><button class="'+(theme==='light'?'on':'')+'" onclick="mylSetTheme(\'light\')">Light</button><button class="'+(theme==='dark'?'on':'')+'" onclick="mylSetTheme(\'dark\')">Dark</button></div>'
+    +'<button class="myl3-btn" onclick="mylToggleAdd()">'+(P.addOpen?'Close':'+ Add to dashboard')+'</button></div></div>';
+  var gateHtml=gate?('<div class="myl3-gate"><b>'+esc(gate.name)+' is not in your plan.</b> It is included in '+esc(MYL_LVL_NAME[gate.lvl])+'. Would you like to upgrade?'
+    +'<div class="myl3-gate-acts"><button class="myl3-btn" onclick="go(\'subscribe\')">Upgrade to '+esc(MYL_LVL_NAME[gate.lvl])+'</button><button class="myl3-link" onclick="mylGateDismiss()">Not now</button></div></div>'):'';
+  var addHtml='';
+  if(P.addOpen){
+    addHtml='<div class="myl3-add"><div class="myl3-addh">Choose what you see on your dashboard</div><div class="myl3-addg">'+MYL_MODS.map(function(m){
+      var on=mods.indexOf(m.id)>=0; var locked=m.lvl>level;
+      return '<div class="myl3-opt'+(on?' is-on':'')+'"><div><b>'+esc(m.name)+'</b><span>'+esc(m.desc)+'</span></div><div class="myl3-opt-r"><em class="'+(locked?'lock':'')+'">'+(m.lvl===0?'Included':esc(MYL_LVL_NAME[m.lvl]))+'</em>'
+        +(on?'<button class="myl3-link" disabled>Added</button>':'<button class="myl3-btn sm" onclick="mylAddMod(\''+m.id+'\')">Add</button>')+'</div></div>';
+    }).join('')+'</div></div>';
+  }
+  var kpis='<div class="myl3-kpis">'
+    +'<div class="myl3-kpi"><span>Saved stories</span><b>'+saved.length+'</b></div>'
+    +'<div class="myl3-kpi"><span>Topics followed</span><b>'+follows.length+'</b></div>'
+    +'<div class="myl3-kpi"><span>Newsletters on</span><b>'+nlCount+'</b></div>'
+    +'<div class="myl3-kpi"><span>Your plan</span><b class="sm">'+esc(MYL_LVL_NAME[level])+'</b></div></div>';
+  var widgets='<div class="myl3-grid">'+mods.map(function(id){return mylWidget(id,saved);}).join('')+'</div>'
+    +(mods.length?'':'<p class="myl3-muted">Your dashboard is empty. Use Add to dashboard to choose what you see.</p>');
+  var savedCards=saved.map(function(a){return mylCardRail(a,'remove');}).join('');
+  var articles='<div class="myl3-arts"><div class="myl3-secttl"><span class="myl3-k">Your library</span></div>'
+    +mylBand(esc(who)+' My Ledger 360 articles',saved.length+' saved',savedCards,'Nothing saved yet. Tap + on any story below to add it here.')
+    +(tpicks.length?mylBand('Latest on your topics',tpicks.length+' new',tpicks.map(function(a){return mylCardRail(a,'add');}).join(''),''):'')
+    +mylBand('More from the Ledger','Add any story',more.map(function(a){return mylCardRail(a,'add');}).join(''),'Every latest story is already in your Ledger 360.')
+    +'</div>';
+  var opts=MYL_TOPICS.filter(function(t){return follows.indexOf(t)<0;}).map(function(t){return '<option value="'+esc(t)+'">'+esc(t)+'</option>';}).join('');
+  var settings='<div class="myl3-settings"><div class="myl3-secttl"><span class="myl3-k">Settings</span></div><div class="myl3-setg">'
+    +'<div class="myl3-w"><div class="myl3-wh"><span>Account</span></div><b class="myl3-big">'+(CURRENT_USER?esc(CURRENT_USER.name):'Not signed in')+'</b><p class="myl3-muted">'+(CURRENT_USER?'Your plan, billing and devices are managed here. Paid subscriptions begin December 1, 2026.':'Sign in to sync your reading, topics and newsletters to your account.')+'</p>'
+      +(CURRENT_USER?'<button class="myl3-btn" onclick="go(\'subscribe\')">Plans and billing</button> <button class="myl3-link" onclick="signOut();crAuthRefresh();go(\'myledger\')">Sign out</button>':'<button class="myl3-btn" onclick="openAuth(\'in\')">Sign in</button>')+'</div>'
+    +'<div class="myl3-w"><div class="myl3-wh"><span>Topics you follow</span><em>'+follows.length+'</em></div><div class="myl3-chips">'+follows.map(function(t){return '<span class="myl3-chip">'+esc(t)+'<button onclick="mylUnfollow(\''+encodeURIComponent(t)+'\')" aria-label="Stop following '+esc(t)+'">&times;</button></span>';}).join('')+'</div>'
+      +(opts?'<div class="myl3-add-row"><select id="mylTopic" aria-label="Choose a topic">'+opts+'</select><button class="myl3-btn sm" onclick="mylAddFromSelect()">Follow</button></div>':'')+'</div>'
+    +'<div class="myl3-w"><div class="myl3-wh"><span>Newsletters</span><em>'+nlCount+' on</em></div>'+MYL_NL.map(function(n){var on=mylNlOn(D,n);return '<div class="myl3-nl"><div><b>'+esc(n[0])+'</b><span>'+esc(n[1])+'</span></div><button class="myl3-tg'+(on?' on':'')+'" onclick="mylNlToggle(\''+encodeURIComponent(n[0])+'\')" aria-pressed="'+(on?'true':'false')+'" aria-label="'+esc(n[0])+'"></button></div>';}).join('')+'</div>'
+    +'</div><p class="myl3-note">Your saved stories, topics and newsletter choices are kept on this device for now. Account sync and VIP access codes connect to your account when subscriptions begin.</p><p id="mylNote" class="myl3-note myl3-flash" hidden></p></div>';
+  return crCss()+css+crBarMenu()+'<div class="about-hero-wrap">'+crHero('My Ledger 360',CURRENT_USER?'Welcome back, '+esc(first):'Your Ledger, in one place','Your saved stories, the topics you follow, your newsletters and your account, all in one place.','/img/subscribe-hero.jpg')+'</div>'
+    +'<div class="cr-wrap myl3'+(theme==='dark'?' dark':'')+'" style="margin-top:28px">'+top+gateHtml+addHtml+kpis+widgets+articles+settings+'</div>';
 }
 /* ---------- Subscribe ---------- */
 /* Ledger Money Tools: indicative FX (units per 1 USD; pegs where fixed) */
