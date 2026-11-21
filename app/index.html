@@ -10605,29 +10605,100 @@ function closeLeader(){
 document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeLeader(); });
 
 /* ---------- myLedger dashboard ---------- */
+var MYL_KEY='tclMyLedger';
+var MYL_TOPICS=['Markets','Finance','Economy','Policy','Central Banks','Correspondent Banking','Guyana','Jamaica','Trinidad & Tobago','Barbados','Carnival','Travel','Sports','Life & Arts'];
+var MYL_NL=[['Daily Pulse','The morning brief, weekday mornings',true],['Markets Rundown','The regional close, every trading day',true],['The Compliance Brief','De-risking and regulation, weekly',false],['Weekend Read','The long view, Saturdays',true]];
+function mylLoad(){
+  var d=null; try{d=JSON.parse(localStorage.getItem(MYL_KEY)||'null');}catch(e){d=null;}
+  if(!d||typeof d!=='object') d={saved:['finlead','boom','cross','guy','op1'],follows:['Markets','Finance','Guyana','Correspondent Banking','Carnival','Central Banks'],nl:{}};
+  if(!d.saved) d.saved=[]; if(!d.follows) d.follows=[]; if(!d.nl) d.nl={};
+  return d;
+}
+function mylSave(d){ try{localStorage.setItem(MYL_KEY,JSON.stringify(d));}catch(e){} }
+function mylRefresh(){ var y=window.scrollY||0; go('myledger'); setTimeout(function(){ window.scrollTo(0,y); },60); }
+function mylArt(id){ if(typeof byId!=='undefined'&&byId&&byId[id]) return byId[id]; var f=ART.filter(function(a){return a&&a.id===id;}); return f[0]||null; }
+function mylToggle(id){ var d=mylLoad(); var i=d.saved.indexOf(id); if(i>=0) d.saved.splice(i,1); else d.saved.unshift(id); mylSave(d); mylRefresh(); }
+function mylFollow(t){ var d=mylLoad(); if(t&&d.follows.indexOf(t)<0) d.follows.push(t); mylSave(d); mylRefresh(); }
+function mylAddFromSelect(){ var s=document.getElementById('mylTopic'); if(s&&s.value) mylFollow(s.value); }
+function mylUnfollow(t){ t=decodeURIComponent(t); var d=mylLoad(); d.follows=d.follows.filter(function(x){return x!==t;}); mylSave(d); mylRefresh(); }
+function mylNlOn(d,n){ return (n[0] in d.nl)?!!d.nl[n[0]]:!!n[2]; }
+function mylNlToggle(name){ name=decodeURIComponent(name); var d=mylLoad(); var n=MYL_NL.filter(function(x){return x[0]===name;})[0]; if(!n) return; d.nl[name]=!mylNlOn(d,n); mylSave(d); mylRefresh(); }
+function mylCard(a){
+  return '<div class="myl2-item">'+cardHTML(a,true).replace(/<\/article>\s*$/,'<button class="myl2-rm" onclick="mylToggle(\''+a.id+'\')" aria-label="Remove from My Ledger 360">&minus; Remove from My Ledger 360</button></article>')+'</div>';
+}
 function myLedgerBody(){
-  const saved=['finlead','boom','cross','guy','op1'].filter(id=>byId[id]);
-  const follows=['Markets','Finance','Guyana','Correspondent Banking','Carnival','Central Banks'];
-  const nls=[['Daily Pulse','The morning brief, weekday mornings',true],['Markets Rundown','The regional close, every trading day',true],['The Compliance Brief','De-risking and regulation, weekly',false],['Weekend Read','The long view, Saturdays',true]];
-  return `<div class="myl-hero" style="background:#0F1B2D;color:#FBF6E9;padding:26px 28px;margin-bottom:22px;border-top:3px solid #B89849"><div style="font-family:Arial,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#C8A356">My Ledger 360</div><h2 style="font-family:Georgia,serif;font-size:30px;margin:8px 0 6px;color:#FBF6E9">${CURRENT_USER?'Welcome back, '+esc(CURRENT_USER.name.split(' ')[0]):'Your Ledger, in one place'}</h2><p style="margin:0 0 18px;font-size:15px;color:#d8dbe2">Your reading, your topics, your newsletters and your account, all in one place.</p><div style="display:flex;gap:28px;flex-wrap:wrap"><div><div style="font-size:26px;font-weight:700">${saved.length}</div><div style="font-size:12px;color:#c3c8d0">Saved reports</div></div><div><div style="font-size:26px;font-weight:700">${follows.length}</div><div style="font-size:12px;color:#c3c8d0">Topics followed</div></div><div><div style="font-size:26px;font-weight:700">${nls.filter(function(n){return n[2];}).length}</div><div style="font-size:12px;color:#c3c8d0">Newsletters on</div></div></div></div><p class="abtlede" style="margin-bottom:6px">Welcome back${CURRENT_USER?', '+esc(CURRENT_USER.name.split(' ')[0]):''}. Your saved reports, the topics you follow, and your newsletters, in one place.${CURRENT_USER?'':' <a onclick="openAuth(\'in\')" style="color:var(--gold-d);cursor:pointer;font-weight:700">Sign in</a> to sync across your devices.'}</p>
-   <div class="myl-grid">
-    <div class="myl-card myl-acct"><div class="k">Account</div><h3>${CURRENT_USER?esc(CURRENT_USER.name):'Not signed in'}</h3><p>${CURRENT_USER?'Plan, billing and sign-out are managed here.':'Sign in to manage your plan, billing and devices.'}</p>${CURRENT_USER?'<span class="btn" onclick="go(\'subscribe\')">Manage plan</span> <span class="btn" onclick="signOut();crAuthRefresh();go(\'myledger\')">Sign out</span>':'<span class="btn" onclick="openAuth(\'in\')">Sign in</span>'}</div>
-    <div class="myl-card"><div class="k">Saved reports</div><h3>Reading list</h3>
-      ${saved.map(id=>{const a=byId[id];return `<div class="myl-item" onclick="open_('${id}')"><div class="t">${esc(a.headline)}</div><div class="m">${esc(a.eyebrow)} · ${esc(a.filed)}</div></div>`;}).join('')}
-    </div>
-    <div class="myl-card"><div class="k">Following</div><h3>Your topics</h3>
-      <div class="myl-chips">${follows.map(f=>`<span class="myl-chip">${f} <span class="x">×</span></span>`).join('')}</div>
-      <div class="myl-item" style="border:0;padding-top:14px;color:var(--gold-d);font-weight:700;cursor:pointer">+ Follow a topic</div>
-    </div>
-    <div class="myl-card"><div class="k">Newsletters</div><h3>Your inbox</h3>
-      ${nls.map(n=>`<div class="myl-nl"><div><div class="nm">${n[0]}</div><div class="d">${n[1]}</div></div><div class="toggle${n[2]?'':' off'}" onclick="this.classList.toggle('off')"></div></div>`).join('')}
-    </div>
-    <div class="myl-card myl-sub"><div class="k">Subscription</div><h3>The Caribbean Ledger · Digital</h3>
-      <p>Manage your plan, billing and devices here. Paid subscriptions begin December 1, 2026.</p>
-      <span class="btn" onclick="go('subscribe')">View plans</span>
-    </div>
-   </div>
-   <p class="ap" style="font-size:13px;color:var(--muted);margin-top:18px">This is a preview of myLedger. Saved reports, follows, and newsletter settings become active for your account at launch.</p>`;
+  var D=mylLoad();
+  var saved=D.saved.map(mylArt).filter(Boolean);
+  var follows=D.follows;
+  var nlCount=MYL_NL.filter(function(n){return mylNlOn(D,n);}).length;
+  var first=saved[0];
+  var candidates=byRecency(ART.filter(function(a){return a&&a.headline&&a.id;})).filter(function(a){return D.saved.indexOf(a.id)<0;}).slice(0,9);
+  var css='<style>'
+   +'.myl2-hero{background:#0F1B2D;color:#FBF6E9;padding:28px 28px 24px;border-top:3px solid #B89849;margin-bottom:24px}'
+   +'.myl2-hero .k{font:600 12px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#C8A356}'
+   +'.myl2-hero h2{font:700 30px Georgia,serif;margin:8px 0 6px;color:#FBF6E9}'
+   +'.myl2-hero p{margin:0 0 18px;font-size:15px;color:#d8dbe2}'
+   +'.myl2-stats{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-end;margin-bottom:6px}'
+   +'.myl2-stats b{display:block;font:700 26px Arial,sans-serif}'
+   +'.myl2-stats span{font-size:12px;color:#c3c8d0}'
+   +'.myl2-btn{display:inline-block;background:#B89849;color:#0F1B2D;border:0;padding:10px 16px;font:700 13px Arial,sans-serif;cursor:pointer;border-radius:2px;margin:4px 6px 4px 0}'
+   +'.myl2-btn.ghost{background:transparent;color:inherit;border:1px solid currentColor}'
+   +'.myl2-sec{margin:0 0 30px}'
+   +'.myl2-sh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #B89849;padding-bottom:6px;margin-bottom:14px;gap:12px}'
+   +'.myl2-sh h2{font:700 22px Georgia,serif;margin:0}'
+   +'.myl2-sh span{font:12px Arial,sans-serif;color:#6b6457}'
+   +'.myl2-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}'
+   +'.myl2-rm{margin-top:8px;background:none;border:1px solid #B89849;color:#7a5f22;font:600 12px Arial,sans-serif;padding:6px 10px;cursor:pointer;border-radius:2px}'
+   +'.myl2-empty{padding:18px;background:#fbf6e9;border:1px dashed #B89849;color:#4b4638;font-size:15px}'
+   +'.myl2-prow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #e6dfcb}'
+   +'.myl2-prow .e{font:600 11px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7a5f22}'
+   +'.myl2-prow .t{font:700 17px Georgia,serif;cursor:pointer;margin-top:2px}'
+   +'.myl2-plus{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:1px solid #14213d;background:#fff;color:#14213d;font:700 20px Arial,sans-serif;cursor:pointer;line-height:1}'
+   +'.myl2-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}'
+   +'.myl2-chip{background:#fff;border:1px solid #d8cfb4;border-radius:16px;padding:6px 6px 6px 12px;font:600 13px Arial,sans-serif;display:inline-flex;align-items:center;gap:6px}'
+   +'.myl2-chip button{background:none;border:0;font-size:16px;cursor:pointer;color:#6b6457;line-height:1;padding:0 4px}'
+   +'.myl2-add{display:flex;gap:8px;flex-wrap:wrap}'
+   +'.myl2-add select{padding:9px 12px;font:14px Arial,sans-serif;border:1px solid #d8cfb4;background:#fff;min-width:220px}'
+   +'.myl2-nl{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #e6dfcb}'
+   +'.myl2-nl .nm{font:700 16px Georgia,serif}'
+   +'.myl2-nl .d{font:13px Arial,sans-serif;color:#6b6457;margin-top:2px}'
+   +'.myl2-tg{flex:0 0 46px;height:26px;border-radius:13px;border:0;background:#cfc7b0;position:relative;cursor:pointer}'
+   +'.myl2-tg:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}'
+   +'.myl2-tg.on{background:#B89849}.myl2-tg.on:after{left:23px}'
+   +'.myl2-acct{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center;border:1px solid #d8cfb4;background:#fff;padding:18px;margin-bottom:30px}'
+   +'.myl2-acct .k{font:600 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7a5f22}'
+   +'.myl2-acct h3{font:700 20px Georgia,serif;margin:4px 0}'
+   +'.myl2-acct p{margin:0;font:14px Arial,sans-serif;color:#4b4638}'
+   +'.myl2-note{font:13px Arial,sans-serif;color:#6b6457;margin-top:8px}'
+   +'@media (max-width:600px){.myl2-hero h2{font-size:24px}.myl2-stats{gap:18px}}'
+   +'</style>';
+  var hero='<section class="myl2-hero"><div class="k">My Ledger 360</div>'
+   +'<h2>'+(CURRENT_USER?'Welcome back, '+esc(CURRENT_USER.name.split(' ')[0]):'Your Ledger, in one place')+'</h2>'
+   +'<p>Your saved stories, the topics you follow, your newsletters and your account, all in one place.</p>'
+   +'<div class="myl2-stats">'
+     +'<div><b>'+saved.length+'</b><span>Saved stories</span></div>'
+     +'<div><b>'+follows.length+'</b><span>Topics followed</span></div>'
+     +'<div><b>'+nlCount+'</b><span>Newsletters on</span></div>'
+     +'<div><b>'+(isMember()?'Member':'Free')+'</b><span>Your plan</span></div>'
+   +'</div>'
+   +(first?'<button class="myl2-btn" onclick="open_(\''+first.id+'\')">Continue reading</button>':'')
+   +'<button class="myl2-btn ghost" onclick="go(\'subscribe\')">Plans and billing</button></section>';
+  var acct='<div class="myl2-acct"><div><div class="k">Account</div><h3>'+(CURRENT_USER?esc(CURRENT_USER.name):'Not signed in')+'</h3>'
+   +'<p>'+(CURRENT_USER?'Your plan, billing and devices are managed here. Paid subscriptions begin December 1, 2026.':'Sign in to sync your reading, topics and newsletters to your account. Paid subscriptions begin December 1, 2026.')+'</p></div>'
+   +'<div>'+(CURRENT_USER?'<button class="myl2-btn" onclick="go(\'subscribe\')">Manage plan</button><button class="myl2-btn ghost" onclick="signOut();crAuthRefresh();go(\'myledger\')">Sign out</button>':'<button class="myl2-btn" onclick="openAuth(\'in\')">Sign in</button>')+'</div></div>';
+  var savedBlock='<div class="myl2-sec"><div class="myl2-sh"><h2>Saved stories</h2><span>'+saved.length+' saved</span></div>'
+   +(saved.length?'<div class="myl2-grid">'+saved.map(mylCard).join('')+'</div>':'<div class="myl2-empty">Nothing saved yet. Tap the plus on any story below to add it here.</div>')+'</div>';
+  var addBlock='<div class="myl2-sec"><div class="myl2-sh"><h2>Add stories</h2><span>Latest from the Ledger</span></div>'
+   +(candidates.length?candidates.map(function(a){return '<div class="myl2-prow"><div><div class="e">'+esc(a.eyebrow||'')+'</div><div class="t" onclick="open_(\''+a.id+'\')">'+esc(a.headline)+'</div></div><button class="myl2-plus" onclick="mylToggle(\''+a.id+'\')" aria-label="Add to My Ledger 360" title="Add to My Ledger 360">+</button></div>';}).join(''):'<div class="myl2-empty">Every latest story is already in your Ledger 360.</div>')+'</div>';
+  var opts=MYL_TOPICS.filter(function(t){return follows.indexOf(t)<0;}).map(function(t){return '<option value="'+esc(t)+'">'+esc(t)+'</option>';}).join('');
+  var topicsBlock='<div class="myl2-sec"><div class="myl2-sh"><h2>Topics you follow</h2><span>'+follows.length+' topics</span></div>'
+   +'<div class="myl2-chips">'+follows.map(function(t){return '<span class="myl2-chip">'+esc(t)+'<button onclick="mylUnfollow(\''+encodeURIComponent(t)+'\')" aria-label="Stop following '+esc(t)+'">&times;</button></span>';}).join('')+'</div>'
+   +(opts?'<div class="myl2-add"><select id="mylTopic" aria-label="Choose a topic">'+opts+'</select><button class="myl2-btn" onclick="mylAddFromSelect()">Follow topic</button></div>':'')+'</div>';
+  var nlBlock='<div class="myl2-sec"><div class="myl2-sh"><h2>Newsletters</h2><span>'+nlCount+' on</span></div>'
+   +MYL_NL.map(function(n){var on=mylNlOn(D,n);return '<div class="myl2-nl"><div><div class="nm">'+esc(n[0])+'</div><div class="d">'+esc(n[1])+'</div></div><button class="myl2-tg'+(on?' on':'')+'" onclick="mylNlToggle(\''+encodeURIComponent(n[0])+'\')" aria-pressed="'+(on?'true':'false')+'" aria-label="'+esc(n[0])+'"></button></div>';}).join('')
+   +'</div>';
+  var note='<p class="myl2-note">Your saved stories, topics and newsletter choices are kept on this device for now. Account sync and VIP access codes connect to your account when subscriptions begin.</p>';
+  return css+hero+acct+savedBlock+addBlock+topicsBlock+nlBlock+note;
 }
 /* ---------- Subscribe ---------- */
 /* Ledger Money Tools: indicative FX (units per 1 USD; pegs where fixed) */
@@ -12260,6 +12331,11 @@ function tierInfo(k){
    +'</div>';
 }
 function tierClose(){var b=document.getElementById('tierModal');if(b)b.innerHTML='';}
+function signUpNow(plan,period){
+  var P=(window.parent&&window.parent!==window&&typeof window.parent.openAuth==='function')?window.parent:window;
+  try{ if(plan){P.SELECTED_PLAN=plan;P.SELECTED_PERIOD=(period==='annual')?'annual':'monthly';P.PENDING_CHECKOUT=true;} }catch(e){}
+  P.openAuth('up');
+}
 function subscribeBody(){
   var tiers=[
     {img:'/img/subscribe-free.jpg',alt:'A reader on a phone with the Ledger homepage on the screen',name:'Ledger Free',text:'US$0, always free. Read every story on the Ledger with a free account. Breaking-story alerts are included. Ads keep the newsroom open.'},
@@ -12267,8 +12343,17 @@ function subscribeBody(){
     {img:'/img/subscribe-premium.jpg',alt:'The SJMM market terminal on a laptop and a tablet',name:'Ledger Premium Digital',text:'US$9.99 a month or US$99 a year. Everything in Ledger Plus, plus the SJMM Terminal and Market Watch across the exchanges the Ledger covers.'},
     {img:'/img/subscribe-pro.jpg',alt:'A boardroom meeting',name:'Ledger Pro',text:'US$15 per seat a month or US$150 per seat a year. Ledger Premium Digital for every seat, with team seats, invoicing and briefings. Minimum of five seats.'}
   ];
+  var PLAN_KEY={'Ledger Plus':'plus','Ledger Premium Digital':'premium','Ledger Pro':'pro'};
+  var BTN_BASE='border:0;padding:11px 16px;font:600 14px Arial,sans-serif;cursor:pointer;border-radius:2px;';
+  var BTN_DARK=BTN_BASE+'background:#14213d;color:#fff;';
+  var BTN_LIGHT=BTN_BASE+'background:#fff;color:#14213d;border:1px solid #14213d;';
+  function subCta(t){
+    var k=PLAN_KEY[t.name];
+    if(!k) return '<div style="margin-top:14px"><button style="'+BTN_DARK+'" onclick="signUpNow()">Create free account</button></div>';
+    return '<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button style="'+BTN_DARK+'" onclick="startCheckout(\''+k+'\',\'monthly\')">Subscribe monthly</button><button style="'+BTN_LIGHT+'" onclick="startCheckout(\''+k+'\',\'annual\')">Subscribe yearly</button></div>';
+  }
   var boxes=tiers.map(function(t){
-    return '<article class="cr-box"><div class="cr-pic" style="padding:0"><img src="'+t.img+'" alt="'+t.alt+'" style="display:block;width:100%;height:100%;object-fit:cover"></div><div class="cr-bronze"><h3>'+t.name+'</h3><p style="text-align:justify;text-justify:inter-word;margin:0">'+t.text+'</p></div></article>';
+    return '<article class="cr-box"><div class="cr-pic" style="padding:0"><img src="'+t.img+'" alt="'+t.alt+'" style="display:block;width:100%;height:100%;object-fit:cover"></div><div class="cr-bronze"><h3>'+t.name+'</h3><p style="text-align:justify;text-justify:inter-word;margin:0">'+t.text+'</p>'+subCta(t)+'</div></article>';
   }).join('');
   return crCss()+crBarMenu()+'<div class="about-hero-wrap"><style>.about-hero-wrap .cr-hero-in{padding-bottom:22px}</style>'+crHero('Subscribe','Read free. Go deeper when you need to.','Every story on the Ledger is free to read. Subscriptions add the tools and data behind the reporting.','/img/subscribe-hero.jpg')+'</div>'+'<div class="cr-wrap" style="margin-top:56px">'+'<div class="ledger-notice" style="max-width:1100px;margin:0 auto 24px;padding:14px 18px;border:1px solid #B89849;background:#fff;font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#1b1a17">Paid subscriptions begin December 1, 2026. Until then, every story on the Ledger is free to read.</div>'+'<div class="cr-two">'+boxes+'</div></div>';
 }
@@ -12304,7 +12389,7 @@ function payGo(){
 
 
 function setBilling(p){SUB_BILLING=(p==='annual')?'annual':'monthly';go('subscribe');}
-function startCheckout(plan,period){SELECTED_PLAN=plan||'member';SELECTED_PERIOD=(period==='annual')?'annual':'monthly';if(isMember()){PENDING_CHECKOUT=false;go('checkout');}else{PENDING_CHECKOUT=true;openAuth('up');}}
+function startCheckout(plan,period){SELECTED_PLAN=plan||'member';SELECTED_PERIOD=(period==='annual')?'annual':'monthly';if(isMember()){PENDING_CHECKOUT=false;go('checkout');}else{PENDING_CHECKOUT=true;signUpNow(plan,period);}}
 
 /* ===== Support the Ledger: a tasteful reader-contribution layer (a gift, not a subscription) ===== */
 var SUP_AMT=10, SUP_FREQ='once';
@@ -16470,12 +16555,23 @@ function tcbotOpenWith(q){
 
 /* ---------- 4. Multi-step sign-up ---------- */
 var REG_STEP=1, REG_MAX=3;
+function ensureRegModal(){
+  if(document.getElementById('regModal')) return;
+  try{
+    var P=window.parent; if(!P||P===window||!P.document) return;
+    var m=P.document.getElementById('regModal'), b=P.document.getElementById('regBack');
+    if(m) document.body.appendChild(document.importNode(m,true));
+    if(b) document.body.appendChild(document.importNode(b,true));
+  }catch(e){}
+}
 function openReg(){
+  ensureRegModal();
   REG_STEP=1; regShow();
   document.getElementById("regModal").classList.add("on");
   document.getElementById("regBack").classList.add("on");
 }
 function closeReg(){
+  ensureRegModal();
   document.getElementById("regModal").classList.remove("on");
   document.getElementById("regBack").classList.remove("on");
 }
@@ -16546,11 +16642,11 @@ function regDone(){
 <\/script>
 </script>
 
-<button id="tcbotBtn" class="tcbot-btn" onclick="tcbotToggle()"><span class="dot"></span> Chat with us now</button>
+<button id="tcbotBtn" class="tcbot-btn"><span class="dot"></span> Chat with us now</button>
 <div id="tcbot" class="tcbot" role="dialog" aria-label="Help chat">
-  <div class="tcbot-hd"><div><div class="t">How can we help?</div><div class="s">The Ledger assistant &middot; replies instantly</div></div><button onclick="tcbotToggle()" aria-label="Close">&times;</button></div>
+  <div class="tcbot-hd"><div><div class="t">How can we help?</div><div class="s">The Ledger assistant &middot; replies instantly</div></div><button id="tcbotClose" aria-label="Close">&times;</button></div>
   <div class="tcbot-bd" id="tcbotBody"></div>
-  <div class="tcbot-ft"><input id="tcbotInp" placeholder="Type your question" onkeydown="tcbotKey(event)" autocomplete="off"><button onclick="tcbotSend()" aria-label="Send">&#10148;</button></div>
+  <div class="tcbot-ft"><input id="tcbotInp" placeholder="Type your question" autocomplete="off"><button id="tcbotSend" aria-label="Send">&#10148;</button></div>
 </div>
 <div id="regBack" class="rback" onclick="closeReg()"></div>
 <div id="regModal" class="rmodal" role="dialog" aria-label="Create your account">
@@ -27157,6 +27253,69 @@ load(/^[a-z_]{2,30}$/.test(__startHash) ? 'ledger-home.html#' + __startHash : 'l
   }
   ask();
   setTimeout(function(){ if(document.body){ document.body.appendChild(b); } else { document.addEventListener('DOMContentLoaded',function(){ document.body.appendChild(b); }); } }, 4000);
+})();
+</script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var BTN=$('tcbotBtn'), PANEL=$('tcbot'), BODY=$('tcbotBody'), INP=$('tcbotInp');
+  if(!BTN||!PANEL||!BODY||!INP) return;
+  function nav(page){
+    var st=$('stage');
+    try{ if(st&&st.contentWindow&&typeof st.contentWindow.go==='function'){ st.contentWindow.go(page); return; } }catch(e){}
+  }
+  var QA=[
+    {re:/subscri|price|pricing|plan|paid|premium|plus|\bpro\b|cost|pay/i, a:'Every story is free to read. Ledger Plus is US$3 a month or US$30 a year. Ledger Premium Digital is US$9.99 a month or US$99 a year. Ledger Pro is US$15 per seat a month. Paid subscriptions begin December 1, 2026.', go:'subscribe', label:'See the plans'},
+    {re:/vip|access code|promo/i, a:'VIP access codes apply to your existing Ledger account, not a separate sign-in. The code entry is being connected to My Ledger 360 and we will confirm here when it is live.', go:'myledger', label:'Open My Ledger 360'},
+    {re:/account|sign ?in|sign ?out|log ?in|password|billing|devices/i, a:'Your account, plan, billing and sign-out are all managed in My Ledger 360.', go:'myledger', label:'Open My Ledger 360'},
+    {re:/december|launch|when|start/i, a:'Paid subscriptions begin December 1, 2026. Until then, every story on the Ledger is free to read.', go:'subscribe', label:'See the plans'},
+    {re:/contact|email|phone|call|tip|advert|newsroom|press/i, a:'Email info@caribbeanledger.com for general questions, newsroom@caribbeanledger.com for news tips, or advertising@caribbeanledger.com for advertising. You can also call +1 (721) 587-5492.'},
+    {re:/.*/, a:'Thanks for asking. For anything we cannot answer here, email info@caribbeanledger.com and the team will reply.'}
+  ];
+  function add(who, text, link){
+    var d=document.createElement('div');
+    d.className='tcm '+who;
+    d.textContent=text;
+    if(link){
+      var w=document.createElement('div'); w.style.marginTop='8px';
+      var a=document.createElement('a'); a.className='tcm-go'; a.textContent=link.label; a.href='#';
+      a.onclick=function(e){ e.preventDefault(); nav(link.go); };
+      w.appendChild(a); d.appendChild(w);
+    }
+    BODY.appendChild(d); BODY.scrollTop=BODY.scrollHeight;
+  }
+  function chips(){
+    var row=document.createElement('div'); row.className='tcbot-chips';
+    [['Subscriptions and pricing','Subscriptions and pricing'],['I have a VIP access code','vip access code'],['My account and sign-out','my account'],['Contact the Ledger','contact']].forEach(function(c){
+      var b=document.createElement('button'); b.textContent=c[0];
+      b.onclick=function(){ ask(c[1]); };
+      row.appendChild(b);
+    });
+    BODY.appendChild(row); BODY.scrollTop=BODY.scrollHeight;
+  }
+  var ready=false;
+  function init(){
+    if(ready) return; ready=true;
+    add('bot','Hi, I am the Ledger assistant. How can we help? Ask me anything, or pick a topic below.');
+    chips();
+  }
+  function ask(q){
+    if(!ready) init();
+    add('me', q);
+    var hit=null; for(var i=0;i<QA.length;i++){ if(QA[i].re.test(q)){ hit=QA[i]; break; } }
+    setTimeout(function(){ add('bot', hit.a, hit.go?{go:hit.go,label:hit.label}:null); }, 350);
+  }
+  function toggle(){
+    var on=PANEL.classList.toggle('on');
+    BTN.style.display=on?'none':'flex';
+    if(on){ init(); setTimeout(function(){ INP.focus(); },80); }
+  }
+  BTN.addEventListener('click', toggle);
+  var close=$('tcbotClose'); if(close) close.addEventListener('click', toggle);
+  var send=$('tcbotSend'); if(send) send.addEventListener('click', function(){
+    var v=(INP.value||'').trim(); if(!v) return; INP.value=''; ask(v);
+  });
+  INP.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); if(send) send.click(); } });
 })();
 </script>
 </html>
