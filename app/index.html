@@ -10858,11 +10858,12 @@ function myLedgerBody(){
   var gate=P.gate?mylModById(P.gate):null;
 
   var hero=crHero('My Ledger 360',CURRENT_USER?'Welcome back, '+esc(first):'Your Ledger, in one place','Your saved stories, the topics you follow, your newsletters and your account, all in one place.','/img/subscribe-hero.jpg');
-  var sum='<div class="myl-sum">'
+  var sum='<style>.myl-root .myl-sum{flex-direction:column;align-items:flex-start;gap:26px;background:#fff;padding:30px 16px 26px}.myl-root.dark .myl-sum{background:transparent}.myl-root .myl-st-row{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:flex-end}.myl-root .myl-sum-acts{width:auto;margin-left:0}</style><div class="myl-sum"><div class="myl-st-row">'
     +'<div class="myl-st"><b>'+saved.length+'</b><span>Saved stories</span></div>'
     +'<div class="myl-st"><b>'+follows.length+'</b><span>Topics followed</span></div>'
     +'<div class="myl-st"><b>'+nlCount+'</b><span>Newsletters on</span></div>'
     +'<div class="myl-st"><b>'+esc(MYL_LVL_SHORT[level])+'</b><span>Your plan</span></div>'
+    +'</div>'
     +'<div class="myl-sum-acts"><button class="myl-cta" onclick="mylContinue()">Continue reading</button><button class="myl-cta2" onclick="go(\'subscribe\')">Plans and billing</button></div></div>';
 
   var top='<div class="myl-top"><div><div class="myl-kick">Dashboard</div><div class="myl-hello">Good '+greet+', '+esc(first)+'</div><div class="myl-meta">'+esc(dateStr)+' · '+esc(MYL_LVL_NAME[level])+'</div></div>'
