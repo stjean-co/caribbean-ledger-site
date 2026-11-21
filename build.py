@@ -272,7 +272,7 @@ h1{font-size:34px;line-height:1.15;margin:0 0 14px;color:var(--navy)}.stand{font
 figure{margin:20px 0}figure img{width:100%;border-radius:4px}figure figcaption{font-family:Arial,sans-serif;font-size:12px;color:var(--muted);margin-top:6px;line-height:1.4}figure.fl-r,figure.fl-l{width:44%;margin:6px 0 16px}figure.fl-r{float:right;margin-left:22px}figure.fl-l{float:left;margin-right:22px}@media (max-width:640px){figure.fl-r,figure.fl-l{float:none;width:100%;margin:20px 0}}blockquote{border-left:3px solid var(--gold);margin:20px 0;padding:4px 0 4px 18px;font-size:20px;color:var(--ink2)}
 footer{border-top:2px solid var(--navy);margin-top:40px;padding:22px 0 40px;font-family:Arial,sans-serif;font-size:13px;color:var(--muted)}footer a{color:var(--gold)}
 .readapp{display:inline-block;margin-top:8px;font-family:Arial,sans-serif;font-size:13px}
-article p,article h2,article blockquote{text-align:left;hyphens:manual}
+article p,article h2,article blockquote{text-align:left;hyphens:manual}article.jus p,article.jus blockquote{text-align:justify}
 """
 # Island article lists: stories that name the island (or carry its island tag) feed the island's list page.
 # (list slug, display name, island page file, pattern for stories that name the island)
@@ -354,7 +354,7 @@ for a in arts:
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(hd)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{img_abs}">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script><style>{CSS}</style></head><body>
 <header class="mast"><div class="wrap"><a class="brand" href="{BASE}/">The Caribbean Ledger</a><span class="tag">Every island · One Caribbean</span></div></header>
-<div class="wrap"><style>.back{{display:inline-block;margin:18px 0 6px;padding:8px 14px;border:1px solid #1d1b16;font:600 12px Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#1d1b16;text-decoration:none}}.back:hover{{background:#1d1b16;color:#fff}}</style><a class="back" href="{BASE}/" onclick="if(history.length>1&&document.referrer){{history.back();return false}}">&lsaquo; Back</a><article><div class="eyebrow">{esc(eye)}</div><h1>{esc(hd)}</h1>{f'<p class="stand">{esc(stand)}</p>' if stand else ''}
+<div class="wrap"><style>.back{{display:inline-block;margin:18px 0 6px;padding:8px 14px;border:1px solid #1d1b16;font:600 12px Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#1d1b16;text-decoration:none}}.back:hover{{background:#1d1b16;color:#fff}}</style><a class="back" href="{BASE}/" onclick="if(history.length>1&&document.referrer){{history.back();return false}}">&lsaquo; Back</a><article{'' if a.get('align')!='justify' else ' class="jus"'}><div class="eyebrow">{esc(eye)}</div><h1>{esc(hd)}</h1>{f'<p class="stand">{esc(stand)}</p>' if stand else ''}
 <div class="byline">{('<img class="auth" src="'+a.get('authorImg')+'" alt="" width="44" height="44">') if a.get('authorImg') else ''}{esc(by)}{(' · '+esc(filed)) if filed else ''}</div>{hero}{blocks(a.get('blocks'))}
 <a class="readapp" href="{BASE}/">Read more at The Caribbean Ledger &rsaquo;</a></article>
 </div>{SITE_FOOT}{SPORT_POP_HTML if sec=='Sports' else ''}</body></html>"""
