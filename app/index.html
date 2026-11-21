@@ -10458,7 +10458,7 @@ function landView(key,subSel){
   const hd=(key==='sport')?'':`<div class="land-hd">${hdt('<h1>'+L.t+'</h1>',_gtabs)}</div>`;
   return `<div class="wrap">
     ${key==='sport'?'':`<div style="margin:2px 0 3px"><a class="all" onclick="go('home')" style="cursor:pointer">&larr; Back to the front page</a></div>`}${hd}
-    ${body}${(['economy','policy','markets'].indexOf(key)>=0)?rotBanner():ledAd('The boardrooms, ministries and markets of the region read here first.',key)}${corr?`<div style="margin-top:24px">${corr}</div>`:''}${key==='opinion'?`<div style="margin-top:24px">${opinionSubmit()}</div>`:''}${sourceNote(key)?`<div style="margin-top:26px">${sourceNote(key)}</div>`:''}${rail}<div style="height:44px"></div></div>`;
+    ${body}${(['economy','policy','markets'].indexOf(key)>=0)?rotBanner():(key==='myledger'?'<div class="myl-ad-tight"><style>.myl-ad-tight .ftad{margin-bottom:0!important}.myl-ad-tight .ftad .box{min-height:0!important}</style>'+ledAd('The boardrooms, ministries and markets of the region read here first.',key)+'</div>':ledAd('The boardrooms, ministries and markets of the region read here first.',key))}${corr?`<div style="margin-top:24px">${corr}</div>`:''}${key==='opinion'?`<div style="margin-top:24px">${opinionSubmit()}</div>`:''}${sourceNote(key)?`<div style="margin-top:26px">${sourceNote(key)}</div>`:''}${rail}${key==='myledger'?'':'<div style="height:44px"></div>'}</div>`;
 }
 /* Sub-tab click: re-render the landing filtered to the chosen strand. */
 function renderLandSub(key,s){if(key==='lifestyle'&&s==='Carnival'){go('carnival');return;}if(key==='lifestyle'&&(s==='Music'||s==='Arts'||s==='Culture')){go('arts');return;}var v=document.getElementById('view');if(!v)return;v.innerHTML=landView(key,s||null);try{window.scrollTo({top:0,behavior:'instant'});}catch(e){}}
@@ -10659,7 +10659,7 @@ function mylPlanLevel(){
   var lv={free:0,plus:1,premium:2,pro:3};
   if(!CURRENT_USER) return 0;
   if(CURRENT_USER.plan && lv[CURRENT_USER.plan]!=null) return lv[CURRENT_USER.plan];
-  return 1;
+  return 0;
 }
 function mylToggle(id){ var d=mylLoad(); var i=d.saved.indexOf(id); if(i>=0) d.saved.splice(i,1); else d.saved.unshift(id); mylSave(d); mylRefresh(); }
 function mylAddFromSelect(){ var s=document.getElementById('mylTopic'); if(s&&s.value){ var d=mylLoad(); if(d.follows.indexOf(s.value)<0) d.follows.push(s.value); mylSave(d); mylRefresh(); } }
@@ -10735,6 +10735,22 @@ function mylBand(kind,title,cards,empty,search){
   return '<section class="iv2-band irow irow-'+kind+'"><div class="iv2-bh"><span class="t">'+title+'</span><span class="irow-tools">'+q+ctl+'</span></div>'+body+'</section>';
 }
 function mylWrap(m,body){ return '<div class="myl-w"><div class="myl-wh"><span>'+esc(m.name)+'</span><button class="myl-xw" onclick="mylRemoveMod(\''+m.id+'\')" aria-label="Remove '+esc(m.name)+' from dashboard">&times;</button></div>'+body+'</div>'; }
+/* ---------- My Ledger 360: Budget Builder (Ledger Plus) ---------- */
+var MYL_BUD_KEY='myl_budget_v1';
+var MYL_BUD_CATS=['Rent or mortgage','Food and groceries','Transport','Light and water','Phone and internet','Loan and card payments','Insurance','School and childcare','Other'];
+function mylBudSummary(inc,sv,exp){
+  if(!(inc>0)) return '<span class="myl-muted">Enter your monthly income to see what is left to save.</span>';
+  var left=inc-exp-sv, rate=Math.round(sv/inc*100);
+  return '<div class="myl-li"><b>'+(left>=0?'Left over':'Over budget')+'</b><span>'+mylMoney(Math.abs(left))+' a month</span></div>'
+    +'<div class="myl-li"><b>Saving rate</b><span>'+rate+'% of income</span></div>';
+}
+function mylBudCalc(){
+  var g=function(id){var e=document.getElementById(id);return e?(parseFloat(e.value)||0):0;};
+  var inc=g('mylBudInc'), sv=g('mylBudSave'), exp=0, cats=[], i;
+  for(i=0;i<MYL_BUD_CATS.length;i++){var v=g('mylBudC'+i);cats.push(v);exp+=v;}
+  mylPut(MYL_BUD_KEY,{inc:inc,save:sv,cats:cats});
+  var out=document.getElementById('mylBudOut'); if(out) out.innerHTML=mylBudSummary(inc,sv,exp);
+}
 function mylWidget(id,saved,D){
   var m=mylModById(id); if(!m) return '';
   var b='';
@@ -10757,7 +10773,13 @@ function mylWidget(id,saved,D){
     b=list.map(function(c){return '<div class="myl-li"><b>'+esc(c.t)+'</b><span>'+esc(c.lv)+' · '+c.n+' lessons</span></div>';}).join('')
       +'<button class="myl-b2" style="margin-top:10px" onclick="go(\'university\')">Open Ledger University</button>';
   } else if(id==='budget'){
-    b='<p class="myl-muted">Set your monthly income and spending, then see what is left to save.</p><button class="myl-b2" onclick="go(\'pfinance\')">Open Budget Builder</button>';
+    var bd=mylStore(MYL_BUD_KEY,null)||{}, bsty='display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid rgba(27,26,23,.08)', isty='width:130px;padding:6px 8px;border:1px solid #1b1a17;background:#fff;color:#1b1a17;font:14px JetBrains Mono,monospace;text-align:right';
+    var bexp=0, brows=MYL_BUD_CATS.map(function(c,k){var v=(bd.cats&&bd.cats[k])||0;bexp+=v;return '<div style="'+bsty+'"><label style="font-size:14px">'+esc(c)+'</label><input id="mylBudC'+k+'" type="number" min="0" inputmode="decimal" style="'+isty+'" value="'+(v||'')+'" placeholder="0" oninput="mylBudCalc()"></div>';}).join('');
+    b='<p class="myl-muted">Set your monthly income and spending, then see what is left to save.</p>'
+     +'<div style="'+bsty+'"><label style="font-size:14px;font-weight:700">Monthly income</label><input id="mylBudInc" type="number" min="0" inputmode="decimal" style="'+isty+'" value="'+(bd.inc||'')+'" placeholder="0" oninput="mylBudCalc()"></div>'
+     +brows
+     +'<div style="'+bsty+'"><label style="font-size:14px;font-weight:700">Monthly savings</label><input id="mylBudSave" type="number" min="0" inputmode="decimal" style="'+isty+'" value="'+(bd.save||'')+'" placeholder="0" oninput="mylBudCalc()"></div>'
+     +'<div id="mylBudOut" style="margin-top:12px">'+mylBudSummary(bd.inc||0,bd.save||0,bexp)+'</div>';
   } else if(id==='banking'){
     b=['Checking','Savings','Credit card'].map(function(n){return '<div class="myl-li" style="display:flex;justify-content:space-between;align-items:center"><b style="margin:0">'+n+'</b><button class="myl-link" onclick="mylComing(\'Bank linking\')">Connect</button></div>';}).join('')
       +'<p class="myl-muted" style="margin:10px 0 0">Balances appear here once an account is connected.</p>';
@@ -10863,8 +10885,6 @@ function myLedgerBody(){
 
   var savedCards=saved.map(function(a){return mylCardRail(a,'remove');}).join('');
   var arts='<div class="myl-arts" id="mylArts">'
-    +mylBand('saved',who+' My Ledger 360 articles',savedCards,'Nothing saved yet. Tap + on any story below to add it here.',true)
-    +(tpicks.length?mylBand('topics','Latest on your topics',tpicks.map(function(a){return mylCardRail(a,'add');}).join(''),'',false):'')
     +mylBand('more','More from the Ledger',more.map(function(a){return mylCardRail(a,'add');}).join(''),'Every latest story is already in your Ledger 360.',false)
     +'</div>';
 
@@ -11259,13 +11279,22 @@ function sbSignOut(){
   if(s&&s.access_token){fetch(SB_URL+"/auth/v1/logout",{method:"POST",headers:sbHeaders(s.access_token)}).catch(function(){});}
 }
 sbRestoreSession();
+/* The member's plan comes from the server (app_current_plan). Anyone without an active paid plan is Free. */
+function loadPlan(){
+  if(!CURRENT_USER||!CURRENT_USER.id) return;
+  var uid=CURRENT_USER.id;
+  try{ TCLDB.rpc('app_current_plan',{}).then(function(p){
+    if(CURRENT_USER&&CURRENT_USER.id===uid&&typeof p==='string'){ CURRENT_USER.plan=p; if(typeof mylRefresh==='function'){try{mylRefresh();}catch(e){}} }
+  }).catch(function(){}); }catch(e){}
+}
 function renderAuthState(){
   try{crAuthRefresh();}catch(e){}
+  try{loadPlan();}catch(e){}
   var a=document.getElementById('authLink'); if(!a)return;
   if(CURRENT_USER){var fn=CURRENT_USER.name.split(' ')[0];a.innerHTML='Hi, '+esc(fn)+' <span onclick="signOut()" style="cursor:pointer;color:var(--muted);text-decoration:underline">Sign out</span>';a.onclick=null;a.style.cursor='default';}
   else {a.innerHTML='Sign in';a.onclick=function(){openAuth('in');};a.style.cursor='pointer';}
 }
-function openAuth(mode){if(mode==='up'){openReg();return;}var vip=(mode==='vip');switchAuth(vip?'in':(mode||'in'));var m=document.getElementById('authModal'),b=document.getElementById('authBack');if(m)m.classList.add('on');if(b)b.classList.add('on');if(vip){var sub=document.getElementById('aSub');if(sub)sub.textContent='Have a VIP access code? Enter it below to open your personal Ledger 360 dashboard.';setTimeout(function(){var c=document.getElementById('aCode');if(c)c.focus();},60);}}
+function openAuth(mode){if(mode==='up'){PENDING_CHECKOUT=false;openReg();return;}var vip=(mode==='vip');switchAuth(vip?'in':(mode||'in'));var m=document.getElementById('authModal'),b=document.getElementById('authBack');if(m)m.classList.add('on');if(b)b.classList.add('on');if(vip){var sub=document.getElementById('aSub');if(sub)sub.textContent='Have a VIP access code? Enter it below to open your personal Ledger 360 dashboard.';setTimeout(function(){var c=document.getElementById('aCode');if(c)c.focus();},60);}}
 function closeAuth(){var m=document.getElementById('authModal'),b=document.getElementById('authBack');if(m)m.classList.remove('on');if(b)b.classList.remove('on');}
 function switchAuth(mode){
   document.getElementById('atIn').classList.toggle('on',mode==='in');
@@ -11292,9 +11321,8 @@ function redeemVIP(){
  CURRENT_USER={name:rec.name||'VIP Guest',email:'vip@caribbeanledger.com',member:true,tier:rec.tier,vip:true};
  try{TCLstate().user=CURRENT_USER;}catch(e){}
  try{renderAuthState();}catch(e){}
- msg.style.color='#177a4c';msg.textContent=rec.pub?'Publisher access granted. Opening The Ledger 360...':'Welcome. Opening your dashboard...';
- var target=rec.pub?'The-Ledger-360.html':'My-Ledger-360.html';
- setTimeout(function(){ closeAuth(); if(window.__go){window.__go(target);} else if(typeof go==='function'){go('myledger');} },550);
+ msg.style.color='#177a4c';msg.textContent=rec.pub?'Publisher access granted. Opening My Ledger 360...':'Welcome. Opening My Ledger 360...';
+ setTimeout(function(){ closeAuth(); if(typeof go==='function'){go('myledger');} else if(window.__go){window.__go('ledger-home.html#myledger');} },550);
 }
 function submitAuth(){
   var em=document.getElementById('aEmail'),pw=document.getElementById('aPass'),btn=document.getElementById('aBtn'),msg=document.getElementById('aMsg');
@@ -12509,8 +12537,10 @@ function tierInfo(k){
 function tierClose(){var b=document.getElementById('tierModal');if(b)b.innerHTML='';}
 function signUpNow(plan,period){
   var P=(window.parent&&window.parent!==window&&typeof window.parent.openAuth==='function')?window.parent:window;
-  try{ if(plan){P.SELECTED_PLAN=plan;P.SELECTED_PERIOD=(period==='annual')?'annual':'monthly';P.PENDING_CHECKOUT=true;} }catch(e){}
+  try{ if(plan){P.SELECTED_PLAN=plan;P.SELECTED_PERIOD=(period==='annual')?'annual':'monthly';} }catch(e){}
   P.openAuth('up');
+  /* A paid plan continues to checkout after sign-up. A free sign-up lands on My Ledger 360 instead. */
+  try{ P.PENDING_CHECKOUT=!!plan; if(!plan) P.PENDING_GATE='myledger'; }catch(e){}
 }
 function subscribeBody(){
   var tiers=[
@@ -12558,7 +12588,14 @@ function checkoutBody(){
 }
 function payGo(){
   var url=(SELECTED_PLAN==='pro')?CHECKOUT.pro:(SELECTED_PLAN==='premium'?CHECKOUT.premium:CHECKOUT.member);
-  if(CHECKOUT.live&&url){window.location.href=url;return;}
+  if(CHECKOUT.live){
+    /* Live: the server creates a Stripe Checkout session for the chosen plan (create-checkout). */
+    var cm=document.getElementById('ckoMsg'); var plan=TIER_DEF[SELECTED_PLAN]?SELECTED_PLAN:'plus';
+    if(cm){cm.className='cko-msg';cm.textContent='Opening secure checkout...';}
+    TCLDB.fn('create-checkout',{plan:plan,period:(SELECTED_PERIOD==='annual')?'annual':'monthly'}).then(function(j){ if(j&&j.url){window.location.href=j.url;} })
+      .catch(function(err){ if(cm){cm.className='cko-msg on';cm.textContent=err.message||'Checkout is not available right now.';} });
+    return;
+  }
   var m=document.getElementById('ckoMsg');
   if(m){m.className='cko-msg on';m.innerHTML='<b>Secure payment switches on at launch.</b> This is the connection point for the Ledger’s payment processor and bank account. Once the account and payment link are live, this button takes members straight to secure checkout, and the subscription settles to The Caribbean Ledger.';}
 }
@@ -14008,6 +14045,14 @@ var TCLDB={
   userId:function(){try{return sbUserFromSession(sbLoadSession()).id||null;}catch(e){return null;}},
   email:function(){try{return sbUserFromSession(sbLoadSession()).email||null;}catch(e){return null;}},
   headers:function(extra){return Object.assign(sbHeaders(TCLDB.token()||undefined),extra||{});},
+  rpc:function(name,body){
+    return fetch(TCLDB.base()+'rpc/'+name,{method:'POST',headers:TCLDB.headers({'Content-Type':'application/json'}),body:JSON.stringify(body||{})})
+      .then(function(r){return TCLDB._ok(r,'rpc '+name);}).then(TCLDB._json);
+  },
+  fn:function(name,body){
+    return fetch(SB_URL+'/functions/v1/'+name,{method:'POST',headers:TCLDB.headers({'Content-Type':'application/json'}),body:JSON.stringify(body||{})})
+      .then(function(r){return r.text().then(function(t){var j=t?JSON.parse(t):{};if(!r.ok){var e=new Error(j.error||('Request failed ('+r.status+')'));e.status=r.status;e.code=j.code;throw e;}return j;});});
+  },
   _ok:function(r,what){
     if(r.ok) return r;
     var e=new Error(what+' '+r.status); e.status=r.status; throw e;
@@ -16154,7 +16199,7 @@ function setHeaderAd(key){}
 function go(key){
   try{if(typeof closeLb==='function')closeLb();}catch(e){}
   try{window.__curKey=key;}catch(e){}
-  if(key==='business')key='economy';if(key==='overview'||key==='reports'||key==='plan')key='myledger';if(key==='plan360'||key==='budget')key='pfinance';if(key==='marketwatch')key='mk_terminal';try{__lgPush({v:'section',k:key});}catch(e){}
+  if(key==='business')key='economy';if(key==='overview'||key==='reports'||key==='plan')key='myledger';if(key==='plan360'||key==='budget'||key==='pfinance')key='myledger';if(key==='marketwatch')key='mk_terminal';try{__lgPush({v:'section',k:key});}catch(e){}
   try{setAdHue(key);}catch(e){}
   try{setHeaderAd(key);}catch(e){}
   try{__ltChrome(key==='ledgertable');}catch(e){}
@@ -21877,7 +21922,7 @@ nav.main{background:var(--paper);border-top:1px solid var(--rule);border-bottom:
 })();<\/script>
 </body></html>
 </script>
-<script type="text/html" id="pg::My-Ledger-360.html">
+<script type="text/html" id="archive::My-Ledger-360.html">
 <!doctype html>
 <html lang="en">
 <head>
@@ -22615,7 +22660,7 @@ go(startSec);
 </html>
 
 </script>
-<script type="text/html" id="pg::The-Ledger-360.html">
+<script type="text/html" id="archive::The-Ledger-360.html">
 <!doctype html>
 <html lang="en">
 <head>
@@ -27290,7 +27335,7 @@ var PAGES = {};
     PAGES[name] = nodes[i].textContent.replace(/<\\\/script/gi, '</script');
   }
 })();
-var DASHBOARDS=["My-Ledger-360.html", "The-Ledger-360.html", "Caribbean-Market-Intelligence.html", "terminal.html"];
+var DASHBOARDS=["Caribbean-Market-Intelligence.html", "terminal.html"];
 window.__TCL = window.__TCL || {};
 var stage = document.getElementById('stage');
 var boot = document.getElementById('boot');
@@ -27302,6 +27347,8 @@ function load(target){
   if (hi>=0){ file = target.slice(0,hi); hash = target.slice(hi+1); }
   file = (file.split('/').pop()) || 'ledger-home.html';
   if (file.indexOf('?')>=0){ file = file.slice(0, file.indexOf('?')); }
+  /* Retired My Ledger 360 dashboards: any link to them opens the new My Ledger 360 on the front page. */
+  if (file==='My-Ledger-360.html'||file==='The-Ledger-360.html'){ file='ledger-home.html'; hash='myledger'; }
   var html = PAGES[file];
   if (!html){
     // Resilient lookup: match ignoring case so a mis-cased link still resolves.
