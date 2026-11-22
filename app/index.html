@@ -5796,7 +5796,7 @@ function _isFeature(a){return /Weekend Analysis|Series/i.test(a.eyebrow||'')?1:0
 function rotateDay(list,seed){if(!list||!list.length)return list||[];var n=list.length;var day=Math.floor(Date.now()/86400000)+(seed||0);var k=((day%n)+n)%n;return list.slice(k).concat(list.slice(0,k));}
 var LEAD_FRESH_DAYS=2;  /* a story this new or newer always leads */
 var LEAD_ROTATE_N=6;    /* once news has aged, the lead rotates daily through the top this-many stories */
-var HOME_HOLD={'20261113-ht-feature':1,'20261109-ly-paraguay-ueno-investigation':1,'20261107-policy-barbados-eccu-cbi':1,'20261106-markets-bahamas-suspicious-transactions':1};  /* stories placed by hand on the homepage: Editor's pick and the Top Stories lead slot */
+var HOME_HOLD={'20261120-policy-brantley-eccu-transition':1,'20261113-ht-feature':1,'20261109-ly-paraguay-ueno-investigation':1,'20261107-policy-barbados-eccu-cbi':1,'20261106-markets-bahamas-suspicious-transactions':1};  /* stories placed by hand on the homepage: Editor's pick and the Top Stories lead slot */
 function pickFrontLead(){
   var PIN_LEAD="";  /* leave empty so the front leads by recency; set an id here only to pin a specific story */
 if(PIN_LEAD){var _pp=(typeof allArticles==="function"?allArticles():ART).filter(function(a){return a&&a.id===PIN_LEAD;})[0]; if(_pp)return _pp;}
@@ -5951,14 +5951,7 @@ function flipSlot(sec){
   return css+'<div class="flipslot"><div class="flipslot-box"><iframe src="'+src+'?embed=1" title="'+flipEsc(F.headline)+'" allow="fullscreen"></iframe></div>'
     +'<div class="flipslot-k">Flip edition'+(F.eyebrow?' &middot; '+flipEsc(F.eyebrow):'')+'</div>'
     +'<div class="flipslot-h" onclick="window.open(\''+src+'\',\'_blank\')">'+flipEsc(F.headline)+'</div>'
-    +'<p class="flipslot-d">'+flipEsc(F.stand)+'</p>'
     +'<a class="flipslot-l" href="'+src+'" target="_blank" rel="noopener">Read the full flip edition</a></div>';
-}
-/* Static ad pockets: fixed banner placeholders that fill the empty space at the foot of a stretched column. No rotation, no motion. */
-function adPocket(){
-  var box=function(t){return '<div class="adp-b"><span class="adp-l">Advertisement</span><span class="adp-t">'+t+'</span><a onclick="go(\'advertise\')">Book this space</a></div>';};
-  return '<style>.adp{flex:1 1 auto;display:flex;flex-direction:column;gap:12px;margin-top:22px;min-height:0}.adp-b{flex:1 1 0;min-height:112px;border:1px solid #DDD5C4;background:#FBF6E9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px;text-align:center}.adp-l{font-family:Inter,sans-serif;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}.adp-t{font-family:Fraunces,Georgia,serif;font-size:16px;line-height:1.2;color:var(--ink)}.adp-b a{font-family:Inter,sans-serif;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);cursor:pointer;border-bottom:1px solid var(--ink);margin-top:2px}</style>'
-    +'<div class="adp">'+box('Banner placeholder, top')+box('Banner placeholder, foot')+'</div>';
 }
 function homeView(scope){
   var GS=(scope==='global');
@@ -6054,7 +6047,7 @@ function homeView(scope){
   var pool = GS ? byRecency(bySec('Global Lens').filter(function(a){return a&&a.headline;})) : byRecency(allArticles().filter(function(a){return a&&a.headline&&!a.bigRead;}).filter(function(a){return !HOME_HOLD[a.id];}));
   var lead = GS ? pool[0] : ((typeof pickFrontLead==='function' && pickFrontLead()) || pool[0]);
   var used = {}; if(lead) used[lead.id]=1;
-  var _epArt = ART.filter(function(a){return a&&a.id==='20261120-policy-brantley-eccu-transition';})[0] || null; if(_epArt) used[_epArt.id]=1;
+  var _epArt = null; used['20261120-policy-brantley-eccu-transition']=1;
   function take(list,n){var out=[];for(var j=0;j<list.length&&out.length<n;j++){var a=list[j];if(a&&!used[a.id]){used[a.id]=1;out.push(a);}}return out;}
   var rest = pool.filter(function(a){return !lead||a.id!==lead.id;});
   var global = take(byRecency(bySec('Global Lens')),4);
@@ -6219,8 +6212,8 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
     return CSS + extraCSS + glCSS + '<div class="fthome fth-gl">'
       + '<section class="fth-hero">'
       +   '<div class="fth-col fth-ltext">'+flipSlot('Global Lens')+'</div>'
-      +   '<div class="fth-col fth-lead">'+leadMediaHTML+adPocket()+'</div>'
-      +   '<div class="fth-col fth-rcol">'+inChairRail()+adPocket()+'</div>'
+      +   '<div class="fth-col fth-lead">'+leadMediaHTML+'</div>'
+      +   '<div class="fth-col fth-rcol">'+inChairRail()+'</div>'
       + '</section>'
       + rotBanner()
       + glBandsHTML
@@ -6241,8 +6234,8 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
     ;
   return CSS + extraCSS + '<style>.fthome .fth-hero .fth-ltext .fth-subpair{display:block!important}.fthome .fth-hero .fth-lead .fth-bigread{margin-top:22px!important}.fthome .fth-hero{align-items:stretch}.fthome .fth-hero .fth-lead{display:flex!important;flex-direction:column!important}.fthome .fth-hero .fth-lead .fth-bigread{flex:0 0 auto!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important}.fthome .fth-hero .fth-rcol,.fthome .fth-hero .fth-ep{display:flex!important;flex-direction:column!important}.fthome .fth-hero .fth-ep>.fth-mr-wrap{margin-top:auto}.fthome .fth-hero .fth-ep .fth-mr{flex:1 1 0;min-height:0}.fthome .fth-hero .fth-ltext{display:flex!important;flex-direction:column!important}.fthome .fth-hero .fth-ltext .spbk{flex:0 0 auto}.fthome .fth-hero .fth-lead .fth-lead-cov{flex:0 0 auto!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important}</style><div class="fthome">'
     + '<section class="fth-hero">'
-    +   '<div class="fth-col fth-ltext"><style>.fth-ltext .fth-first h3{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:19px;line-height:1.16;color:var(--ink);margin:10px 0 0;cursor:pointer}.fth-ltext .fth-first .fth-eb{display:block;margin-top:12px}.fth-ltext .spbk{margin-top:22px}.fth-ltext .fth-first .fth-ep-cov{width:calc(clamp(228px,22vw,270px) - clamp(14px,1.6vw,26px));max-width:100%}@media(max-width:1000px){.fth-ltext .fth-first .fth-ep-cov{width:100%}}</style><div class="fth-h">Top stories</div>'+_ltFirstHTML+heroLeftArts.slice(1).map(tstory).join('')+sportBracketPanel()+adPocket()+'</div>'
-    +   '<div class="fth-col fth-lead">'+leadMediaHTML+adPocket()+'</div>'
+    +   '<div class="fth-col fth-ltext"><style>.fth-ltext .fth-first h3{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:19px;line-height:1.16;color:var(--ink);margin:10px 0 0;cursor:pointer}.fth-ltext .fth-first .fth-eb{display:block;margin-top:12px}.fth-ltext .spbk{margin-top:22px}.fth-ltext .fth-first .fth-ep-cov{width:calc(clamp(228px,22vw,270px) - clamp(14px,1.6vw,26px));max-width:100%}@media(max-width:1000px){.fth-ltext .fth-first .fth-ep-cov{width:100%}}</style><div class="fth-h">Top stories</div>'+_ltFirstHTML+heroLeftArts.slice(1).map(tstory).join('')+sportBracketPanel()+'</div>'
+    +   '<div class="fth-col fth-lead">'+leadMediaHTML+'</div>'
     +   '<div class="fth-col fth-ep">'+flipSlot('home')+editorsPicksHTML+'</div>'
     + '</section>'
     + tvHomeBand()
