@@ -10655,11 +10655,15 @@ function mylNum(n){ return n.toLocaleString('en-US',{maximumFractionDigits:2,min
 function mylMoney(n){ return 'US$'+n.toLocaleString('en-US',{maximumFractionDigits:0}); }
 function mylArt(id){ if(typeof byId!=='undefined'&&byId&&byId[id]) return byId[id]; var f=ART.filter(function(a){return a&&a.id===id;}); return f[0]||null; }
 function mylPillar(a){ var p=String(a.sub||a.sec||'News').trim(); return p.charAt(0).toUpperCase()+p.slice(1); }
+function mylPromoEligible(){
+  var c=CURRENT_USER&&CURRENT_USER.created; if(!c) return false;
+  var t=Date.parse(c); return !isNaN(t) && t < Date.parse('2026-12-01T00:00:00-04:00');
+}
 function mylPlanLevel(){
   var lv={free:0,plus:1,premium:2,pro:3};
   if(!CURRENT_USER) return 0;
-  if(CURRENT_USER.plan && lv[CURRENT_USER.plan]!=null) return lv[CURRENT_USER.plan];
-  return 0;
+  var base=(CURRENT_USER.plan && lv[CURRENT_USER.plan]!=null)?lv[CURRENT_USER.plan]:0;
+  return Math.max(base, mylPromoEligible()?2:0);
 }
 function mylToggle(id){ var d=mylLoad(); var i=d.saved.indexOf(id); if(i>=0) d.saved.splice(i,1); else d.saved.unshift(id); mylSave(d); mylRefresh(); }
 function mylAddFromSelect(){ var s=document.getElementById('mylTopic'); if(s&&s.value){ var d=mylLoad(); if(d.follows.indexOf(s.value)<0) d.follows.push(s.value); mylSave(d); mylRefresh(); } }
@@ -10838,61 +10842,157 @@ function mylFooterHTML(){
   }catch(e){}
   return foot?('<style>'+css+'</style>'+foot):'';
 }
+/* ---------- My Ledger 360: one-screen dashboard ---------- */
+var MYL_PAL=['#B89849','#2f7d5b','#3f7fa6','#8a5bb5','#c0553a','#6b7280','#d4a017','#1d6b8a'];
+var MYL_NOT_OPEN={banking:'Opens when bank linking goes live.',employers:'Opens when employer replies are connected.',messages:'Opens when employer messaging is connected.',jobs:'Opens when tracking of your applications goes live.'};
+var MYL_DASH_CSS='<style>'
++'.myl-dash{max-width:1180px;margin:0 auto;padding:6px 16px 0;display:grid;grid-template-columns:168px minmax(0,1fr);gap:10px;height:calc(100vh - 96px);min-height:660px;box-sizing:border-box}'
++'.myl-main{display:flex;flex-direction:column;gap:10px;min-height:0}.myl-main>*{flex:0 0 auto}'
++'.myl-side{background:#14213d;color:#dfe6f0;border-radius:12px;padding:12px 10px;display:flex;flex-direction:column;gap:2px;overflow:auto;min-height:0}'
++'.myl-side .myl-sl{font:700 10px/1 Inter,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#B89849;margin:4px 6px 8px}'
++'.myl-side button{display:block;width:100%;text-align:left;background:none;border:0;cursor:pointer;font:500 12px/1.3 Inter,Arial,sans-serif;color:#dfe6f0;padding:6px 8px;border-radius:6px}'
++'.myl-side button:hover{background:rgba(255,255,255,.08)}.myl-side button.on{background:#B89849;color:#14213d;font-weight:700}'
++'.myl-cell{min-height:0;display:flex}.myl-cell>.myl-w{flex:1;min-width:0;height:100%;box-sizing:border-box;overflow:auto}'
++'.myl-kpi small{display:block;font:500 10px/1.3 Inter,Arial,sans-serif;color:#6b7280;margin-top:3px}'
++'.myl-status{display:flex;align-items:center;gap:8px;font:500 11px/1.4 Inter,Arial,sans-serif;color:#6b7280}.myl-status i{width:7px;height:7px;border-radius:50%;background:#2f7d5b;display:inline-block;flex:0 0 auto}'
++'.myl-dash .myl-dgrid{flex:1 1 auto;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:146px;gap:8px;align-content:start}'
++'.myl-dh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid #e6dcc4;border-radius:12px;padding:10px 14px}'
++'.myl-dh .myl-kick{font:700 10px/1 Inter,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#B89849}'
++'.myl-dh .myl-hello{font:800 19px/1.2 Fraunces,Georgia,serif;color:#14213d;margin-top:4px}'
++'.myl-dh .myl-meta{font:500 12px Inter,Arial,sans-serif;color:#6b7280;margin-top:2px}'
++'.myl-promo{flex:1 1 300px;max-width:560px;font:600 12px/1.4 Inter,Arial,sans-serif;color:#14213d;background:#fbf6e9;border:1px solid #e6d7a8;border-radius:10px;padding:8px 12px}'
++'.myl-dh .myl-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}'
++'.myl-dh .myl-btn{height:34px;padding:0 14px;font-size:12px}'
++'.myl-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}'
++'.myl-kpi{background:#fff;border:1px solid #e6dcc4;border-radius:10px;padding:8px 10px;min-width:0}'
++'.myl-kpi span{display:block;font:600 10px/1.2 Inter,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
++'.myl-kpi b{display:block;font:800 20px/1.1 Inter,Arial,sans-serif;color:#14213d;margin-top:4px}'
++'.myl-charts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}'
++'.myl-card{background:#fff;border:1px solid #e6dcc4;border-radius:10px;padding:8px 12px;min-height:0;overflow:hidden}'
++'.myl-ct{font:700 10px/1.2 Inter,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#B89849;margin-bottom:6px}'
++'.myl-empty{font:500 12px/1.4 Inter,Arial,sans-serif;color:#6b7280}'
++'.myl-pie{display:flex;align-items:center;gap:12px}'
++'.myl-lg{font:500 11px/1.6 Inter,Arial,sans-serif;color:#14213d}.myl-lg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}.myl-lg b{margin-left:4px}'
++'.myl-bcw{display:flex;align-items:flex-end;gap:10px}'
++'.myl-bc{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}'
++'.myl-bc-v{font:700 11px Inter,Arial,sans-serif;color:#14213d;margin-bottom:3px}'
++'.myl-bc-t{height:64px;width:100%;display:flex;align-items:flex-end;background:#f3eedf;border-radius:4px;overflow:hidden}'
++'.myl-bc-t span{display:block;width:100%;background:#B89849;border-radius:4px 4px 0 0}'
++'.myl-bc-l{font:600 10px Inter,Arial,sans-serif;color:#6b7280;margin-top:4px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}'
++'.myl-dash .myl-w{background:#fff;border:1px solid #e6dcc4;border-radius:10px;padding:8px 10px;overflow:auto;font-size:12px;line-height:1.4;min-width:0}'
++'.myl-dash .myl-w .myl-wh{font:700 10px/1.2 Inter,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#B89849;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:6px}'
++'.myl-dash .myl-lock{opacity:.6;background:#f4f2ec}.myl-dash .myl-lock .myl-wh{flex-direction:column;align-items:flex-start}'
++'.myl-dash .myl-w input{width:100px!important;max-width:100%!important;box-sizing:border-box}'
++'.myl-np{font:700 10px Inter,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;border:1px solid #cfc7b2;border-radius:999px;padding:3px 8px;white-space:nowrap}'
++'.myl-add{background:#fff;border:1px solid #e6dcc4;border-radius:10px;padding:10px 12px;max-height:52vh;overflow:auto}'
++'.myl-addh{display:flex;justify-content:space-between;align-items:center;gap:10px;font:800 15px Fraunces,Georgia,serif;margin-bottom:8px;color:#14213d}'
++'.myl-addf{margin-top:8px;text-align:right}'
++'.myl-root.dark .myl-dh,.myl-root.dark .myl-kpi,.myl-root.dark .myl-card,.myl-root.dark .myl-dash .myl-w,.myl-root.dark .myl-add{background:#141b28;border-color:#2a3446}'
++'.myl-root.dark .myl-kpi b,.myl-root.dark .myl-dh .myl-hello,.myl-root.dark .myl-lg,.myl-root.dark .myl-addh,.myl-root.dark .myl-bc-v{color:#e6ebf2}'
++'.myl-root.dark .myl-bc-t{background:#202a3c}.myl-root.dark .myl-dash .myl-lock{background:#101621}'
++'.myl-root.dark .myl-promo{background:#1b1f2a;border-color:#4a3f1e;color:#e6ebf2}'
++'@media (max-width:900px){.myl-dash{height:auto;min-height:0;grid-template-columns:1fr}.myl-side{display:none}.myl-main{min-height:0}.myl-dash .myl-dgrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;overflow:visible}.myl-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.myl-charts{grid-template-columns:1fr}}'
++'</style>';
+function mylGoTile(id){ var el=document.getElementById('myl-t-'+id); if(el) el.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+function mylDonut(parts){
+  var tot=parts.reduce(function(t,p){return t+p[1];},0);
+  if(!tot) return '<div class="myl-empty">Save stories to see your mix by pillar.</div>';
+  var r=44,c=2*Math.PI*r,off=0,svg='';
+  parts.forEach(function(p){ if(!p[1]) return; var len=c*p[1]/tot;
+    svg+='<circle r="'+r+'" cx="60" cy="60" fill="none" stroke="'+p[2]+'" stroke-width="22" stroke-dasharray="'+len.toFixed(2)+' '+(c-len).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" transform="rotate(-90 60 60)"/>';
+    off+=len; });
+  var legend=parts.filter(function(p){return p[1];}).map(function(p){return '<div class="myl-lg"><i style="background:'+p[2]+'"></i>'+esc(p[0])+'<b>'+p[1]+'</b></div>';}).join('');
+  return '<div class="myl-pie"><svg viewBox="0 0 120 120" width="92" height="92" role="img" aria-label="Saved stories by pillar">'+svg+'</svg><div>'+legend+'</div></div>';
+}
+function mylBars(items){
+  var max=Math.max.apply(null,items.map(function(i){return i[1];}).concat([1]));
+  return '<div class="myl-bcw">'+items.map(function(i){var h=Math.max(2,Math.round(i[1]/max*64));
+    return '<div class="myl-bc"><div class="myl-bc-v">'+esc(String(i[1]))+'</div><div class="myl-bc-t"><span style="height:'+h+'px"></span></div><div class="myl-bc-l">'+esc(i[0])+'</div></div>';}).join('')+'</div>';
+}
 function myLedgerBody(){
   var D=mylLoad(), P=mylPrefs();
   var theme=(P.theme==='dark')?'dark':'light';
   var level=mylPlanLevel();
+  var promo=mylPromoEligible();
   var saved=D.saved.map(mylArt).filter(Boolean);
   var follows=D.follows;
   var nlCount=MYL_NL.filter(function(n){return mylNlOn(D,n);}).length;
-  var mods=(P.mods||MYL_DEFAULT_MODS.slice());
+  var goalsN=mylStore(MYL_GOAL_KEY,[]).length;
+  var budget=mylStore(MYL_BUD_KEY,null)||{};
+  var planLabel=(promo&&(!CURRENT_USER.plan||CURRENT_USER.plan==='free'))?'Premium (free)':MYL_LVL_SHORT[level];
+  var allIds=MYL_MODS.map(function(m){return m.id;});
+  if(promo && !P.promoSeeded){ P.mods=allIds.slice(); P.promoSeeded=true; mylSetPrefs(P); }
+  var mods=(P.mods||(promo?allIds:MYL_DEFAULT_MODS.slice()));
   var pool=byRecency(ART.filter(function(a){return a&&a.headline&&a.id&&D.saved.indexOf(a.id)<0;}));
-  var tpicks=pool.filter(function(a){var h=((a.eyebrow||'')+' '+(a.sec||'')+' '+(a.sub||'')).toLowerCase();return follows.some(function(t){return h.indexOf(String(t).toLowerCase())>=0;});}).slice(0,8);
-  var tIds=tpicks.map(function(a){return a.id;});
-  var more=pool.filter(function(a){return tIds.indexOf(a.id)<0;}).slice(0,8);
+  var more=pool.slice(0,8);
   var first=(CURRENT_USER&&CURRENT_USER.name)?String(CURRENT_USER.name).split(' ')[0]:'there';
-  var who=CURRENT_USER?esc(CURRENT_USER.name):'Your';
   var hr=new Date().getHours();
   var greet=hr<12?'morning':(hr<18?'afternoon':'evening');
   var dateStr=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
   var gate=P.gate?mylModById(P.gate):null;
+  var promoNote=promo?'Included free on your account: Ledger Premium Digital, because you joined by November 30, 2026.':(CURRENT_USER?'':'Sign up or create a free account by the end of November 30, 2026 and receive Ledger Premium Digital free.');
 
   var hero=crHero('My Ledger 360',CURRENT_USER?'Welcome back, '+esc(first):'Your Ledger, in one place','Your saved stories, the topics you follow, your newsletters and your account, all in one place.','/img/subscribe-hero.jpg');
   var sum='<style>.myl-root .myl-sum{flex-direction:column;align-items:flex-start;gap:26px;background:#fff;padding:30px 16px 26px}.myl-root.dark .myl-sum{background:transparent}.myl-root .myl-st-row{display:flex;flex-wrap:wrap;gap:16px 36px;align-items:flex-end}.myl-root .myl-st b{font:800 24px/1 Inter,Arial,sans-serif;letter-spacing:-.01em}.myl-root .myl-st span{margin-top:6px;font:500 13px Inter,Arial,sans-serif}.myl-root .myl-sum-acts{width:auto;margin-left:0}</style><div class="myl-sum"><div class="myl-st-row">'
     +'<div class="myl-st"><b>'+saved.length+'</b><span>Saved stories</span></div>'
     +'<div class="myl-st"><b>'+follows.length+'</b><span>Topics followed</span></div>'
     +'<div class="myl-st"><b>'+nlCount+'</b><span>Newsletters on</span></div>'
-    +'<div class="myl-st"><b>'+esc(MYL_LVL_SHORT[level])+'</b><span>Your plan</span></div>'
+    +'<div class="myl-st"><b>'+esc(planLabel)+'</b><span>Your plan</span></div>'
     +'</div>'
     +'<div class="myl-sum-acts"><button class="myl-cta" onclick="mylContinue()">Continue reading</button><button class="myl-cta2" onclick="go(\'subscribe\')">Plans and billing</button></div></div>';
 
-  var top='<div class="myl-top"><div><div class="myl-kick">Dashboard</div><div class="myl-hello">Good '+greet+', '+esc(first)+'</div><div class="myl-meta">'+esc(dateStr)+' · '+esc(MYL_LVL_NAME[level])+'</div></div>'
+  var dh='<div class="myl-dh"><div><div class="myl-kick">Dashboard</div><div class="myl-hello">Good '+greet+', '+esc(first)+'</div><div class="myl-meta">'+esc(dateStr)+' · '+esc(planLabel)+'</div></div>'
+    +(promoNote?'<div class="myl-promo">'+esc(promoNote)+'</div>':'')
     +'<div class="myl-acts"><div class="myl-seg" role="group" aria-label="Dashboard theme"><button class="'+(theme==='light'?'on':'')+'" onclick="mylSetTheme(\'light\')">Light</button><button class="'+(theme==='dark'?'on':'')+'" onclick="mylSetTheme(\'dark\')">Dark</button></div>'
-    +'<button class="myl-btn" onclick="mylToggleAdd()">'+(P.addOpen?'Close':'+ Add to dashboard')+'</button>'
+    +'<button class="myl-btn" onclick="mylToggleAdd()">'+(P.addOpen?'Back to My Ledger 360':'+ Add to dashboard')+'</button>'
     +(CURRENT_USER?'<button class="myl-link" onclick="signOut();crAuthRefresh();go(\'myledger\')">Sign out</button>':'')+'</div></div>';
 
   var gateHtml=gate?('<div class="myl-gate"><span><b>'+esc(gate.name)+' is not in your plan.</b> It is included in '+esc(MYL_LVL_NAME[gate.lvl])+'. Would you like to upgrade?</span><span><button class="myl-b2" onclick="go(\'subscribe\')">Upgrade to '+esc(MYL_LVL_SHORT[gate.lvl])+'</button> <button class="myl-link" onclick="mylGateDismiss()">Not now</button></span></div>'):'';
 
   var addHtml='';
   if(P.addOpen){
-    addHtml='<div class="myl-add"><div class="myl-addh">Choose what you see on your dashboard</div><div class="myl-addg">'+MYL_MODS.map(function(m){
-      var on=mods.indexOf(m.id)>=0, locked=m.lvl>level;
-      return '<div class="myl-opt"><div><b>'+esc(m.name)+'</b><span>'+esc(m.desc)+'</span></div><div class="myl-opt-r"><em class="'+(locked?'lock':'')+'">'+(m.lvl===0?'Included':esc(MYL_LVL_NAME[m.lvl]))+'</em>'
-        +(on?'<em>Added</em>':'<button class="myl-b2" onclick="mylAddMod(\''+m.id+'\')">Add</button>')+'</div></div>';
-    }).join('')+'</div></div>';
+    addHtml='<div class="myl-add"><div class="myl-addh"><span>Choose what you see on your dashboard</span><button class="myl-b2" onclick="mylToggleAdd()">Back to My Ledger 360</button></div><div class="myl-addg">'+MYL_MODS.map(function(m){
+      var on=mods.indexOf(m.id)>=0, np=!!MYL_NOT_OPEN[m.id], locked=!np&&m.lvl>level;
+      var tag=np?'Not yet open':(m.lvl===0?'Included':((promo&&m.lvl<=2)?'Included free':MYL_LVL_NAME[m.lvl]));
+      var act=np?'<em class="lock">Not yet open</em>':(on?'<em>Added</em>':'<button class="myl-b2" onclick="mylAddMod(\''+m.id+'\')">Add</button>');
+      return '<div class="myl-opt"><div><b>'+esc(m.name)+'</b><span>'+esc(m.desc)+'</span></div><div class="myl-opt-r"><em class="'+((np||locked)?'lock':'')+'">'+esc(tag)+'</em>'+act+'</div></div>';
+    }).join('')+'</div><div class="myl-addf"><button class="myl-b2" onclick="mylToggleAdd()">Back to My Ledger 360</button></div></div>';
   }
-  var widgets='<div class="myl-grid">'+mods.map(function(id){return mylWidget(id,saved,D);}).join('')+'</div>'
-    +(mods.length?'':'<p class="myl-muted" style="margin-top:12px">Your dashboard is empty. Use Add to dashboard to choose what you see.</p>');
 
-  var savedCards=saved.map(function(a){return mylCardRail(a,'remove');}).join('');
+  var kpi=function(l,v,sub){return '<div class="myl-kpi"><span>'+esc(l)+'</span><b>'+v+'</b><small>'+esc(sub)+'</small></div>';};
+  var left=(budget.inc||0)-((budget.cats||[]).reduce(function(t,v){return t+(v||0);},0))-(budget.save||0);
+  var kpis='<div class="myl-kpis">'+kpi('Saved stories',saved.length,'in your Ledger 360 list')+kpi('Topics followed',follows.length,'shape your Latest row')+kpi('Newsletters on',nlCount,'sent to your inbox')+kpi('Goals set',goalsN,'in Goals and savings')
+    +kpi('Left over a month',budget.inc?(left<0?'-':'')+mylMoney(Math.abs(left)):'Not set','from the Budget Builder')+kpi('Your plan',esc(planLabel),promo?'included free for you':'your membership')+'</div>';
+
+  var pc={}; saved.forEach(function(a){var k=mylPillar(a); pc[k]=(pc[k]||0)+1;});
+  var parts=Object.keys(pc).map(function(k,i){return [k,pc[k],MYL_PAL[i%MYL_PAL.length]];});
+  var spend=(budget.cats||[]).reduce(function(t,v){return t+(v||0);},0);
+  var charts='<div class="myl-charts">'
+    +'<div class="myl-card"><div class="myl-ct">Saved stories by pillar</div>'+mylDonut(parts)+'</div>'
+    +'<div class="myl-card"><div class="myl-ct">Your Ledger activity</div>'+mylBars([['Saved',saved.length],['Topics',follows.length],['Newsletters',nlCount],['Goals',goalsN]])+'</div>'
+    +'<div class="myl-card"><div class="myl-ct">This month’s budget</div>'+(budget.inc?mylBars([['Income',budget.inc],['Spending',spend],['Saved',budget.save||0]]):'<div class="myl-empty">Enter your income in the Budget Builder to see your month.</div>')+'</div>'
+    +'</div>';
+
+  var grid=mods.map(function(id){
+    if(MYL_NOT_OPEN[id]){ var m=mylModById(id)||{name:id}; return '<div class="myl-w myl-lock"><div class="myl-wh"><span>'+esc(m.name)+'</span><em class="myl-np">Not yet open</em></div><p class="myl-muted" style="margin:0">'+esc(MYL_NOT_OPEN[id])+'</p></div>'; }
+    return mylWidget(id,saved,D);
+  }).map(function(h,k){return '<div class="myl-cell" id="myl-t-'+mods[k]+'">'+h+'</div>';}).join('');
+
+  var side='<div class="myl-sl">Sections</div><button class="on" onclick="mylGoTile(\'top\')">Overview</button>'+mods.filter(function(id){return !!mylModById(id);}).map(function(id){return '<button onclick="mylGoTile(\''+id+'\')">'+esc(mylModById(id).name)+'</button>';}).join('');
+  var status='<div class="myl-status"><i></i>Saved in this browser. Accounts and subscriptions sync at launch.</div>';
+  var dash='<div class="myl-dash" id="myl-t-top"><nav class="myl-side" aria-label="Dashboard sections">'+side+'</nav><div class="myl-main">'+dh+gateHtml+addHtml+kpis+charts
+    +'<div class="myl-dgrid">'+grid+'</div>'
+    +(mods.length?'':'<p class="myl-muted" style="margin:0">Your dashboard is empty. Use Add to dashboard to choose what you see.</p>')
+    +status+'<p id="mylNote" class="myl-muted" hidden style="margin:0"></p></div></div>';
+
   var arts='<div class="myl-arts" id="mylArts">'
     +mylBand('more','More from the Ledger',more.map(function(a){return mylCardRail(a,'add');}).join(''),'Every latest story is already in your Ledger 360.',false)
     +'</div>';
 
   return crCss()+crBarMenu()+'<div class="about-hero-wrap">'+hero+'</div>'
-    +'<div class="myl-root'+(theme==='dark'?' dark':'')+'"><style>'+MYL_RAIL_CSS+MYL3_CSS+'</style>'
+    +'<div class="myl-root'+(theme==='dark'?' dark':'')+'"><style>'+MYL_RAIL_CSS+MYL3_CSS+'</style>'+MYL_DASH_CSS
     +sum
-    +'<div class="myl-wrap">'+top+gateHtml+addHtml+widgets+'<p id="mylNote" class="myl-muted" hidden style="margin:12px 0 0"></p></div>'
+    +'<div class="myl-wrap">'+dash+'</div>'
     +arts
     +'</div>'+mylFooterHTML();
 }
@@ -11250,7 +11350,7 @@ function sbSaveSession(s){try{localStorage.setItem(SB_SESSION_KEY,JSON.stringify
 function sbLoadSession(){try{return JSON.parse(localStorage.getItem(SB_SESSION_KEY)||"null");}catch(e){return null;}}
 function sbClearSession(){try{localStorage.removeItem(SB_SESSION_KEY);}catch(e){}}
 function sbStoreTokens(j){var s={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Date.now()+((j.expires_in||3600)*1000),user:j.user};sbSaveSession(s);return s;}
-function sbUserFromSession(s){var u=(s&&s.user)||{};var md=u.user_metadata||{};var nm=(md.name||"").trim()||((u.email||"Member").split("@")[0]);return {name:nm,email:u.email||"",member:true,id:u.id||""};}
+function sbUserFromSession(s){var u=(s&&s.user)||{};var md=u.user_metadata||{};var nm=(md.name||"").trim()||((u.email||"Member").split("@")[0]);return {name:nm,email:u.email||"",member:true,id:u.id||"",created:u.created_at||""};}
 function sbSignUp(name,email,password,newsletter,extra){
   var data=Object.assign({name:name,newsletter:!!newsletter},extra||{});
   return fetch(SB_URL+"/auth/v1/signup",{method:"POST",headers:sbHeaders(),body:JSON.stringify({email:email,password:password,data:data})})
