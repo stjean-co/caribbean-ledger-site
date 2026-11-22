@@ -10496,6 +10496,7 @@ const LEADERS=[
    'His discipline is economics and finance. His background includes financial modeling on a middle-market mergers and acquisitions transaction and a restructuring engagement in healthcare consulting.',
    'He served as Chief Financial Officer of the University of Missouri Investment Group, was selected for the Cornell Leadership Program in the top two percent of the business school, and founded RUSHFUEL, a food and beverage business on the University of Missouri campus. He brings analytical rigor to the Ledger\'s read on how the wider world reaches the region.'
   ]}
+,{id:"eb",name:"Earl Bousquet",title:"Journalist",mono:"EB",img:"/img/earl-bousquet-grey.jpg",advisorOnly:true,lead:"Veteran Saint Lucia-born Caribbean journalist of fifty years standing.",bio:["Earl Bousquet is a freelance journalist and veteran Saint Lucia-born Caribbean journalist of fifty years standing.","He is a Communications Adviser to Saint Lucia Prime Minister Philip J. Pierre, and a former Press Secretary to former Prime Minister Dr Kenny D. Anthony."]},{id:"rg",name:"Dr. Rawlinson Isaac",title:"Banker and Former General Manager, The Bank of Nevis",mono:"RI",img:"/img/rawlinson-isaac-grey.jpg",advisorOnly:true,lead:"Former General Manager of The Bank of Nevis and builder of Bank of Nevis International.",bio:["Dr. Rawlinson Isaac is a banker and development leader from Nevis. He managed the Nevis branch of the St. Kitts-Nevis-Anguilla National Bank from 1983 to 1990, then served as General Manager of The Bank of Nevis Limited from 1990 to 2006, where he built Bank of Nevis International and led the bank past 200 million Eastern Caribbean dollars in assets.","He spent 22 years on the bank's board, six of them as chairman, and returned in 2023 as an Executive Director. He has recently earned a doctorate. His board service has also included the Eastern Caribbean Securities Exchange, the Eastern Caribbean Home Mortgage Bank, the Caribbean Credit Card Corporation, and West Indies Power (Nevis)."]}
 ];
 const leaderById={}; LEADERS.forEach(l=>leaderById[l.id]=l);
 /* ---------- Byline author portraits (Washington Post standard) ---------- */
@@ -10580,8 +10581,8 @@ function leadershipBody(){
    {t:'Head of Advertising and Partnerships',n:'Leads sponsorship, advertising and partner relationships across the region.'}
   ];
   const advisors=LEADERS.map(leaderCard).join('')
-    +[1,2,3].map(()=>soonCard('Board of Advisors seat','An independent advisor, to be named once the appointment is confirmed.')).join('');
-  const management=LEADERS.map(leaderCard).join('')+soon.map(s=>soonCard(s.t,s.n)).join('');
+    +[1].map(()=>soonCard('Board of Advisors seat','An independent advisor, to be named once the appointment is confirmed.')).join('');
+  const management=LEADERS.filter(l=>!l.advisorOnly).map(leaderCard).join('')+soon.map(s=>soonCard(s.t,s.n)).join('');
   return crCss()+css+crBarMenu()+crHero('Leadership','The people leading The Caribbean Ledger.',"The President and CEO, the editors and the team building the region's publication of record. Biographies open from each card below.",'/img/leadership-hero-team-hands.jpg')
    +'<div class="lp3-wrap"><div class="lp3-inner">'
    +'<section class="lp3-sec"><h2 class="lp2-h2">Board of Advisors</h2><div class="lp2-grid">'+advisors+'</div></section>'
