@@ -5942,16 +5942,23 @@ function flipPick(sec){
   var hit=list.filter(function(f){return sec==='Global Lens'?f.sec==='Global Lens':true;});
   return hit[0]||list[0]||null;
 }
+/* The viewer box has a fixed aspect ratio, so the slot never changes height while the flip loads or turns. */
 function flipSlot(sec){
   var F=flipPick(sec);
-  var css='<style>.flipslot{display:flex;flex-direction:column;margin-top:12px}.flipslot-k{font-family:Inter,sans-serif;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9E1B32;margin-bottom:10px}.flipslot-box{position:relative;width:100%;height:0;padding-bottom:calc(125% + 58px);background:#F4EEDD;border:1px solid #DDD5C4;overflow:hidden}.flipslot-box iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0;display:block}.flipslot-h{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:19px;line-height:1.16;color:var(--ink);margin:12px 0 0;cursor:pointer}.flipslot-d{font-family:"Source Serif 4",Georgia,serif;font-size:14.5px;line-height:1.42;color:#4a463d;margin:8px 0 0}.flipslot-l{font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-top:10px;text-decoration:none;border-bottom:1px solid var(--ink);align-self:flex-start;padding-bottom:2px}</style>';
+  var css='<style>.flipslot{display:flex;flex-direction:column;margin:0 0 26px}.flipslot-box{position:relative;width:100%;height:0;padding-bottom:calc(125% + 58px);background:#F4EEDD;border:1px solid #DDD5C4;overflow:hidden}.flipslot-box iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0;display:block;overflow:hidden}.flipslot-k{font-family:Inter,sans-serif;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9E1B32;margin-top:12px}.flipslot-h{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:19px;line-height:1.16;color:var(--ink);margin:8px 0 0;cursor:pointer}.flipslot-d{font-family:"Source Serif 4",Georgia,serif;font-size:14.5px;line-height:1.42;color:#4a463d;margin:8px 0 0}.flipslot-l{font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-top:10px;text-decoration:none;border-bottom:1px solid var(--ink);align-self:flex-start;padding-bottom:2px}</style>';
   if(!F) return css+'<div class="flipslot"><div class="flipslot-k">Flip edition</div><p class="flipslot-d">The next flip edition lands here. The desk is preparing it.</p></div>';
   var src=F.src;
-  return css+'<div class="flipslot"><div class="flipslot-k">Flip edition'+(F.eyebrow?' &middot; '+flipEsc(F.eyebrow):'')+'</div>'
-    +'<div class="flipslot-box"><iframe src="'+src+'?embed=1" title="'+flipEsc(F.headline)+'" loading="lazy" allow="fullscreen"></iframe></div>'
+  return css+'<div class="flipslot"><div class="flipslot-box"><iframe src="'+src+'?embed=1" title="'+flipEsc(F.headline)+'" allow="fullscreen"></iframe></div>'
+    +'<div class="flipslot-k">Flip edition'+(F.eyebrow?' &middot; '+flipEsc(F.eyebrow):'')+'</div>'
     +'<div class="flipslot-h" onclick="window.open(\''+src+'\',\'_blank\')">'+flipEsc(F.headline)+'</div>'
     +'<p class="flipslot-d">'+flipEsc(F.stand)+'</p>'
     +'<a class="flipslot-l" href="'+src+'" target="_blank" rel="noopener">Read the full flip edition</a></div>';
+}
+/* Static ad pockets: fixed banner placeholders that fill the empty space at the foot of a stretched column. No rotation, no motion. */
+function adPocket(){
+  var box=function(t){return '<div class="adp-b"><span class="adp-l">Advertisement</span><span class="adp-t">'+t+'</span><a onclick="go(\'advertise\')">Book this space</a></div>';};
+  return '<style>.adp{flex:1 1 auto;display:flex;flex-direction:column;gap:12px;margin-top:22px;min-height:0}.adp-b{flex:1 1 0;min-height:112px;border:1px solid #DDD5C4;background:#FBF6E9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px;text-align:center}.adp-l{font-family:Inter,sans-serif;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}.adp-t{font-family:Fraunces,Georgia,serif;font-size:16px;line-height:1.2;color:var(--ink)}.adp-b a{font-family:Inter,sans-serif;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);cursor:pointer;border-bottom:1px solid var(--ink);margin-top:2px}</style>'
+    +'<div class="adp">'+box('Banner placeholder, top')+box('Banner placeholder, foot')+'</div>';
 }
 function homeView(scope){
   var GS=(scope==='global');
@@ -6212,8 +6219,8 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
     return CSS + extraCSS + glCSS + '<div class="fthome fth-gl">'
       + '<section class="fth-hero">'
       +   '<div class="fth-col fth-ltext">'+flipSlot('Global Lens')+'</div>'
-      +   '<div class="fth-col fth-lead">'+leadMediaHTML+'</div>'
-      +   '<div class="fth-col fth-rcol">'+inChairRail()+'</div>'
+      +   '<div class="fth-col fth-lead">'+leadMediaHTML+adPocket()+'</div>'
+      +   '<div class="fth-col fth-rcol">'+inChairRail()+adPocket()+'</div>'
       + '</section>'
       + rotBanner()
       + glBandsHTML
@@ -6231,12 +6238,12 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
   var _ltFirstHTML = _ltFirst ? ('<div class="fth-first"><div class="fth-ep-cov" onclick="open_(\''+_ltFirst.id+'\')">'+coverArt(_ltFirst)+'</div><span class="fth-eb">'+esc2(_ltFirst.sec||'Feature')+'</span><h3 onclick="open_(\''+_ltFirst.id+'\')">'+esc2(_ltFirst.headline)+'</h3></div>') : '';
   var editorsPicksHTML = '<style>.fth-ep-cov{position:relative;aspect-ratio:4/3;overflow:hidden;background:#e7dfd0;cursor:pointer;margin-top:12px}.fth-ep-cov>*{position:absolute;inset:0;width:100%;height:100%}.fth-ep-cov img{object-fit:cover}.fth-ep h3{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:19px;line-height:1.16;color:var(--ink);margin:10px 0 0;cursor:pointer}.fth-ep .fth-eb{margin-top:12px}.fth-inchair{margin:26px 0 8px}</style>'
     + (_epArt?'<div class="fth-h">Editor\'s picks</div><div class="fth-ep-cov" onclick="open_(\''+_epArt.id+'\')">'+coverArt(_epArt)+'</div><span class="fth-eb">'+esc2(_epArt.sec||'Opinion')+' · '+esc2(_epArt.byline||'The Caribbean Ledger')+'</span><h3 onclick="open_(\''+_epArt.id+'\')">'+esc2(_epArt.headline)+'</h3>':'')
-    + flipSlot('home');
-  return CSS + extraCSS + '<style>.fthome .fth-hero .fth-ltext .fth-subpair{display:block!important}.fthome .fth-hero .fth-lead .fth-bigread{margin-top:22px!important}.fthome .fth-hero{align-items:stretch}.fthome .fth-hero .fth-lead{display:flex!important;flex-direction:column!important}.fthome .fth-hero .fth-lead .fth-bigread{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important}.fthome .fth-hero .fth-rcol,.fthome .fth-hero .fth-ep{display:flex!important;flex-direction:column!important}.fthome .fth-hero .fth-ep>.fth-mr-wrap{margin-top:auto}.fthome .fth-hero .fth-ep .fth-mr{flex:1 1 0;min-height:0}.fthome .fth-hero .fth-ltext{display:flex!important;flex-direction:column!important}.fthome .fth-hero .fth-ltext .spbk{flex:1 1 auto}.fthome .fth-hero .fth-lead .fth-lead-cov{flex:0 0 auto!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important}</style><div class="fthome">'
+    ;
+  return CSS + extraCSS + '<style>.fthome .fth-hero .fth-ltext .fth-subpair{display:block!important}.fthome .fth-hero .fth-lead .fth-bigread{margin-top:22px!important}.fthome .fth-hero{align-items:stretch}.fthome .fth-hero .fth-lead{display:flex!important;flex-direction:column!important}.fthome .fth-hero .fth-lead .fth-bigread{flex:0 0 auto!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important}.fthome .fth-hero .fth-rcol,.fthome .fth-hero .fth-ep{display:flex!important;flex-direction:column!important}.fthome .fth-hero .fth-ep>.fth-mr-wrap{margin-top:auto}.fthome .fth-hero .fth-ep .fth-mr{flex:1 1 0;min-height:0}.fthome .fth-hero .fth-ltext{display:flex!important;flex-direction:column!important}.fthome .fth-hero .fth-ltext .spbk{flex:0 0 auto}.fthome .fth-hero .fth-lead .fth-lead-cov{flex:0 0 auto!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important}</style><div class="fthome">'
     + '<section class="fth-hero">'
-    +   '<div class="fth-col fth-ltext"><style>.fth-ltext .fth-first h3{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:19px;line-height:1.16;color:var(--ink);margin:10px 0 0;cursor:pointer}.fth-ltext .fth-first .fth-eb{display:block;margin-top:12px}.fth-ltext .spbk{margin-top:22px}.fth-ltext .fth-first .fth-ep-cov{width:calc(clamp(228px,22vw,270px) - clamp(14px,1.6vw,26px));max-width:100%}@media(max-width:1000px){.fth-ltext .fth-first .fth-ep-cov{width:100%}}</style><div class="fth-h">Top stories</div>'+_ltFirstHTML+heroLeftArts.slice(1).map(tstory).join('')+sportBracketPanel()+'</div>'
-    +   '<div class="fth-col fth-lead">'+leadMediaHTML+'</div>'
-    +   '<div class="fth-col fth-ep">'+editorsPicksHTML+'</div>'
+    +   '<div class="fth-col fth-ltext"><style>.fth-ltext .fth-first h3{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:19px;line-height:1.16;color:var(--ink);margin:10px 0 0;cursor:pointer}.fth-ltext .fth-first .fth-eb{display:block;margin-top:12px}.fth-ltext .spbk{margin-top:22px}.fth-ltext .fth-first .fth-ep-cov{width:calc(clamp(228px,22vw,270px) - clamp(14px,1.6vw,26px));max-width:100%}@media(max-width:1000px){.fth-ltext .fth-first .fth-ep-cov{width:100%}}</style><div class="fth-h">Top stories</div>'+_ltFirstHTML+heroLeftArts.slice(1).map(tstory).join('')+sportBracketPanel()+adPocket()+'</div>'
+    +   '<div class="fth-col fth-lead">'+leadMediaHTML+adPocket()+'</div>'
+    +   '<div class="fth-col fth-ep">'+flipSlot('home')+editorsPicksHTML+'</div>'
     + '</section>'
     + tvHomeBand()
     + '<div class="fth-inchair">'+inChairRail()+'</div>'
