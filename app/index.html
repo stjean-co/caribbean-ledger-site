@@ -11363,7 +11363,7 @@ var MYL_HERO3_CSS='<style>'
 +'.myl-secm-x{position:absolute;top:8px;right:12px;background:none;border:0;font-size:24px;line-height:1;cursor:pointer;color:var(--ink);padding:4px 8px}'
 +'.myl-secm .myl-xw{display:none}.myl-secm .myl-w{box-shadow:none;margin:0}.myl-secm .myl-wh{padding-right:30px}'
 +'.myl-root .myl-top{margin:14px clamp(12px,1.6vw,28px) 0;box-shadow:0 6px 18px rgba(11,26,51,.18)}'
-+'.myl-root .myl-dash{background:none;border:0;border-radius:0;margin:0;padding:12px clamp(12px,1.6vw,28px) 14px;}.myl-root .myl-dashwrap{margin:28px 0 0}.myl-root .myl-dtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;margin:0 clamp(12px,1.6vw,28px);padding:12px 16px;background:linear-gradient(120deg,#0b1a33 0%,#12345c 100%);border-radius:14px;color:#e8f1fb;box-shadow:0 10px 26px rgba(11,26,51,.22)}.myl-root .myl-dtop .myl-kpis{display:flex;gap:10px}.myl-root .myl-dtop .myl-kpi{min-width:140px}'
++'.myl-root .myl-dash{background:none;border:0;border-radius:0;margin:0;padding:12px clamp(12px,1.6vw,28px) 14px;}.myl-root .myl-dashwrap{margin:28px 0 0}.myl-root .myl-dtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;margin:0 clamp(12px,1.6vw,28px);padding:4px 0 2px;background:none;border-radius:0;color:var(--ink);box-shadow:none}.myl-root .myl-dtop .myl-kpis{display:flex;gap:10px}.myl-root .myl-dtop .myl-kpi{min-width:140px;background:var(--panel);border:1px solid var(--edge);color:var(--ink)}.myl-root .myl-dtop .myl-kpi span,.myl-root .myl-dtop .myl-kpi small{color:var(--mut)}.myl-root .myl-dtop .myl-kpi b{color:var(--ink)}.myl-root .myl-dtop .myl-kpi b.t{color:#B8860B}.myl-root .myl-dtop .myl-cta2{color:var(--ink);border:1px solid var(--edge);background:var(--panel)}'
 +'.myl-root .myl-dash .myl-side{border-radius:12px}'
 
 +'.myl-root .myl-arts{margin-top:30px!important;padding-top:24px!important;border-top:1px solid var(--edge)}'
@@ -11419,8 +11419,9 @@ function myLedgerBody(){
   var strip='<div class="myl-strip">'+(promo?'<div class="myl-hpromo"><span class="myl-hpromo-dot"></span><span>Included free on your account: Ledger Premium Digital, joined by November 30, 2026.</span></div>':(promoNote?'<div class="myl-hpromo"><span class="myl-hpromo-dot"></span><span>'+esc(promoNote)+'</span></div>':''))+stats+'</div>';
   var sumActs='<div class="myl-sum-acts"><button class="myl-cta" onclick="mylContinue()">Continue reading</button><button class="myl-cta2" onclick="go(\'subscribe\')">Plans and billing</button></div>';
   var dh='<div class="myl-dh"><div><div class="myl-kick">My Ledger 360 · Dashboard</div><div class="myl-hello">'+hello+'</div><div class="myl-meta">'+esc(dateStr)+' · '+esc(planLabel)+' · <span id="myl-sync-meta">'+(mylUid()?'Saved to your account':'Saved in this browser')+'</span></div></div>'
-    +'<div class="myl-acts"><div class="myl-seg" role="group" aria-label="Dashboard theme"><button class="'+(theme==='light'?'on':'')+'" onclick="mylSetTheme(\'light\')">Light</button><button class="'+(theme==='dark'?'on':'')+'" onclick="mylSetTheme(\'dark\')">Dark</button></div>'
-    +(CURRENT_USER?'<button class="myl-link" onclick="signOut();crAuthRefresh();go(\'myledger\')">Sign out</button>':'')+'</div></div>';
+    +'</div>';
+  var dhActs='<div class="myl-acts"><div class="myl-seg" role="group" aria-label="Dashboard theme"><button class="'+(theme==='light'?'on':'')+'" onclick="mylSetTheme(\'light\')">Light</button><button class="'+(theme==='dark'?'on':'')+'" onclick="mylSetTheme(\'dark\')">Dark</button></div>'
+    +(CURRENT_USER?'<button class="myl-link" onclick="signOut();crAuthRefresh();go(\'myledger\')">Sign out</button>':'')+'</div>';
 
   var gateHtml=gate?('<div class="myl-gate"><span><b>'+esc(gate.name)+' is not in your plan.</b> It is included in '+esc(MYL_LVL_NAME[gate.lvl])+'. Would you like to upgrade?</span><span><button class="myl-b2" onclick="go(\'subscribe\')">Upgrade to '+esc(MYL_LVL_SHORT[gate.lvl])+'</button> <button class="myl-link" onclick="mylGateDismiss()">Not now</button></span></div>'):'';
 
@@ -11494,7 +11495,7 @@ function myLedgerBody(){
     +'<button onclick="mylGoTile(\'match\')">Job matches</button>'+secLinks+sideBud;
   var status='';
   var hero='<div class="myl-top"><div class="myl-toprow">'+dh+'</div>'+strip+'</div>';
-  var dash='<div class="myl-dashwrap"><div class="myl-dtop">'+kpis+sumActs+'</div><div class="myl-dash" id="myl-t-top"><nav class="myl-side" aria-label="Dashboard sections">'+side+'</nav><div class="myl-main">'+gateHtml+sjmmHTML+charts
+  var dash='<div class="myl-dashwrap"><div class="myl-dtop">'+kpis+sumActs+dhActs+'</div><div class="myl-dash" id="myl-t-top"><nav class="myl-side" aria-label="Dashboard sections">'+side+'</nav><div class="myl-main">'+gateHtml+sjmmHTML+charts
     +newSec+status+'<p id="mylNote" class="myl-muted" hidden style="margin:0"></p></div></div></div>';
 
   var arts='<div class="myl-arts" id="mylArts">'
