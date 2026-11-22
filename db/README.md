@@ -17,7 +17,7 @@ This folder holds everything the database needs to run the careers site, the job
 
 Also in the repository: `.github/workflows/send-outbox.yml` runs the worker every five minutes.
 
-Run the SQL files in order: `001_schema.sql`, `002_access.sql`, `003_portal.sql`, `004_notifications.sql`, and on Supabase `supabase/005_resume_storage.sql`. The site's older schema files (`careers/jobs_schema.sql`, `careers/jobs_migration_v2.sql`) are superseded by these and can be ignored.
+Run the SQL files in order: `001_schema.sql`, `002_access.sql`, `003_portal.sql`, `004_notifications.sql`, on Supabase `supabase/005_resume_storage.sql`, and `013_member_ledger.sql` for My Ledger 360 member data. The site's older schema files (`careers/jobs_schema.sql`, `careers/jobs_migration_v2.sql`) are superseded by these and can be ignored.
 
 ## The tables
 
@@ -77,6 +77,10 @@ Email goes out for a matching new role (instant alerts), a daily or weekly diges
 Employers use the employer inbox (`employer_inbox`) to see applications to their roles, move them through viewed, shortlisted, or declined, and message candidates. The Ledger uses the role review page (`careers_review`) to approve or decline roles, which publishes them on the board and records the decision in the audit log.
 
 The page code calls the database only through `TCLDB` in the portal module. Changing hosts means changing that module, not every screen.
+
+## My Ledger 360 member data
+
+`013_member_ledger.sql` adds one table, `member_ledger`, with one row per member account. The row holds that member's saved My Ledger 360 workspace (watchlist, alerts, goals, budget and preferences) as a single JSON document. Row level security lets each signed-in member read and write only their own row, keyed by `auth.uid()`. The site pulls the row when a member opens My Ledger 360 and saves changes back a moment after each edit. Signed-out visitors keep a demo workspace stored in their own browser, and a member's local copy is cleared on sign-out.
 
 ## Tests
 
