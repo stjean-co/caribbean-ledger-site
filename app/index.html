@@ -11017,9 +11017,65 @@ function mylVisCounts(days){
 }
 function mylVisRange(P){ var r=String((P&&P.visRange)||'30'); return (r==='30'||r==='180'||r==='365')?r:'30'; }
 function mylSetVisRange(r){ var p=mylPrefs(); p.visRange=r; mylSetPrefs(p); var el=document.getElementById('myl-act'); if(!el) return; var y=window.scrollY; el.outerHTML=mylActCard(p); if(Math.abs(window.scrollY-y)>0) window.scrollTo(0,y); }
+var MYL_FX_CSS='<style>'
++'.myl-root .myl-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px;align-items:center;background:linear-gradient(120deg,#0b1a33 0%,#12345c 100%);border:1px solid #1d3558;border-radius:14px;padding:12px 14px;color:#e8f1fb;box-shadow:0 10px 26px rgba(11,26,51,.22);min-width:0}'
++'.myl-root .myl-top .myl-kick{color:#67e8f9}.myl-root .myl-top .myl-hello{color:#fff}.myl-root .myl-top .myl-meta{color:#9fb3cc}'
++'.myl-root .myl-top .myl-seg{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}.myl-root .myl-top .myl-seg button{color:#c9d7e8}.myl-root .myl-top .myl-seg button.on{background:#22d3ee;color:#0b1a33}'
++'.myl-root .myl-top .myl-link{color:#67e8f9}'
++'.myl-root .myl-kpis{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;min-width:0}'
++'.myl-root .myl-kpi{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:7px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;overflow:hidden}'
++'.myl-root .myl-kpi span{font:700 8px/1.2 JetBrains Mono,monospace;letter-spacing:.08em;text-transform:uppercase;color:#9fb3cc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}'
++'.myl-root .myl-kpi b{font:800 16px/1.1 Inter,Arial,sans-serif;color:#fff;margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}'
++'.myl-root .myl-kpi b.t{font-size:11px;color:#fde68a}'
++'.myl-root .myl-kpi small{font:500 9px/1.2 Inter,Arial,sans-serif;color:#67e8f9;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}'
++'.myl-root .myl-tc.myl-mp{background:linear-gradient(160deg,#0b1424 0%,#0f1d33 100%);border:1px solid #1d2b44;border-radius:14px;padding:12px 14px;box-shadow:0 10px 26px rgba(11,20,36,.22);color:#e8f1fb;flex:0 0 auto}'
++'.myl-root .myl-tc.myl-mp .myl-ct{color:#e8f1fb}.myl-root .myl-tc.myl-mp .myl-cap{color:#8a9bb8}'
++'.myl-mp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}'
++'.myl-mp-kick{font:800 14px/1.2 Inter,Arial,sans-serif;color:#e8f1fb;letter-spacing:.01em}'
++'.myl-mp-cap{font:500 11px/1.3 Inter,Arial,sans-serif;color:#8a9bb8;margin-top:2px}'
++'.myl-mp-st{display:flex;align-items:center;gap:8px;font:500 11px/1.2 Inter,Arial,sans-serif;color:#8a9bb8;flex-wrap:wrap}'
++'.myl-mp-st .myl-link{color:#67e8f9}'
++'.myl-mp-body{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;margin-top:8px;min-width:0}'
++'.myl-mp-lv{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:2px}'
++'.myl-mp-lv span{font:700 10px/1.2 JetBrains Mono,monospace;letter-spacing:.08em;text-transform:uppercase;color:#7f93b3}'
++'.myl-mp-lv b{font:800 26px/1.1 Inter,Arial,sans-serif;color:#22d3ee;font-variant-numeric:tabular-nums}'
++'.myl-mp-lv em{font:700 12px/1.2 Inter,Arial,sans-serif;font-style:normal}'
++'.myl-mp-h{font:700 10px/1.2 JetBrains Mono,monospace;letter-spacing:.08em;text-transform:uppercase;color:#7f93b3;margin-bottom:2px}'
++'.myl-mp-ix{display:grid;grid-template-columns:minmax(0,1fr) auto 62px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid #1d2b44}'
++'.myl-mp-ix b{display:block;font:700 12px/1.2 Inter,Arial,sans-serif;color:#e8f1fb}.myl-mp-ix small{display:block;font:500 10px/1.2 Inter,Arial,sans-serif;color:#7f93b3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
++'.myl-mp-ix .v{font:600 12px/1.2 JetBrains Mono,monospace;color:#e8f1fb;text-align:right}.myl-mp-ix .c{font:700 12px/1.2 Inter,Arial,sans-serif;text-align:right}'
++'.myl-mp-tiles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:10px;min-width:0}'
++'.myl-mp-t{background:#0f1a2e;border:1px solid #1d2b44;border-radius:9px;padding:6px 8px;min-width:0;overflow:hidden}'
++'.myl-mp-t span{display:block;font:700 8px/1.2 JetBrains Mono,monospace;letter-spacing:.08em;text-transform:uppercase;color:#7f93b3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
++'.myl-mp-t b{display:block;font:700 13px/1.3 Inter,Arial,sans-serif;color:#e8f1fb;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}'
++'.myl-mp-t b.pd{color:#fbbf24;font-size:11px}'
++'.myl-mp-t small{display:block;font:500 9px/1.2 Inter,Arial,sans-serif;color:#6f83a3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
++'.myl-root .myl-charts .myl-card{background:#ffffff;border:1px solid #dbe3ee;border-radius:14px;box-shadow:0 1px 2px rgba(15,27,45,.05),0 8px 20px rgba(15,27,45,.06);min-width:0}'
++'.myl-root .myl-charts .myl-ct{font:800 10px/1.2 JetBrains Mono,monospace;letter-spacing:.1em;text-transform:uppercase;color:#0e7490}'
++'.myl-root .myl-bc-t span{background:linear-gradient(180deg,#22d3ee 0%,#0e7490 100%);border-radius:5px 5px 0 0}'
++'.myl-root #myl-t-jobs,.myl-root #myl-t-match{background:#ffffff;border:1px solid #dbe3ee;border-radius:14px;box-shadow:0 1px 2px rgba(15,27,45,.05),0 8px 20px rgba(15,27,45,.06)}'
++'.myl-root #myl-t-jobs .myl-ct,.myl-root #myl-t-match .myl-ct{font:800 10px/1.2 JetBrains Mono,monospace;letter-spacing:.1em;text-transform:uppercase;color:#0e7490}'
++'.myl-root .myl-tc.myl-wxbox{border-radius:14px;box-shadow:0 8px 22px rgba(11,26,51,.22)}'
++'.myl-root .myl-fit{background:#d1fae5;color:#065f46;border-radius:999px;padding:3px 8px;font:700 11px/1 Inter,Arial,sans-serif}'
++'.myl-root.dark .myl-top{background:linear-gradient(120deg,#070f1f 0%,#0d2444 100%);border-color:#17304f}'
++'.myl-root.dark .myl-charts .myl-card,.myl-root.dark #myl-t-jobs,.myl-root.dark #myl-t-match{background:#0f1829;border-color:#1d2a40;box-shadow:0 8px 20px rgba(0,0,0,.35)}'
++'.myl-root.dark .myl-charts .myl-ct,.myl-root.dark #myl-t-jobs .myl-ct,.myl-root.dark #myl-t-match .myl-ct{color:#67e8f9}'
++'.myl-root.dark .myl-fit{background:rgba(16,185,129,.18);color:#6ee7b7}'
++'.myl-hpromo{max-width:1180px;margin:12px auto 0;padding:9px 16px;border-radius:999px;background:linear-gradient(90deg,#0b1a33 0%,#12345c 100%);color:#e8f1fb;font:600 12px/1.4 Inter,Arial,sans-serif;display:flex;align-items:center;gap:10px;box-sizing:border-box;width:calc(100% - 32px);box-shadow:0 8px 22px rgba(11,26,51,.2)}'
++'.myl-hpromo-dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.2);flex:none}'
++'.myl-root .myl-top .myl-dh{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;min-width:0}'
++'.myl-root .myl-top .myl-hello{color:#fff;font:800 20px/1.2 Georgia,serif;margin-top:2px}.myl-root .myl-top .myl-kick{font:700 10px/1.2 JetBrains Mono,monospace;letter-spacing:.12em;text-transform:uppercase;color:#67e8f9}'
++'.myl-root .myl-top .myl-meta{color:#9fb3cc;font:500 11px/1.3 Inter,Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}'
++'.myl-root .myl-top .myl-acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:0}.myl-root .myl-top .myl-seg button:not(.on){color:#c9d7e8}'
++'.myl-root .myl-top .myl-dh{display:flex!important;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 12px}'
++'.myl-root .myl-bc-t{height:44px!important;background:#e8f0f6!important}.myl-root.dark .myl-bc-t{background:#1a2538!important}.myl-root .myl-main{gap:8px!important}'
++'.myl-root .myl-charts .myl-card{padding:10px 12px}.myl-mp-ix{padding:4px 0}.myl-mp-tiles{margin-top:8px}.myl-mp-t{padding:5px 7px}.myl-jr{padding:3px 0}.myl-root #myl-t-jobs .myl-bigN{font-size:28px;margin:2px 0}.myl-root #myl-t-jobs .myl-cap,.myl-root #myl-t-match .myl-cap{margin-bottom:2px}.myl-root #myl-t-match .myl-jr b{font-size:12px}'
++'.myl-root .myl-tc.myl-wxbox .myl-wxc,.myl-wxc{padding:7px 9px}.myl-root .myl-top{padding:10px 14px}'
++'@media (max-width:900px){.myl-top{grid-template-columns:minmax(0,1fr)}.myl-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.myl-mp-body{grid-template-columns:minmax(0,1fr)}.myl-mp-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}'
++'</style>';
 function mylVBars(items){
   var max=Math.max.apply(null,items.map(function(i){return i[1];}).concat([1]));
-  return '<div class="myl-bcw">'+items.map(function(i){var h=Math.max(2,Math.round(i[1]/max*64));
+  return '<div class="myl-bcw">'+items.map(function(i){var h=Math.max(2,Math.round(i[1]/max*44));
     return '<div class="myl-bc" style="cursor:pointer" title="Open '+esc(i[3])+'" onclick="go(\''+i[2]+'\')"><div class="myl-bc-v">'+esc(String(i[1]))+'</div><div class="myl-bc-t"><span style="height:'+h+'px"></span></div><div class="myl-bc-l">'+esc(i[0])+'</div></div>';}).join('')+'</div>';
 }
 function mylActCard(P){
@@ -11027,8 +11083,8 @@ function mylActCard(P){
   MYL_LEDGER.forEach(function(x){vtotal+=vc[x.k];});
   var top=MYL_LEDGER.map(function(x,i){return {x:x,v:vc[x.k],i:i};}).sort(function(a,b){return (b.v-a.v)||(a.i-b.i);}).slice(0,4);
   var seg='<div class="myl-seg myl-seg-s" role="group" aria-label="Activity period">'+['30','180','365'].map(function(o){return '<button class="'+(vr===o?'on':'')+'" onclick="mylSetVisRange(\''+o+'\')">'+MYL_VIS_LBL[o]+'</button>';}).join('')+'</div>';
-  var cap=vtotal?(vtotal+' visits in '+MYL_VIS_CAP[vr]+'.'):'No visits yet. Open a section to begin.';
-  var bars=vtotal?mylVBars(top.map(function(t){return [t.x.k==='Lifestyle & Arts'?'Life & Arts':t.x.k,t.v,t.x.key,t.x.k];})):'';
+  var cap=vtotal?(vtotal+' visits in '+MYL_VIS_CAP[vr]+'.'):'Indicative sample. Your reading fills this in.';
+  var bars=vtotal?mylVBars(top.map(function(t){return [t.x.k==='Lifestyle & Arts'?'Life & Arts':t.x.k,t.v,t.x.key,t.x.k];})):mylVBars([['Markets',38,'markets','Markets'],['Economy',26,'economy','Economy'],['Policy',17,'policy','Policy'],['Life & Arts',11,'lifestyle','Life & Arts']]);
   return '<div class="myl-card" id="myl-act"><div class="myl-ct">Your Ledger activity</div>'+seg+'<div class="myl-cap">'+esc(cap)+'</div>'+bars+'</div>';
 }
 
@@ -11070,24 +11126,44 @@ function mylHomeWx(){
     .catch(function(){ el.textContent='Forecast unavailable right now.'; });
 }
 function mylOpenJob(id){ go('jobs'); setTimeout(function(){ try{ jobsSelect(id); }catch(e){} },350); }
+function mylSjmmSvg(vals,dates){
+  var n=vals.length; if(n<2) return '';
+  var W=640,H=150,pl=52,pr=14,pt=12,pb=22;
+  var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals),pad=((mx-mn)*0.08)||1; mn-=pad; mx+=pad;
+  var X=function(i){return pl+i/(n-1)*(W-pl-pr);}, Y=function(v){return pt+(1-(v-mn)/(mx-mn))*(H-pt-pb);};
+  var pts=vals.map(function(v,i){return X(i).toFixed(1)+','+Y(v).toFixed(1);});
+  var line='M'+pts.join(' L');
+  var area=line+' L'+X(n-1).toFixed(1)+','+(H-pb)+' L'+X(0).toFixed(1)+','+(H-pb)+' Z';
+  var grid='';
+  for(var g=0;g<=4;g++){ var gv=mn+(mx-mn)*g/4, gy=Y(gv).toFixed(1);
+    grid+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+gy+'" y2="'+gy+'" stroke="#1d2b44" stroke-width="1"/><text x="'+(pl-8)+'" y="'+(+gy+4)+'" text-anchor="end" font-size="11" fill="#6f83a3" font-family="JetBrains Mono,monospace">'+gv.toFixed(1)+'</text>'; }
+  var lx=X(n-1).toFixed(1), ly=Y(vals[n-1]).toFixed(1);
+  var xl='<text x="'+pl+'" y="'+(H-6)+'" font-size="11" fill="#6f83a3" font-family="JetBrains Mono,monospace">'+esc(dates[0]||'')+'</text>'
+    +'<text x="'+(W-pr)+'" y="'+(H-6)+'" text-anchor="end" font-size="11" fill="#6f83a3" font-family="JetBrains Mono,monospace">'+esc(dates[n-1]||'')+'</text>';
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="JSE Main Index, indicative" style="width:100%;height:auto;display:block">'
+    +'<defs><linearGradient id="mylSjG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".38"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient></defs>'
+    +grid+'<path d="'+area+'" fill="url(#mylSjG)"/><path d="'+line+'" fill="none" stroke="#22d3ee" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'
+    +'<circle cx="'+lx+'" cy="'+ly+'" r="4.5" fill="#22d3ee" stroke="#0b1424" stroke-width="2"/>'+xl+'</svg>';
+}
 function mylSjmmInner(){
   var ex=MD_DATA.exch||{}, dates=MD_DATA.dates||[];
-  var comp=sjmmComposite(), lvl=sjLevel(comp), cd=chgDay(comp);
-  var stamp=sjFeedAsOf()?('Close, '+esc(sjFeedAsOf())):('Indicative, through '+esc(dates.length?dates[dates.length-1]:''));
+  var jse=ex.jse||[], n=jse.length;
+  var lastJ=n?jse[n-1]:null, dJ=n>1?chgDay(jse):0;
+  var up=function(x){return x>=0?'#34d399':'#fb7185';};
   var sg=function(x){return (x>=0?'+':'')+x.toFixed(2)+'%';};
-  var up=function(x){return x>=0?'#3ddc97':'#ff6b6b';};
-  var exRows=[['JSE','Jamaica',ex.jse],['TTSE','Trinidad and Tobago',ex.ttse],['BSE','Barbados',ex.bse],['ECSE','East Caribbean',ex.ecse],['GASCI','Guyana',ex.gasci]].map(function(r){
-    var v=r[2]||[], last=v.length?v[v.length-1]:null, d=v.length>1?chgDay(v):0;
-    return '<div class="myl-mp-r"><span><b>'+r[0]+'</b><small>'+esc(r[1])+'</small></span><span class="n">'+(last!=null?fmtLvl(last):'pending')+'</span><span class="d" style="color:'+up(d)+'">'+(last!=null?sg(d):'')+'</span></div>';
+  var stamp=sjFeedAsOf()?('Close, '+esc(sjFeedAsOf())):('Indicative, through '+esc(dates.length?dates[dates.length-1]:''));
+  var idx=[['JSE','Jamaica',ex.jse],['TTSE','Trinidad and Tobago',ex.ttse],['BSE','Barbados',ex.bse],['ECSE','East Caribbean',ex.ecse]].map(function(r){
+    var v=r[2]||[], l=v.length?v[v.length-1]:null, d=v.length>1?chgDay(v):0;
+    return '<div class="myl-mp-ix"><span><b>'+r[0]+'</b><small>'+esc(r[1])+'</small></span><span class="v">'+(l!=null?fmtLvl(l):'–')+'</span><span class="c" style="color:'+up(d)+'">'+(l!=null?sg(d):'')+'</span></div>';
   }).join('');
-  var rates='<div class="myl-mp-g">'+['BOJ','CBOB','CBTT','CBB'].map(function(c){return '<div class="myl-mp-pg"><span>'+c+'</span><b>pending</b></div>';}).join('')+'</div>';
-  var fx=['XCD','JMD','TTD'].map(function(c){var f=MYL_FX.filter(function(x){return x[0]===c;})[0];return f?'<div class="myl-mp-pr"><span>USD / '+c+'</span><b>'+f[2].toLocaleString('en-US',{maximumFractionDigits:2})+'</b></div>':'';}).join('');
-  return '<div class="myl-mp-top"><div><div class="myl-mp-kick">Market position</div><div class="myl-mp-cap">Daily close from the St. Jean terminal. Member bonus.</div></div><div class="myl-mp-st">'+sjStatusPill('9px')+'<span>'+stamp+'</span><button class="myl-link" onclick="go(\'marketwatch\')">Open terminal</button></div></div>'
-    +'<div class="myl-mp-body">'
-    +'<div class="myl-mp-hero"><span>SJMM 100</span><b>'+fmtLvl(lvl)+'</b><em style="color:'+up(cd)+'">'+sg(cd)+' on the day</em><div class="myl-mp-spark">'+mdSparkSVG(rngV(comp))+'</div></div>'
-    +'<div><div class="myl-mp-h">Caribbean exchanges</div>'+exRows+'</div>'
-    +'<div><div class="myl-mp-h">Policy rates</div>'+rates+'<div class="myl-mp-h" style="margin-top:8px">FX per US$, indicative</div>'+fx+'</div>'
-    +'</div>';
+  var fxRate=function(c){var f=MYL_FX.filter(function(x){return x[0]===c;})[0]; return f?f[2].toLocaleString('en-US',{maximumFractionDigits:2}):'–';};
+  var tile=function(lab,val,sub,pend){return '<div class="myl-mp-t"><span>'+esc(lab)+'</span><b'+(pend?' class="pd"':'')+'>'+val+'</b><small>'+esc(sub)+'</small></div>';};
+  var tiles=tile('BOJ','Pending','Policy rate',1)+tile('CBOB','Pending','Policy rate',1)+tile('CBTT','Pending','Policy rate',1)+tile('CBB','Pending','Policy rate',1)
+    +tile('USD / JMD',fxRate('JMD'),'Indicative')+tile('USD / TTD',fxRate('TTD'),'Indicative')+tile('USD / XCD',fxRate('XCD'),'Peg, indicative')+tile('USD / BBD',fxRate('BBD'),'Peg, indicative');
+  return '<div class="myl-mp-top"><div><div class="myl-mp-kick">SJMM · Market position</div><div class="myl-mp-cap">Caribbean markets, daily close. Member bonus.</div></div><div class="myl-mp-st">'+sjStatusPill('9px')+'<span>'+stamp+'</span></div></div>'
+    +'<div class="myl-mp-body"><div class="myl-mp-chart"><div class="myl-mp-lv"><span>Jamaica · JSE Main Index</span><b>'+(lastJ!=null?fmtLvl(lastJ):'–')+'</b><em style="color:'+up(dJ)+'">'+sg(dJ)+' on the day</em></div>'+mylSjmmSvg(jse,dates)+'</div>'
+    +'<div class="myl-mp-ixs"><div class="myl-mp-h">Caribbean indices</div>'+idx+'</div></div>'
+    +'<div class="myl-mp-tiles">'+tiles+'</div>';
 }
 function mylSjmmPaint(){ var el=document.getElementById('myl-sjmm-box'); if(!el) return; try{ el.innerHTML=mylSjmmInner(); }catch(e){} }
 function mylSjmmSync(){ try{ sjLoadFeed(function(){ mylSjmmPaint(); }); }catch(e){ mylSjmmPaint(); } }
@@ -11149,7 +11225,6 @@ function myLedgerBody(){
     +'<div class="myl-sum-acts"><button class="myl-cta" onclick="mylContinue()">Continue reading</button><button class="myl-cta2" onclick="go(\'subscribe\')">Plans and billing</button></div></div>';
 
   var dh='<div class="myl-dh"><div><div class="myl-kick">Dashboard</div><div class="myl-hello">Good '+greet+', '+esc(first)+'</div><div class="myl-meta">'+esc(dateStr)+' · '+esc(planLabel)+' · Saved in this browser</div></div>'
-    +(promoNote?'<div class="myl-promo">'+esc(promoNote)+'</div>':'')
     +'<div class="myl-acts"><div class="myl-seg" role="group" aria-label="Dashboard theme"><button class="'+(theme==='light'?'on':'')+'" onclick="mylSetTheme(\'light\')">Light</button><button class="'+(theme==='dark'?'on':'')+'" onclick="mylSetTheme(\'dark\')">Dark</button></div>'
     +(CURRENT_USER?'<button class="myl-link" onclick="signOut();crAuthRefresh();go(\'myledger\')">Sign out</button>':'')+'</div></div>';
 
@@ -11168,7 +11243,7 @@ function myLedgerBody(){
   var kpi=function(l,v,sub,txt){return '<div class="myl-kpi"><span>'+esc(l)+'</span><b'+(txt?' class="t"':'')+'>'+v+'</b><small>'+esc(sub)+'</small></div>';};
   var left=(budget.inc||0)-((budget.cats||[]).reduce(function(t,v){return t+(v||0);},0))-(budget.save||0);
   var kpis='<div class="myl-kpis">'+kpi('Saved stories',saved.length,'in your list')+kpi('Topics',follows.length,'shape Latest')+kpi('Newsletters',nlCount,'sent to inbox')+kpi('Goals',goalsN,'in Goals')
-    +kpi('Monthly left',budget.inc?(left<0?'-':'')+mylMoney(Math.abs(left)):'Not set','from Budget',!budget.inc)+kpi('Plan',esc(planLabel),promo?'free for you':'membership',true)+'</div>';
+    +kpi('Monthly left',budget.inc?(left<0?'-':'')+mylMoney(Math.abs(left)):'Not set','from Budget',!budget.inc)+kpi('Plan',esc(promo?'Premium':planLabel),promo?'free for you':'membership',true)+'</div>';
 
   var pc={}; saved.forEach(function(a){var k=mylLedgerPillar(a); pc[k]=(pc[k]||0)+1;});
   var parts=MYL_LEDGER.map(function(x){return [x.k,pc[x.k]||0,x.c];});
@@ -11176,7 +11251,7 @@ function myLedgerBody(){
   var actCard=mylActCard(P);
   var bInc=budget.inc||0, bSave=budget.save||0, bLeft=bInc-spend-bSave;
   var budBody=bInc>0?mylHBars([['Income',bInc,'#B89849',null,mylMoney(bInc)],['Spending',spend,'#3f7fa6',null,mylMoney(spend)],['Savings',bSave,'#2f7d5b',null,mylMoney(bSave)],['Left over',Math.max(0,bLeft),'#8a5bb5',null,(bLeft<0?'-':'')+mylMoney(Math.abs(bLeft))]],bInc)
-    :'<div class="myl-empty">Enter your income and spending in the Budget Builder to see your month.</div>';
+    :'<div class="myl-empty">Add your income and spending in Budget Builder.</div>';
   var budCard='<div class="myl-card"><div class="myl-ct">This month’s budget</div><div class="myl-cap">From the Budget Builder.</div>'+budBody
     +'<div class="myl-cap" style="margin:8px 0 0"><button class="myl-link" onclick="mylOpenBudget()">Open Budget Builder</button></div></div>';
   var charts='<div class="myl-charts">'
@@ -11184,7 +11259,7 @@ function myLedgerBody(){
     +actCard+budCard+'</div>';
 
   var sjmmHTML='<div class="myl-tc myl-mp" id="myl-t-sjmm"><div id="myl-sjmm-box">'+mylSjmmInner()+'</div></div>';
-  var wxHTML='<div class="myl-tc myl-wxbox" id="myl-t-weather"><div class="myl-ct">Your weather</div><div class="myl-cap">Your location and background follow the Weather page.</div>'
+  var wxHTML='<div class="myl-tc myl-wxbox" id="myl-t-weather"><div class="myl-ct">Your weather</div>'
     +'<div class="myl-wx-cards" id="myl-wx-cards" onclick="go(\'weather\')" title="Open the Weather page"></div>'
     +'<div class="myl-wx-f"><span id="myl-wx-state" data-thr="60">Checking the forecast</span><span><em id="myl-wx-pill" class="myl-st watch" style="display:none">Watching</em> <button class="myl-link" onclick="go(\'weather\')">Open Weather</button></span></div></div>';
 
@@ -11210,7 +11285,7 @@ function myLedgerBody(){
     +(profileOn?'<div class="myl-cap">Matched to your profile.</div>':'<div class="myl-cap">Following your topics. <button class="myl-link" onclick="go(\'jobs_profile\')">Complete your profile</button> for sharper matches.</div>')
     +jobRows+'</div>';
 
-  var newSec='<div class="myl-sec2">'+sjmmHTML+'<div class="myl-r2">'+wxHTML+appsHTML+matchHTML+'</div></div>';
+  var newSec='<div class="myl-sec2"><div class="myl-r2">'+wxHTML+appsHTML+matchHTML+'</div></div>';
   setTimeout(function(){ mylSjmmSync(); mylWxInit(); mylHomeWx(); mylDailyTick(); },300);
 
   var side='<div class="myl-sl">Sections</div><button class="on" onclick="mylGoTile(\'top\')">Overview</button>'
@@ -11219,15 +11294,15 @@ function myLedgerBody(){
     +'<button onclick="mylGoTile(\'jobs\')">Jobs applied</button>'
     +'<button onclick="mylGoTile(\'match\')">Job matches</button>';
   var status='';
-  var dash='<div class="myl-dash" id="myl-t-top"><nav class="myl-side" aria-label="Dashboard sections">'+side+'</nav><div class="myl-main">'+dh+gateHtml+kpis+charts
+  var dash='<div class="myl-dash" id="myl-t-top"><nav class="myl-side" aria-label="Dashboard sections">'+side+'</nav><div class="myl-main"><div class="myl-top">'+dh+kpis+'</div>'+gateHtml+sjmmHTML+charts
     +newSec+status+'<p id="mylNote" class="myl-muted" hidden style="margin:0"></p></div></div>';
 
   var arts='<div class="myl-arts" id="mylArts">'
     +mylBand('more','More from the Ledger',more.map(function(a){return mylCardRail(a,'add');}).join(''),'Every latest story is already in your Ledger 360.',false)
     +'</div>';
 
-  return crCss()+crBarMenu()+'<div class="about-hero-wrap">'+hero+'</div>'
-    +'<div class="myl-root'+(theme==='dark'?' dark':'')+'"><style>'+MYL_RAIL_CSS+MYL3_CSS+'</style>'+MYL_DASH_CSS
+  return crCss()+crBarMenu()+'<div class="about-hero-wrap">'+hero+'</div>'+(promoNote?'<div class="myl-hpromo"><span class="myl-hpromo-dot"></span><span>'+esc(promoNote)+'</span></div>':'')
+    +'<div class="myl-root'+(theme==='dark'?' dark':'')+'"><style>'+MYL_RAIL_CSS+MYL3_CSS+'</style>'+MYL_DASH_CSS+MYL_FX_CSS
     +sum
     +'<div class="myl-wrap">'+dash+'</div>'
     +arts
