@@ -10398,6 +10398,7 @@ function glBucket(a){ var s=((a.sub||'')+' '+(a.eyebrow||'')+' '+(a.headline||''
   return 'World';
 }
 function landView(key,subSel){
+  try{mylTrackVisit(key);}catch(e){}
   subSel=subSel||null;
   const L=LAND[key];
   let items=[];
@@ -10894,6 +10895,7 @@ var MYL_DASH_CSS='<style>'
 +'.myl-dash .myl-w .myl-wh{font:700 10px/1.2 Inter,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#B89849;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:6px}'
 +'.myl-dash .myl-lock{opacity:.6;background:#f4f2ec}.myl-dash .myl-lock .myl-wh{flex-direction:column;align-items:flex-start}'
 +'.myl-dash .myl-w input{width:84px!important;max-width:44%!important;box-sizing:border-box;font-size:12px!important;padding:4px 6px!important}'
++'.myl-dash,.myl-charts{overflow-anchor:none}'
 +'.myl-dash .myl-w label{font-size:12px!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
 +'.myl-np{font:700 10px Inter,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;border:1px solid #cfc7b2;border-radius:999px;padding:3px 8px;white-space:nowrap}'
 +'.myl-add{background:#fff;border:1px solid #e6dcc4;border-radius:10px;padding:10px 12px;max-height:52vh;overflow:auto}'
@@ -10913,8 +10915,10 @@ var MYL_VIS_CAP={'30':'the last 30 days','180':'the last 6 months','365':'the la
 function mylLedgerPillar(a){ var s=(((a&&a.pillar)||'')+' '+((a&&a.sec)||'')).toLowerCase(); if(/sport/.test(s)) return 'Sports'; if(/global/.test(s)) return 'Global Lens'; if(/market|finance|compan/.test(s)) return 'Markets'; if(/polic|politic|opinion/.test(s)) return 'Policy'; if(/lifestyle|\barts?\b|culture|island/.test(s)) return 'Lifestyle & Arts'; return 'Economy'; }
 function mylDayStr(dt){ return dt.getFullYear()+'-'+('0'+(dt.getMonth()+1)).slice(-2)+'-'+('0'+dt.getDate()).slice(-2); }
 function mylDaysAgo(s){ var p=String(s).split('-'); if(p.length!==3) return NaN; var t=new Date(+p[0],+p[1]-1,+p[2]); var today=new Date(mylDayStr(new Date())+'T00:00:00'); return Math.round((today.getTime()-t.getTime())/86400000); }
+var MYL_LAST_VISIT={k:'',t:0};
 function mylTrackVisit(key){
   var m=MYL_LEDGER.filter(function(x){return x.key===key;})[0]; if(!m) return;
+  var now=Date.now(); if(MYL_LAST_VISIT.k===key&&now-MYL_LAST_VISIT.t<60000) return; MYL_LAST_VISIT={k:key,t:now};
   var v=mylStore(MYL_VIS_KEY,{})||{}; var d=mylDayStr(new Date());
   var day=v[d]||(v[d]={}); day[m.k]=(day[m.k]||0)+1;
   Object.keys(v).forEach(function(x){ if(!(mylDaysAgo(x)<=400)) delete v[x]; });
@@ -10926,7 +10930,22 @@ function mylVisCounts(days){
   return out;
 }
 function mylVisRange(P){ var r=String((P&&P.visRange)||'30'); return (r==='30'||r==='180'||r==='365')?r:'30'; }
-function mylSetVisRange(r){ var p=mylPrefs(); p.visRange=r; mylSetPrefs(p); mylRefresh(); }
+function mylSetVisRange(r){ var p=mylPrefs(); p.visRange=r; mylSetPrefs(p); var el=document.getElementById('myl-act'); if(!el) return; var y=window.scrollY; el.outerHTML=mylActCard(p); if(Math.abs(window.scrollY-y)>0) window.scrollTo(0,y); }
+function mylVBars(items){
+  var max=Math.max.apply(null,items.map(function(i){return i[1];}).concat([1]));
+  return '<div class="myl-bcw">'+items.map(function(i){var h=Math.max(2,Math.round(i[1]/max*64));
+    return '<div class="myl-bc" style="cursor:pointer" title="Open '+esc(i[3])+'" onclick="go(\''+i[2]+'\')"><div class="myl-bc-v">'+esc(String(i[1]))+'</div><div class="myl-bc-t"><span style="height:'+h+'px"></span></div><div class="myl-bc-l">'+esc(i[0])+'</div></div>';}).join('')+'</div>';
+}
+function mylActCard(P){
+  var vr=mylVisRange(P), vc=mylVisCounts(+vr), vtotal=0;
+  MYL_LEDGER.forEach(function(x){vtotal+=vc[x.k];});
+  var top=MYL_LEDGER.map(function(x,i){return {x:x,v:vc[x.k],i:i};}).sort(function(a,b){return (b.v-a.v)||(a.i-b.i);}).slice(0,4);
+  var seg='<div class="myl-seg myl-seg-s" role="group" aria-label="Activity period">'+['30','180','365'].map(function(o){return '<button class="'+(vr===o?'on':'')+'" onclick="mylSetVisRange(\''+o+'\')">'+MYL_VIS_LBL[o]+'</button>';}).join('')+'</div>';
+  var cap=vtotal?(vtotal+' visits in '+MYL_VIS_CAP[vr]+'.'):'No visits yet. Open a section to begin.';
+  var bars=vtotal?mylVBars(top.map(function(t){return [t.x.k==='Lifestyle & Arts'?'Life & Arts':t.x.k,t.v,t.x.key,t.x.k];})):'';
+  return '<div class="myl-card" id="myl-act"><div class="myl-ct">Your Ledger activity</div>'+seg+'<div class="myl-cap">'+esc(cap)+'</div>'+bars+'</div>';
+}
+
 function mylOpenBudget(){ if(document.getElementById('myl-t-budget')) mylGoTile('budget'); else mylAddMod('budget'); }
 function mylHBars(rows,max){
   var mx=max||Math.max.apply(null,rows.map(function(r){return r[1];}).concat([1]));
@@ -11009,16 +11028,11 @@ function myLedgerBody(){
   var pc={}; saved.forEach(function(a){var k=mylLedgerPillar(a); pc[k]=(pc[k]||0)+1;});
   var parts=MYL_LEDGER.map(function(x){return [x.k,pc[x.k]||0,x.c];});
   var spend=(budget.cats||[]).reduce(function(t,v){return t+(v||0);},0);
-  var vr=mylVisRange(P), vc=mylVisCounts(+vr), vtotal=0;
-  MYL_LEDGER.forEach(function(x){vtotal+=vc[x.k];});
-  var vrows=MYL_LEDGER.map(function(x){return [x.k,vc[x.k],x.c,x.key];});
-  var seg='<div class="myl-seg myl-seg-s" role="group" aria-label="Activity period">'+['30','180','365'].map(function(o){return '<button class="'+(vr===o?'on':'')+'" onclick="mylSetVisRange(\''+o+'\')">'+MYL_VIS_LBL[o]+'</button>';}).join('')+'</div>';
-  var actCap=vtotal?(vtotal+' visits in '+MYL_VIS_CAP[vr]+'. Click a section to open it.'):'No visits yet. Open a section to start your activity.';
-  var actCard='<div class="myl-card"><div class="myl-ct">Your Ledger activity</div>'+seg+'<div class="myl-cap">'+esc(actCap)+'</div>'+mylHBars(vrows)+'</div>';
+  var actCard=mylActCard(P);
   var bInc=budget.inc||0, bSave=budget.save||0, bLeft=bInc-spend-bSave;
   var budBody=bInc>0?mylHBars([['Income',bInc,'#B89849',null,mylMoney(bInc)],['Spending',spend,'#3f7fa6',null,mylMoney(spend)],['Savings',bSave,'#2f7d5b',null,mylMoney(bSave)],['Left over',Math.max(0,bLeft),'#8a5bb5',null,(bLeft<0?'-':'')+mylMoney(Math.abs(bLeft))]],bInc)
     :'<div class="myl-empty">Enter your income and spending in the Budget Builder to see your month.</div>';
-  var budCard='<div class="myl-card"><div class="myl-ct">This month’s budget</div><div class="myl-cap">From the Budget Builder, separate from Goals and savings.</div>'+budBody
+  var budCard='<div class="myl-card"><div class="myl-ct">This month’s budget</div><div class="myl-cap">From the Budget Builder.</div>'+budBody
     +'<div class="myl-cap" style="margin:8px 0 0"><button class="myl-link" onclick="mylOpenBudget()">Open Budget Builder</button></div></div>';
   var charts='<div class="myl-charts">'
     +'<div class="myl-card"><div class="myl-ct">Saved stories by pillar</div>'+mylDonut(parts)+'</div>'
