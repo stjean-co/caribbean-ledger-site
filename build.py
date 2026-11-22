@@ -1085,4 +1085,10 @@ for _root, _dirs, _files in os.walk(OUT):
             _ct_pages += 1
         open(_path, "w", encoding="utf-8").write(_s)
 print("back-to-top: added to", _ct_pages, "pages; home frame script on", _ct_frame, "page")
+# Flip editions (flip/*.html): self-contained flip viewers embedded in the homepage and Global Lens slots.
+# Copied last, after every page-wide injection (consent notice, seal, live update), so each flip stays clean.
+_flipdir = os.path.join(ROOT, "flip")
+if os.path.isdir(_flipdir):
+    shutil.copytree(_flipdir, os.path.join(OUT, "flip"), dirs_exist_ok=True)
+
 print("BUILD OK | pages:", len(idx), "images:", len(os.listdir(OUT+'/images')), "news-sitemap:", len(newsitems), "rss:", min(40,len(rssitems)), "domain:", host, "analytics:", (GA_ID or "off"), "pages tagged:", ga_injected)
