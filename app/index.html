@@ -10739,7 +10739,7 @@ function mylBand(kind,title,cards,empty,search){
   var body=cards?('<div class="iv2-g irail">'+cards+'</div>'+(search?'<p class="irow-none" hidden>No saved stories match that search.</p>':'')):('<p class="irow-empty">'+empty+'</p>');
   return '<section class="iv2-band irow irow-'+kind+'"><div class="iv2-bh"><span class="t">'+title+'</span><span class="irow-tools">'+q+ctl+'</span></div>'+body+'</section>';
 }
-function mylWrap(m,body){ return '<div class="myl-w"><div class="myl-wh"><span>'+esc(m.name)+'</span><button class="myl-xw" onclick="mylRemoveMod(\''+m.id+'\')" aria-label="Remove '+esc(m.name)+' from dashboard">&times;</button></div>'+body+'</div>'; }
+function mylWrap(m,body){ return '<div class="myl-w" id="myl-t-'+m.id+'"><div class="myl-wh"><span>'+esc(m.name)+'</span><button class="myl-xw" onclick="mylRemoveMod(\''+m.id+'\')" aria-label="Remove '+esc(m.name)+' from dashboard">&times;</button></div>'+body+'</div>'; }
 /* ---------- My Ledger 360: Budget Builder (Ledger Plus) ---------- */
 var MYL_BUD_KEY='myl_budget_v1';
 var MYL_BUD_CATS=['Rent or mortgage','Food and groceries','Transport','Light and water','Phone and internet','Loan and card payments','Insurance','School and childcare','Other'];
@@ -11235,7 +11235,7 @@ function mylSjmmOut(){ var box=this, d=box.__d; if(!d) return; var g=box.querySe
 function mylSjmmDraw(){
   var box=document.getElementById('myl-sjmm-chart'); if(!box) return;
   var W=Math.floor(box.clientWidth), H=Math.floor(box.clientHeight);
-  if(W<120) W=640; if(H<120) H=220;
+  if(W<120) W=640; if(H<60) H=220;
   var ex=MD_DATA.exch||{}, vals=(ex.jse||[]).slice(), dates=(MD_DATA.dates||[]).slice();
   if(vals.length<2){ box.innerHTML='<p class="myl-muted" style="margin:0">Chart data is loading.</p>'; return; }
   var L=mylSjLayout(W,H), S=mylSjScale(vals);
@@ -11271,6 +11271,64 @@ function mylWxInit(){ try{
     else { window._mylWxIpDone=true; fetch('https://ipapi.co/json/').then(function(r){return r.json();}).then(function(g){ var la=parseFloat(g.latitude), lo=parseFloat(g.longitude); if(!isNaN(la)&&!isNaN(lo)) window._mylWxHome={name:g.city||g.region||g.country_name||'Your location',sub:g.country_name||g.region||'',lat:la,lon:lo}; mylWxFetch(); }).catch(function(){ mylWxFetch(); }); } }
 }catch(e){} }
 function mylDailyTick(){ if(!window._mylDaily){ window._mylDaily=setInterval(function(){ if(document.getElementById('myl-sjmm-box')) mylSjmmSync(); },3600000); } if(!window._mylWxRot){ window._mylWxRot=setInterval(function(){ if(document.getElementById('myl-wx-cards')){ mylWxPickSides(mylWxHome(),mylWxData()); mylWxPaint(); } },20000); } if(!window._mylWxMin){ window._mylWxMin=setInterval(function(){ if(document.getElementById('myl-t-weather')) mylWxBg(); },60000); } }
+var MYL_HERO3_CSS='<style>'
++'.myl-root .myl-top{display:flex;flex-direction:column;gap:10px;padding:12px 16px;background:linear-gradient(120deg,#0b1a33 0%,#12345c 100%);border:1px solid #1d3558;border-radius:14px;color:#e8f1fb;box-shadow:0 10px 26px rgba(11,26,51,.22);overflow:visible}'
++'.myl-root .myl-toprow{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}'
++'.myl-root .myl-toprow .myl-kpis{grid-template-columns:repeat(2,minmax(120px,1fr));width:min(340px,100%)}'
++'.myl-root .myl-strip{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.12);padding-top:10px}'
++'.myl-root .myl-strip .myl-hpromo{margin:0;max-width:none;flex:1 1 300px;padding:6px 12px;font-size:11.5px;box-shadow:none}'
++'.myl-root .myl-st-row{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center}'
++'.myl-root .myl-st{display:flex;align-items:baseline;gap:6px}'
++'.myl-root .myl-st b{font:800 16px/1 Inter,Arial,sans-serif;color:#fff}'
++'.myl-root .myl-st span{font:600 10px/1 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9fb3cc;margin:0}'
++'.myl-root .myl-sum-acts{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}'
++'.myl-root .myl-sum-acts .myl-cta,.myl-root .myl-sum-acts .myl-cta2{padding:7px 14px;font-size:12px}'
++'.myl-root .myl-sum-acts .myl-cta2{color:#e8f1fb;border-color:#e8f1fb}'
++'.myl-root .myl-sbud{margin-top:14px;padding:12px 8px 4px;border-top:1px solid rgba(255,255,255,.12)}'
++'.myl-root .myl-sbud .myl-sl{margin:0 0 8px}'
++'.myl-root .myl-sb-r{display:flex;justify-content:space-between;gap:6px;font:600 11px/1.3 Inter,Arial,sans-serif;color:#c9d7e8;margin-top:6px}'
++'.myl-root .myl-sb-r b{color:#fff}'
++'.myl-root .myl-sbud i{display:block;height:4px;border-radius:3px;margin:3px 0 0;min-width:2px}'
++'.myl-root .myl-sb-p{font:500 11px/1.4 Inter,Arial,sans-serif;color:#9fb3cc;margin:0 0 8px}'
++'.myl-root .myl-sb-go{margin-top:8px;font:700 11px Inter,Arial,sans-serif;color:#67e8f9;background:none;border:0;cursor:pointer;padding:4px 8px;text-align:left}'
++'.myl-root .myl-sec3{margin:28px auto 0;max-width:1180px;padding:0 2px}'
++'.myl-root .myl-sec3h{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px}'
++'.myl-root .myl-sec3h span{font:700 13px/1 Inter,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}'
++'.myl-root .myl-modg{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;align-items:start}'
++'.myl-root .myl-charts{grid-template-columns:1fr 1fr}'
++'.myl-root .myl-toprow{flex-wrap:nowrap}'
++'.myl-root .myl-toprow .myl-dh{flex:1 1 auto}'
++'.myl-root .myl-toprow .myl-kpis{flex:0 0 300px;width:300px}'
++'.myl-root .myl-charts .myl-card{padding:10px 12px}'
++'.myl-root .myl-charts{height:auto}.myl-root .myl-r2 .myl-tc{padding:9px 10px}.myl-root .myl-r2 .myl-wx-cards{gap:6px}'
++'.myl-root .myl-strip{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 14px;align-items:center}'
++'.myl-root .myl-strip .myl-hpromo{grid-column:1;grid-row:1}'
++'.myl-root .myl-strip .myl-sum-acts{grid-column:2;grid-row:1;margin-left:0}'
++'.myl-root .myl-strip .myl-st-row{grid-column:1/-1;grid-row:2}'
++'.myl-root .myl-toprow .myl-kpis{gap:6px}'
++'.myl-root .myl-toprow .myl-kpi{padding:5px 8px}'
++'.myl-root .myl-toprow .myl-kpi b{font-size:15px;margin-top:2px}'
++'@media (min-width:901px){.myl-root .myl-dash{height:calc(100vh - 146px)!important;min-height:600px!important}'
++'.myl-root .myl-main{height:100%;min-height:0}'
++'.myl-root #myl-t-sjmm{flex:1 1 auto;min-height:198px!important}'
++'@media (min-width:901px) and (max-width:1200px){.myl-root .myl-dash{grid-template-columns:minmax(0,1fr)}.myl-root .myl-side{display:none}.myl-root .myl-r2{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.2fr)!important}.myl-root .myl-top .myl-kpis{width:260px;flex-basis:260px}}'
++'@media (min-width:901px) and (max-height:960px){.myl-root #myl-sjmm-box .myl-mp-ix small{display:none}.myl-root #myl-sjmm-chart{min-height:112px!important}.myl-root #myl-sjmm-box .myl-mp-tiles{display:none!important}.myl-root #myl-sjmm-box .myl-mp-ix{padding-top:2px!important;padding-bottom:2px!important}}'
++'@media (min-width:901px) and (max-height:820px){.myl-root .myl-charts{display:none!important}.myl-root .myl-main{gap:6px!important}}'
++'.myl-root #myl-sjmm-box .myl-mp-ix{padding-top:3px!important;padding-bottom:3px!important}.myl-root #myl-sjmm-box .myl-mp-tiles{margin-top:6px}'
++'.myl-root .myl-charts,.myl-root .myl-sec2{flex:0 0 auto}'
++'.myl-root .myl-top{padding:8px 14px;gap:6px}'
++'.myl-root .myl-toprow .myl-kpi{padding:5px 4px}'
++'.myl-root .myl-toprow .myl-kpi b{font-size:15px}'
++'.myl-root .myl-strip{padding-top:7px}'
++'.myl-root .myl-st-row{gap:12px 16px}}'
++'@media (max-width:900px){.myl-root .myl-charts{grid-template-columns:1fr}.myl-root .myl-toprow .myl-kpis{width:100%}}'
++'@media (max-width:900px){.myl-root .myl-toprow{flex-direction:column;align-items:stretch;flex-wrap:wrap}.myl-root .myl-toprow .myl-kpis{width:100%;flex:0 0 auto}'
++'.myl-root .myl-toprow .myl-dh{min-width:0}.myl-root .myl-meta{white-space:normal;overflow-wrap:anywhere}.myl-root .myl-toprow .myl-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;min-width:0}'
++'.myl-root .myl-toprow,.myl-root .myl-toprow>*,.myl-root .myl-strip,.myl-root .myl-strip>*,.myl-root .myl-top{max-width:100%;min-width:0;box-sizing:border-box}.myl-root .myl-toprow{margin:0!important;width:100%}.myl-root .myl-toprow .myl-kpis{width:100%!important;max-width:100%}.myl-root .myl-top{overflow:hidden}'
++'.myl-root .myl-strip{grid-template-columns:minmax(0,1fr)}.myl-root .myl-strip .myl-hpromo{grid-column:1;grid-row:1;min-width:0}'
++'.myl-root .myl-strip .myl-st-row{grid-column:1;grid-row:2;gap:8px 14px}'
++'.myl-root .myl-strip .myl-sum-acts{grid-column:1;grid-row:3;margin-left:0;width:100%;flex-direction:column}.myl-root .myl-strip .myl-sum-acts button{width:100%;white-space:normal}}'
++'</style>';
 function myLedgerBody(){
   var D=mylLoad(), P=mylPrefs();
   var theme=(P.theme==='dark')?'dark':'light';
@@ -11287,23 +11345,23 @@ function myLedgerBody(){
   var mods=(P.mods||(promo?allIds:MYL_DEFAULT_MODS.slice()));
   var pool=byRecency(ART.filter(function(a){return a&&a.headline&&a.id&&D.saved.indexOf(a.id)<0;}));
   var more=pool.slice(0,8);
-  var first=(CURRENT_USER&&CURRENT_USER.name)?String(CURRENT_USER.name).split(' ')[0]:'there';
+  var fullName=(CURRENT_USER&&CURRENT_USER.name)?String(CURRENT_USER.name).trim():'';
+  var first=fullName?fullName.split(' ')[0]:'there';
   var hr=new Date().getHours();
   var greet=hr<12?'morning':(hr<18?'afternoon':'evening');
   var dateStr=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
   var gate=P.gate?mylModById(P.gate):null;
   var promoNote=promo?'Included free on your account: Ledger Premium Digital, because you joined by November 30, 2026.':(CURRENT_USER?'':'Sign up or create a free account by the end of November 30, 2026 and receive Ledger Premium Digital free.');
 
-  var hero=crHero('My Ledger 360',CURRENT_USER?'Welcome back, '+esc(first):'Your Ledger, in one place','Your saved stories, the topics you follow, your newsletters and your account, all in one place.','/img/subscribe-hero.jpg');
-  var sum='<style>.myl-root .myl-sum{flex-direction:column;align-items:flex-start;gap:26px;background:#fff;padding:30px 16px 26px}.myl-root.dark .myl-sum{background:transparent}.myl-root .myl-st-row{display:flex;flex-wrap:wrap;gap:16px 36px;align-items:flex-end}.myl-root .myl-st b{font:800 24px/1 Inter,Arial,sans-serif;letter-spacing:-.01em}.myl-root .myl-st span{margin-top:6px;font:500 13px Inter,Arial,sans-serif}.myl-root .myl-sum-acts{width:auto;margin-left:0}</style><div class="myl-sum"><div class="myl-st-row">'
+  var hello=fullName?('Good '+greet+', '+esc(fullName)):'Welcome to My Ledger 360';
+  var stats='<div class="myl-st-row">'
     +'<div class="myl-st"><b>'+saved.length+'</b><span>Saved stories</span></div>'
     +'<div class="myl-st"><b>'+follows.length+'</b><span>Topics followed</span></div>'
     +'<div class="myl-st"><b>'+nlCount+'</b><span>Newsletters on</span></div>'
-    +'<div class="myl-st"><b>'+esc(planLabel)+'</b><span>Your plan</span></div>'
-    +'</div>'
+    +'<div class="myl-st"><b>'+esc(planLabel)+'</b><span>Your plan</span></div></div>';
+  var strip='<div class="myl-strip">'+(promo?'<div class="myl-hpromo"><span class="myl-hpromo-dot"></span><span>Included free on your account: Ledger Premium Digital, joined by November 30, 2026.</span></div>':(promoNote?'<div class="myl-hpromo"><span class="myl-hpromo-dot"></span><span>'+esc(promoNote)+'</span></div>':''))+stats
     +'<div class="myl-sum-acts"><button class="myl-cta" onclick="mylContinue()">Continue reading</button><button class="myl-cta2" onclick="go(\'subscribe\')">Plans and billing</button></div></div>';
-
-  var dh='<div class="myl-dh"><div><div class="myl-kick">Dashboard</div><div class="myl-hello">Good '+greet+', '+esc(first)+'</div><div class="myl-meta">'+esc(dateStr)+' · '+esc(planLabel)+' · Saved in this browser</div></div>'
+  var dh='<div class="myl-dh"><div><div class="myl-kick">My Ledger 360 · Dashboard</div><div class="myl-hello">'+hello+'</div><div class="myl-meta">'+esc(dateStr)+' · '+esc(planLabel)+' · Saved in this browser</div></div>'
     +'<div class="myl-acts"><div class="myl-seg" role="group" aria-label="Dashboard theme"><button class="'+(theme==='light'?'on':'')+'" onclick="mylSetTheme(\'light\')">Light</button><button class="'+(theme==='dark'?'on':'')+'" onclick="mylSetTheme(\'dark\')">Dark</button></div>'
     +(CURRENT_USER?'<button class="myl-link" onclick="signOut();crAuthRefresh();go(\'myledger\')">Sign out</button>':'')+'</div></div>';
 
@@ -11321,8 +11379,7 @@ function myLedgerBody(){
 
   var kpi=function(l,v,sub,txt){return '<div class="myl-kpi"><span>'+esc(l)+'</span><b'+(txt?' class="t"':'')+'>'+v+'</b><small>'+esc(sub)+'</small></div>';};
   var left=(budget.inc||0)-((budget.cats||[]).reduce(function(t,v){return t+(v||0);},0))-(budget.save||0);
-  var kpis='<div class="myl-kpis">'+kpi('Saved stories',saved.length,'in your list')+kpi('Topics',follows.length,'shape Latest')+kpi('Newsletters',nlCount,'sent to inbox')+kpi('Goals',goalsN,'in Goals')
-    +kpi('Monthly left',budget.inc?(left<0?'-':'')+mylMoney(Math.abs(left)):'Not set','from Budget',!budget.inc)+kpi('Plan',esc(promo?'Premium':planLabel),promo?'free for you':'membership',true)+'</div>';
+  var kpis='<div class="myl-kpis">'+kpi('Goals',goalsN,'in Goals')+kpi('Monthly left',budget.inc?(left<0?'-':'')+mylMoney(Math.abs(left)):'Not set','from Budget',!budget.inc)+'</div>';
 
   var pc={}; saved.forEach(function(a){var k=mylLedgerPillar(a); pc[k]=(pc[k]||0)+1;});
   var parts=MYL_LEDGER.map(function(x){return [x.k,pc[x.k]||0,x.c];});
@@ -11333,9 +11390,14 @@ function myLedgerBody(){
     :'<div class="myl-empty">Add your income and spending in Budget Builder.</div>';
   var budCard='<div class="myl-card"><div class="myl-ct">This month’s budget</div><div class="myl-cap">From the Budget Builder.</div>'+budBody
     +'<div class="myl-cap" style="margin:8px 0 0"><button class="myl-link" onclick="mylOpenBudget()">Open Budget Builder</button></div></div>';
+  var spendRow=function(l,n,c,t){return '<div class="myl-sb-r"><span>'+esc(l)+'</span><b>'+t+'</b></div><i style="width:'+(bInc>0?Math.max(0,Math.min(100,Math.abs(n)/bInc*100)):0).toFixed(1)+'%;background:'+c+'"></i>';};
+  var sideBud='<div class="myl-sbud"><div class="myl-sl">This month’s budget</div>'
+    +(bInc>0?spendRow('Income',bInc,'#B89849',mylMoney(bInc))+spendRow('Spending',spend,'#3f7fa6',mylMoney(spend))+spendRow('Savings',bSave,'#2f7d5b',mylMoney(bSave))+spendRow('Left over',bLeft,'#8a5bb5',(bLeft<0?'-':'')+mylMoney(Math.abs(bLeft)))
+      :'<p class="myl-sb-p">Add your income and spending in Budget Builder.</p>')
+    +'<button class="myl-sb-go" onclick="mylOpenBudget()">Open Budget Builder</button></div>';
   var charts='<div class="myl-charts">'
     +'<div class="myl-card"><div class="myl-ct">Saved stories by pillar</div>'+mylDonut(parts)+'</div>'
-    +actCard+budCard+'</div>';
+    +actCard+'</div>';
 
   var sjmmHTML='<div class="myl-tc myl-mp" id="myl-t-sjmm"><div id="myl-sjmm-box">'+mylSjmmInner()+'</div></div>';
   var wxHTML='<div class="myl-tc myl-wxbox" id="myl-t-weather"><div class="myl-ct">Your weather</div>'
@@ -11371,19 +11433,20 @@ function myLedgerBody(){
     +'<button onclick="mylGoTile(\'sjmm\')">SJMM Terminal</button>'
     +'<button onclick="mylGoTile(\'weather\')">Weather</button>'
     +'<button onclick="mylGoTile(\'jobs\')">Jobs applied</button>'
-    +'<button onclick="mylGoTile(\'match\')">Job matches</button>';
+    +'<button onclick="mylGoTile(\'match\')">Job matches</button>'+'<button onclick="mylGoTile(\'mods\')">Your sections</button>'+sideBud;
   var status='';
-  var dash='<div class="myl-dash" id="myl-t-top"><nav class="myl-side" aria-label="Dashboard sections">'+side+'</nav><div class="myl-main"><div class="myl-top">'+dh+kpis+'</div>'+gateHtml+sjmmHTML+charts
+  var dash='<div class="myl-dash" id="myl-t-top"><nav class="myl-side" aria-label="Dashboard sections">'+side+'</nav><div class="myl-main"><div class="myl-top"><div class="myl-toprow">'+dh+kpis+'</div>'+strip+'</div>'+gateHtml+sjmmHTML+charts
     +newSec+status+'<p id="mylNote" class="myl-muted" hidden style="margin:0"></p></div></div>';
 
+  var modsHTML='<div class="myl-sec3" id="myl-t-mods"><div class="myl-sec3h"><span>Your sections</span><button class="myl-b2" onclick="mylToggleAdd()">Choose sections</button></div>'
+    +'<div class="myl-modg">'+(mods.length?mods.map(function(id){return mylWidget(id,saved,D);}).join(''):'<p class="myl-muted">No sections yet. Choose sections to add them here.</p>')+'</div></div>';
   var arts='<div class="myl-arts" id="mylArts">'
     +mylBand('more','More from the Ledger',more.map(function(a){return mylCardRail(a,'add');}).join(''),'Every latest story is already in your Ledger 360.',false)
     +'</div>';
 
-  return crCss()+crBarMenu()+'<div class="about-hero-wrap">'+hero+'</div>'+(promoNote?'<div class="myl-hpromo"><span class="myl-hpromo-dot"></span><span>'+esc(promoNote)+'</span></div>':'')
-    +'<div class="myl-root'+(theme==='dark'?' dark':'')+'"><style>'+MYL_RAIL_CSS+MYL3_CSS+'</style>'+MYL_DASH_CSS+MYL_FX_CSS+MYL_FX2_CSS
-    +sum
-    +'<div class="myl-wrap">'+dash+'</div>'
+  return crCss()+crBarMenu()
+    +'<div class="myl-root'+(theme==='dark'?' dark':'')+'"><style>'+MYL_RAIL_CSS+MYL3_CSS+'</style>'+MYL_DASH_CSS+MYL_FX_CSS+MYL_FX2_CSS+MYL_HERO3_CSS
+    +'<div class="myl-wrap">'+dash+addHtml+modsHTML+'</div>'
     +arts
     +'</div>'+mylFooterHTML();
 }
