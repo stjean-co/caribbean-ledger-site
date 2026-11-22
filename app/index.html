@@ -10865,6 +10865,58 @@ var MYL_DASH_CSS='<style>'
 +'@keyframes mylGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}'
 +'.myl-hb-n{font:700 11px/1.2 Inter,Arial,sans-serif;text-align:right;white-space:nowrap}'
 +'.myl-root.dark .myl-hb-t{background:#243044}.myl-root.dark .myl-hb-r{color:#e6ebf2}'
++'.myl-main>.myl-today{flex:1 1 auto;min-height:0}'
++'.myl-today{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:8px;min-height:0}'
++'.myl-today-l,.myl-today-r{display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}'
++'.myl-tc{background:#fff;border:1px solid #e6dcc4;border-radius:10px;padding:9px 12px;min-width:0;overflow:hidden}'
++'.myl-tc .myl-ct{margin-bottom:6px}'
++'.myl-ins{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 4px;font:500 11px/1.4 Inter,Arial,sans-serif;color:#6b7280}'
++'.myl-ins span{white-space:nowrap}'
++'.myl-lrow{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px solid #f1eadb;cursor:pointer;min-width:0}'
++'.myl-lrow>div{min-width:0;flex:1}'
++'.myl-lrow b{display:block;font:700 13px/1.3 Inter,Arial,sans-serif;color:#1b1a17;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
++'.myl-lrow small{display:block;font:500 11px/1.3 Inter,Arial,sans-serif;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
++'.myl-lrow:hover b{text-decoration:underline}'
++'.myl-ptag{flex:0 0 auto;font:700 9px/1 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a6d2a;border:1px solid #e6dcc4;border-radius:999px;padding:4px 7px;margin-top:2px;white-space:nowrap}'
++'.myl-chips .myl-chip em{font-style:normal;font-weight:700;color:#8a6d2a;margin-left:2px}'
++'.myl-nlr{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-top:1px solid #f1eadb;font:500 12px/1.2 Inter,Arial,sans-serif;color:#1b1a17}'
++'.myl-soon{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));gap:8px}'
++'#myl-t-news{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:14px}#myl-t-news>.myl-ct{grid-column:1/-1}'
++'.myl-today .myl-tc{flex:0 0 auto}.myl-today-l>.myl-tc,#myl-t-news{flex:1 1 auto}'
++'.myl-today .myl-chip{padding:2px 7px;font-size:11px;line-height:1.5}.myl-today .myl-chips{gap:5px}.myl-today .myl-sel{padding:4px 8px;font-size:12px;height:auto}.myl-today .myl-b2{padding:4px 10px;font-size:12px}'
++'.myl-charts>.myl-card{padding-top:8px!important;padding-bottom:8px!important}'
++'.myl-goalcard .myl-in{width:auto;flex:1;min-width:0}'
++'.myl-goal2 b{display:inline;font:700 12px/1.3 Inter,Arial,sans-serif;color:#1b1a17;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
++'.myl-goal2 span{font:500 11px/1.3 Inter,Arial,sans-serif;color:#6b7280}'
++'.myl-lk{background:#f7f2e6;border:1px dashed #d9cba6;border-radius:10px;padding:9px 10px;min-width:0;overflow:hidden;opacity:.8}'
++'.myl-lk-h{display:flex;flex-direction:column;align-items:flex-start;gap:4px}'
++'.myl-lk b{font:700 12px/1.3 Inter,Arial,sans-serif;color:#6b7280}'
++'.myl-lk p{margin:4px 0 0;font:500 11px/1.35 Inter,Arial,sans-serif;color:#9aa0a8}'
++'.myl-root.dark .myl-tc{background:#141b28;border-color:#2a3446}.myl-root.dark .myl-lrow,.myl-root.dark .myl-nlr{border-color:#2a3446}'
++'.myl-root.dark .myl-lrow b,.myl-root.dark .myl-nlr{color:#e6ebf2}.myl-root.dark .myl-goal2 b{color:#e6ebf2}'
++'.myl-root.dark .myl-lk{background:#101722;border-color:#2a3446}'
++'.myl-main>.myl-sec2{flex:1 1 auto;min-height:0}.myl-sec2{display:flex;flex-direction:column;gap:8px;min-height:0}'
++'.myl-r1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;flex:1 1 auto;min-height:0}'
++'.myl-r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px;flex:1 1 auto;min-height:0}'
++'.myl-r1>.myl-tc,.myl-r2>.myl-tc{min-width:0;overflow:hidden}'
++'.myl-dv-r{display:grid;grid-template-columns:78px 62px minmax(0,1fr) 58px;align-items:center;gap:8px;padding:5px 0;border-top:1px solid #f1eadb;cursor:pointer;font:500 12px/1.2 Inter,Arial,sans-serif;color:#1b1a17}'
++'.myl-dv-t b{display:block;font:700 12px/1.2 Inter,Arial,sans-serif}.myl-dv-t small{display:block;font:500 10px/1.2 Inter,Arial,sans-serif;color:#6b7280}'
++'.myl-dv-p{font:600 12px/1.2 JetBrains Mono,monospace;text-align:right}'
++'.myl-dv-c{position:relative;height:8px;background:#f3ecd9;border-radius:4px;overflow:hidden}'
++'.myl-dv-c i{position:absolute;left:50%;top:0;bottom:0;width:1px;background:#8a7a55}'
++'.myl-dv-b{position:absolute;top:0;bottom:0;border-radius:4px}'
++'.myl-dv-n{font:700 12px/1.2 Inter,Arial,sans-serif;text-align:right}'
++'.myl-al-r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #f1eadb}'
++'.myl-al-r b{display:block;font:700 12px/1.3 Inter,Arial,sans-serif;color:#1b1a17}.myl-al-r small{display:block;font:500 11px/1.3 Inter,Arial,sans-serif;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
++'.myl-st{font:700 9px/1 Inter,Arial,sans-serif;font-style:normal;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 8px;white-space:nowrap;flex:0 0 auto}'
++'.myl-st.trig{background:#e6f2ec;color:#1f6b47}.myl-st.watch{background:#f1eadb;color:#8a6d2a}.myl-st.none{border:1px dashed #d9cba6;color:#9aa0a8}'
++'.myl-bigN{font:800 34px/1 Inter,Arial,sans-serif;color:#14213d;margin:8px 0 4px}'
++'.myl-jr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0;border-top:1px solid #f1eadb;cursor:pointer;min-width:0}'
++'.myl-jr>div{min-width:0;flex:1}.myl-jr b{display:block;font:700 13px/1.3 Inter,Arial,sans-serif;color:#1b1a17;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.myl-jr small{display:block;font:500 11px/1.3 Inter,Arial,sans-serif;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
++'.myl-fit{flex:0 0 auto;font:800 11px/1 Inter,Arial,sans-serif;color:#1f6b47;background:#e6f2ec;border-radius:999px;padding:5px 9px;white-space:nowrap}'
++'.myl-lk2{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:7px 9px;border:1px dashed #d9cba6;border-radius:8px;opacity:.75;font:700 12px/1.2 Inter,Arial,sans-serif;color:#6b7280}'
++'@media (max-width:900px){.myl-r1,.myl-r2{grid-template-columns:minmax(0,1fr)}.myl-dv-r{grid-template-columns:70px 56px minmax(0,1fr) 52px}.myl-sec2{flex:0 0 auto}}'
++'.myl-root.dark .myl-dv-r,.myl-root.dark .myl-al-r b,.myl-root.dark .myl-jr b{color:#e6ebf2}.myl-root.dark .myl-bigN{color:#e6ebf2}.myl-root.dark .myl-dv-c{background:#243044}'
 +'.myl-kpi small{display:block;max-width:100%;font:500 10px/1.3 Inter,Arial,sans-serif;color:#6b7280;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
 +'.myl-status{display:flex;align-items:center;gap:8px;font:500 11px/1.4 Inter,Arial,sans-serif;color:#6b7280}.myl-status i{width:7px;height:7px;border-radius:50%;background:#2f7d5b;display:inline-block;flex:0 0 auto}'
 +'.myl-dash .myl-dgrid{flex:1 1 auto;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:146px;gap:8px;align-content:start}'
@@ -10970,6 +11022,20 @@ function mylBars(items){
   return '<div class="myl-bcw">'+items.map(function(i){var h=Math.max(2,Math.round(i[1]/max*64));
     return '<div class="myl-bc"><div class="myl-bc-v">'+esc(String(i[1]))+'</div><div class="myl-bc-t"><span style="height:'+h+'px"></span></div><div class="myl-bc-l">'+esc(i[0])+'</div></div>';}).join('')+'</div>';
 }
+function mylHomeWx(){
+  var el=document.getElementById('myl-wx-state'); if(!el) return;
+  var L=null; try{ L=JSON.parse(localStorage.getItem('wxHomeLoc')||'null'); }catch(e){}
+  if(!L||isNaN(parseFloat(L.lat))||isNaN(parseFloat(L.lon))){ el.textContent='Set your island in Weather to get rain alerts.'; return; }
+  var thr=+(el.getAttribute('data-thr')||60);
+  fetch('https://api.open-meteo.com/v1/forecast?latitude='+parseFloat(L.lat)+'&longitude='+parseFloat(L.lon)+'&daily=precipitation_probability_max&forecast_days=1&timezone=auto')
+    .then(function(r){return r.json();})
+    .then(function(d){ var pr=(d.daily&&d.daily.precipitation_probability_max||[])[0];
+      if(pr==null){ el.textContent='No forecast yet for '+(L.name||'your location')+'.'; return; }
+      el.textContent='Rain chance today '+pr+'% in '+(L.name||'your location')+'. Alert at '+thr+'%.';
+      var st=document.getElementById('myl-wx-pill'); if(st){ st.className='myl-st '+(pr>=thr?'trig':'watch'); st.textContent=pr>=thr?'Triggered':'Watching'; } })
+    .catch(function(){ el.textContent='Forecast unavailable right now.'; });
+}
+function mylOpenJob(id){ go('jobs'); setTimeout(function(){ try{ jobsSelect(id); }catch(e){} },350); }
 function myLedgerBody(){
   var D=mylLoad(), P=mylPrefs();
   var theme=(P.theme==='dark')?'dark':'light';
@@ -11002,10 +11068,9 @@ function myLedgerBody(){
     +'</div>'
     +'<div class="myl-sum-acts"><button class="myl-cta" onclick="mylContinue()">Continue reading</button><button class="myl-cta2" onclick="go(\'subscribe\')">Plans and billing</button></div></div>';
 
-  var dh='<div class="myl-dh"><div><div class="myl-kick">Dashboard</div><div class="myl-hello">Good '+greet+', '+esc(first)+'</div><div class="myl-meta">'+esc(dateStr)+' · '+esc(planLabel)+'</div></div>'
+  var dh='<div class="myl-dh"><div><div class="myl-kick">Dashboard</div><div class="myl-hello">Good '+greet+', '+esc(first)+'</div><div class="myl-meta">'+esc(dateStr)+' · '+esc(planLabel)+' · Saved in this browser</div></div>'
     +(promoNote?'<div class="myl-promo">'+esc(promoNote)+'</div>':'')
     +'<div class="myl-acts"><div class="myl-seg" role="group" aria-label="Dashboard theme"><button class="'+(theme==='light'?'on':'')+'" onclick="mylSetTheme(\'light\')">Light</button><button class="'+(theme==='dark'?'on':'')+'" onclick="mylSetTheme(\'dark\')">Dark</button></div>'
-    +'<button class="myl-btn" onclick="mylToggleAdd()">'+(P.addOpen?'Back to My Ledger 360':'+ Add to dashboard')+'</button>'
     +(CURRENT_USER?'<button class="myl-link" onclick="signOut();crAuthRefresh();go(\'myledger\')">Sign out</button>':'')+'</div></div>';
 
   var gateHtml=gate?('<div class="myl-gate"><span><b>'+esc(gate.name)+' is not in your plan.</b> It is included in '+esc(MYL_LVL_NAME[gate.lvl])+'. Would you like to upgrade?</span><span><button class="myl-b2" onclick="go(\'subscribe\')">Upgrade to '+esc(MYL_LVL_SHORT[gate.lvl])+'</button> <button class="myl-link" onclick="mylGateDismiss()">Not now</button></span></div>'):'';
@@ -11038,17 +11103,77 @@ function myLedgerBody(){
     +'<div class="myl-card"><div class="myl-ct">Saved stories by pillar</div>'+mylDonut(parts)+'</div>'
     +actCard+budCard+'</div>';
 
-  var grid=mods.map(function(id){
-    if(MYL_NOT_OPEN[id]){ var m=mylModById(id)||{name:id}; return '<div class="myl-w myl-lock"><div class="myl-wh"><span>'+esc(m.name)+'</span><em class="myl-np">Not yet open</em></div><p class="myl-muted" style="margin:0">'+esc(MYL_NOT_OPEN[id])+'</p></div>'; }
-    return mylWidget(id,saved,D);
-  }).map(function(h,k){return '<div class="myl-cell" id="myl-t-'+mods[k]+'">'+h+'</div>';}).join('');
+  var sjmmSorted=MKT.slice().sort(function(x,y){return y.ch-x.ch;});
+  var movers=sjmmSorted.slice(0,2).concat(sjmmSorted.slice(-2).reverse());
+  var mxAbs=Math.max.apply(null,movers.map(function(m){return Math.abs(m.ch);}).concat([0.1]));
+  var mvRows=movers.map(function(m){
+    var pos=m.ch>=0, w=Math.round(Math.abs(m.ch)/mxAbs*46), col=pos?'#2f7d5b':'#c0553a';
+    var bar='<span class="myl-dv-b" style="'+(pos?'left:50%;width:'+w+'%':'right:50%;width:'+w+'%')+';background:'+col+'"></span>';
+    return '<div class="myl-dv-r" onclick="go(\'marketwatch\')" title="Open SJMM Terminal"><span class="myl-dv-t"><b>'+esc(m.tk)+'</b><small>'+esc(m.ex)+'</small></span>'
+      +'<span class="myl-dv-p">'+m.p.toLocaleString('en-US',{maximumFractionDigits:2})+'</span><span class="myl-dv-c"><i></i>'+bar+'</span>'
+      +'<b class="myl-dv-n" style="color:'+col+'">'+(pos?'+':'')+m.ch.toFixed(1)+'%</b></div>';
+  }).join('');
+  var sjmmHTML='<div class="myl-tc" id="myl-t-sjmm"><div class="myl-ct">SJMM Terminal · last close</div>'
+    +'<div class="myl-cap">Biggest movers across the region. Included as a member bonus.</div>'+mvRows
+    +'<div class="myl-cap" style="margin:8px 0 0"><button class="myl-link" onclick="go(\'marketwatch\')">Open SJMM Terminal</button></div></div>';
 
-  var side='<div class="myl-sl">Sections</div><button class="on" onclick="mylGoTile(\'top\')">Overview</button>'+mods.filter(function(id){return !!mylModById(id);}).map(function(id){return '<button onclick="mylGoTile(\''+id+'\')">'+esc(mylModById(id).name)+'</button>';}).join('');
-  var status='<div class="myl-status"><i></i>Saved in this browser. Accounts and subscriptions sync at launch.</div>';
-  var dash='<div class="myl-dash" id="myl-t-top"><nav class="myl-side" aria-label="Dashboard sections">'+side+'</nav><div class="myl-main">'+dh+gateHtml+addHtml+kpis+charts
-    +'<div class="myl-dgrid">'+grid+'</div>'
-    +(mods.length?'':'<p class="myl-muted" style="margin:0">Your dashboard is empty. Use Add to dashboard to choose what you see.</p>')
-    +status+'<p id="mylNote" class="myl-muted" hidden style="margin:0"></p></div></div>';
+  var AL=mylStore(MYL_ALERT_KEY,[])||[];
+  var lastAlert=function(t){ for(var i=AL.length-1;i>=0;i--){ if(AL[i]&&AL[i].t===t) return {a:AL[i],i:i}; } return null; };
+  var stPill=function(state){ var m={trig:['Triggered','trig'],watch:['Watching','watch'],none:['Not set','none']}[state]||['Not set','none']; return '<em class="myl-st '+m[1]+'"'+(state==='none'?'':'')+'>'+m[0]+'</em>'; };
+  var alRow=function(label,hit,text,state,t){
+    return '<div class="myl-al-r"><div style="min-width:0;flex:1"><b>'+esc(label)+'</b><small>'+text+'</small></div>'
+      +(hit?'<span style="display:flex;gap:6px;align-items:center">'+(state==='trig'?'<em class="myl-st trig">Triggered</em>':'<em class="myl-st watch">Watching</em>')+'<button class="myl-xw" onclick="mylAlertDel('+hit.i+')" aria-label="Remove alert">&times;</button></span>':stPill('none'))+'</div>';
+  };
+  var pHit=lastAlert('price'), rHit=lastAlert('rate'), wHit=lastAlert('weather');
+  var pRow='', rRow='', wRow='';
+  if(pHit){ var pa=pHit.a, mk=MKT.filter(function(m){return m.tk===String(pa.item).toUpperCase();})[0];
+    if(!mk) pRow=alRow('Price · '+pa.item,pHit,esc('Ticker not in the SJMM list'),'none');
+    else { var hitP=pa.op==='below'?mk.p<pa.v:mk.p>=pa.v; pRow=alRow('Price · '+mk.tk,pHit,esc(mk.n+' at '+mk.p.toLocaleString('en-US',{maximumFractionDigits:2})+', alert '+pa.op+' '+pa.v),hitP?'trig':'watch'); } }
+  else pRow=alRow('Price','', 'Set a price alert below, for example JSE or NCBFG.','none');
+  if(rHit){ var ra=rHit.a, fx=MYL_FX.filter(function(f){return f[0]===String(ra.item).toUpperCase();})[0];
+    if(!fx) rRow=alRow('Exchange rate · '+ra.item,rHit,esc('Currency not in the Money Tools list'),'none');
+    else { var hitR=ra.op==='below'?fx[2]<ra.v:fx[2]>=ra.v; rRow=alRow('Exchange rate · '+fx[0],rHit,esc('1 US$ = '+fx[2].toLocaleString('en-US',{maximumFractionDigits:2})+' '+fx[0]+', alert '+ra.op+' '+ra.v),hitR?'trig':'watch'); } }
+  else rRow=alRow('Exchange rate','', 'Set a rate alert below, for example JMD or XCD.','none');
+  if(wHit) wRow='<div class="myl-al-r"><div style="min-width:0;flex:1"><b>Rain chance</b><small id="myl-wx-state" data-thr="'+esc(String(wHit.a.v))+'">Checking the forecast</small></div><span style="display:flex;gap:6px;align-items:center"><em id="myl-wx-pill" class="myl-st watch">Watching</em><button class="myl-xw" onclick="mylAlertDel('+wHit.i+')" aria-label="Remove alert">&times;</button></span></div>';
+  else wRow='<div class="myl-al-r"><div style="min-width:0;flex:1"><b>Rain chance</b><small id="myl-wx-state" data-thr="60">Checking the forecast</small></div><em class="myl-st none">Not set</em></div>';
+  var alForm='<div class="myl-row" style="margin-top:8px"><select id="mylAlT" class="myl-sel" aria-label="Alert type"><option value="price">Price</option><option value="rate">Exchange rate</option><option value="weather">Rain chance</option></select>'
+    +'<input id="mylAlI" class="myl-in" type="text" maxlength="40" placeholder="Ticker or currency"><select id="mylAlO" class="myl-sel" aria-label="Condition"><option value="above">above</option><option value="below">below</option></select>'
+    +'<input id="mylAlV" class="myl-in" type="number" step="any" placeholder="Value"><button class="myl-b2" onclick="mylAlertAdd()">Add</button></div>';
+  var alertsHTML='<div class="myl-tc" id="myl-t-alerts"><div class="myl-ct">Your price, rate and weather alerts</div>'+pRow+rRow+wRow+alForm+'</div>';
+
+  var appsN=(JOBS_APPS||[]).length, savedN=(JOBS_SAVED||[]).length, profileOn=seekerHasProfile();
+  var appsHTML='<div class="myl-tc" id="myl-t-jobs"><div class="myl-ct">Jobs you applied to</div>'
+    +'<div class="myl-bigN">'+appsN+'</div><div class="myl-cap">'+(appsN?'applications from your account':'Apply to a role and it counts here')+'</div>'
+    +'<div class="myl-cap" style="margin:0">Saved roles: '+savedN+'</div>'
+    +'<div class="myl-lk2"><span>Bank accounts</span><em class="myl-np">Not yet open</em></div>'
+    +'<div style="margin-top:8px"><button class="myl-link" onclick="go(\'jobs\')">Open jobs</button></div></div>';
+  var jobFit=function(j){
+    if(profileOn){ var m=jobMatchScore(j); return m?{s:m.score,why:m.reasons[0]}:null; }
+    var txt=(j.title+' '+j.sector+' '+j.summary).toLowerCase();
+    var hits=follows.filter(function(t){return txt.indexOf(String(t).toLowerCase())>=0;});
+    return hits.length?{s:Math.min(90,50+hits.length*15),why:'Matches your topic: '+hits[0]}:null;
+  };
+  var jobRanked=LJOBS.map(function(j){var f=jobFit(j);return {j:j,s:f?f.s:0};}).filter(function(x){return x.s>0;})
+    .sort(function(x,y){return (y.s-x.s)||(Date.parse(y.j.posted)-Date.parse(x.j.posted));}).slice(0,3);
+  var jobRows=jobRanked.length?jobRanked.map(function(x){
+      return '<div class="myl-jr" onclick="mylOpenJob(\''+x.j.id+'\')"><div><b>'+esc(x.j.title)+'</b><small>'+esc(x.j.employer)+' · '+esc(x.j.loc)+' · posted '+esc(x.j.posted)+'</small></div><span class="myl-fit">'+x.s+'% match</span></div>';
+    }).join('')
+    :'<p class="myl-muted" style="margin:6px 0 0;font-size:12px">No matches yet. Follow more topics or complete your profile.</p>';
+  var matchHTML='<div class="myl-tc" id="myl-t-match"><div class="myl-ct">Job alerts that match you</div>'
+    +(profileOn?'<div class="myl-cap">Matched to your profile.</div>':'<div class="myl-cap">Following your topics. <button class="myl-link" onclick="go(\'jobs_profile\')">Complete your profile</button> for sharper matches.</div>')
+    +jobRows+'</div>';
+
+  var newSec='<div class="myl-sec2"><div class="myl-r1">'+sjmmHTML+alertsHTML+'</div><div class="myl-r2">'+appsHTML+matchHTML+'</div></div>';
+  setTimeout(mylHomeWx,300);
+
+  var side='<div class="myl-sl">Sections</div><button class="on" onclick="mylGoTile(\'top\')">Overview</button>'
+    +'<button onclick="mylGoTile(\'sjmm\')">SJMM Terminal</button>'
+    +'<button onclick="mylGoTile(\'alerts\')">Alerts</button>'
+    +'<button onclick="mylGoTile(\'jobs\')">Jobs applied</button>'
+    +'<button onclick="mylGoTile(\'match\')">Job matches</button>';
+  var status='';
+  var dash='<div class="myl-dash" id="myl-t-top"><nav class="myl-side" aria-label="Dashboard sections">'+side+'</nav><div class="myl-main">'+dh+gateHtml+kpis+charts
+    +newSec+status+'<p id="mylNote" class="myl-muted" hidden style="margin:0"></p></div></div>';
 
   var arts='<div class="myl-arts" id="mylArts">'
     +mylBand('more','More from the Ledger',more.map(function(a){return mylCardRail(a,'add');}).join(''),'Every latest story is already in your Ledger 360.',false)
