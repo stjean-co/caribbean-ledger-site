@@ -63,13 +63,13 @@ body.embed .ctl{white-space:nowrap;}
 body.embed .ctl .cnt{font-size:11px;}
 body.embed .ctl button{padding:9px 11px;font-size:11px;}
 @media (prefers-reduced-motion:reduce){.pg{transition:none!important;}}
-/* Cover (viewer only): larger standfirst and byline so they read while the pages turn. */
-.cover .hero{height:740px;}
-.cover .cv{top:790px;}
-.cover h1{font:700 96px/1.0 Georgia,"Liberation Serif",serif;margin:12px 0 18px;}
-.cover .sf{font-size:46px;line-height:1.3;margin:0 0 20px;max-width:952px;}
-.cover .by{font:500 26px "Liberation Mono",monospace;letter-spacing:.04em;}
-
+/* Cover (viewer only): photo trimmed, description set large in the open white space so it reads while pages turn. */
+.cover .hero{height:520px;object-position:center 94%;}
+.cover .cv{top:560px;}
+.cover .lab{font-size:26px;}
+.cover h1{font:700 96px/1.0 Georgia,"Liberation Serif",serif;margin:12px 0 26px;}
+.cover .sf{font-size:66px;line-height:1.25;margin:0 0 26px;max-width:952px;}
+.cover .by{font:500 36px "Liberation Mono",monospace;letter-spacing:.02em;}
 </style>
 </head>
 <body>
@@ -94,17 +94,18 @@ body.embed .ctl button{padding:9px 11px;font-size:11px;}
   var q=new URLSearchParams(location.search);
   if(q.get('embed')==='1'){document.body.classList.add('embed');} else {document.body.classList.add('full');}
   function size(){var s=stage.clientWidth/1080; if(!s) return; stage.style.setProperty('--s',s); stage.style.height=(1350*s)+'px';}
+  function setS(el,st){el.classList.remove('cur','out','out-b','pre','pre-b'); if(st) el.classList.add(st);}
   function label(){cnt.textContent=(i+1)+' / '+n; prev.disabled=(i===0); next.disabled=(i===n-1);}
   function go(k){
     if(busy||k<0||k>=n||k===i) return;
     busy=true;
     var fwd=k>i, cur=pages[i], nxt=pages[k];
-    nxt.className='pg '+(fwd?'pre':'pre-b');
+    setS(nxt,fwd?'pre':'pre-b');
     void nxt.offsetWidth;
-    cur.className='pg '+(fwd?'out':'out-b');
-    nxt.className='pg cur';
+    setS(cur,fwd?'out':'out-b');
+    setS(nxt,'cur');
     i=k; label();
-    setTimeout(function(){cur.className='pg'; busy=false;}, 650);
+    setTimeout(function(){setS(cur,''); busy=false;}, 650);
   }
   prev.addEventListener('click',function(){go(i-1);});
   next.addEventListener('click',function(){go(i+1);});
