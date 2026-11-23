@@ -245,6 +245,11 @@ def blocks(bs):
         t=b.get("t")
         if t=="p": o.append(f"<p>{esc(b.get('x'))}</p>")
         elif t=="h": o.append(f"<h2>{esc(b.get('x'))}</h2>")
+        elif t=="table":
+            _hd="".join(f"<th>{esc(c)}</th>" for c in (b.get("head") or []))
+            _rw="".join("<tr>"+"".join(f"<td>{esc(c)}</td>" for c in r)+"</tr>" for r in (b.get("rows") or []))
+            _cp=f"<div class='tbl-cap'>{esc(b.get('cap'))}</div>" if b.get("cap") else ""
+            o.append(f"<div class='tbl-wrap'><table class='tbl'><thead><tr>{_hd}</tr></thead><tbody>{_rw}</tbody></table>{_cp}</div>")
         elif t=="stat":
             it="".join(f"<div class='stat'><span class='n'>{esc(i.get('n'))}</span><span class='l'>{esc(i.get('l'))}</span></div>" for i in b.get("items",[]))
             o.append(f"<div class='stats'>{it}</div>")
@@ -272,7 +277,8 @@ h1{font-size:34px;line-height:1.15;margin:0 0 14px;color:var(--navy)}.stand{font
 figure{margin:20px 0}figure img{width:100%;border-radius:4px}figure figcaption{font-family:Arial,sans-serif;font-size:12px;color:var(--muted);margin-top:6px;line-height:1.4}figure.fl-r,figure.fl-l{width:44%;margin:6px 0 16px}figure.fl-r{float:right;margin-left:22px}figure.fl-l{float:left;margin-right:22px}@media (max-width:640px){figure.fl-r,figure.fl-l{float:none;width:100%;margin:20px 0}}blockquote{border-left:3px solid var(--gold);margin:20px 0;padding:4px 0 4px 18px;font-size:20px;color:var(--ink2)}
 footer{border-top:2px solid var(--navy);margin-top:40px;padding:22px 0 40px;font-family:Arial,sans-serif;font-size:13px;color:var(--muted)}footer a{color:var(--gold)}
 .readapp{display:inline-block;margin-top:8px;font-family:Arial,sans-serif;font-size:13px}
-article p,article h2,article blockquote{text-align:left;hyphens:manual}article.jus p,article.jus blockquote{text-align:justify}
+article p,article h2,article blockquote{text-align:left;hyphens:manual}
+.tbl-wrap{margin:24px 0;overflow-x:auto}table.tbl{width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:13px;line-height:1.4}table.tbl th{text-align:left;color:var(--gold);font-weight:bold;border-bottom:2px solid var(--rule);padding:8px 8px 8px 0;vertical-align:bottom}table.tbl td{border-bottom:1px solid var(--rule);padding:9px 8px 9px 0;vertical-align:top;color:var(--ink2)}.tbl-cap{font-family:Arial,sans-serif;font-size:12px;color:var(--muted);margin-top:8px;line-height:1.4}article.jus p,article.jus blockquote{text-align:justify}
 """
 # Island article lists: stories that name the island (or carry its island tag) feed the island's list page.
 # (list slug, display name, island page file, pattern for stories that name the island)
