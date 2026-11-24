@@ -100,8 +100,14 @@ async function handleSubscription(sub: any, eventType: string) {
   }
 }
 
-// A job posting fee was paid: mark the role paid (only once, so retries are safe).
-async function markJobPaid(jobId: string, sessionId: string, paidAt: number) {
+// A job posting fee was paid: mark the role paid and start its listing (only once, so retries are safe).
+// The listing runs for the length the employer chose at checkout.
+const LISTING_DAYS = [7, 14, 30, 45, 60];
+
+async function markJobPaid(jobId: string, sessionId: string, paidAt: number, listingDays: number) {
+  if (!LISTING_DAYS.includes(listingDays)) throw new Error(`bad listing_days ${listingDays}`);
+  const paid = new Date(paidAt * 1000);
+  const expires = new Date(paid.getTime() + listingDays * 86400000);
   const r = await fetch(
     `${SUPABASE_URL}/rest/v1/jobs?id=eq.${encodeURIComponent(jobId)}&payment_status=eq.unpaid`,
     {
@@ -109,7 +115,8 @@ async function markJobPaid(jobId: string, sessionId: string, paidAt: number) {
       headers: serviceHeaders({ Prefer: "return=minimal" }),
       body: JSON.stringify({
         payment_status: "paid",
-        paid_at: new Date(paidAt * 1000).toISOString(),
+        paid_at: paid.toISOString(),
+        expires_at: expires.toISOString(),
         stripe_session_id: sessionId,
       }),
     },
@@ -133,7 +140,7 @@ Deno.serve(async (req) => {
   try {
     if (event.type === "checkout.session.completed" && obj?.mode === "payment"
         && obj.metadata?.kind === "job_posting" && obj.metadata?.job_id && obj.payment_status === "paid") {
-      await markJobPaid(obj.metadata.job_id, obj.id, obj.created ?? Math.floor(Date.now() / 1000));
+      await markJobPaid(obj.metadata.job_id, obj.id, obj.created ?? Math.floor(Date.now() / 1000), Number(obj.metadata.listing_days));
     } else if (event.type === "checkout.session.completed" && obj?.mode === "subscription") {
       const userId = obj.client_reference_id || obj.metadata?.user_id;
       if (userId) {

@@ -14660,6 +14660,7 @@ function jobsSubmitForm(){
     +'<div class="jsub-g"><label>Island or city<select name="loc" required>'+isl+'</select></label><label>Sector<select name="sector" required>'+sec+'</select></label></div>'
     +'<div class="jsub-g"><label>Level<select name="tier"><option value="mgmt">Management</option><option value="exec">Executive and board</option><option value="prof">Professional</option></select></label><label>Job type<select name="job_type"><option>Full-time</option><option>Part-time</option><option>Contract</option></select></label></div>'
     +'<div class="jsub-g"><label>Pay, if you wish to show it<input name="salary" maxlength="80" placeholder="for example USD 120,000 to 140,000"></label><label>Closing date, if any<input name="closing_date" type="date"></label></div>'
+    +'<div class="jsub-g"><label>Listing length and posting fee<select name="listing_days" required>'+'<option value="7">7 days, US$100</option><option value="14">14 days, US$125</option>'+'<option value="30" selected>30 days, US$250</option><option value="45">45 days, US$275</option>'+'<option value="60">60 days, US$300</option></select></label><div></div></div>'
     +'<label>Role overview<textarea name="summary" rows="4" required maxlength="1200"></textarea></label>'
     +'<label>Key responsibilities, one per line<textarea name="responsibilities" rows="4" maxlength="3000"></textarea></label>'
     +'<label>Requirements, one per line<textarea name="requirements" rows="4" maxlength="3000"></textarea></label>'
@@ -15162,7 +15163,8 @@ function jobsSubmitRole(e){
   if(!f) return false;
   var d={};
   ['title','employer','loc','sector','tier','job_type','salary','closing_date','summary','responsibilities','requirements','how_to_apply','contact_name','submitted_by'].forEach(function(k){ var el=f.elements[k]; d[k]=el?String(el.value||'').trim():''; });
-  if(!d.title||!d.employer||!d.loc||!d.sector||d.summary.length<20||!d.how_to_apply||!d.contact_name||!d.submitted_by){ msg.textContent='Please complete the required fields. The role overview needs at least 20 characters.'; return false; }
+  d.listing_days=parseInt(d.listing_days,10);
+  if(!d.title||!d.employer||!d.loc||!d.sector||!d.listing_days||d.summary.length<20||!d.how_to_apply||!d.contact_name||!d.submitted_by){ msg.textContent='Please complete the required fields. The role overview needs at least 20 characters.'; return false; }
   if(!/^\S+@\S+\.\S+$/.test(d.submitted_by)){ msg.textContent='Please enter a valid work email.'; return false; }
   d.salary=d.salary||null; d.closing_date=d.closing_date||null; d.responsibilities=d.responsibilities||null; d.requirements=d.requirements||null;
   d.id=jobsNewRef(); d.status='pending';

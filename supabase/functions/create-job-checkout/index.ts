@@ -1,11 +1,14 @@
 // POST { jobId: string } -> { url, reference }
 // Starts a one-time Stripe Checkout (payment mode) for a job posting fee.
-// The role must be unpaid. The stripe-webhook function marks it paid.
+// The fee depends on the listing length the employer chose (7, 14, 30, 45 or 60 days).
+// The role must be unpaid. The stripe-webhook function marks it paid and sets its expiry.
 // Config (Supabase Edge Function secrets): STRIPE_SECRET_KEY, STRIPE_PRICE_IDS
-// (must include "job:posting": "price_..."), SITE_URL (optional).
+// (must include "job:posting:7", "job:posting:14", "job:posting:30", "job:posting:45"
+// and "job:posting:60", each a one-time price), SITE_URL (optional).
 import { SUPABASE_URL, serviceHeaders, json, corsHeaders } from "../_shared/supabase.ts";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const LISTING_DAYS = [7, 14, 30, 45, 60];
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders() });
@@ -17,7 +20,7 @@ Deno.serve(async (req) => {
   if (!UUID.test(jobId)) return json({ error: "Invalid role reference." }, 400);
 
   const r = await fetch(
-    `${SUPABASE_URL}/rest/v1/jobs?select=id,reference,status,payment_status&id=eq.${jobId}`,
+    `${SUPABASE_URL}/rest/v1/jobs?select=id,reference,status,payment_status,listing_days&id=eq.${jobId}`,
     { headers: serviceHeaders() },
   );
   if (!r.ok) return json({ error: "Could not load the role." }, 502);
@@ -29,9 +32,14 @@ Deno.serve(async (req) => {
   if (job.status === "rejected" || job.status === "closed") {
     return json({ error: "This role can no longer be paid for.", code: "not_payable" }, 409);
   }
+  // The listing length is read from the saved role, never from the browser, so the fee cannot be changed client-side.
+  const days = Number(job.listing_days);
+  if (!LISTING_DAYS.includes(days)) {
+    return json({ error: "Choose a listing length for this role first.", code: "no_listing_length" }, 409);
+  }
 
   const prices = JSON.parse(Deno.env.get("STRIPE_PRICE_IDS") ?? "{}") as Record<string, string>;
-  const price = prices["job:posting"];
+  const price = prices[`job:posting:${days}`];
   if (!price) return json({ error: "Posting fees are not configured yet." }, 503);
   const stripeKey = Deno.env.get("STRIPE_SECRET_KEY") ?? "";
   if (!stripeKey) return json({ error: "Payments are not configured yet." }, 503);
@@ -44,6 +52,7 @@ Deno.serve(async (req) => {
   form.set("client_reference_id", job.id);
   form.set("metadata[job_id]", job.id);
   form.set("metadata[kind]", "job_posting");
+  form.set("metadata[listing_days]", String(days));
   form.set("success_url", `${site}/?job_paid=${encodeURIComponent(job.reference)}`);
   form.set("cancel_url", `${site}/?job_paid=cancel_${encodeURIComponent(job.reference)}`);
 
