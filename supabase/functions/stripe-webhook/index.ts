@@ -100,6 +100,23 @@ async function handleSubscription(sub: any, eventType: string) {
   }
 }
 
+// A job posting fee was paid: mark the role paid (only once, so retries are safe).
+async function markJobPaid(jobId: string, sessionId: string, paidAt: number) {
+  const r = await fetch(
+    `${SUPABASE_URL}/rest/v1/jobs?id=eq.${encodeURIComponent(jobId)}&payment_status=eq.unpaid`,
+    {
+      method: "PATCH",
+      headers: serviceHeaders({ Prefer: "return=minimal" }),
+      body: JSON.stringify({
+        payment_status: "paid",
+        paid_at: new Date(paidAt * 1000).toISOString(),
+        stripe_session_id: sessionId,
+      }),
+    },
+  );
+  if (!r.ok) throw new Error(`jobs paid update ${r.status}`);
+}
+
 Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
   const secret = Deno.env.get("STRIPE_WEBHOOK_SECRET") ?? "";
@@ -114,7 +131,10 @@ Deno.serve(async (req) => {
   const event = JSON.parse(raw);
   const obj = event.data?.object;
   try {
-    if (event.type === "checkout.session.completed" && obj?.mode === "subscription") {
+    if (event.type === "checkout.session.completed" && obj?.mode === "payment"
+        && obj.metadata?.kind === "job_posting" && obj.metadata?.job_id && obj.payment_status === "paid") {
+      await markJobPaid(obj.metadata.job_id, obj.id, obj.created ?? Math.floor(Date.now() / 1000));
+    } else if (event.type === "checkout.session.completed" && obj?.mode === "subscription") {
       const userId = obj.client_reference_id || obj.metadata?.user_id;
       if (userId) {
         // Link the member to the Stripe customer and subscription. The subscription

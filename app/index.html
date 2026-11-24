@@ -15169,10 +15169,49 @@ function jobsSubmitRole(e){
   btn.disabled=true; msg.textContent='Sending for review...';
   d.authorized_at=new Date().toISOString();
   TCLDB.insert('jobs',d)
-    .then(function(){ jobsConfirm(d); })
+    .then(function(){ JOBS_PENDING=d; jobsGoToPayment(d); })
     .catch(function(){ btn.disabled=false; msg.textContent='We could not send your role just now. Please try again in a few minutes.'; });
   return false;
 }
+
+/* Posting fee: the role is saved as pending, then the employer pays on Stripe Checkout.
+   The Ledger reviews a role only after payment (the database enforces this). */
+var JOBS_PENDING=null;
+function jobsGoToPayment(d){
+  var msg=document.getElementById('jsub-msg');
+  if(msg) msg.textContent='Your role is saved. Opening the secure payment page for the posting fee...';
+  TCLDB.fn('create-job-checkout',{jobId:d.id}).then(function(j){
+    if(j&&j.url){ window.location.href=j.url; return; }
+    throw new Error('no checkout url');
+  }).catch(function(err){
+    var m=document.getElementById('jsub-msg'), btn=document.getElementById('jsub-btn');
+    if(btn) btn.disabled=true;
+    if(!m) return;
+    if(err&&err.code==='already_paid'){ m.textContent='This posting is already paid and is with the Ledger for review.'; return; }
+    m.innerHTML='Your role is saved, but the payment page did not open. <a href="#" onclick="jobsRetryPayment();return false;" style="text-decoration:underline">Try the payment again</a>.';
+  });
+}
+function jobsRetryPayment(){ if(JOBS_PENDING) jobsGoToPayment(JOBS_PENDING); }
+
+/* Back from Stripe: ?job_paid=CLB-XXXXXXXX (paid) or ?job_paid=cancel. */
+function jobsCheckReturn(){
+  var q=null;
+  try{ q=new URLSearchParams(location.search).get('job_paid'); }catch(e){ return; }
+  if(!q) return;
+  try{ history.replaceState(null,'',location.pathname); }catch(e){}
+  if(q.indexOf('cancel')===0){
+    var cref=q.indexOf('CLB-')>=0?q.slice(q.indexOf('CLB-')):'';
+    bsShow('<div class="bs-eb">Payment not completed</div><h2>Your role is saved</h2>'
+      +'<p class="lede">The posting fee was not paid, so the role has not been sent to the Ledger for review'+(cref?' (reference <b>'+esc(cref)+'</b>)':'')+'. To complete payment, email <b>newsroom@caribbeanledger.com</b> with the reference and we will send you a payment link.</p>'
+      +'<button type="button" class="bs-btn" onclick="bsClose()">Close</button>');
+    return;
+  }
+  bsShow('<div class="bs-eb">Thank you</div><h2>Your role is with the Ledger</h2>'
+    +'<p class="lede">We have received the posting fee for reference <b>'+esc(q)+'</b>. We review each role within two business days and reply to the work email you gave us with the outcome, or with any changes we need before it can go live.</p>'
+    +'<p class="lede" style="font-size:14px">Keep this reference for your records. Approved roles appear on the Caribbean Ledger Jobs Board.</p>'
+    +'<button type="button" class="bs-btn" onclick="bsClose()">Close</button>');
+}
+window.addEventListener('load', jobsCheckReturn);
 
 function jobsConfirm(d){
   var ref='CLB-'+String(d.id).replace(/-/g,'').slice(0,8).toUpperCase();
