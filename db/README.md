@@ -10,14 +10,16 @@ This folder holds everything the database needs to run the careers site, the job
 | `002_access.sql` | Who can read and write what. Visitors can submit a role and join a list. Seekers see and change only their own profile, saved roles, alerts, applications, and messages. Nothing public can read employers, the email queue, or the audit log. |
 | `003_portal.sql` | The employer inbox and reviewer screens: employer membership, reviewer role, applicant profiles, employer and Ledger messages, and the profile fields the careers form collects. |
 | `004_notifications.sql` | Email for job alerts (instant and daily or weekly digests), messages, and application status. Message text is never put in an email. |
-| `supabase/005_resume_storage.sql` | Résumé file storage on Supabase. Supabase only. Other hosts use their own object storage with the same folder rule. |
+| `006_payments.sql` | Member subscriptions (plans, status, Stripe links) and the webhook's write rules. |
+| `007_job_payments.sql` | Job posting fees and listing length (7, 14, 30, 45 or 60 days at US$100, US$125, US$250, US$275 and US$300). Roles cannot be approved until paid, and expired listings drop off the public board. |
+| `supabase/005_resume_storage.sql` | Résumé file storage on Supabase. Supabase only. Other hosts use their own object storage with the same folder rule. The current copy is at `db/supabase/005_resume_storage.sql`. |
 | `worker/send-outbox.mjs` | Sends the queued emails. Plain Node 18 or later with the `pg` driver. |
 | `worker/package.json` | Declares the one dependency. |
 | `tests/` | Behaviour tests. `access_tests.sql` and `portal_tests.sql` each run on their own scratch database. |
 
 Also in the repository: `.github/workflows/send-outbox.yml` runs the worker every five minutes.
 
-Run the SQL files in order: `001_schema.sql`, `002_access.sql`, `003_portal.sql`, `004_notifications.sql`, on Supabase `supabase/005_resume_storage.sql`, and `013_member_ledger.sql` for My Ledger 360 member data. The site's older schema files (`careers/jobs_schema.sql`, `careers/jobs_migration_v2.sql`) are superseded by these and can be ignored.
+Run the SQL files in order: `001_schema.sql`, `002_access.sql`, `003_portal.sql`, `004_notifications.sql`, `006_payments.sql`, `007_job_payments.sql`, then on Supabase `db/supabase/005_resume_storage.sql`. Run `013_member_ledger.sql` for My Ledger 360 member data only once that file is confirmed in the repository, because it is not in the current copy of `db/`. The site's older schema files (`careers/jobs_schema.sql`, `careers/jobs_migration_v2.sql`) are superseded by these and can be ignored.
 
 ## The tables
 
@@ -30,8 +32,8 @@ Capture and operations: `subscribers` (newsletter and list signups), `notificati
 ## Running it on Supabase
 
 1. Open the SQL editor for project fxiwvlnjbccmqjcnjvlh and run `001_schema.sql`, then `002_access.sql`. Both can be run again without harm.
-2. Run `supabase/005_resume_storage.sql` in the same editor.
-3. Check the result with one test submission from the employer form. A new row should appear in `jobs` as pending, a row should appear in `notification_outbox`, and the role should not appear on the public board until it is approved.
+2. Run `003_portal.sql`, `004_notifications.sql`, `006_payments.sql` and `007_job_payments.sql` in order, then `db/supabase/005_resume_storage.sql`. Each file can be run again without harm.
+3. Check the result with one test submission from the employer form. A new row should appear in `jobs` as pending with a listing length, a row should appear in `notification_outbox`, and the role should not appear on the public board until it is approved and paid.
 4. Set the worker's secrets in GitHub (Settings, Secrets and variables, Actions): the secret `DATABASE_URL` (the connection string from Supabase, Settings, Database), the secret `RESEND_API_KEY`, and the variable `FROM_ADDRESS`. The workflow then sends queued email every five minutes. You can also run it once from the Actions tab with "Run workflow."
 5. Verify the sending domain in Resend, or no email will be delivered.
 
