@@ -5938,7 +5938,7 @@ function bonLeaderboard(){
 /* ---- Flip edition: a self-contained flip viewer (flip/<id>.html) in the homepage and Global Lens slots ----
    To publish a new flip: add its entry to FLIPS below and place its HTML file in /flip/.
    The homepage slot always shows the newest flip; the Global Lens slot shows the newest Global Lens flip (or the newest flip if none). */
-var FLIPS=[{id:'20261123-ag-fort-james-flipbook',sec:'Islands',eyebrow:'Islands | Antigua and Barbuda',headline:'Antigua turns down a $100 million cruise beach club to keep Fort James open to the public',stand:'Prime Minister Gaston Browne says the government refused exclusive access to Fort James. The decision comes as Antigua faces an EU deadline on a citizenship program that supplies more than half of its non-tax revenue.',byline:'The Caribbean Ledger',filed:'November 23, 2026',src:'flip/20261123-ag-fort-james-flipbook.html'},{id:'20261122-gl-bonds-flipbook',sec:'Global Lens',eyebrow:'Global Lens | Film',headline:'The Men Who Were Bond',stand:'Seven actors. Six decades. One license to kill. As Robert Pattinson takes over 007, turn the pages for every James Bond before him and the fortune each one made.',byline:'The Caribbean Ledger',filed:'November 22, 2026',src:'flip/20261122-gl-bonds-flipbook.html'}];
+var FLIPS=[{id:'20261125-business-antigua-browne-rooms-flipbook',sec:'Business',eyebrow:'Business | Antigua and Barbuda',headline:'The beach he would not sell, and the rooms he must build',stand:'Gaston Browne turned down Royal Caribbean\'s EC$100 million offer for exclusive use of Fort James, then set out the rooms and sectors he is chasing to replace citizenship revenue.',byline:'The Caribbean Ledger',filed:'November 25, 2026',src:'flip/20261125-business-antigua-browne-rooms-flipbook.html'},{id:'20261122-gl-bonds-flipbook',sec:'Global Lens',eyebrow:'Global Lens | Film',headline:'The Men Who Were Bond',stand:'Seven actors. Six decades. One license to kill. As Robert Pattinson takes over 007, turn the pages for every James Bond before him and the fortune each one made.',byline:'The Caribbean Ledger',filed:'November 22, 2026',src:'flip/20261122-gl-bonds-flipbook.html'}];
 function flipEsc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function flipPick(sec){
   var list=FLIPS.slice().sort(function(a,b){return Date.parse(b.filed)-Date.parse(a.filed);});
@@ -6227,7 +6227,7 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
   var HERO_EXCL = ['20261104-gl-italy-exit-tax-proposal','20261104-islands-eccb-antoine-third-term','20261104-spt-jesus-de-miguel-death','20261104-islands-stlucia-ebola-advisory','20261104-islands-anguilla-fort-lauderdale-boat-show'];
   var _heroSkip = [bigRead&&bigRead.id, _bigCov&&_bigCov.id, (_epArt&&_epArt.id), '20261106-markets-bahamas-suspicious-transactions', '20261107-policy-barbados-eccu-cbi', '20261109-ly-paraguay-ueno-investigation', '20261113-ht-feature','20261120-jm-ncb-results'].concat(HERO_EXCL);
   var _heroPool = byRecency(allArticles().filter(function(a){return a&&a.headline&&!a.bigRead&&_heroSkip.indexOf(a.id)<0;}));
-  var _photoFirst = ART.filter(function(a){return a&&a.id==='20261124-policy-barbados-ai-summit'&&a.headline;})[0] || _heroPool[0] || null;
+  var _photoFirst = ART.filter(function(a){return a&&a.id==='20261125-economy-lc-citizenship-cliff'&&a.headline;})[0] || _heroPool[0] || null;
   var heroLeftArts = _photoFirst ? [_photoFirst] : _heroPool.slice(0,1);
   var heroRightArts = _heroPool.filter(function(a){return heroLeftArts.indexOf(a)<0;}).slice(0,2);
   var _ltFirst = heroLeftArts[0];
@@ -14660,7 +14660,6 @@ function jobsSubmitForm(){
     +'<div class="jsub-g"><label>Island or city<select name="loc" required>'+isl+'</select></label><label>Sector<select name="sector" required>'+sec+'</select></label></div>'
     +'<div class="jsub-g"><label>Level<select name="tier"><option value="mgmt">Management</option><option value="exec">Executive and board</option><option value="prof">Professional</option></select></label><label>Job type<select name="job_type"><option>Full-time</option><option>Part-time</option><option>Contract</option></select></label></div>'
     +'<div class="jsub-g"><label>Pay, if you wish to show it<input name="salary" maxlength="80" placeholder="for example USD 120,000 to 140,000"></label><label>Closing date, if any<input name="closing_date" type="date"></label></div>'
-    +'<div class="jsub-g"><label>Listing length and posting fee<select name="listing_days" required>'+'<option value="7">7 days, US$100</option><option value="14">14 days, US$125</option>'+'<option value="30" selected>30 days, US$250</option><option value="45">45 days, US$275</option>'+'<option value="60">60 days, US$300</option></select></label><div></div></div>'
     +'<label>Role overview<textarea name="summary" rows="4" required maxlength="1200"></textarea></label>'
     +'<label>Key responsibilities, one per line<textarea name="responsibilities" rows="4" maxlength="3000"></textarea></label>'
     +'<label>Requirements, one per line<textarea name="requirements" rows="4" maxlength="3000"></textarea></label>'
@@ -15163,8 +15162,7 @@ function jobsSubmitRole(e){
   if(!f) return false;
   var d={};
   ['title','employer','loc','sector','tier','job_type','salary','closing_date','summary','responsibilities','requirements','how_to_apply','contact_name','submitted_by'].forEach(function(k){ var el=f.elements[k]; d[k]=el?String(el.value||'').trim():''; });
-  d.listing_days=parseInt(d.listing_days,10);
-  if(!d.title||!d.employer||!d.loc||!d.sector||!d.listing_days||d.summary.length<20||!d.how_to_apply||!d.contact_name||!d.submitted_by){ msg.textContent='Please complete the required fields. The role overview needs at least 20 characters.'; return false; }
+  if(!d.title||!d.employer||!d.loc||!d.sector||d.summary.length<20||!d.how_to_apply||!d.contact_name||!d.submitted_by){ msg.textContent='Please complete the required fields. The role overview needs at least 20 characters.'; return false; }
   if(!/^\S+@\S+\.\S+$/.test(d.submitted_by)){ msg.textContent='Please enter a valid work email.'; return false; }
   d.salary=d.salary||null; d.closing_date=d.closing_date||null; d.responsibilities=d.responsibilities||null; d.requirements=d.requirements||null;
   d.id=jobsNewRef(); d.status='pending';
@@ -15983,6 +15981,7 @@ function jobsView(){
     +jobsEmailStrip()
     +jobsSeekerStrip()
     +jobsEmployerStrip()
+    +jobsBoardFooter()
     +'</div>';
 }
 /* =====================================================================
