@@ -14069,9 +14069,9 @@ function artBack(){go(LAST_SECTION||'home');}
    named company is actually hiring until real employers post.
    ============================================================ */
 var JOBS_TIERS={
-  exec:{label:'Executive & Board',color:'#1b1a17',bg:'rgba(27,26,23,.16)'},
-  mgmt:{label:'Management',color:'#33507d',bg:'rgba(51,80,125,.12)'},
-  prof:{label:'Professional',color:'#1a7f4b',bg:'rgba(26,127,75,.12)'}
+  exec:{label:'Executive & Board',color:'#E2C27A',bg:'rgba(226,194,122,.14)'},
+  mgmt:{label:'Management',color:'#9DBEEA',bg:'rgba(157,190,234,.13)'},
+  prof:{label:'Professional',color:'#6FD6A6',bg:'rgba(111,214,166,.13)'}
 };
 var LJOBS=[
  {id:'cfo_bank',tier:'exec',featured:1,title:'Chief Financial Officer',employer:'A regional commercial bank',loc:'Kingston, Jamaica',sector:'Accounting & Finance',type:'Full-time',posted:'September 18, 2026',salary:'Competitive, executive',summary:'Lead the finance function of one of the region’s largest banks, from capital and treasury to regulatory reporting across multiple Caribbean markets.'},
@@ -14147,18 +14147,40 @@ function jobsBy(){return LJOBS.filter(jobsMatch);}
 function jobTierBadge(t){var m=JOBS_TIERS[t]||JOBS_TIERS.mgmt;return '<span style="font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:'+m.color+';background:'+m.bg+';border-radius:20px;padding:2px 9px">'+m.label+'</span>';}
 function jobSample(j){if(j&&j.live)return '';return '<span style="font-family:JetBrains Mono,monospace;font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);border-radius:20px;padding:1px 7px">Sample</span>';}
 function jobTStory(j){return '<div class="tstory" onclick="go(&#39;job_'+j.id+'&#39;)"><div class="e">'+esc(j.sector)+'</div><h4>'+esc(j.title)+'</h4><div class="m">'+esc(j.employer)+' &middot; '+esc(j.loc)+'</div></div>';}
+function jxTheme(){return '<style>'
++'.cbw.jx{--paper:#0C1420;--panel:#111D2D;--deep:#162638;--rule:#22344D;--rule2:#2E4563;--ink:#F3EEE2;--ink2:#C7C1B1;--muted:#8D97A8;--gold:#C9A55A;--teal:#4FC3A1;background:#0C1420 !important;color:var(--ink);padding-bottom:48px}'
++'.cbw.jx .wrap{background:transparent}'
++'.cbw.jx .jx-card{display:block;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;background:linear-gradient(180deg,#132033 0%,#0F1A2A 100%);border:1px solid var(--rule);border-radius:14px;padding:20px 22px 18px 25px;transition:border-color .2s,transform .2s,box-shadow .2s;color:var(--ink)}'
++'.cbw.jx .jx-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--rule2)}'
++'.cbw.jx .jx-card.jx-feat::before{background:var(--gold)}'
++'.cbw.jx .jx-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 16px 36px rgba(0,0,0,.38)}'
++'.cbw.jx .jx-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}'
++'.cbw.jx .jx-star{font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}'
++'.cbw.jx .jx-title{font-family:Fraunces,Georgia,serif;font-size:20px;font-weight:700;line-height:1.2;color:var(--ink);letter-spacing:-.01em}'
++'.cbw.jx .jx-emp{font-size:13px;color:var(--ink2);margin:6px 0 10px}'
++'.cbw.jx .jx-emp span{color:var(--muted)}'
++'.cbw.jx .jx-sum{font-size:13px;color:var(--ink2);line-height:1.55;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'
++'.cbw.jx .jx-meta{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--muted);letter-spacing:.02em}'
++'.cbw.jx .jx-meta b{color:var(--teal);font-weight:700}'
++'.cbw.jx .cbx-band,.cbw.jx .cbx-trust{background:var(--panel) !important;border:1px solid var(--rule) !important;color:var(--ink) !important;border-radius:14px !important}'
++'.cbw.jx .cbx-band h2,.cbw.jx .cbx-trust h2{color:var(--ink) !important}'
++'.cbw.jx .cbx-band h2 span,.cbw.jx .cbx-trust h2 span{color:var(--gold) !important}'
++'.cbw.jx .cbx-band p,.cbw.jx .cbx-trust li{color:var(--ink2) !important}'
++'.cbw.jx .cbx-lbl{color:var(--muted) !important}'
++'.cbw.jx .cbx-btn{background:var(--gold) !important;color:#0C1420 !important;border:0 !important}'
++'.cbw.jx .cbx-btn.alt{background:transparent !important;color:var(--gold) !important;border:1px solid var(--gold) !important}'
++'</style>';}
 function jobCard(j){
-  return '<a onclick="go(&#39;job_'+j.id+'&#39;)" style="display:block;text-decoration:none;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:17px 19px;cursor:pointer" onmouseover="this.style.borderColor=&#39;#16293F&#39;" onmouseout="this.style.borderColor=&#39;var(--rule)&#39;">'
-    +'<div style="display:flex;align-items:center;gap:8px;margin-bottom:9px;flex-wrap:wrap">'+jobTierBadge(j.tier)+(j.featured?'<span style="font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#16293F">&#9733; Featured</span>':'')+jobSample(j)+'</div>'
-    +'<div style="font-family:Fraunces,Georgia,serif;font-size:18px;font-weight:800;color:var(--ink);line-height:1.15">'+esc(j.title)+'</div>'
-    +'<div style="font-size:12.5px;color:var(--ink2);margin:3px 0 9px">'+esc(j.employer)+' &middot; '+esc(j.loc)+'</div>'
-    +'<div style="font-size:12.5px;color:var(--ink2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">'+esc(j.summary)+'</div>'
-    +'<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:11px;font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted);letter-spacing:.02em">'
-      +'<span>'+esc(j.sector)+'</span><span>'+esc(j.type)+'</span><span>'+esc(j.salary)+'</span><span>Posted '+esc(j.posted)+'</span></div>'
+  return '<a class="jx-card'+(j.featured?' jx-feat':'')+'" onclick="go(&#39;job_'+j.id+'&#39;)">'
+    +'<div class="jx-top">'+jobTierBadge(j.tier)+(j.featured?'<span class="jx-star">&#9733; Featured</span>':'')+jobSample(j)+'</div>'
+    +'<div class="jx-title">'+esc(j.title)+'</div>'
+    +'<div class="jx-emp">'+esc(j.employer)+' <span>&middot;</span> '+esc(j.loc)+'</div>'
+    +'<p class="jx-sum">'+esc(j.summary)+'</p>'
+    +'<div class="jx-meta"><span>'+esc(j.sector)+'</span><span>'+esc(j.type)+'</span><b>'+esc(j.salary)+'</b><span>Posted '+esc(j.posted)+'</span></div>'
     +'</a>';
 }
 var CBW_CSS='<style>.cbw{--paper:#ffffff;--panel:#f6f8fb;--deep:#eef1f5;--rule:#e6e9ee;--rule2:#d7dce3;--muted:#7a8593;--ink2:#33445c;width:100vw;margin-left:calc(50% - 50vw);background:#ffffff;padding:0 0 34px}.cbw .wrap{background:transparent}</style>';
-function cbwWrap(h){return '<div class="cbw">'+CBW_CSS+h+'</div>';}
+function cbwWrap(h){return '<div class="cbw jx">'+CBW_CSS+h+'</div>';}
 /* ===== Caribbean Ledger Jobs Board: logo strip, resume band, trust band, resume builder ===== */
 var CBX_CSS='<style>.cbx-strip{margin:56px auto 56px;max-width:920px;text-align:center}.cbx-lbl{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7a8593;margin:0 0 22px}.cbx-marq{overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}.cbx-track{display:flex;align-items:center;width:max-content;animation:cbxScroll 56s linear infinite}.cbx-marq:hover .cbx-track{animation-play-state:paused}@keyframes cbxScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}.cbx-item{flex:0 0 auto;display:flex;align-items:center;justify-content:center;height:88px;padding:0 44px}.cbx-item img{height:72px;width:auto;max-width:220px;object-fit:contain;display:block}.cbx-logo{display:inline-flex;align-items:center;gap:10px;font-family:Fraunces,Georgia,serif;font-weight:900;font-size:24px;color:#1b1a17;letter-spacing:-.01em;white-space:nowrap}.cbx-logo.more{font-family:inherit;font-size:14px;font-weight:700;color:#7a8593;border:1px dashed #d7dce3;border-radius:8px;padding:12px 18px}.cbx-band{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;align-items:center;max-width:920px;margin:0 auto 56px;background:linear-gradient(135deg,#1b1a17 0%,#16293f 55%,#1d3a5a 100%);color:#F9F4E8;border-radius:14px;padding:36px 40px;box-sizing:border-box}.cbx-band h2{font-family:Fraunces,Georgia,serif;font-size:32px;font-weight:900;line-height:1.1;margin:0 0 14px;color:#F9F4E8}.cbx-band h2 span{color:#F9F4E8}.cbx-band p{font-size:15px;line-height:1.55;color:#D8E2EE;margin:0 0 22px}.cbx-btns{display:flex;gap:10px;flex-wrap:wrap}.cbx-btn{display:inline-block;font-weight:800;font-size:14px;line-height:1.2;border-radius:7px;padding:12px 18px;cursor:pointer;border:0;color:#1b1a17;background:#F9F4E8;text-decoration:none;font-family:inherit}.cbx-btn.alt{background:transparent;color:#F9F4E8;border:1px solid #F9F4E8}.cbx-status{font-size:13px;color:#D8E2EE;margin-top:14px;min-height:18px}.cbx-status a{color:#F9F4E8;font-weight:700;cursor:pointer}.cbx-cv{position:relative;background:#fff;color:#1b1a17;border-radius:10px;padding:20px 20px 18px;width:100%;max-width:300px;margin:0 auto;box-sizing:border-box;box-shadow:0 18px 40px rgba(0,0,0,.35);font-size:11px;line-height:1.45;text-align:left}.cbx-cv .tag{position:absolute;top:10px;right:10px;font-family:"JetBrains Mono",monospace;font-size:8px;letter-spacing:.12em;text-transform:uppercase;background:#E6ECF3;color:#16293F;border-radius:4px;padding:3px 6px}.cbx-cv .nm{font-family:Fraunces,Georgia,serif;font-size:18px;font-weight:900;margin:0;padding-right:70px;color:#1b1a17}.cbx-cv .hd{color:#16293F;font-weight:700;font-size:11.5px;margin-top:2px}.cbx-cv .ct{color:#7a8593;font-size:9.5px;margin-top:3px}.cbx-cv h4{font-family:"JetBrains Mono",monospace;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:#16293F;border-bottom:1px solid #16293F;padding-bottom:3px;margin:12px 0 6px;font-weight:700}.cbx-cv .pf{margin:0;color:#33445c;font-size:10.5px}.cbx-cv .r{margin:0 0 8px}.cbx-cv .r b{font-size:11px}.cbx-cv .r .o{display:block;color:#7a8593;font-size:9.5px}.cbx-cv .r .d{display:block;color:#33445c;font-size:10px;margin-top:2px}.cbx-cv .chips{display:flex;flex-wrap:wrap;gap:4px}.cbx-cv .chips i{font-style:normal;background:#eef1f5;border-radius:10px;padding:2px 7px;font-size:9px}.cbx-trust{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;max-width:920px;margin:0 auto 56px}.cbx-trust img{width:100%;border-radius:12px;display:block;object-fit:cover;aspect-ratio:1/1}.cbx-trust h2{font-family:Fraunces,Georgia,serif;font-size:36px;font-weight:900;line-height:1.1;margin:0 0 18px;color:#1b1a17}.cbx-trust h2 span{color:#16293F}.cbx-trust li{font-size:16px;line-height:1.5;margin:0 0 14px;color:#33445c;list-style:none;padding-left:26px;position:relative}.cbx-trust li:before{content:"";position:absolute;left:0;top:.55em;width:11px;height:11px;background:#16293F;border-radius:50%}@media (prefers-reduced-motion:reduce){.cbx-track{animation:none}}@media (max-width:820px){.cbx-item{padding:0 26px}.cbx-item img{height:56px}.cbx-band,.cbx-trust{grid-template-columns:1fr;padding:26px 22px;gap:26px}.cbx-band h2{font-size:26px}.cbx-trust h2{font-size:28px}.cbx-cv{max-width:260px}}</style>';
 
@@ -15247,7 +15269,7 @@ function rbShowUpload(){
 function rbRemoveUpload(){rbDel().then(rbShowUpload);}
 function jobsSearchHero(){
   return `<style>
-   .cj-hero{background:linear-gradient(180deg,#16293F 0%,#1D3A5A 100%);color:#FBF6E9;border-radius:6px;overflow:hidden;margin:0 0 26px}
+   .cj-hero{background:linear-gradient(180deg,#0A1422 0%,#132740 100%);color:#FBF6E9;border-radius:6px;overflow:hidden;margin:0 0 26px;border:1px solid rgba(201,165,90,.35)}
    .cj-bar{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:16px 26px;border-bottom:1px solid rgba(249,244,232,.25)}
    .cj-brand{display:flex;align-items:center;gap:12px;color:#FBF6E9;text-decoration:none;font-family:'Fraunces',Georgia,serif;font-weight:800;font-size:19px}
    .cj-brand svg{width:44px;height:44px}
@@ -15969,7 +15991,7 @@ function jobsRefreshResults(){
 /* Employer submissions: saved as pending. Only the Ledger can approve. */
 function jobsView(){
   jobsLoad();
-  return '<div class="wrap">'
+  return jxTheme()+'<div class="wrap">'
     +'<div style="margin:4px 0 12px"><a class="all" onclick="go(&#39;home&#39;)" style="cursor:pointer">&larr; Back to the front page</a></div>'
     +jobsSearchHero()
     +jobsLogoStrip()
