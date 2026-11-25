@@ -5938,7 +5938,7 @@ function bonLeaderboard(){
 /* ---- Flip edition: a self-contained flip viewer (flip/<id>.html) in the homepage and Global Lens slots ----
    To publish a new flip: add its entry to FLIPS below and place its HTML file in /flip/.
    The homepage slot always shows the newest flip; the Global Lens slot shows the newest Global Lens flip (or the newest flip if none). */
-var FLIPS=[{id:'20261125-business-antigua-browne-rooms-flipbook',sec:'Business',eyebrow:'Business | Antigua and Barbuda',headline:'The beach he would not sell, and the rooms he must build',stand:'Gaston Browne turned down Royal Caribbean\'s EC$100 million offer for exclusive use of Fort James, then set out the rooms and sectors he is chasing to replace citizenship revenue.',byline:'The Caribbean Ledger',filed:'November 25, 2026',src:'flip/20261125-business-antigua-browne-rooms-flipbook.html'},{id:'20261122-gl-bonds-flipbook',sec:'Global Lens',eyebrow:'Global Lens | Film',headline:'The Men Who Were Bond',stand:'Seven actors. Six decades. One license to kill. As Robert Pattinson takes over 007, turn the pages for every James Bond before him and the fortune each one made.',byline:'The Caribbean Ledger',filed:'November 22, 2026',src:'flip/20261122-gl-bonds-flipbook.html'}];
+var FLIPS=[{id:'20261125-business-antigua-browne-rooms-flipbook',article:'20261125-business-antigua-browne-rooms-cbi',sec:'Business',eyebrow:'Business | Antigua and Barbuda',headline:'The beach he would not sell, and the rooms he must build',stand:'Gaston Browne turned down Royal Caribbean\'s EC$100 million offer for exclusive use of Fort James, then set out the rooms and sectors he is chasing to replace citizenship revenue.',byline:'The Caribbean Ledger',filed:'November 25, 2026',src:'flip/20261125-business-antigua-browne-rooms-flipbook.html'},{id:'20261122-gl-bonds-flipbook',sec:'Global Lens',eyebrow:'Global Lens | Film',headline:'The Men Who Were Bond',stand:'Seven actors. Six decades. One license to kill. As Robert Pattinson takes over 007, turn the pages for every James Bond before him and the fortune each one made.',byline:'The Caribbean Ledger',filed:'November 22, 2026',src:'flip/20261122-gl-bonds-flipbook.html'}];
 function flipEsc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function flipPick(sec){
   var list=FLIPS.slice().sort(function(a,b){return Date.parse(b.filed)-Date.parse(a.filed);});
@@ -5951,10 +5951,11 @@ function flipSlot(sec){
   var css='<style>.flipslot{display:flex;flex-direction:column;margin:0 0 26px}.flipslot-box{position:relative;width:100%;height:0;padding-bottom:calc(125% + 58px);background:#F4EEDD;border:1px solid #DDD5C4;overflow:hidden}.flipslot-box iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0;display:block;overflow:hidden}.flipslot-k{font-family:Inter,sans-serif;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9E1B32;margin-top:12px}.flipslot-h{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:19px;line-height:1.16;color:var(--ink);margin:8px 0 0;cursor:pointer}.flipslot-d{font-family:"Source Serif 4",Georgia,serif;font-size:14.5px;line-height:1.42;color:#4a463d;margin:8px 0 0}.flipslot-l{font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-top:10px;text-decoration:none;border-bottom:1px solid var(--ink);align-self:flex-start;padding-bottom:2px}</style>';
   if(!F) return css+'<div class="flipslot"><div class="flipslot-k">Flip edition</div><p class="flipslot-d">The next flip edition lands here. The desk is preparing it.</p></div>';
   var src=F.src;
+  var full=F.article?'/stories/'+F.article+'.html':src;
   return css+'<div class="flipslot"><div class="flipslot-box"><iframe src="'+src+'?embed=1&amp;v=20261122b" title="'+flipEsc(F.headline)+'" allow="fullscreen"></iframe></div>'
     +'<div class="flipslot-k">Flip edition'+(F.eyebrow?' &middot; '+flipEsc(F.eyebrow):'')+'</div>'
-    +'<div class="flipslot-h" onclick="window.open(\''+src+'\',\'_blank\')">'+flipEsc(F.headline)+'</div>'
-    +'<a class="flipslot-l" href="'+src+'" target="_blank" rel="noopener">Read the full flip edition</a></div>';
+    +'<div class="flipslot-h" onclick="window.open(\''+full+'\',\'_blank\')">'+flipEsc(F.headline)+'</div>'
+    +'<a class="flipslot-l" href="'+full+'" target="_blank" rel="noopener">Read the full article</a></div>';
 }
 function homeView(scope){
   var GS=(scope==='global');
