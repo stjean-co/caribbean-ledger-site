@@ -6062,7 +6062,7 @@ function homeView(scope){
   var latestPick = [];
   var mostRead = take(rest, GS ? 8 : 5);
   var markets = take(byRecency(bySec('Markets')),4);
-  var economy = take(byRecency(bySec('Economy').concat(bySec('Finance'))),4);
+  var _econPool = byRecency(bySec('Economy').concat(bySec('Finance')).filter(function(a){return a && a.id!=='20261120-pr-virtual-power-plant' && a.id!=='20261124-economy-bahamas-two-sets-of-numbers';}));var _econBahamas = ART.filter(function(a){return a && a.id==='20261124-economy-bahamas-two-sets-of-numbers' && a.headline;})[0] || null;var economy = take(_econPool,3); if(_econBahamas){ economy.splice(1,0,_econBahamas); economy=economy.slice(0,4); }
   var companies = take(byRecency(bySec('Companies')),4);
   var politics = take(byRecency(bySec('Politics')),4);
   var policy = take(byRecency(bySec('Policy')),4);
