@@ -8617,7 +8617,212 @@ function mkListLayout(tabKey,cfg,SP){
   var body = '<div class="mkl-grid"><div class="mkl-list">'+cards+'</div>'+rail+'</div>';
   return '<div class="wrap">'+'<div class="mk-top">'+backHome()+mkSubNav(tabKey)+'</div>'+css+head+body+sourceNote('economy')+'</div>';
 }
+/* ===== Market Data page: FT-style layout, Caribbean first, SJMM feed (indicative until sweep is live) ===== */
+var MDP_INIT=false;
+var MDP_SEL={jse:1,ttse:1,bse:1,ecse:1,gasci:1};
+var MDP_CARIB=[['jse','Jamaica Stock Exchange (JSE)','Jamaica','JSE','#B41420'],['ttse','Trinidad and Tobago Stock Exchange (TTSE)','Trinidad and Tobago','TTSE','#C6A24A'],['bse','Barbados Stock Exchange (BSE)','Barbados','BSE','#2f6f73'],['ecse','Eastern Caribbean Securities Exchange (ECSE)','Eastern Caribbean','ECSE','#1f4e8c'],['gasci','Guyana Stock Exchange (GASCI)','Guyana','GASCI','#7a8b3a']];
+var MDP_GLOBAL=[['S&P 500','United States'],['Dow Jones Industrial Average','United States'],['Nasdaq Composite','United States'],['Nikkei 225','Japan'],['Hang Seng','Hong Kong'],['DAX','Germany'],['FTSE 100','United Kingdom']];
+var MDP_FX=[['EUR','Euro','Major'],['GBP','Pound sterling','Major'],['JPY','Japanese yen','Major'],['CAD','Canadian dollar','Major'],['JMD','Jamaican dollar','Caribbean'],['TTD','Trinidad and Tobago dollar','Caribbean'],['BBD','Barbados dollar','Caribbean'],['XCD','Eastern Caribbean dollar','Caribbean']];
+var MDP_CMD=[['brent','Brent crude oil','Energy'],['wti','WTI crude oil','Energy'],['natgas','Natural gas','Energy'],['gold','COMEX gold','Metals'],['coffee','Arabica coffee','Agriculture'],['corn','Corn','Agriculture']];
+var MDP_BND=[['US10','United States, 10-year','Global'],['UK10','United Kingdom, 10-year','Global'],['JP10','Japan, 10-year','Global'],['DE10','Germany, 10-year','Global'],['JAM','Jamaica, 10-year','Caribbean'],['TT','Trinidad and Tobago, 10-year','Caribbean'],['BAR','Barbados, 10-year','Caribbean']];
+
+function mdpSer(group,k){ var g=MD_DATA[group]||{}; return g[k]||null; }
+function mdpStat(vals){
+  var v=rngV(vals); var n=v.length; if(!n) return null;
+  var last=v[n-1], prev=n>1?v[n-2]:last, lo=Math.min.apply(null,v), hi=Math.max.apply(null,v);
+  return {last:last, day:(prev?((last/prev)-1)*100:0), lo:lo, hi:hi, v:v};
+}
+function mdpChg(p){ var up=p>=0; return '<span class="mdp-chg '+(up?'up':'dn')+'">'+(up?'+':'')+p.toFixed(2)+'%</span>'; }
+function mdpFmtDate(s){
+  var M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||''); if(!m) return s||'';
+  return M[+m[2]-1]+' '+(+m[3])+', '+m[1];
+}
+function mdpLastDate(){ var d=MD_DATA.dates||[]; return d.length?d[d.length-1]:''; }
+function mdpRow(name,tag,vals){
+  var n=(name+' '+tag).toLowerCase();
+  var st=vals?mdpStat(vals):null;
+  if(!st) return '<tr class="mdp-tr" data-n="'+esc(n)+'"><td class="mdp-nm">'+esc(name)+'<small>'+esc(tag)+'</small></td><td colspan="4" class="mdp-pend">Awaiting terminal sweep</td></tr>';
+  var pos=(st.hi-st.lo)>0?((st.last-st.lo)/(st.hi-st.lo))*100:50;
+  return '<tr class="mdp-tr" data-n="'+esc(n)+'"><td class="mdp-nm">'+esc(name)+'<small>'+esc(tag)+' · to '+esc(mdpLastDate())+'</small></td>'
+    +'<td class="mdp-num">'+fmtLvl(st.last)+'</td>'
+    +'<td class="mdp-num">'+mdpChg(st.day)+'</td>'
+    +'<td class="mdp-rng"><div class="mdp-bar"><i style="left:'+pos.toFixed(1)+'%"></i></div><div class="mdp-rl"><span>'+fmtLvl(st.lo)+'</span><span>'+fmtLvl(st.hi)+'</span></div></td>'
+    +'<td class="mdp-spk">'+mdSparkSVG(st.v)+'</td></tr>';
+}
+function mdpTable(head,rows){
+  return '<div class="mdp-tw"><table class="mdp-tbl"><thead><tr><th class="mdp-thl">'+head+'</th><th>Last</th><th>Change</th><th>Low / high</th><th class="mdp-spk">Trend</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+function mdpNews(ck,n){
+  var cfg=MK_CFG[ck]||MK_CFG.markets;
+  var list=byRecency(ART.filter(function(a){
+    if(!a||!a.headline) return false;
+    if(cfg.secs.indexOf(a.sec)<0) return false;
+    if(cfg.match && !cfg.match.test((a.headline||'')+' '+(a.stand||'')+' '+(a.eyebrow||'')+' '+(a.sub||''))) return false;
+    return true;
+  })).slice(0,n);
+  if(!list.length && ck!=='markets') return mdpNews('markets',n);
+  if(!list.length) return '<div class="mdp-nwe">No stories in this section yet.</div>';
+  return list.map(function(a){return '<article class="mdp-nw" onclick="open_(&#39;'+a.id+'&#39;)"><h4>'+esc(a.headline)+'</h4><div class="mdp-nd">'+esc(mdpFmtDate(a.filed))+'</div></article>';}).join('');
+}
+function mdpChips(){
+  return MDP_CARIB.map(function(c){
+    var on=!!MDP_SEL[c[0]];
+    return '<span class="mdp-chip'+(on?' on':'')+'" style="--c:'+c[4]+'"><a onclick="mdpToggle(&#39;'+c[0]+'&#39;)">'+esc(c[3])+'</a><b onclick="mdpToggle(&#39;'+c[0]+'&#39;)" title="Remove">&times;</b></span>';
+  }).join('');
+}
+function mdpChart(){
+  var sel=MDP_CARIB.filter(function(c){return MDP_SEL[c[0]] && mdpSer('exch',c[0]);});
+  if(!sel.length) return '<div class="mdp-empty">Select at least one Caribbean exchange to draw the chart.</div>';
+  var series=sel.map(function(c){return {name:c[3], vals:rngV(mdpSer('exch',c[0]))};});
+  return mdChartSVG(series, rngLabels(), 'Index performance', 'Indicative, rebased to start of period · '+rangeWords());
+}
+function mdpRedraw(){
+  var c=document.getElementById('mdp-chips'); if(c) c.innerHTML=mdpChips();
+  var h=document.getElementById('mdp-chart'); if(h){ h.innerHTML=mdpChart(); mdBindCharts(); }
+}
+function mdpToggle(k){ MDP_SEL[k]=!MDP_SEL[k]; mdpRedraw(); }
+function mdpFocus(k){
+  MDP_SEL={}; MDP_SEL[k]=1; mdpRedraw();
+  var h=document.getElementById('mdp-chart'); if(h&&h.scrollIntoView) h.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function mdpFilter(q){
+  q=(q||'').toLowerCase().trim();
+  document.querySelectorAll('.mdp-tr').forEach(function(tr){
+    var t=tr.getAttribute('data-n')||'';
+    tr.style.display=(!q||t.indexOf(q)>-1)?'':'none';
+  });
+}
+function mdpPeriod(r){
+  MD_RANGE=r;
+  var v=document.getElementById('view'); if(v){ v.innerHTML=mdpPage(); mdBindCharts(); }
+}
+function mdpPage(){
+  if(!MDP_INIT){ MD_RANGE='5D'; MDP_INIT=true; }
+  var per=['5D','1M','3M'].map(function(o){
+    var lab={'5D':'5 Days','1M':'1 Month','3M':'3 Months'}[o];
+    return '<a class="'+(MD_RANGE===o?'on':'')+'" onclick="mdpPeriod(&#39;'+o+'&#39;)">'+lab+'</a>';
+  }).join('');
+  var tick=['jse','ttse','bse','ecse'].map(function(k){
+    var c=MDP_CARIB.filter(function(x){return x[0]===k;})[0];
+    var st=mdpStat(mdpSer('exch',k));
+    if(!st) return '<div class="mdp-tk"><div class="n">'+esc(c[1])+'</div><div class="v mdp-await">Awaiting sweep</div></div>';
+    return '<div class="mdp-tk"><div class="n">'+esc(c[1])+'</div><div class="v">'+fmtLvl(st.last)+'</div><div class="c">'+mdpChg(st.day)+' <span class="mdp-tkd">'+esc(mdpLastDate())+'</span></div></div>';
+  }).join('');
+  var carib=MDP_CARIB.map(function(c){return mdpRow(c[1],c[2],mdpSer('exch',c[0]));}).join('');
+  var glob=MDP_GLOBAL.map(function(g){return mdpRow(g[0],g[1],null);}).join('');
+  var fx=MDP_FX.map(function(f){return mdpRow(f[0]+' · '+f[1],f[2],mdpSer('fx',f[0]));}).join('');
+  var cmd=MDP_CMD.map(function(c){return mdpRow(c[1],c[2],mdpSer('commod',c[0]));}).join('');
+  var bnd=MDP_BND.map(function(b){return mdpRow(b[1],b[2],mdpSer('bonds',b[0]));}).join('');
+  var tools=[
+    ['Markets terminal','The full terminal: single stocks, boards and the models behind them.','openTerminalApp()'],
+    ['Equities','The listed names and the earnings that move the region.','go(&#39;mk_equities&#39;)'],
+    ['Bonds and debt','Yields across the Caribbean, the US, the UK, Japan and Germany.','go(&#39;mk_bonds&#39;)'],
+    ['Currencies','The Caribbean dollars and the major pairs.','go(&#39;mk_currencies&#39;)'],
+    ['Commodities','Oil, gas, gold and the Caribbean-facing basket.','go(&#39;mk_commodities&#39;)']
+  ].map(function(t){return '<div class="mdp-tool" onclick="'+t[2]+'"><h4>'+esc(t[0])+'</h4><p>'+esc(t[1])+'</p></div>';}).join('');
+  var css='<style>'
+    +'.mdp{font-family:Inter,Helvetica,Arial,sans-serif;color:var(--ink);padding-bottom:10px}'
+    +'.mdp-qv{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:14px 0}'
+    +'.mdp-qv-k{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:17px;margin-right:4px}'
+    +'.mdp-qv a{cursor:pointer;font-size:14px;color:var(--ink2);padding:4px 0;border-bottom:2px solid transparent}'
+    +'.mdp-qv a:hover{color:var(--ink);border-bottom-color:var(--gold)}'
+    +'.mdp-seg{display:inline-flex;margin-left:auto;border:1px solid var(--rule);border-radius:6px;overflow:hidden}'
+    +'.mdp-seg a{cursor:pointer;font-size:12px;font-weight:700;padding:6px 12px;color:var(--ink2);background:#fff}'
+    +'.mdp-seg a.on{background:var(--ink);color:#fff}'
+    +'.mdp-tick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--rule);padding:16px 0}'
+    +'.mdp-tk{padding:0 18px;border-left:1px solid var(--rule)}.mdp-tk:first-child{border-left:0;padding-left:0}'
+    +'.mdp-tk .n{font-size:13px;font-weight:600;color:var(--ink2)}'
+    +'.mdp-tk .v{font-family:"JetBrains Mono",monospace;font-size:22px;font-weight:700;margin:2px 0}'
+    +'.mdp-tk .c{font-size:13px}.mdp-tkd{color:var(--ink2);font-size:11px;margin-left:6px}'
+    +'.mdp-tb{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding:28px 0 20px}'
+    +'.mdp-tb h1{font-family:Fraunces,Georgia,serif;font-size:clamp(36px,4.8vw,54px);font-weight:600;margin:0;line-height:1.05}'
+    +'.mdp-search{display:flex;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:4px;min-width:min(100%,300px)}'
+    +'.mdp-search input{border:0;background:transparent;padding:12px 14px;flex:1;font:inherit;font-size:14px;outline:0;min-width:0}'
+    +'.mdp-search svg{margin-right:12px;flex:0 0 auto}'
+    +'.mdp-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;align-items:start}'
+    +'.mdp-sec{border-top:6px solid var(--ink);padding-top:14px;margin-top:34px}'
+    +'.mdp-sh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}'
+    +'.mdp-sh h2{font-family:Fraunces,Georgia,serif;font-size:28px;font-weight:600;margin:0;line-height:1.1}'
+    +'.mdp-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 12px}'
+    +'.mdp-chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border-left:3px solid var(--c);padding:6px 8px 6px 10px;font-size:13px;font-weight:600}'
+    +'.mdp-chip a{cursor:pointer}.mdp-chip b{cursor:pointer;font-size:16px;line-height:1;color:var(--ink2);padding:0 2px}.mdp-chip b:hover{color:#c0182b}'
+    +'.mdp-chip:not(.on){opacity:.45}'
+    +'.mdp-empty{padding:40px 0;color:var(--ink2);font-size:14px}'
+    +'.mdp-tw{overflow-x:auto;margin-top:12px}'
+    +'.mdp-tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}'
+    +'.mdp-tbl th{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);text-align:right;padding:9px 8px;border-bottom:1px solid var(--rule)}'
+    +'.mdp-tbl th.mdp-thl{text-align:left}'
+    +'.mdp-tbl td{padding:12px 8px;border-bottom:1px solid var(--rule);vertical-align:middle}'
+    +'.mdp-tr{transition:background .15s}.mdp-tr:hover td{background:rgba(198,162,74,.09)}'
+    +'.mdp-nm{text-align:left;font-weight:700;font-size:14px}.mdp-nm small{display:block;font-weight:400;color:var(--ink2);font-size:12px;margin-top:3px}'
+    +'.mdp-num{text-align:right;font-family:"JetBrains Mono",monospace;font-size:14px;white-space:nowrap}'
+    +'.mdp-chg{font-family:"JetBrains Mono",monospace;font-weight:700}.mdp-chg.up{color:#1a7f4b}.mdp-chg.dn{color:#c0182b}'
+    +'.mdp-rng{min-width:150px}.mdp-bar{position:relative;height:6px;background:#e7dfd0;border-radius:3px;margin:6px 0 4px}'
+    +'.mdp-bar i{position:absolute;top:-4px;width:3px;height:14px;background:var(--ink);transform:translateX(-50%);border-radius:2px}'
+    +'.mdp-rl{display:flex;justify-content:space-between;font-size:11px;color:var(--ink2);font-family:"JetBrains Mono",monospace}'
+    +'.mdp-spk{width:120px;text-align:right}.mdp-tbl th.mdp-spk{text-align:right}'
+    +'.mdp-pend{color:var(--ink2);font-style:italic;font-size:13px}'
+    +'.mdp-await{color:#8a6d2a;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}'
+    +'.mdp-cols{display:block}.mdp-nwh{margin-top:18px}.mdp-nwg{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}'
+    +'.mdp-nwh{font-family:Fraunces,Georgia,serif;font-size:18px;font-weight:600;margin:14px 0 4px;color:var(--ink)}'
+    +'.mdp-nw{padding:12px 0;border-bottom:1px solid var(--rule);cursor:pointer}.mdp-nw:first-child{padding-top:4px}'
+    +'.mdp-nw h4{font-family:Fraunces,Georgia,serif;font-size:17px;font-weight:600;line-height:1.28;margin:0 0 5px}'
+    +'.mdp-nw:hover h4{text-decoration:underline;text-underline-offset:3px}'
+    +'.mdp-nd{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2)}'
+    +'.mdp-nwe{color:var(--ink2);font-size:14px;padding:12px 0}'
+    +'.mdp-rail{border-top:6px solid var(--ink);padding-top:14px}'
+    +'.mdp-rail h3{font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:600;margin:0 0 12px}'
+    +'.mdp-tool{background:#fff;padding:15px 16px;margin-bottom:10px;cursor:pointer;border-left:3px solid transparent;transition:border-color .15s}'
+    +'.mdp-tool:hover{border-left-color:var(--gold)}'
+    +'.mdp-tool h4{font-family:Fraunces,Georgia,serif;font-size:18px;font-weight:600;margin:0 0 4px;color:#0f6b6b}'
+    +'.mdp-tool p{margin:0;font-size:13.5px;line-height:1.45;color:var(--ink2)}'
+    +'.mdp-foot{margin-top:44px;border-top:1px solid var(--rule);padding-top:22px}'
+    +'.mdp-by{font-size:13px;color:var(--ink2);margin-bottom:10px}'
+    +'.mdp-sjmm{display:inline-flex;align-items:baseline;gap:14px;background:#0b1420;color:#f4ecd8;padding:16px 22px;border-radius:2px}'
+    +'.mdp-wm{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:30px;color:#c8a24a;letter-spacing:.06em}'
+    +'.mdp-wms{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase}'
+    +'.mdp-note{font-size:12.5px;line-height:1.55;color:var(--ink2);max-width:760px;margin:14px 0 0}'
+    +'.mdp-await-pill{display:inline-flex;align-items:center;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1a7f4b}'
+    +'.mdp-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#1a7f4b;margin-right:6px;vertical-align:middle;animation:mdpPulse 2s infinite}'
+    +'@keyframes mdpPulse{0%{box-shadow:0 0 0 0 rgba(26,127,75,.5)}70%{box-shadow:0 0 0 8px rgba(26,127,75,0)}100%{box-shadow:0 0 0 0 rgba(26,127,75,0)}}'
+    +'@media(max-width:1000px){.mdp-grid{grid-template-columns:1fr}.mdp-rail{margin-top:10px}.mdp-tool{display:inline-block;width:calc(50% - 6px);vertical-align:top;margin-right:8px}}'
+    +'@media(max-width:900px){.mdp-nwg{grid-template-columns:1fr}.mdp-tick{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}.mdp-tk:nth-child(3){border-left:0;padding-left:0}.mdp-seg{margin-left:0}}'
+    +'@media(max-width:560px){.mdp-tool{width:100%;margin-right:0}.mdp-spk{display:none}.mdp-tbl th.mdp-spk{display:none}}'
+    +'</style>';
+  var svgIcon='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1b1a17" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
+  return '<div class="wrap">'
+    +'<div class="mk-top">'+backHome()+mkSubNav('markets')+'</div>'
+    +'<div class="mdp">'+css
+    +'<div class="mdp-qv"><span class="mdp-qv-k">Quick view</span>'
+      +MDP_CARIB.map(function(c){return '<a onclick="mdpFocus(&#39;'+c[0]+'&#39;)">'+esc(c[2])+'</a>';}).join('')
+      +'<div class="mdp-seg">'+per+'</div></div>'
+    +'<div class="mdp-tick">'+tick+'</div>'
+    +'<div class="mdp-tb"><h1>Market Data</h1><div class="mdp-search"><input type="search" placeholder="Search securities" aria-label="Search securities" oninput="mdpFilter(this.value)">'+svgIcon+'</div></div>'
+    +'<div class="mdp-grid"><div class="mdp-main">'
+      +'<section class="mdp-sec" id="mdp-caribbean"><div class="mdp-sh"><h2>Caribbean equity indices</h2><span class="mdp-await-pill"><span class="mdp-live"></span>SJMM indicative</span></div>'
+        +'<div class="mdp-chips" id="mdp-chips">'+mdpChips()+'</div>'
+        +'<div id="mdp-chart">'+mdpChart()+'</div>'
+        +mdpTable('Caribbean exchanges',carib)
+      +'</section>'
+      +'<section class="mdp-sec"><div class="mdp-sh"><h2>Global equity indices</h2></div>'
+        +mdpTable('Index',glob)
+      +'</section>'
+      +'<section class="mdp-sec"><div class="mdp-sh"><h2>Equities news</h2></div><div class="mdp-cols"><div class="mdp-nwg">'+mdpNews('mk_equities',6)+'</div></div></section>'
+      +'<section class="mdp-sec"><div class="mdp-sh"><h2>Currencies</h2></div><div class="mdp-cols"><div>'+mdpTable('Currency',fx)+'</div><div><div class="mdp-nwh">Currencies news</div><div class="mdp-nwg">'+mdpNews('mk_currencies',4)+'</div></div></div></section>'
+      +'<section class="mdp-sec"><div class="mdp-sh"><h2>Commodities</h2></div><div class="mdp-cols"><div>'+mdpTable('Commodity',cmd)+'</div><div><div class="mdp-nwh">Commodities news</div><div class="mdp-nwg">'+mdpNews('mk_commodities',4)+'</div></div></div></section>'
+      +'<section class="mdp-sec"><div class="mdp-sh"><h2>Bonds</h2></div><div class="mdp-cols"><div>'+mdpTable('Government bond',bnd)+'</div><div><div class="mdp-nwh">Bonds news</div><div class="mdp-nwg">'+mdpNews('mk_bonds',4)+'</div></div></div></section>'
+    +'</div>'
+    +'<aside class="mdp-rail"><h3>Explore our tools</h3>'+tools+'</aside></div>'
+    +'<div class="mdp-foot"><div class="mdp-by">Data provided by</div>'
+      +'<div class="mdp-sjmm"><span class="mdp-wm">SJMM</span><span class="mdp-wms">St. Jean Money &amp; Markets</span></div>'
+      +'<p class="mdp-note">Market data on this page is supplied by SJMM. Values appear only when they have been read from the source for that trading day, and rows marked Awaiting sweep have no value yet. Figures are indicative and delayed, and nothing here is investment advice. Last data point: '+esc(mdpLastDate())+'.</p>'
+    +'</div>'
+    +'</div></div>';
+}
+
 function marketsView(tabKey){
+  if(tabKey==='markets'||tabKey==='mk_terminal') return mdpPage();
   var cfg=MK_CFG[tabKey]||MK_CFG.markets;
   var SP=byRecency(ART.filter(function(a){if(!a||!a.headline)return false;if(cfg.secs.indexOf(a.sec)<0)return false;if(cfg.match&&(cfg.strict||a.sec!=='Markets')&&!cfg.match.test((a.headline||'')+' '+(a.stand||'')+' '+(a.eyebrow||'')+' '+(a.sub||'')))return false;return true;}));
   if(LIST_TABS[tabKey]) return mkListLayout(tabKey,cfg,SP);
