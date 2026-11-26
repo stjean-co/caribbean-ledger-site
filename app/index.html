@@ -8578,8 +8578,8 @@ function pillarMkLayout(key,items,L){
   var ids=items.slice(0,15).map(function(a){return a.id;});
   var railTitle=PL_RAIL[key]||'Most read';
   var css='<style>'
-    +'.pl-top{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;margin-top:26px;padding-bottom:32px;align-items:stretch}'
-    +'.pl-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;align-items:start;margin-top:0;padding-top:36px;border-top:1px solid #d9d0bd}'
+    +'.pl-top{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;margin-top:26px;padding-bottom:0;align-items:stretch}'
+    +'.pl-adband{padding:28px 0 28px}'+'.pl-adband .ledrot{margin:0 auto!important;padding:0!important}'+'.pl-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;align-items:start;margin-top:0;padding-top:36px;border-top:1px solid #d9d0bd}'
     +'.pl-main-top{min-width:0;display:grid;grid-template-columns:230px minmax(0,1fr);border-top:6px solid #0b1420;padding-top:18px;align-items:stretch}'
     +'.pl-rail-top{border-top:6px solid #0b1420;padding-top:14px;min-width:0}'
     +'.pl-side-col{padding-right:22px;border-right:1px solid #d9d0bd;min-width:0}'
@@ -8674,7 +8674,7 @@ function pillarMkLayout(key,items,L){
     +'<a onclick="go(&#39;advertise&#39;)">Book a placement &rsaquo;</a></div>';
   var top='<div class="pl-top">'+mast+'<aside class="pl-rail-top">'+railMost+'</aside></div>';
   var rowsHTML=rows.length?'<div class="pl-rows">'+rows.map(rowHTML).join('')+'</div>':'<div></div>';
-  var body='<div class="pl-body">'+rowsHTML+'<aside class="pl-rail-bottom">'+railNews+join+ad+'</aside></div>';
+  var body='<div class="pl-adband">'+rotBanner()+'</div><div class="pl-body">'+rowsHTML+'<aside class="pl-rail-bottom">'+railNews+join+ad+'</aside></div>';
   return css+top+body;
 }
 function mkListLayout(tabKey,cfg,SP){
@@ -11050,7 +11050,7 @@ function landView(key,subSel){
   const hd=(key==='sport')?'':`<div class="land-hd">${hdt('<h1>'+L.t+'</h1>',_gtabs)}</div>`;
   return `<div class="wrap">
     ${key==='sport'?'':`<div style="margin:2px 0 3px"><a class="all" onclick="go('home')" style="cursor:pointer">&larr; Back to the front page</a></div>`}${hd}
-    ${body}${(['economy','policy','markets'].indexOf(key)>=0)?rotBanner():(key==='myledger'?'<div class="myl-ad-tight"><style>.myl-ad-tight .ftad{margin-bottom:0!important}.myl-ad-tight .ftad .box{min-height:0!important}</style>'+ledAd('The boardrooms, ministries and markets of the region read here first.',key)+'</div>':ledAd('The boardrooms, ministries and markets of the region read here first.',key))}${corr?`<div style="margin-top:24px">${corr}</div>`:''}${key==='opinion'?`<div style="margin-top:24px">${opinionSubmit()}</div>`:''}${sourceNote(key)?`<div style="margin-top:26px">${sourceNote(key)}</div>`:''}${rail}${key==='myledger'?'':'<div style="height:44px"></div>'}</div>`;
+    ${body}${(['markets'].indexOf(key)>=0)?rotBanner():(['economy','policy'].indexOf(key)>=0)?'':(key==='myledger'?'<div class="myl-ad-tight"><style>.myl-ad-tight .ftad{margin-bottom:0!important}.myl-ad-tight .ftad .box{min-height:0!important}</style>'+ledAd('The boardrooms, ministries and markets of the region read here first.',key)+'</div>':ledAd('The boardrooms, ministries and markets of the region read here first.',key))}${corr?`<div style="margin-top:24px">${corr}</div>`:''}${key==='opinion'?`<div style="margin-top:24px">${opinionSubmit()}</div>`:''}${sourceNote(key)?`<div style="margin-top:26px">${sourceNote(key)}</div>`:''}${rail}${key==='myledger'?'':'<div style="height:44px"></div>'}</div>`;
 }
 /* Sub-tab click: re-render the landing filtered to the chosen strand. */
 function renderLandSub(key,s){if(key==='lifestyle'&&s==='Carnival'){go('carnival');return;}if(key==='lifestyle'&&(s==='Music'||s==='Arts'||s==='Culture')){go('arts');return;}var v=document.getElementById('view');if(!v)return;v.innerHTML=landView(key,s||null);try{window.scrollTo({top:0,behavior:'instant'});}catch(e){}}
