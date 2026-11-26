@@ -151,6 +151,19 @@
   .rail-note b{color:var(--gold)}
 
   @media(max-width:900px){.wrap{grid-template-columns:1fr}aside{display:none}.lt-name{font-size:22px}.bump-word{font-size:52px}}
+  /* Home-page embed only (body.embed, set by the home band): header hidden, the schedule runs as a strip under the picture so the picture takes the full width. The standalone Ledger TV page keeps its right-hand rail. */
+  body.embed header{display:none}
+  body.embed .wrap{height:100vh;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 160px}
+  body.embed .stagewrap{grid-column:1;grid-row:1}
+  body.embed aside{grid-column:1;grid-row:2;display:flex;flex-direction:column;min-height:0;overflow:hidden;padding:12px 16px 0;border-top:2px solid var(--gold);border-left:0;background:#0b1420}
+  body.embed .rail-h{margin-bottom:10px;padding-bottom:6px}
+  body.embed .rail-note{display:none}
+  body.embed #schedule{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;min-height:0;flex:1}
+  body.embed .up-item{flex:0 0 230px;flex-direction:column;gap:4px;padding:0 14px 0 0;border-bottom:0;border-right:1px solid rgba(200,168,90,.14);min-width:0}
+  body.embed .up-thumb{display:none}
+  body.embed .up-meta{min-width:0}
+  body.embed .up-time{min-width:0;padding-top:0;font-size:11px}
+  body.embed .up-title{font-size:14px;line-height:1.22}
 </style>
 </head>
 <body>
