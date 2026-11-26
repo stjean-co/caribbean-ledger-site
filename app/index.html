@@ -14223,6 +14223,13 @@ function jxTheme(){return '<style>'
 +'.cbw.jx .jres-co{color:var(--muted) !important}'
 +'.cbw.jx .jres-qa-tag{background:var(--gold) !important;color:#0C1420 !important}'
 +'.cbw.jx .jres-card.on{border-color:var(--gold) !important}'
++'.cbw.jx .rev-row{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;margin-top:4px}'
++'.cbw.jx .rev-lbl{font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:9px}'
++'.cbw.jx .rev-stars{display:flex;gap:4px}'
++'.cbw.jx .rev-star{width:30px;height:30px;border-radius:999px;border:1px solid var(--rule2);background:transparent;color:var(--ink2);font-weight:700;cursor:pointer}'
++'.cbw.jx .rev-star.on{background:var(--gold);border-color:var(--gold);color:#0C1420}'
++'.cbw.jx .rev-note{flex:1 1 260px;min-width:0;font:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--rule2);border-radius:8px;background:var(--panel);color:var(--ink)}'
++'.cbw.jx .rev-save{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;padding:8px 12px;border-radius:8px;border:1px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer}'
 +'@media (max-width:640px){.cbw.jx .jx-card{padding:18px 16px 16px 20px}.cbw.jx .jx-title{font-size:18px}.cbw.jx .cbx-band,.cbw.jx .cbx-trust{border-radius:12px !important}}'
 +'</style>';}
 function jobCard(j){
@@ -14892,6 +14899,13 @@ var TCLDB={
     if(!userIds.length) return Promise.resolve([]);
     return TCLDB.select('profiles','select=user_id,full_name,headline,island,years,sectors,summary,link,resume_name&user_id=in.('+userIds.join(',')+')');
   },
+  applicationReviews:function(appIds){
+    if(!appIds||!appIds.length) return Promise.resolve([]);
+    return TCLDB.select('application_reviews','application_id=in.('+appIds.join(',')+')&select=application_id,rating,note').catch(function(){return [];});
+  },
+  saveReview:function(appId,rating,note){
+    return TCLDB.upsert('application_reviews',{application_id:appId,rating:rating||null,note:note||null,updated_by:TCLDB.userId()},'application_id');
+  },
   setApplicationStatus:function(appId,status){
     return TCLDB.patch('job_applications','id=eq.'+appId,{status:status});
   },
@@ -15115,7 +15129,10 @@ function dbLoadEmployerInbox(){
         var uids=[];
         apps.forEach(function(a){ if(uids.indexOf(a.user_id)<0) uids.push(a.user_id); });
         return TCLDB.applicantProfiles(uids).then(function(profiles){
-          dbRenderEmployerInbox(box,jobs,apps,profiles);
+          var aids=apps.map(function(a){return a.id;});
+          return TCLDB.applicationReviews(aids).then(function(revs){
+            dbRenderEmployerInbox(box,jobs,apps,profiles,revs);
+          });
         });
       });
     });
@@ -15124,8 +15141,9 @@ function dbLoadEmployerInbox(){
   });
 }
 
-function dbRenderEmployerInbox(box,jobs,apps,profiles){
+function dbRenderEmployerInbox(box,jobs,apps,profiles,revs){
   var pmap={}; profiles.forEach(function(p){ pmap[p.user_id]=p; });
+  var revMap={}; (revs||[]).forEach(function(r){ revMap[r.application_id]=r; });
   var sel='font-family:inherit;font-size:12.5px;padding:7px 9px;border:1px solid var(--rule);border-radius:7px;background:#fff;color:var(--ink)';
   if(!jobs.length){ box.innerHTML='<div style="font-size:13px;color:var(--ink2)">No roles are linked to your account yet.</div>'; return; }
   box.innerHTML=jobs.map(function(j){
@@ -15140,6 +15158,7 @@ function dbRenderEmployerInbox(box,jobs,apps,profiles){
         +(a.cover_note?'<div style="font-size:12px;color:var(--ink2);margin-top:4px;font-style:italic">'+esc(a.cover_note)+'</div>':'')+'</div>'
         +'<select style="'+sel+'" onchange="dbSetStatus(&#39;'+a.id+'&#39;,this.value)">'+opts+'</select>'
         +'<a onclick="dbOpenEmployerThread(&#39;'+a.id+'&#39;)" style="font-family:JetBrains Mono,monospace;font-size:11px;font-weight:700;color:#16293F;cursor:pointer;text-transform:uppercase;white-space:nowrap">Messages &rarr;</a></div>'
+        +'<div style="grid-column:1 / -1">'+dbReviewBlock(a,revMap[a.id]||{})+'</div>'
         ;
     }).join('') : '<div style="font-size:12.5px;color:var(--muted);padding:8px 0">No applications yet.</div>';
     return '<section style="border:1px solid var(--rule);background:var(--paper);border-radius:12px;padding:18px 20px;margin-bottom:16px">'
@@ -15148,6 +15167,30 @@ function dbRenderEmployerInbox(box,jobs,apps,profiles){
       +'<span style="font-family:JetBrains Mono,monospace;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:'+(j.status==='approved'?'#1a7f4b':'#8E6F2E')+'">'+esc(j.status)+' · '+mine.length+' application'+(mine.length===1?'':'s')+'</span></div>'
       +rows+'</section>';
   }).join('');
+}
+
+/* Private ratings and notes for employers. Only employers on the role and the Ledger reviewers can read them. */
+function dbReviewBlock(a,rv){
+  DBSTATE.ratings=DBSTATE.ratings||{}; DBSTATE.ratings[a.id]=rv.rating||null;
+  var stars=[1,2,3,4,5].map(function(n){
+    return '<button type="button" class="rev-star'+(rv.rating===n?' on':'')+'" onclick="dbRate(&#39;'+a.id+'&#39;,'+n+')" aria-label="Rate '+n+' out of 5">'+n+'</button>';
+  }).join('');
+  return '<div class="rev-row"><span class="rev-lbl">Rating</span><div class="rev-stars">'+stars+'</div>'
+    +'<textarea class="rev-note" id="rev-note-'+a.id+'" rows="2" maxlength="2000" placeholder="Private note, visible only to your team">'+esc(rv.note||'')+'</textarea>'
+    +'<button type="button" class="rev-save" onclick="dbSaveNote(&#39;'+a.id+'&#39;)">Save note</button></div>';
+}
+function dbRate(appId,n){
+  var box=document.getElementById('rev-note-'+appId); dbSaveReview(appId,n,box?box.value:'');
+}
+function dbSaveNote(appId){
+  var box=document.getElementById('rev-note-'+appId);
+  dbSaveReview(appId,(DBSTATE.ratings||{})[appId]||null,box?box.value:'');
+}
+function dbSaveReview(appId,rating,note){
+  if(!TCLDB.userId()){ dbNotice('Please sign in again to save.'); return; }
+  TCLDB.saveReview(appId,rating,note)
+    .then(function(){ DBSTATE.ratings=DBSTATE.ratings||{}; DBSTATE.ratings[appId]=rating; dbNotice('Saved.'); })
+    .catch(function(){ dbNotice('We could not save that. Please try again.'); });
 }
 
 function dbSetStatus(appId,status){
