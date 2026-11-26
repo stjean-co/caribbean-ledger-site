@@ -28245,7 +28245,7 @@ function load(target){
       try {
         var _fd = stage.contentDocument; if (!_fd || !_fd.head || _fd.getElementById("tcl-pillar-sheet")) return;
         var _ps = document.getElementById("tcl-pillar-sheet");
-        if (_ps) { var _st = _fd.createElement("style"); _st.textContent = _ps.textContent; _fd.head.appendChild(_st); }
+        if (_ps) { var _st = _fd.createElement("style"); _st.textContent = _ps.textContent; _fd.head.appendChild(_st); } var _gap = _fd.createElement("style"); _gap.id = "ft-hd-no-gap"; _gap.textContent = "html body .ft-hd{top:0!important}"; _fd.head.appendChild(_gap);
       } catch(e){}
     };
   } catch(e){}
