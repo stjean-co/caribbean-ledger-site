@@ -5800,7 +5800,7 @@ function _isFeature(a){return /Weekend Analysis|Series/i.test(a.eyebrow||'')?1:0
 function rotateDay(list,seed){if(!list||!list.length)return list||[];var n=list.length;var day=Math.floor(Date.now()/86400000)+(seed||0);var k=((day%n)+n)%n;return list.slice(k).concat(list.slice(0,k));}
 var LEAD_FRESH_DAYS=2;  /* a story this new or newer always leads */
 var LEAD_ROTATE_N=6;    /* once news has aged, the lead rotates daily through the top this-many stories */
-var HOME_HOLD={'20261124-policy-barbados-ai-summit':1,'20261120-policy-brantley-eccu-transition':1,'20261113-ht-feature':1,'20261109-ly-paraguay-ueno-investigation':1,'20261107-policy-barbados-eccu-cbi':1,'20261106-markets-bahamas-suspicious-transactions':1};  /* stories placed by hand on the homepage: Editor's pick and the Top Stories lead slot */
+var HOME_HOLD={'20261126-economy-curacao-budget-five-years':1,'20261124-policy-barbados-ai-summit':1,'20261120-policy-brantley-eccu-transition':1,'20261113-ht-feature':1,'20261109-ly-paraguay-ueno-investigation':1,'20261107-policy-barbados-eccu-cbi':1,'20261106-markets-bahamas-suspicious-transactions':1};  /* stories placed by hand on the homepage: Editor's pick and the Top Stories lead slot */
 function pickFrontLead(){
   var PIN_LEAD="";  /* leave empty so the front leads by recency; set an id here only to pin a specific story */
 if(PIN_LEAD){var _pp=(typeof allArticles==="function"?allArticles():ART).filter(function(a){return a&&a.id===PIN_LEAD;})[0]; if(_pp)return _pp;}
@@ -6056,7 +6056,7 @@ function homeView(scope){
   function take(list,n){var out=[];for(var j=0;j<list.length&&out.length<n;j++){var a=list[j];if(a&&!used[a.id]){used[a.id]=1;out.push(a);}}return out;}
   var rest = pool.filter(function(a){return !lead||a.id!==lead.id;});
   var global = take(byRecency(bySec('Global Lens')),4);
-  var _bahArt = ART.filter(function(a){return a&&a.id==='20261106-markets-bahamas-suspicious-transactions';})[0]; if(_bahArt&&!_bahArt.headline) _bahArt=null;
+  var _bahArt = ART.filter(function(a){return a&&a.id==='20261126-economy-curacao-budget-five-years';})[0]; if(_bahArt&&!_bahArt.headline) _bahArt=null;
   var topStories = GS ? [] : (_bahArt?[_bahArt]:[]).concat(take(rest,_bahArt?7:8));
   var subPair = GS ? take(byRecency(ART.filter(function(a){return a&&a.headline&&a.sec!=='Global Lens'&&(!lead||a.id!==lead.id);})),1) : take(byRecency(ART.filter(function(a){return a&&a.headline&&a.sec==='Global Lens'&&(!lead||a.id!==lead.id);})),1);
   var latestPick = [];
