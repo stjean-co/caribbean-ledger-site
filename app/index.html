@@ -8597,7 +8597,7 @@ function pillarMkLayout(key,items,L){
     +'.pl-mini:hover h3,.pl-row:hover h3{text-decoration:underline;text-underline-offset:3px}'
     +'.pl-lead-col{padding-left:28px;min-width:0}'
     +'.pl-lead{cursor:pointer;min-width:0}'
-    +'.pl-lead .pl-eb2{margin-top:14px}'
+    +'.pl-lead-txt{background:#F4E3D3;padding:22px 28px 26px}'+'.pl-lead .pl-eb2{margin-top:0}'
     +'.pl-lead h2{font-family:Fraunces,Georgia,serif;font-size:clamp(26px,3.3vw,38px);font-weight:600;line-height:1.1;margin:0 0 10px;color:var(--ink)}'
     +'.pl-lead:hover h2{text-decoration:underline;text-underline-offset:4px}'
     +'.pl-lead p{margin:0 0 12px;font-family:Inter,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}'
@@ -8648,11 +8648,11 @@ function pillarMkLayout(key,items,L){
   }
   var leadHTML=lead
     ? '<article class="pl-lead" onclick="open_(&#39;'+lead.id+'&#39;)">'
-      +'<div class="pl-lead-img">'+coverArt(lead,'full')+'</div>'
+      +'<div class="pl-lead-img">'+coverArt(lead,'full')+'</div><div class="pl-lead-txt">'
       +'<div class="pl-eb2">'+esc(lead.eyebrow||lead.sec||'')+'</div>'
       +'<h2>'+esc(lead.headline)+'</h2>'
       +'<p>'+esc(lead.stand||'')+'</p>'
-      +'<div class="pl-by">'+esc(lead.byline||'The Caribbean Ledger')+' · '+plDateFmt(lead.filed)+'</div></article>'
+      +'<div class="pl-by">'+esc(lead.byline||'The Caribbean Ledger')+' · '+plDateFmt(lead.filed)+'</div></div></article>'
     : '';
   var mast=lead
     ? '<div class="pl-mast"><div class="pl-side-col">'+side.map(mini).join('')+'</div><div class="pl-lead-col">'+leadHTML+'</div></div>'
@@ -10862,7 +10862,7 @@ function ftSectionBody(items,L){
   var lead=items[0], side=items.slice(1,5), more=items.slice(5,11);
   var sideHTML=side.map(function(a){return '<a class="ftx-si" onclick="open_(\''+a.id+'\')"><div class="ftx-eb">'+esc(a.eyebrow||a.sec||'')+'</div><h3>'+esc(a.headline)+'</h3><div class="ftx-by">'+esc(a.byline||'The Caribbean Ledger')+(a.filed?' · '+esc(a.filed):'')+'</div></a>';}).join('');
   var moreHTML=more.map(function(a){return '<a class="ftx-c" onclick="open_(\''+a.id+'\')"><div class="ftx-ccov">'+coverArt(a)+'</div><div class="ftx-eb">'+esc(a.eyebrow||a.sec||'')+'</div><h3>'+esc(a.headline)+'</h3>'+(a.stand?'<p>'+esc(a.stand)+'</p>':'')+'<div class="ftx-by">'+esc(a.byline||'The Caribbean Ledger')+(a.filed?' · '+esc(a.filed):'')+'</div></a>';}).join('');
-  return '<div class="ftx-band"><article class="ftx-lead" onclick="open_(\''+lead.id+'\')"><div class="ftx-leadcov">'+coverArt(lead)+'</div><div class="ftx-eb">'+esc(lead.eyebrow||lead.sec||'')+'</div><h2>'+esc(lead.headline)+'</h2>'+(lead.stand?'<div class="ftx-sf">'+esc(lead.stand)+'</div>':'')+'<div class="ftx-by">'+esc(lead.byline||'The Caribbean Ledger')+' · '+esc(lead.filed||'')+'</div></article><aside class="ftx-side"><div class="ftx-lab">Latest in '+esc(L.t)+'</div>'+sideHTML+'</aside></div>'+(more.length?'<div class="ftx-moreh">More in '+esc(L.t)+'</div><div class="ftx-more">'+moreHTML+'</div>':'');
+  return '<style>.ftx-lead-txt{background:#F4E3D3;padding:4px 26px 26px}</style><div class="ftx-band"><article class="ftx-lead" onclick="open_(\''+lead.id+'\')"><div class="ftx-leadcov">'+coverArt(lead)+'</div><div class="ftx-lead-txt"><div class="ftx-eb">'+esc(lead.eyebrow||lead.sec||'')+'</div><h2>'+esc(lead.headline)+'</h2>'+(lead.stand?'<div class="ftx-sf">'+esc(lead.stand)+'</div>':'')+'<div class="ftx-by">'+esc(lead.byline||'The Caribbean Ledger')+' · '+esc(lead.filed||'')+'</div></div></article><aside class="ftx-side"><div class="ftx-lab">Latest in '+esc(L.t)+'</div>'+sideHTML+'</aside></div>'+(more.length?'<div class="ftx-moreh">More in '+esc(L.t)+'</div><div class="ftx-more">'+moreHTML+'</div>':'');
 }
 function ledSectionBody(items,L){
   var lead=items[0];
