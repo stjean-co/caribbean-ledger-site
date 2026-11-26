@@ -4161,7 +4161,7 @@ function tvHomeBand(){
   try{pool=byRecency(allArticles().filter(function(a){return a&&a.headline&&!a.bigRead;}));}catch(e){}
   function tvThumb(a){try{return '<div class="tvb-th">'+coverArt(a)+'</div>';}catch(e){return '';}}
   function row(a){return '<div class="tvb-row" onclick="open_(\''+esc(a.id)+'\')">'+tvThumb(a)+'<div class="tvb-tx"><div class="tvb-ey">'+esc(a.sec||'')+'</div><div class="tvb-hl">'+esc(a.headline)+'</div></div></div>';}
-  function mrRow(a,i){return '<div class="mrow"><div class="mrn">'+(i+1)+'</div>'+tvThumb(a)+'<div class="bd"><div class="e">'+esc(a.eyebrow||a.sec||'')+'</div><h4 onclick="open_(\''+esc(a.id)+'\')">'+esc(a.headline)+'</h4></div></div>';}
+  function mrRow(a,i){return '<div class="mrow"><div class="mrn">'+(i+1)+'</div><div class="bd">'+tvThumb(a)+'<div class="e">'+esc(a.eyebrow||a.sec||'')+'</div><h4 onclick="open_(\''+esc(a.id)+'\')">'+esc(a.headline)+'</h4></div></div>';}
   /* Stories held off the Ledger TV band's Latest list (kept on their section pages). Removing them does not pull replacements in: the list is cut to the five rows first. */
   var _tvSkipL=['20261124-politics-guyana-essequibo-oil-ruling','20261106-policy-skn-step-permanent-path','20261109-ly-paraguay-ueno-investigation','20261120-policy-brantley-eccu-transition'];
   var _tvSkipHL=[/^Mia Mottley takes the debt-and-climate/i,/^A Milan court puts Revolut/i,/^Guyana stands weeks from a million/i,/^A year after Melissa/i,/^Glenmuir and Cornwall set the pace/i];
@@ -4178,13 +4178,13 @@ function tvHomeBand(){
       '.tvb-hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:2px solid var(--ink)}'+
       '.tvb-hd b{font-family:\'JetBrains Mono\',monospace;font-size:11px;font-weight:700;letter-spacing:.2em;color:#8a6d2b}'+
       '.tvb-hd a{font-family:\'JetBrains Mono\',monospace;font-size:10px;letter-spacing:.14em;color:var(--ink);text-decoration:none;cursor:pointer}'+
-      '.tvb-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.8fr) minmax(0,1fr);align-items:stretch}'+
+      '.tvb-grid{display:grid;grid-template-columns:200px minmax(0,1fr) 200px;align-items:stretch}'+
       '.tvb-col{min-width:0;padding:16px 0}'+
       '.tvb-l{padding-right:22px}'+
       '.tvb-tv{padding:16px 22px;border-left:1px solid var(--rule);border-right:1px solid var(--rule)}'+
       '.tvb-r{padding-left:22px;display:flex;flex-direction:column}'+
       '.tvb-r .mread{flex:1;display:flex;flex-direction:column;justify-content:space-between}'+
-      '.tvb-l{display:flex;flex-direction:column}'+'.tvb-l .tvb-row{flex:1 1 auto;display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 12px;align-items:center}'+'.tvb-lab + .tvb-row{padding-top:0}'+'.tvb-th{position:relative;flex:none;width:56px;aspect-ratio:1200/630;overflow:hidden;border-radius:3px;background:#e7dfd0;box-shadow:0 0 0 1px rgba(27,26,23,.10)}'+'.tvb-th>*{position:absolute;inset:0;width:100%;height:100%}'+'.tvb-th .cov-cr{display:none}'+'.mrow .tvb-th{margin-top:2px}'+'.tvb-tx{min-width:0}'+'.tvb-r .mrow{flex:1 1 auto;display:flex;align-items:center}'+'.tvb-bk .spbk{margin:0;padding:0;border-bottom:0}'+
+      '.tvb-l{display:flex;flex-direction:column}'+'.tvb-l .tvb-row{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}'+'.tvb-lab + .tvb-row{padding-top:0}'+'.tvb-th{position:relative;flex:none;width:120px;max-width:100%;margin-bottom:9px;aspect-ratio:1200/630;overflow:hidden;border-radius:3px;background:#e7dfd0;box-shadow:0 0 0 1px rgba(27,26,23,.10)}'+'.tvb-th>*{position:absolute;inset:0;width:100%;height:100%}'+'.tvb-th .cov-cr{display:none}'+'.tvb-r .tvb-th{width:112px}'+'.tvb-tx{min-width:0}'+'.tvb-r .mrow{flex:1 1 auto;display:flex;align-items:center}'+'.tvb-bk .spbk{margin:0;padding:0;border-bottom:0}'+
       '.tvb-lab{font-family:\'JetBrains Mono\',monospace;font-size:10px;letter-spacing:.2em;font-weight:700;color:#6b6250;text-transform:uppercase;margin-bottom:6px}'+
       '.tvb-row{padding:12px 0;border-bottom:1px solid var(--rule);cursor:pointer}'+
       '.tvb-row:last-child{border-bottom:0}'+
