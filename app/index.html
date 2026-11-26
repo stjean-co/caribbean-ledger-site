@@ -8565,38 +8565,55 @@ function mkSubNav(k){
 var LIST_TABS={mk_articles:1,mk_equities:1,mk_bonds:1,mk_currencies:1,mk_central:1};
 function mkListLayout(tabKey,cfg,SP){
   var rows=SP.slice(0,9);
+  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function mklDate(s){
+    var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');
+    if(!m) return esc(s||'');
+    return MON[+m[2]-1]+' '+(+m[3])+', '+m[1];
+  }
   var css='<style>'
     +'.mkl-hd{background:#0b1420;color:#f4ecd8;margin:0 -16px;padding:26px 28px 28px;border-radius:2px}'
     +'.mkl-hd .mkl-eb{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#c8a24a;margin:0 0 8px}'
     +'.mkl-hd h1{font-family:Fraunces,Georgia,serif;font-size:clamp(30px,4.2vw,44px);line-height:1.1;margin:0 0 10px;font-weight:600;color:#f4ecd8}'
     +'.mkl-hd p{margin:0;font-size:15px;line-height:1.5;color:#c9d3df;max-width:640px}'
     +'.mkl-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;margin-top:30px;align-items:start}'
-    +'.mkl-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 22px}'
-    +'.mkl-card{cursor:pointer;min-width:0}'
-    +'.mkl-img{position:relative;aspect-ratio:1200/630;overflow:hidden;border-radius:3px;background:#e7dfd0;box-shadow:0 0 0 1px rgba(27,26,23,.10);margin-bottom:10px}'
+    +'.mkl-list{display:block;min-width:0}'
+    +'.mkl-card{display:grid;grid-template-columns:118px 230px minmax(0,1fr);gap:22px;align-items:start;padding:22px 0;border-top:1px solid #d9d0bd;cursor:pointer;min-width:0}'
+    +'.mkl-card:first-child{border-top:0;padding-top:4px}'
+    +'.mkl-date{font-family:"JetBrains Mono",monospace;font-size:12px;line-height:1.4;letter-spacing:.02em;color:var(--ink2);padding-top:3px;white-space:normal}'
+    +'.mkl-img{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:3px;background:#e7dfd0;box-shadow:0 0 0 1px rgba(27,26,23,.10)}'
     +'.mkl-img>*{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover}'
     +'.mkl-img .cov-cr{display:none}'
     +'.mkl-eb2{font-family:Inter,Helvetica,Arial,sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin:0 0 6px}'
-    +'.mkl-card h3{font-family:Inter,Helvetica,Arial,sans-serif;font-size:16px;font-weight:700;line-height:1.25;margin:0 0 6px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:3.75em}'
+    +'.mkl-txt h3{font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:600;line-height:1.22;margin:0 0 8px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}'
     +'.mkl-card:hover h3{text-decoration:underline;text-underline-offset:3px}'
-    +'.mkl-card p{margin:0;font-family:Inter,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.45;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.35em}'
-    +'.mkl-rail{border-top:6px solid #0b1420;padding-top:14px}'
-    +'@media(max-width:1000px){.mkl-list{grid-template-columns:repeat(2,minmax(0,1fr))}}'
+    +'.mkl-txt p{margin:0;font-family:Inter,Helvetica,Arial,sans-serif;font-size:14.5px;line-height:1.5;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}'
+    +'.mkl-rail{border-top:6px solid #0b1420;padding-top:14px;min-width:0}'
+    +'.mkl-join{margin-top:26px;background:#0b1420;color:#f4ecd8;padding:20px 20px 22px;border-radius:2px}'
+    +'.mkl-join .k{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#c8a24a;margin:0 0 8px}'
+    +'.mkl-join h4{font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:600;line-height:1.2;margin:0 0 8px;color:#f4ecd8}'
+    +'.mkl-join p{margin:0 0 14px;font-family:Inter,Helvetica,Arial,sans-serif;font-size:13.5px;line-height:1.5;color:#c9d3df}'
+    +'.mkl-join a{display:inline-block;font-family:Inter,Helvetica,Arial,sans-serif;font-size:13px;font-weight:700;color:#c8a24a;cursor:pointer;text-decoration:none;border-bottom:1px solid #c8a24a;padding-bottom:2px}'
     +'@media(max-width:900px){.mkl-grid{grid-template-columns:1fr;gap:26px}}'
-    +'@media(max-width:560px){.mkl-list{gap:22px 14px}.mkl-card h3{font-size:14.5px}.mkl-card p{font-size:12.5px}}'
+    +'@media(max-width:640px){.mkl-card{grid-template-columns:1fr;gap:10px;padding:18px 0}.mkl-date{padding-top:0}.mkl-txt h3{font-size:19px}.mkl-txt p{font-size:14px}}'
     +'</style>';
   var head='<div class="mkl-hd"><div class="mkl-eb">Markets &middot; '+esc(cfg.title)+'</div><h1>'+esc(cfg.title)+'</h1><p>'+esc(cfg.blurb)+'</p></div>';
   var cards = rows.length
     ? rows.map(function(a){
         return '<article class="mkl-card" onclick="open_(&#39;'+a.id+'&#39;)">'
+          +'<div class="mkl-date">'+mklDate(a.filed)+'</div>'
           +'<div class="mkl-img">'+coverArt(a)+'</div>'
-          +'<div class="mkl-eb2">'+esc(a.eyebrow||a.sec||'')+'</div>'
+          +'<div class="mkl-txt"><div class="mkl-eb2">'+esc(a.eyebrow||a.sec||'')+'</div>'
           +'<h3>'+esc(a.headline)+'</h3>'
-          +'<p>'+esc(a.stand||'')+'</p></article>';
+          +'<p>'+esc(a.stand||'')+'</p></div></article>';
       }).join('')
     : thinBand('This desk is building. New '+esc(cfg.title)+' coverage lands here first.');
   var ids = rows.map(function(a){return a.id;});
-  var rail = '<aside class="mkl-rail">'+ledRightModule(ids)+'</aside>';
+  var join = '<div class="mkl-join"><div class="k">Ledger TV &middot; Join us</div>'
+    +'<h4>In the Chair</h4>'
+    +'<p>The region&rsquo;s most consequential people, on the record. Watch the trailer and see what is next on Ledger TV.</p>'
+    +'<a onclick="tvGoChair()">Watch In the Chair &rsaquo;</a></div>';
+  var rail = '<aside class="mkl-rail">'+ledRightModule(ids)+join+'</aside>';
   var body = '<div class="mkl-grid"><div class="mkl-list">'+cards+'</div>'+rail+'</div>';
   return '<div class="wrap">'+backHome()+mkSubNav(tabKey)+css+head+body+sourceNote('economy')+'</div>';
 }
