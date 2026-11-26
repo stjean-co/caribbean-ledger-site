@@ -14242,7 +14242,53 @@ function jobCard(j){
     +'</a>';
 }
 var CBW_CSS='<style>.cbw{--paper:#ffffff;--panel:#f6f8fb;--deep:#eef1f5;--rule:#e6e9ee;--rule2:#d7dce3;--muted:#7a8593;--ink2:#33445c;width:100vw;margin-left:calc(50% - 50vw);background:#ffffff;padding:0 0 34px}.cbw .wrap{background:transparent}</style>';
-function cbwWrap(h){return '<div class="cbw jx">'+CBW_CSS+jxTheme()+h+'</div>';}
+/* JBGATE-START: the jobs board is locked until January 4, 2027. Remove this whole block,
+   and the gate check in cbwWrap, on that date. */
+var JB_GATE_OPENS=new Date(2027,0,4,0,0,0);
+var JB_GATE_PASS='ledger';
+function jbGateOpen(){
+  if(new Date()>=JB_GATE_OPENS) return true;
+  try{ return sessionStorage.getItem('clbJobsUnlocked')==='1'; }catch(e){ return false; }
+}
+function jbGateHtml(){
+  return '<style>'
+    +'.jbg{min-height:72vh;display:flex;align-items:center;justify-content:center;padding:48px 16px;box-sizing:border-box}'
+    +'.jbg-card{max-width:560px;width:100%;background:var(--panel);border:1px solid var(--gold);border-radius:14px;padding:34px 30px;box-sizing:border-box}'
+    +'.jbg-kicker{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}'
+    +'.jbg h1{font-family:Fraunces,Georgia,serif;font-size:34px;line-height:1.15;color:var(--ink);margin:12px 0 12px}'
+    +'.jbg p{font-size:15px;line-height:1.6;color:var(--ink2);margin:0}'
+    +'.jbg-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;align-items:flex-end}'
+    +'.jbg-form label{flex:1 1 220px;font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}'
+    +'.jbg-form input{display:block;width:100%;margin-top:6px;font:inherit;font-size:15px;padding:12px 14px;border:1px solid var(--rule2);border-radius:8px;background:#111D2D;color:var(--ink);box-sizing:border-box}'
+    +'.jbg-form button{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:13px 20px;border:0;border-radius:8px;background:var(--gold);color:#0C1420;cursor:pointer}'
+    +'.jbg-msg{min-height:18px;font-size:13px;color:#E8A28F;margin-top:10px}'
+    +'</style>'
+    +'<section class="jbg"><div class="jbg-card">'
+    +'<div class="jbg-kicker">The Caribbean Ledger Jobs Board</div>'
+    +'<h1>Coming January 4, 2027</h1>'
+    +'<p>The jobs board opens on January 4, 2027. Management and executive roles, employer posting and candidate profiles will be available from that date.</p>'
+    +'<form class="jbg-form" onsubmit="return jbGateTry(this)">'
+    +'<label>Team access<input type="password" name="pw" autocomplete="off"></label>'
+    +'<button type="submit">Enter</button></form>'
+    +'<div class="jbg-msg" id="jbg-msg" role="alert"></div>'
+    +'</div></section>';
+}
+function jbGateTry(form){
+  var v=(form.elements.pw.value||'').trim();
+  if(v===JB_GATE_PASS){
+    try{ sessionStorage.setItem('clbJobsUnlocked','1'); }catch(e){}
+    go(window.__curKey||'jobs');
+    return false;
+  }
+  var m=document.getElementById('jbg-msg'); if(m) m.textContent='That password is not correct.';
+  return false;
+}
+/* JBGATE-END */
+
+function cbwWrap(h){
+  if(!jbGateOpen()) return '<div class="cbw jx">'+CBW_CSS+jxTheme()+jbGateHtml()+'</div>';
+  return '<div class="cbw jx">'+CBW_CSS+jxTheme()+h+'</div>';
+}
 /* ===== Caribbean Ledger Jobs Board: logo strip, resume band, trust band, resume builder ===== */
 var CBX_CSS='<style>.cbx-strip{margin:56px auto 56px;max-width:920px;text-align:center}.cbx-lbl{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7a8593;margin:0 0 22px}.cbx-marq{overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}.cbx-track{display:flex;align-items:center;width:max-content;animation:cbxScroll 56s linear infinite}.cbx-marq:hover .cbx-track{animation-play-state:paused}@keyframes cbxScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}.cbx-item{flex:0 0 auto;display:flex;align-items:center;justify-content:center;height:88px;padding:0 44px}.cbx-item img{height:72px;width:auto;max-width:220px;object-fit:contain;display:block}.cbx-logo{display:inline-flex;align-items:center;gap:10px;font-family:Fraunces,Georgia,serif;font-weight:900;font-size:24px;color:#1b1a17;letter-spacing:-.01em;white-space:nowrap}.cbx-logo.more{font-family:inherit;font-size:14px;font-weight:700;color:#7a8593;border:1px dashed #d7dce3;border-radius:8px;padding:12px 18px}.cbx-band{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;align-items:center;max-width:920px;margin:0 auto 56px;background:linear-gradient(135deg,#1b1a17 0%,#16293f 55%,#1d3a5a 100%);color:#F9F4E8;border-radius:14px;padding:36px 40px;box-sizing:border-box}.cbx-band h2{font-family:Fraunces,Georgia,serif;font-size:32px;font-weight:900;line-height:1.1;margin:0 0 14px;color:#F9F4E8}.cbx-band h2 span{color:#F9F4E8}.cbx-band p{font-size:15px;line-height:1.55;color:#D8E2EE;margin:0 0 22px}.cbx-btns{display:flex;gap:10px;flex-wrap:wrap}.cbx-btn{display:inline-block;font-weight:800;font-size:14px;line-height:1.2;border-radius:7px;padding:12px 18px;cursor:pointer;border:0;color:#1b1a17;background:#F9F4E8;text-decoration:none;font-family:inherit}.cbx-btn.alt{background:transparent;color:#F9F4E8;border:1px solid #F9F4E8}.cbx-status{font-size:13px;color:#D8E2EE;margin-top:14px;min-height:18px}.cbx-status a{color:#F9F4E8;font-weight:700;cursor:pointer}.cbx-cv{position:relative;background:#fff;color:#1b1a17;border-radius:10px;padding:20px 20px 18px;width:100%;max-width:300px;margin:0 auto;box-sizing:border-box;box-shadow:0 18px 40px rgba(0,0,0,.35);font-size:11px;line-height:1.45;text-align:left}.cbx-cv .tag{position:absolute;top:10px;right:10px;font-family:"JetBrains Mono",monospace;font-size:8px;letter-spacing:.12em;text-transform:uppercase;background:#E6ECF3;color:#16293F;border-radius:4px;padding:3px 6px}.cbx-cv .nm{font-family:Fraunces,Georgia,serif;font-size:18px;font-weight:900;margin:0;padding-right:70px;color:#1b1a17}.cbx-cv .hd{color:#16293F;font-weight:700;font-size:11.5px;margin-top:2px}.cbx-cv .ct{color:#7a8593;font-size:9.5px;margin-top:3px}.cbx-cv h4{font-family:"JetBrains Mono",monospace;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:#16293F;border-bottom:1px solid #16293F;padding-bottom:3px;margin:12px 0 6px;font-weight:700}.cbx-cv .pf{margin:0;color:#33445c;font-size:10.5px}.cbx-cv .r{margin:0 0 8px}.cbx-cv .r b{font-size:11px}.cbx-cv .r .o{display:block;color:#7a8593;font-size:9.5px}.cbx-cv .r .d{display:block;color:#33445c;font-size:10px;margin-top:2px}.cbx-cv .chips{display:flex;flex-wrap:wrap;gap:4px}.cbx-cv .chips i{font-style:normal;background:#eef1f5;border-radius:10px;padding:2px 7px;font-size:9px}.cbx-trust{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;max-width:920px;margin:0 auto 56px}.cbx-trust img{width:100%;border-radius:12px;display:block;object-fit:cover;aspect-ratio:1/1}.cbx-trust h2{font-family:Fraunces,Georgia,serif;font-size:36px;font-weight:900;line-height:1.1;margin:0 0 18px;color:#1b1a17}.cbx-trust h2 span{color:#16293F}.cbx-trust li{font-size:16px;line-height:1.5;margin:0 0 14px;color:#33445c;list-style:none;padding-left:26px;position:relative}.cbx-trust li:before{content:"";position:absolute;left:0;top:.55em;width:11px;height:11px;background:#16293F;border-radius:50%}@media (prefers-reduced-motion:reduce){.cbx-track{animation:none}}@media (max-width:820px){.cbx-item{padding:0 26px}.cbx-item img{height:56px}.cbx-band,.cbx-trust{grid-template-columns:1fr;padding:26px 22px;gap:26px}.cbx-band h2{font-size:26px}.cbx-trust h2{font-size:28px}.cbx-cv{max-width:260px}}</style>';
 
