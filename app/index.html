@@ -8571,18 +8571,19 @@ function mkListLayout(tabKey,cfg,SP){
     +'.mkl-hd h1{font-family:Fraunces,Georgia,serif;font-size:clamp(30px,4.2vw,44px);line-height:1.1;margin:0 0 10px;font-weight:600;color:#f4ecd8}'
     +'.mkl-hd p{margin:0;font-size:15px;line-height:1.5;color:#c9d3df;max-width:640px}'
     +'.mkl-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;margin-top:30px;align-items:start}'
-    +'.mkl-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px 22px}'
+    +'.mkl-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 22px}'
     +'.mkl-card{cursor:pointer;min-width:0}'
-    +'.mkl-img{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:3px;background:#e7dfd0;box-shadow:0 0 0 1px rgba(27,26,23,.10);margin-bottom:12px}'
+    +'.mkl-img{position:relative;aspect-ratio:1200/630;overflow:hidden;border-radius:3px;background:#e7dfd0;box-shadow:0 0 0 1px rgba(27,26,23,.10);margin-bottom:10px}'
     +'.mkl-img>*{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover}'
-    +'.mkl-eb2{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7a5f1f;margin:0 0 6px}'
-    +'.mkl-card h3{font-family:Fraunces,Georgia,serif;font-size:19px;line-height:1.22;margin:0 0 6px;font-weight:600;color:var(--ink)}'
+    +'.mkl-img .cov-cr{display:none}'
+    +'.mkl-eb2{font-family:Inter,Helvetica,Arial,sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin:0 0 6px}'
+    +'.mkl-card h3{font-family:Inter,Helvetica,Arial,sans-serif;font-size:16px;font-weight:700;line-height:1.25;margin:0 0 6px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:3.75em}'
     +'.mkl-card:hover h3{text-decoration:underline;text-underline-offset:3px}'
-    +'.mkl-card p{margin:0 0 8px;font-size:14px;line-height:1.5;color:var(--ink2)}'
-    +'.mkl-by{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.04em;color:var(--ink2)}'
+    +'.mkl-card p{margin:0;font-family:Inter,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.45;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.35em}'
     +'.mkl-rail{border-top:6px solid #0b1420;padding-top:14px}'
-    +'.mkl-rail .mkl-rt{font-family:Fraunces,Georgia,serif;font-size:22px;margin:0 0 8px;color:var(--ink)}'
+    +'@media(max-width:1000px){.mkl-list{grid-template-columns:repeat(2,minmax(0,1fr))}}'
     +'@media(max-width:900px){.mkl-grid{grid-template-columns:1fr;gap:26px}}'
+    +'@media(max-width:560px){.mkl-list{gap:22px 14px}.mkl-card h3{font-size:14.5px}.mkl-card p{font-size:12.5px}}'
     +'</style>';
   var head='<div class="mkl-hd"><div class="mkl-eb">Markets &middot; '+esc(cfg.title)+'</div><h1>'+esc(cfg.title)+'</h1><p>'+esc(cfg.blurb)+'</p></div>';
   var cards = rows.length
@@ -8591,8 +8592,7 @@ function mkListLayout(tabKey,cfg,SP){
           +'<div class="mkl-img">'+coverArt(a)+'</div>'
           +'<div class="mkl-eb2">'+esc(a.eyebrow||a.sec||'')+'</div>'
           +'<h3>'+esc(a.headline)+'</h3>'
-          +(a.stand?'<p>'+esc(a.stand)+'</p>':'')
-          +'<div class="mkl-by">'+esc(a.byline||'The Caribbean Ledger')+(a.filed?' &middot; '+esc(a.filed):'')+'</div></article>';
+          +'<p>'+esc(a.stand||'')+'</p></article>';
       }).join('')
     : thinBand('This desk is building. New '+esc(cfg.title)+' coverage lands here first.');
   var ids = rows.map(function(a){return a.id;});
