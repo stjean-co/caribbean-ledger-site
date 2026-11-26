@@ -8599,11 +8599,12 @@ function pillarMkLayout(key,items,L){
     +'.pl-lead{cursor:pointer;min-width:0;display:flex;flex-direction:column;flex:1 1 auto}'
     +'.pl-lead-img{position:relative;overflow:hidden;border-radius:3px;background:#e7dfd0;box-shadow:0 0 0 1px rgba(27,26,23,.10);flex:1 1 auto;min-height:260px}'
     +'.pl-lead-img>*{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover}'
-    +'.pl-lead-txt{background:#F4E3D3;padding:22px 28px 26px}'
-    +'.pl-lead .pl-eb2{margin-top:0}'
-    +'.pl-lead h2{font-family:Fraunces,Georgia,serif;font-size:clamp(26px,3.3vw,38px);font-weight:600;line-height:1.1;margin:0 0 10px;color:var(--ink)}'
+    +'.pl-lead-txt{background:#EDE0C4;padding:26px 30px 28px;margin-top:14px}'
+    +'.pl-lead-txt .pl-eb2{font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9E1B32;margin:0 0 10px}'
+    +'.pl-lead-txt .pl-by{margin-top:14px}'
+    +'.pl-lead h2{font-family:Fraunces,Georgia,serif;font-size:clamp(22px,2.2vw,30px);font-weight:600;line-height:1.14;margin:0;color:var(--ink)}'
     +'.pl-lead:hover h2{text-decoration:underline;text-underline-offset:4px}'
-    +'.pl-lead p{margin:0 0 12px;font-family:Inter,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}'
+    +'.pl-lead p{margin:12px 0 0;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(15px,1.2vw,17px);line-height:1.45;color:#4a463d;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}'
     +'.pl-by{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2)}'
     +'.pl-row{display:grid;grid-template-columns:118px 230px minmax(0,1fr);gap:22px;align-items:start;padding:22px 0;border-top:1px solid #d9d0bd;cursor:pointer;min-width:0}'
     +'.pl-row:first-child{border-top:0;padding-top:4px}'
@@ -10867,7 +10868,7 @@ function ftSectionBody(items,L){
   var lead=items[0], side=items.slice(1,5), more=items.slice(5,11);
   var sideHTML=side.map(function(a){return '<a class="ftx-si" onclick="open_(\''+a.id+'\')"><div class="ftx-eb">'+esc(a.eyebrow||a.sec||'')+'</div><h3>'+esc(a.headline)+'</h3><div class="ftx-by">'+esc(a.byline||'The Caribbean Ledger')+(a.filed?' · '+esc(a.filed):'')+'</div></a>';}).join('');
   var moreHTML=more.map(function(a){return '<a class="ftx-c" onclick="open_(\''+a.id+'\')"><div class="ftx-ccov">'+coverArt(a)+'</div><div class="ftx-eb">'+esc(a.eyebrow||a.sec||'')+'</div><h3>'+esc(a.headline)+'</h3>'+(a.stand?'<p>'+esc(a.stand)+'</p>':'')+'<div class="ftx-by">'+esc(a.byline||'The Caribbean Ledger')+(a.filed?' · '+esc(a.filed):'')+'</div></a>';}).join('');
-  return '<style>.ftx-lead-txt{background:#F4E3D3;padding:4px 26px 26px}</style><div class="ftx-band"><article class="ftx-lead" onclick="open_(\''+lead.id+'\')"><div class="ftx-leadcov">'+coverArt(lead)+'</div><div class="ftx-lead-txt"><div class="ftx-eb">'+esc(lead.eyebrow||lead.sec||'')+'</div><h2>'+esc(lead.headline)+'</h2>'+(lead.stand?'<div class="ftx-sf">'+esc(lead.stand)+'</div>':'')+'<div class="ftx-by">'+esc(lead.byline||'The Caribbean Ledger')+' · '+esc(lead.filed||'')+'</div></div></article><aside class="ftx-side"><div class="ftx-lab">Latest in '+esc(L.t)+'</div>'+sideHTML+'</aside></div>'+(more.length?'<div class="ftx-moreh">More in '+esc(L.t)+'</div><div class="ftx-more">'+moreHTML+'</div>':'');
+  return '<style>.ftx-lead-txt{background:#EDE0C4;padding:4px 26px 26px;margin-top:14px}</style><div class="ftx-band"><article class="ftx-lead" onclick="open_(\''+lead.id+'\')"><div class="ftx-leadcov">'+coverArt(lead)+'</div><div class="ftx-lead-txt"><div class="ftx-eb">'+esc(lead.eyebrow||lead.sec||'')+'</div><h2>'+esc(lead.headline)+'</h2>'+(lead.stand?'<div class="ftx-sf">'+esc(lead.stand)+'</div>':'')+'<div class="ftx-by">'+esc(lead.byline||'The Caribbean Ledger')+' · '+esc(lead.filed||'')+'</div></div></article><aside class="ftx-side"><div class="ftx-lab">Latest in '+esc(L.t)+'</div>'+sideHTML+'</aside></div>'+(more.length?'<div class="ftx-moreh">More in '+esc(L.t)+'</div><div class="ftx-more">'+moreHTML+'</div>':'');
 }
 function ledSectionBody(items,L){
   var lead=items[0];
