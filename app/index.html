@@ -8562,9 +8562,48 @@ function mkSubNav(k){
   return '<style>.mksn{display:flex;gap:24px;overflow-x:auto;padding:14px 0 0;margin:0 0 22px;scrollbar-width:none;border:0;border-bottom:0}.mksn::-webkit-scrollbar{display:none}.mksn a{cursor:pointer;white-space:nowrap;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding:0 0 9px;border-bottom:2px solid transparent}.mksn a.on{color:var(--ink);border-bottom-color:var(--ink)}.mksn a:hover{color:var(--ink)}</style>'
     +'<nav class="mksn" aria-label="Markets sections">'+T.map(function(t){return '<a class="'+(t[0]===on?'on':'')+'" onclick="go(\''+t[0]+'\')">'+t[1]+'</a>';}).join('')+'</nav>';
 }
+var LIST_TABS={mk_articles:1,mk_equities:1,mk_bonds:1,mk_currencies:1,mk_central:1};
+function mkListLayout(tabKey,cfg,SP){
+  var rows=SP.slice(0,9);
+  var css='<style>'
+    +'.mkl-hd{background:#0b1420;color:#f4ecd8;margin:0 -16px;padding:26px 28px 28px;border-radius:2px}'
+    +'.mkl-hd .mkl-eb{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#c8a24a;margin:0 0 8px}'
+    +'.mkl-hd h1{font-family:Fraunces,Georgia,serif;font-size:clamp(30px,4.2vw,44px);line-height:1.1;margin:0 0 10px;font-weight:600;color:#f4ecd8}'
+    +'.mkl-hd p{margin:0;font-size:15px;line-height:1.5;color:#c9d3df;max-width:640px}'
+    +'.mkl-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;margin-top:30px;align-items:start}'
+    +'.mkl-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px 22px}'
+    +'.mkl-card{cursor:pointer;min-width:0}'
+    +'.mkl-img{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:3px;background:#e7dfd0;box-shadow:0 0 0 1px rgba(27,26,23,.10);margin-bottom:12px}'
+    +'.mkl-img>*{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover}'
+    +'.mkl-eb2{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7a5f1f;margin:0 0 6px}'
+    +'.mkl-card h3{font-family:Fraunces,Georgia,serif;font-size:19px;line-height:1.22;margin:0 0 6px;font-weight:600;color:var(--ink)}'
+    +'.mkl-card:hover h3{text-decoration:underline;text-underline-offset:3px}'
+    +'.mkl-card p{margin:0 0 8px;font-size:14px;line-height:1.5;color:var(--ink2)}'
+    +'.mkl-by{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.04em;color:var(--ink2)}'
+    +'.mkl-rail{border-top:6px solid #0b1420;padding-top:14px}'
+    +'.mkl-rail .mkl-rt{font-family:Fraunces,Georgia,serif;font-size:22px;margin:0 0 8px;color:var(--ink)}'
+    +'@media(max-width:900px){.mkl-grid{grid-template-columns:1fr;gap:26px}}'
+    +'</style>';
+  var head='<div class="mkl-hd"><div class="mkl-eb">Markets &middot; '+esc(cfg.title)+'</div><h1>'+esc(cfg.title)+'</h1><p>'+esc(cfg.blurb)+'</p></div>';
+  var cards = rows.length
+    ? rows.map(function(a){
+        return '<article class="mkl-card" onclick="open_(&#39;'+a.id+'&#39;)">'
+          +'<div class="mkl-img">'+coverArt(a)+'</div>'
+          +'<div class="mkl-eb2">'+esc(a.eyebrow||a.sec||'')+'</div>'
+          +'<h3>'+esc(a.headline)+'</h3>'
+          +(a.stand?'<p>'+esc(a.stand)+'</p>':'')
+          +'<div class="mkl-by">'+esc(a.byline||'The Caribbean Ledger')+(a.filed?' &middot; '+esc(a.filed):'')+'</div></article>';
+      }).join('')
+    : thinBand('This desk is building. New '+esc(cfg.title)+' coverage lands here first.');
+  var ids = rows.map(function(a){return a.id;});
+  var rail = '<aside class="mkl-rail">'+ledRightModule(ids)+'</aside>';
+  var body = '<div class="mkl-grid"><div class="mkl-list">'+cards+'</div>'+rail+'</div>';
+  return '<div class="wrap">'+backHome()+mkSubNav(tabKey)+css+head+body+sourceNote('economy')+'</div>';
+}
 function marketsView(tabKey){
   var cfg=MK_CFG[tabKey]||MK_CFG.markets;
   var SP=byRecency(ART.filter(function(a){if(!a||!a.headline)return false;if(cfg.secs.indexOf(a.sec)<0)return false;if(cfg.match&&(cfg.strict||a.sec!=='Markets')&&!cfg.match.test((a.headline||'')+' '+(a.stand||'')+' '+(a.eyebrow||'')+' '+(a.sub||'')))return false;return true;}));
+  if(LIST_TABS[tabKey]) return mkListLayout(tabKey,cfg,SP);
   var lead=SP[0],pair=SP.slice(1,3),rest=SP.slice(1);
   var leftList=fillLeft(SP,cfg.strict?[]:byRecency(ART.filter(function(a){return a&&a.headline&&['Markets','Economy','Finance','Companies'].indexOf(a.sec)>=0;})),6);
   var usedIds=SP.slice(0,3).map(function(a){return a.id;});
