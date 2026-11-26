@@ -8573,40 +8573,43 @@ function plDateFmt(s){
 }
 function pillarMkLayout(key,items,L){
   var lead=items[0];
-  var side=items.slice(1,4);
-  var rows=items.slice(4,16);
-  var ids=items.slice(0,16).map(function(a){return a.id;});
+  var side=items.slice(1,3);
+  var rows=items.slice(3,15);
+  var ids=items.slice(0,15).map(function(a){return a.id;});
   var railTitle=PL_RAIL[key]||'Most read';
   var css='<style>'
-    +'.pl-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;margin-top:26px;align-items:start}'
-    +'.pl-main{min-width:0}'
-    +'.pl-mast{display:grid;grid-template-columns:230px minmax(0,1fr);border-top:6px solid #0b1420;padding-top:18px;margin-bottom:6px}'
+    +'.pl-top{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;margin-top:26px;align-items:stretch}'
+    +'.pl-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;align-items:start;margin-top:6px}'
+    +'.pl-main-top{min-width:0;display:grid;grid-template-columns:230px minmax(0,1fr);border-top:6px solid #0b1420;padding-top:18px;align-items:stretch}'
+    +'.pl-rail-top{border-top:6px solid #0b1420;padding-top:14px;min-width:0}'
     +'.pl-side-col{padding-right:22px;border-right:1px solid #d9d0bd;min-width:0}'
     +'.pl-mini{padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid #d9d0bd;cursor:pointer;min-width:0}'
     +'.pl-mini:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}'
     +'.pl-mdate,.pl-date{font-family:"JetBrains Mono",monospace;font-size:12px;line-height:1.4;letter-spacing:.02em;color:var(--ink2)}'
     +'.pl-mdate{margin-bottom:8px}'
-    +'.pl-img,.pl-mimg,.pl-lead-img{position:relative;overflow:hidden;border-radius:3px;background:#e7dfd0;box-shadow:0 0 0 1px rgba(27,26,23,.10)}'
+    +'.pl-img,.pl-mimg{position:relative;overflow:hidden;border-radius:3px;background:#e7dfd0;box-shadow:0 0 0 1px rgba(27,26,23,.10)}'
     +'.pl-mimg,.pl-img{aspect-ratio:16/10}'
-    +'.pl-lead-img{aspect-ratio:16/9}'
-    +'.pl-img>*,.pl-mimg>*,.pl-lead-img>*{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover}'
+    +'.pl-img>*,.pl-mimg>*{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover}'
     +'.pl-img .cov-cr,.pl-mimg .cov-cr,.pl-lead-img .cov-cr{display:none}'
     +'.pl-eb2{font-family:Inter,Helvetica,Arial,sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin:10px 0 6px}'
     +'.pl-mini h3{font-family:Fraunces,Georgia,serif;font-size:17px;font-weight:600;line-height:1.22;margin:0 0 6px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}'
     +'.pl-mini p,.pl-txt p{margin:0;font-family:Inter,Helvetica,Arial,sans-serif;font-size:13.5px;line-height:1.5;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}'
     +'.pl-mini:hover h3,.pl-row:hover h3{text-decoration:underline;text-underline-offset:3px}'
-    +'.pl-lead-col{padding-left:28px;min-width:0}'
-    +'.pl-lead{cursor:pointer;min-width:0}'
-    +'.pl-lead-txt{background:#F4E3D3;padding:22px 28px 26px}'+'.pl-lead .pl-eb2{margin-top:0}'
+    +'.pl-lead-col{padding-left:28px;min-width:0;display:flex;flex-direction:column}'
+    +'.pl-lead{cursor:pointer;min-width:0;display:flex;flex-direction:column;flex:1 1 auto}'
+    +'.pl-lead-img{position:relative;overflow:hidden;border-radius:3px;background:#e7dfd0;box-shadow:0 0 0 1px rgba(27,26,23,.10);flex:1 1 auto;min-height:260px}'
+    +'.pl-lead-img>*{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover}'
+    +'.pl-lead-txt{background:#F4E3D3;padding:22px 28px 26px}'
+    +'.pl-lead .pl-eb2{margin-top:0}'
     +'.pl-lead h2{font-family:Fraunces,Georgia,serif;font-size:clamp(26px,3.3vw,38px);font-weight:600;line-height:1.1;margin:0 0 10px;color:var(--ink)}'
     +'.pl-lead:hover h2{text-decoration:underline;text-underline-offset:4px}'
     +'.pl-lead p{margin:0 0 12px;font-family:Inter,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}'
     +'.pl-by{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2)}'
-    +'.pl-rows{margin-top:6px}'
     +'.pl-row{display:grid;grid-template-columns:118px 230px minmax(0,1fr);gap:22px;align-items:start;padding:22px 0;border-top:1px solid #d9d0bd;cursor:pointer;min-width:0}'
+    +'.pl-row:first-child{border-top:0;padding-top:4px}'
     +'.pl-row h3{font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:600;line-height:1.22;margin:0 0 8px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}'
     +'.pl-txt{min-width:0}'
-    +'.pl-rail{border-top:6px solid #0b1420;padding-top:14px;min-width:0}'
+    +'.pl-rail-bottom{min-width:0;padding-top:8px}'
     +'.mkl-join{margin-top:26px;background:var(--ink);color:#fff;padding:20px 22px 22px;border-radius:14px;border-left:5px solid #B89849}'
     +'.mkl-join .k{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#B89849;margin:0 0 10px}'
     +'.mkl-join h4{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:26px;line-height:1.1;letter-spacing:-.015em;color:#fff;margin:0 0 10px}'
@@ -8614,15 +8617,16 @@ function pillarMkLayout(key,items,L){
     +'.mkl-join .when{color:#B89849!important;font-weight:700;font-size:13px;letter-spacing:.04em;margin:0 0 14px}'
     +'.mkl-join a{display:inline-block;color:#B89849!important;font-weight:700;font-size:14px;cursor:pointer;border-bottom:1px solid #B89849;padding-bottom:2px}'
     +'.mkl-ad{margin-top:22px;background:#fff;border:1px solid var(--rule);border-top:3px solid #B89849;border-radius:12px;padding:20px 22px 22px;box-shadow:0 1px 3px rgba(120,92,30,.08)}'
-    +'.mkl-ad .k{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin:0 0 10px}'
+    +'.mkl-ad .k{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin:10px 0 10px}'
     +'.mkl-ad h4{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:22px;line-height:1.18;color:var(--ink);margin:0 0 10px}'
     +'.mkl-ad p{margin:0 0 14px;font-size:14px;line-height:1.55;color:var(--ink2)}'
     +'.mkl-ad a{display:inline-block;background:var(--ink);color:#fff!important;font-weight:700;font-size:13px;padding:10px 14px;border-radius:8px;cursor:pointer}'
     +'@media(max-width:900px){'
-      +'.pl-grid{grid-template-columns:1fr;gap:26px}'
-      +'.pl-mast{display:flex;flex-direction:column}'
+      +'.pl-top,.pl-body{grid-template-columns:1fr;gap:26px}'
+      +'.pl-main-top{display:flex;flex-direction:column}'
       +'.pl-side-col{border-right:0;padding-right:0;border-bottom:1px solid #d9d0bd;padding-bottom:4px;margin-bottom:4px}'
       +'.pl-lead-col{padding-left:0;order:-1}'
+      +'.pl-lead-img{min-height:0;aspect-ratio:16/9;flex:none}'
     +'}'
     +'@media(max-width:640px){'
       +'.pl-row{grid-template-columns:1fr;gap:10px;padding:18px 0}'
@@ -8646,18 +8650,18 @@ function pillarMkLayout(key,items,L){
       +'<h3>'+esc(a.headline)+'</h3>'
       +'<p>'+esc(a.stand||'')+'</p></div></article>';
   }
-  var leadHTML=lead
-    ? '<article class="pl-lead" onclick="open_(&#39;'+lead.id+'&#39;)">'
-      +'<div class="pl-lead-img">'+coverArt(lead,'full')+'</div><div class="pl-lead-txt">'
-      +'<div class="pl-eb2">'+esc(lead.eyebrow||lead.sec||'')+'</div>'
-      +'<h2>'+esc(lead.headline)+'</h2>'
-      +'<p>'+esc(lead.stand||'')+'</p>'
-      +'<div class="pl-by">'+esc(lead.byline||'The Caribbean Ledger')+' · '+plDateFmt(lead.filed)+'</div></div></article>'
-    : '';
-  var mast=lead
-    ? '<div class="pl-mast"><div class="pl-side-col">'+side.map(mini).join('')+'</div><div class="pl-lead-col">'+leadHTML+'</div></div>'
-    : '';
-  var rowsHTML=rows.length?'<div class="pl-rows">'+rows.map(rowHTML).join('')+'</div>':'';
+  if(!lead) return css+thinBand('This desk is building. New '+esc(L.t)+' coverage lands here first.');
+  var leadHTML='<article class="pl-lead" onclick="open_(&#39;'+lead.id+'&#39;)">'
+    +'<div class="pl-lead-img">'+coverArt(lead,'full')+'</div><div class="pl-lead-txt">'
+    +'<div class="pl-eb2">'+esc(lead.eyebrow||lead.sec||'')+'</div>'
+    +'<h2>'+esc(lead.headline)+'</h2>'
+    +'<p>'+esc(lead.stand||'')+'</p>'
+    +'<div class="pl-by">'+esc(lead.byline||'The Caribbean Ledger')+' · '+plDateFmt(lead.filed)+'</div></div></article>';
+  var mast='<div class="pl-main-top"><div class="pl-side-col">'+side.map(mini).join('')+'</div><div class="pl-lead-col">'+leadHTML+'</div></div>';
+  var rail=ledRightModule(ids,railTitle);
+  var split=rail.indexOf('<div class="h3-lab" style="margin-top:22px">');
+  var railMost=split>0?rail.slice(0,split):rail;
+  var railNews=split>0?rail.slice(split):'';
   var join='<div class="mkl-join"><div class="k">Ledger TV &middot; Join us</div>'
     +'<h4>In the Chair</h4>'
     +'<p>The region&rsquo;s most consequential people, on the record. Watch the trailer and see what is next on Ledger TV.</p>'
@@ -8667,9 +8671,10 @@ function pillarMkLayout(key,items,L){
     +'<h4>Reach the people who set the region&rsquo;s money agenda.</h4>'
     +'<p>Founding placements are open across news, Markets, Ledger TV and the Ledger&rsquo;s email briefings.</p>'
     +'<a onclick="go(&#39;advertise&#39;)">Book a placement &rsaquo;</a></div>';
-  var rail='<aside class="pl-rail">'+ledRightModule(ids,railTitle)+join+ad+'</aside>';
-  if(!lead) return css+thinBand('This desk is building. New '+esc(L.t)+' coverage lands here first.');
-  return css+'<div class="pl-grid"><div class="pl-main">'+mast+rowsHTML+'</div>'+rail+'</div>';
+  var top='<div class="pl-top">'+mast+'<aside class="pl-rail-top">'+railMost+'</aside></div>';
+  var rowsHTML=rows.length?'<div class="pl-rows">'+rows.map(rowHTML).join('')+'</div>':'<div></div>';
+  var body='<div class="pl-body">'+rowsHTML+'<aside class="pl-rail-bottom">'+railNews+join+ad+'</aside></div>';
+  return css+top+body;
 }
 function mkListLayout(tabKey,cfg,SP){
   var rows=SP.slice(0,9);
