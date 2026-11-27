@@ -5805,7 +5805,7 @@ var LEAD_FRESH_DAYS=2;  /* a story this new or newer always leads */
 var LEAD_ROTATE_N=6;    /* once news has aged, the lead rotates daily through the top this-many stories */
 var HOME_HOLD={'20261124-policy-barbados-ai-summit':1,'20261120-policy-brantley-eccu-transition':1,'20261113-ht-feature':1,'20261109-ly-paraguay-ueno-investigation':1,'20261107-policy-barbados-eccu-cbi':1,'20261106-markets-bahamas-suspicious-transactions':1};  /* stories placed by hand on the homepage: Editor's pick and the Top Stories lead slot */
 function pickFrontLead(){
-  var PIN_LEAD="20261127-economy-dormant-deposits-ifrs";  /* leave empty so the front leads by recency; set an id here only to pin a specific story */
+  var PIN_LEAD="20261127-economy-guyana-undisclosed-finds";  /* leave empty so the front leads by recency; set an id here only to pin a specific story */
 if(PIN_LEAD){var _pp=(typeof allArticles==="function"?allArticles():ART).filter(function(a){return a&&a.id===PIN_LEAD;})[0]; if(_pp)return _pp;}
   /* The Big Read never leads: it already holds the center cover, so the left lead must be a different story. */
   var all=allArticles().filter(function(a){return a&&a.headline&&!a.bigRead;}).filter(function(a){return !HOME_HOLD[a.id];});
@@ -6234,7 +6234,7 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
   var HERO_EXCL = ['20261104-gl-italy-exit-tax-proposal','20261104-islands-eccb-antoine-third-term','20261104-spt-jesus-de-miguel-death','20261104-islands-stlucia-ebola-advisory','20261104-islands-anguilla-fort-lauderdale-boat-show'];
   var _heroSkip = ['20261125-economy-caribbean-thanksgiving-money', bigRead&&bigRead.id, _bigCov&&_bigCov.id, (_epArt&&_epArt.id), '20261106-markets-bahamas-suspicious-transactions', '20261107-policy-barbados-eccu-cbi', '20261109-ly-paraguay-ueno-investigation', '20261113-ht-feature','20261120-jm-ncb-results'].concat(HERO_EXCL);
   var _heroPool = byRecency(allArticles().filter(function(a){return a&&a.headline&&!a.bigRead&&_heroSkip.indexOf(a.id)<0;}));
-  var _photoFirst = ART.filter(function(a){return a&&a.id==='20261127-economy-dormant-deposits-ifrs'&&a.headline;})[0] || _heroPool[0] || null;
+  var _photoFirst = ART.filter(function(a){return a&&a.id==='20261127-economy-guyana-undisclosed-finds'&&a.headline;})[0] || _heroPool[0] || null;
   var heroLeftArts = _photoFirst ? [_photoFirst] : _heroPool.slice(0,1);
   var heroRightArts = _heroPool.filter(function(a){return heroLeftArts.indexOf(a)<0;}).slice(0,2);
   var _ltFirst = heroLeftArts[0];
