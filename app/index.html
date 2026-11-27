@@ -4172,6 +4172,8 @@ function tvHomeBand(){
   var _tvEss=pool.filter(function(a){return a.id==='20261124-politics-guyana-essequibo-oil-ruling';})[0];
   var _mostArr=kept.slice(6).filter(function(a){return a.id!=='20261123-gl-guyana-uaru-big-read';});
   if(_tvEss) _mostArr.unshift(_tvEss);
+  var _tvNew=['20261127-sport-jamaica-lacovia-dacosta-final','20261127-politics-guyana-ccj'].map(function(id){return pool.filter(function(a){return a.id===id;})[0];}).filter(Boolean);
+  _mostArr=_tvNew.concat(_mostArr.filter(function(a){return _tvNew.indexOf(a)<0;}));
   var most=_mostArr.slice(0,TV_MOST_N).map(mrRow).join('');
   var watch=TV_WATCH.map(function(w){return '<div class="tvb-wrow" onclick="tvOpenFull()"><div class="tvb-thumb"><span class="tvb-play">&#9654;</span></div><div class="tvb-ey">'+esc(w.sub)+'</div><div class="tvb-wt">'+esc(w.name)+'</div></div>';}).join('');
   return '<section class="tvb">'+
