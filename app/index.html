@@ -3381,7 +3381,7 @@ footer{background:var(--ink);color:var(--paper);padding:44px 0 26px}
     <div class="lfoot-brand">
       <div class="wm">The Caribbean Ledger</div>
       <p>Independent analysis of Caribbean finance, economics, and the forces shaping the region.</p>
-      <form class="lfoot-sub" onsubmit="event.preventDefault();this.querySelector('.lfoot-sub-row').hidden=true;this.querySelector('.lfoot-sub-ok').hidden=false;return false;">
+      <form class="lfoot-sub" onsubmit="event.preventDefault();var f=this,em=(f.querySelector('input[type=email]').value||'').trim();cljCapture('newsletter',em,'footer').then(function(){f.querySelector('.lfoot-sub-row').hidden=true;f.querySelector('.lfoot-sub-ok').hidden=false;}).catch(function(e){var x=f.querySelector('.lfoot-sub-err');if(!x){x=document.createElement('div');x.className='lfoot-sub-err';x.style.cssText='font-size:13px;color:#e9a0a8;margin-top:6px';f.appendChild(x);}x.textContent=e.message;});return false;">
         <h4>Subscribe</h4>
         <div class="lfoot-sub-row"><input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button></div>
         <div class="lfoot-sub-ok" hidden>Thank you. You are on the list.</div>
@@ -19648,7 +19648,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space
     <div class="lfoot-brand">
       <div class="wm">The Caribbean Ledger</div>
       <p>Independent analysis of Caribbean finance, economics, and the forces shaping the region.</p>
-      <form class="lfoot-sub" onsubmit="event.preventDefault();this.querySelector('.lfoot-sub-row').hidden=true;this.querySelector('.lfoot-sub-ok').hidden=false;return false;">
+      <form class="lfoot-sub" onsubmit="event.preventDefault();var f=this,em=(f.querySelector('input[type=email]').value||'').trim();cljCapture('newsletter',em,'footer').then(function(){f.querySelector('.lfoot-sub-row').hidden=true;f.querySelector('.lfoot-sub-ok').hidden=false;}).catch(function(e){var x=f.querySelector('.lfoot-sub-err');if(!x){x=document.createElement('div');x.className='lfoot-sub-err';x.style.cssText='font-size:13px;color:#e9a0a8;margin-top:6px';f.appendChild(x);}x.textContent=e.message;});return false;">
         <h4>Subscribe</h4>
         <div class="lfoot-sub-row"><input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button></div>
         <div class="lfoot-sub-ok" hidden>Thank you. You are on the list.</div>
@@ -20813,7 +20813,7 @@ footer .g{color:var(--gold)}
     <div class="lfoot-brand">
       <div class="wm">The Caribbean Ledger</div>
       <p>Independent analysis of Caribbean finance, economics, and the forces shaping the region.</p>
-      <form class="lfoot-sub" onsubmit="event.preventDefault();this.querySelector('.lfoot-sub-row').hidden=true;this.querySelector('.lfoot-sub-ok').hidden=false;return false;">
+      <form class="lfoot-sub" onsubmit="event.preventDefault();var f=this,em=(f.querySelector('input[type=email]').value||'').trim();cljCapture('newsletter',em,'footer').then(function(){f.querySelector('.lfoot-sub-row').hidden=true;f.querySelector('.lfoot-sub-ok').hidden=false;}).catch(function(e){var x=f.querySelector('.lfoot-sub-err');if(!x){x=document.createElement('div');x.className='lfoot-sub-err';x.style.cssText='font-size:13px;color:#e9a0a8;margin-top:6px';f.appendChild(x);}x.textContent=e.message;});return false;">
         <h4>Subscribe</h4>
         <div class="lfoot-sub-row"><input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button></div>
         <div class="lfoot-sub-ok" hidden>Thank you. You are on the list.</div>
@@ -21216,7 +21216,7 @@ footer .g{color:var(--gold)}
     <div class="lfoot-brand">
       <div class="wm">The Caribbean Ledger</div>
       <p>Independent analysis of Caribbean finance, economics, and the forces shaping the region.</p>
-      <form class="lfoot-sub" onsubmit="event.preventDefault();this.querySelector('.lfoot-sub-row').hidden=true;this.querySelector('.lfoot-sub-ok').hidden=false;return false;">
+      <form class="lfoot-sub" onsubmit="event.preventDefault();var f=this,em=(f.querySelector('input[type=email]').value||'').trim();cljCapture('newsletter',em,'footer').then(function(){f.querySelector('.lfoot-sub-row').hidden=true;f.querySelector('.lfoot-sub-ok').hidden=false;}).catch(function(e){var x=f.querySelector('.lfoot-sub-err');if(!x){x=document.createElement('div');x.className='lfoot-sub-err';x.style.cssText='font-size:13px;color:#e9a0a8;margin-top:6px';f.appendChild(x);}x.textContent=e.message;});return false;">
         <h4>Subscribe</h4>
         <div class="lfoot-sub-row"><input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button></div>
         <div class="lfoot-sub-ok" hidden>Thank you. You are on the list.</div>
@@ -21565,7 +21565,7 @@ nav{background:var(--paper);border-top:1px solid var(--rule);border-bottom:1px s
     <div class="lfoot-brand">
       <div class="wm">The Caribbean Ledger</div>
       <p>Independent analysis of Caribbean finance, economics, and the forces shaping the region.</p>
-      <form class="lfoot-sub" onsubmit="event.preventDefault();this.querySelector('.lfoot-sub-row').hidden=true;this.querySelector('.lfoot-sub-ok').hidden=false;return false;">
+      <form class="lfoot-sub" onsubmit="event.preventDefault();var f=this,em=(f.querySelector('input[type=email]').value||'').trim();cljCapture('newsletter',em,'footer').then(function(){f.querySelector('.lfoot-sub-row').hidden=true;f.querySelector('.lfoot-sub-ok').hidden=false;}).catch(function(e){var x=f.querySelector('.lfoot-sub-err');if(!x){x=document.createElement('div');x.className='lfoot-sub-err';x.style.cssText='font-size:13px;color:#e9a0a8;margin-top:6px';f.appendChild(x);}x.textContent=e.message;});return false;">
         <h4>Subscribe</h4>
         <div class="lfoot-sub-row"><input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button></div>
         <div class="lfoot-sub-ok" hidden>Thank you. You are on the list.</div>
@@ -21917,7 +21917,7 @@ nav.main{background:var(--paper);border-top:1px solid var(--rule);border-bottom:
     <div class="lfoot-brand">
       <div class="wm">The Caribbean Ledger</div>
       <p>Independent analysis of Caribbean finance, economics, and the forces shaping the region.</p>
-      <form class="lfoot-sub" onsubmit="event.preventDefault();this.querySelector('.lfoot-sub-row').hidden=true;this.querySelector('.lfoot-sub-ok').hidden=false;return false;">
+      <form class="lfoot-sub" onsubmit="event.preventDefault();var f=this,em=(f.querySelector('input[type=email]').value||'').trim();cljCapture('newsletter',em,'footer').then(function(){f.querySelector('.lfoot-sub-row').hidden=true;f.querySelector('.lfoot-sub-ok').hidden=false;}).catch(function(e){var x=f.querySelector('.lfoot-sub-err');if(!x){x=document.createElement('div');x.className='lfoot-sub-err';x.style.cssText='font-size:13px;color:#e9a0a8;margin-top:6px';f.appendChild(x);}x.textContent=e.message;});return false;">
         <h4>Subscribe</h4>
         <div class="lfoot-sub-row"><input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button></div>
         <div class="lfoot-sub-ok" hidden>Thank you. You are on the list.</div>
@@ -22391,7 +22391,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;text-align:center;fo
     <div class="lfoot-brand">
       <div class="wm">The Caribbean Ledger</div>
       <p>Independent analysis of Caribbean finance, economics, and the forces shaping the region.</p>
-      <form class="lfoot-sub" onsubmit="event.preventDefault();this.querySelector('.lfoot-sub-row').hidden=true;this.querySelector('.lfoot-sub-ok').hidden=false;return false;">
+      <form class="lfoot-sub" onsubmit="event.preventDefault();var f=this,em=(f.querySelector('input[type=email]').value||'').trim();cljCapture('newsletter',em,'footer').then(function(){f.querySelector('.lfoot-sub-row').hidden=true;f.querySelector('.lfoot-sub-ok').hidden=false;}).catch(function(e){var x=f.querySelector('.lfoot-sub-err');if(!x){x=document.createElement('div');x.className='lfoot-sub-err';x.style.cssText='font-size:13px;color:#e9a0a8;margin-top:6px';f.appendChild(x);}x.textContent=e.message;});return false;">
         <h4>Subscribe</h4>
         <div class="lfoot-sub-row"><input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button></div>
         <div class="lfoot-sub-ok" hidden>Thank you. You are on the list.</div>
@@ -23013,7 +23013,7 @@ nav.main{background:var(--paper);border-top:1px solid var(--rule);border-bottom:
     <div class="lfoot-brand">
       <div class="wm">The Caribbean Ledger</div>
       <p>Independent analysis of Caribbean finance, economics, and the forces shaping the region.</p>
-      <form class="lfoot-sub" onsubmit="event.preventDefault();this.querySelector('.lfoot-sub-row').hidden=true;this.querySelector('.lfoot-sub-ok').hidden=false;return false;">
+      <form class="lfoot-sub" onsubmit="event.preventDefault();var f=this,em=(f.querySelector('input[type=email]').value||'').trim();cljCapture('newsletter',em,'footer').then(function(){f.querySelector('.lfoot-sub-row').hidden=true;f.querySelector('.lfoot-sub-ok').hidden=false;}).catch(function(e){var x=f.querySelector('.lfoot-sub-err');if(!x){x=document.createElement('div');x.className='lfoot-sub-err';x.style.cssText='font-size:13px;color:#e9a0a8;margin-top:6px';f.appendChild(x);}x.textContent=e.message;});return false;">
         <h4>Subscribe</h4>
         <div class="lfoot-sub-row"><input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button></div>
         <div class="lfoot-sub-ok" hidden>Thank you. You are on the list.</div>
@@ -23181,7 +23181,7 @@ nav.main{background:var(--paper);border-top:1px solid var(--rule);border-bottom:
     <div class="lfoot-brand">
       <div class="wm">The Caribbean Ledger</div>
       <p>Independent analysis of Caribbean finance, economics, and the forces shaping the region.</p>
-      <form class="lfoot-sub" onsubmit="event.preventDefault();this.querySelector('.lfoot-sub-row').hidden=true;this.querySelector('.lfoot-sub-ok').hidden=false;return false;">
+      <form class="lfoot-sub" onsubmit="event.preventDefault();var f=this,em=(f.querySelector('input[type=email]').value||'').trim();cljCapture('newsletter',em,'footer').then(function(){f.querySelector('.lfoot-sub-row').hidden=true;f.querySelector('.lfoot-sub-ok').hidden=false;}).catch(function(e){var x=f.querySelector('.lfoot-sub-err');if(!x){x=document.createElement('div');x.className='lfoot-sub-err';x.style.cssText='font-size:13px;color:#e9a0a8;margin-top:6px';f.appendChild(x);}x.textContent=e.message;});return false;">
         <h4>Subscribe</h4>
         <div class="lfoot-sub-row"><input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button></div>
         <div class="lfoot-sub-ok" hidden>Thank you. You are on the list.</div>
@@ -23349,7 +23349,7 @@ nav.main{background:var(--paper);border-top:1px solid var(--rule);border-bottom:
     <div class="lfoot-brand">
       <div class="wm">The Caribbean Ledger</div>
       <p>Independent analysis of Caribbean finance, economics, and the forces shaping the region.</p>
-      <form class="lfoot-sub" onsubmit="event.preventDefault();this.querySelector('.lfoot-sub-row').hidden=true;this.querySelector('.lfoot-sub-ok').hidden=false;return false;">
+      <form class="lfoot-sub" onsubmit="event.preventDefault();var f=this,em=(f.querySelector('input[type=email]').value||'').trim();cljCapture('newsletter',em,'footer').then(function(){f.querySelector('.lfoot-sub-row').hidden=true;f.querySelector('.lfoot-sub-ok').hidden=false;}).catch(function(e){var x=f.querySelector('.lfoot-sub-err');if(!x){x=document.createElement('div');x.className='lfoot-sub-err';x.style.cssText='font-size:13px;color:#e9a0a8;margin-top:6px';f.appendChild(x);}x.textContent=e.message;});return false;">
         <h4>Subscribe</h4>
         <div class="lfoot-sub-row"><input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button></div>
         <div class="lfoot-sub-ok" hidden>Thank you. You are on the list.</div>
