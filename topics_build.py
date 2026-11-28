@@ -1,9 +1,8 @@
 # The Caribbean Ledger | topic pages for search.
-# Runs at the end of build.py (see the line that execs this file). Uses the same globals as build.py:
-# arts, OUT, BASE, esc, slugify, iso. Writes dist/topics/<slug>.html, dist/topics/index.html, and adds the
-# topic pages to dist/sitemap.xml. A topic page is written only when at least MIN_STORIES stories match it,
-# so no thin pages go live.
-import re as _re, os as _os
+# Runs at the end of build.py (see the exec line before "BUILD OK"). Uses the same globals as build.py:
+# arts, OUT, BASE, esc, slugify. Writes dist/topics/<slug>.html, dist/topics/index.html, and adds the
+# topic pages to dist/sitemap.xml. A topic page is written only when at least _TOPIC_MIN stories match.
+import re as _re, os as _os, json as _json
 
 _TOPIC_MIN = 2
 _TOPIC_DIR = _os.path.join(OUT, "topics")
@@ -34,66 +33,67 @@ def _has(a, pattern):
 def _sec(a, names):
     return (a.get("sec") or "").strip().lower() in names
 
+# (slug, title, intro, matcher). Intros describe what the Ledger covers; they make no claims about figures.
 TOPICS = [
     ("caribbean-news", "Caribbean news",
-     "Breaking and in-depth Caribbean news from The Caribbean Ledger, covering business, economy, policy and public life across the islands and the diaspora.",
+     "The latest Caribbean news from The Caribbean Ledger: business, economy, policy and public life across the islands and the diaspora, with the context behind each story.",
      lambda a: True),
     ("caribbean-stock-markets", "Caribbean stock markets",
-     "Caribbean stock market and company news from The Caribbean Ledger: listings, shares, earnings and the companies moving the region's markets.",
-     lambda a: _sec(a, {"markets", "market", "finance", "companies"}) or _has(a, r"\bstock|\bshares?\b|\bexchange\b|\bmarkets?\b|\blisted\b")),
+     "Caribbean stock market coverage from The Caribbean Ledger: listed companies, shares, earnings, and the market moves that matter to investors and businesses in the region.",
+     lambda a: _sec(a, {"markets", "market", "companies"}) or _has(a, r"\bstock|\bshares?\b|\bstock exchange\b|\bmarkets?\b")),
     ("caribbean-policy", "Caribbean policy",
-     "Caribbean policy coverage from The Caribbean Ledger: government decisions, regulation, trade and the rules shaping business across the islands.",
-     lambda a: _sec(a, {"policy"}) or _has(a, r"\bpolic(y|ies)\b|\bregulat|\blegislat|\bbill\b")),
+     "Caribbean policy coverage from The Caribbean Ledger: government decisions, regulation, trade rules and the policy choices that shape business across the islands.",
+     lambda a: _sec(a, {"policy"}) or _has(a, r"\bpolic(y|ies)\b|\bregulat|\blegislat")),
     ("caribbean-politics", "Caribbean politics",
-     "Caribbean politics from The Caribbean Ledger: elections, parties, ministers and the public debate shaping governments across the islands.",
-     lambda a: _sec(a, {"politics"}) or _has(a, r"\bpolitic|\belection|\bopposition\b|\bparliament\b|\bminister")),
+     "Caribbean politics from The Caribbean Ledger: elections, parties, parliaments, and the public debate shaping governments across the islands.",
+     lambda a: _sec(a, {"politics"}) or _has(a, r"\bpolitic|\belection|\bopposition\b|\bparliament\b")),
     ("caribbean-economy", "Caribbean economy and economies",
-     "Caribbean economy news from The Caribbean Ledger: growth, debt, inflation, money, and how the region's economies are performing.",
-     lambda a: _sec(a, {"economy", "finance"}) or _has(a, r"\beconom(y|ies|ic)\b|\bgrowth\b|\binflation\b|\bdebt\b|\bmoney\b")),
+     "Caribbean economy coverage from The Caribbean Ledger: growth, debt, inflation, public finances, and how each island economy is performing.",
+     lambda a: _sec(a, {"economy", "finance"}) or _has(a, r"\beconom(y|ies|ic)\b|\bgrowth\b|\binflation\b|\bpublic debt\b")),
     ("caribbean-banking", "Caribbean banking",
-     "Caribbean banking coverage from The Caribbean Ledger: banks, correspondent banking, lending and financial services across the islands.",
-     lambda a: _has(a, r"\bbank(s|ing)?\b|\bcorrespondent\b|\blending\b")),
+     "Caribbean banking coverage from The Caribbean Ledger: banks, correspondent banking relationships, lending, and financial services across the islands.",
+     lambda a: _has(a, r"\bbanks?\b|\bbanking\b|\bcorrespondent\b")),
     ("caribbean-travel", "Caribbean travel",
-     "Caribbean travel news from The Caribbean Ledger: tourism, airports, cruise lines and visitor trends across the islands.",
-     lambda a: _has(a, r"\btravel|\btourism|\btourist|\bvisitors?\b|\bairport|\bcruise|\bflights?\b|\bairlines?\b")),
+     "Caribbean travel coverage from The Caribbean Ledger: tourism, airports, cruise lines, and the visitor trends shaping the region's tourism economy.",
+     lambda a: _has(a, r"\btravel\b|\btourism\b|\btourists?\b|\bairports?\b|\bcruise")),
     ("best-hotels-and-resorts", "Best hotels and resorts in the Caribbean",
-     "Caribbean hotel and resort coverage from The Caribbean Ledger: new properties, resort developments and the hotels shaping Caribbean travel.",
+     "Hotels and resorts in the Caribbean, covered by The Caribbean Ledger: new properties, resort developments, and the hotels shaping island tourism.",
      lambda a: _has(a, r"\bhotels?\b|\bresorts?\b")),
     ("best-beaches", "Best beaches in the Caribbean",
-     "Caribbean beaches from The Caribbean Ledger: the Top 10 Caribbean beaches picks, with a photo and a one-line reason for each.",
+     "The best beaches in the Caribbean, from The Caribbean Ledger's Top 10 picks: a photo and a one-line reason for each beach.",
      lambda a: _has(a, r"\bbeach(es)?\b")),
     ("caribbean-sports", "Caribbean sports",
-     "Caribbean sports coverage from The Caribbean Ledger, including the teams, athletes and events across the islands.",
+     "Caribbean sports coverage from The Caribbean Ledger: teams, athletes, and the events and business of sport across the islands.",
      lambda a: _sec(a, {"sport", "sports"}) or _has(a, r"\bsports?\b|\bcricket\b|\bathlet|\bfootball\b|\bsoccer\b")),
     ("caribbean-lifestyle-and-arts", "Caribbean lifestyle and arts",
-     "Caribbean lifestyle and arts from The Caribbean Ledger: food, culture, music, art and the people shaping island life.",
-     lambda a: _sec(a, {"lifestyle", "lifestyle & arts", "arts"}) or _has(a, r"\blifestyle\b|\barts?\b|\bculture\b|\bmusic\b|\brestaurants?\b|\bdining\b")),
+     "Caribbean lifestyle and arts from The Caribbean Ledger: food, culture, music, art, and the people shaping island life.",
+     lambda a: _sec(a, {"lifestyle", "lifestyle & arts", "arts"}) or _has(a, r"\blifestyle\b|\barts?\b|\bculture\b|\bmusic\b")),
     ("caribbean-carnival", "Caribbean carnival",
-     "Caribbean carnival coverage from The Caribbean Ledger: the season, the bands, the costumes and the economics of carnival across the islands.",
+     "Caribbean carnival coverage from The Caribbean Ledger: the season, the bands, the costumes, and the business side of carnival across the islands.",
      lambda a: _has(a, r"\bcarnival")),
     ("caribbean-festivals", "Caribbean festivals",
-     "Caribbean festival coverage from The Caribbean Ledger, including cultural, music and community festivals across the islands.",
+     "Caribbean festival coverage from The Caribbean Ledger: cultural, music and community festivals, and the economics behind them.",
      lambda a: _has(a, r"\bfestivals?\b")),
     ("caribbean-music-festivals", "Caribbean music festivals",
-     "Caribbean music festivals from The Caribbean Ledger: the artists, the venues and the business of island music events.",
-     lambda a: _has(a, r"\bmusic\b") and _has(a, r"\bfestival|\bconcert|\bstage\b")),
+     "Caribbean music festivals from The Caribbean Ledger: the artists, the venues, and the business of island music events.",
+     lambda a: _has(a, r"\bmusic\b") and _has(a, r"\bfestival|\bconcert")),
     ("caribbean-islands", "All Caribbean islands",
-     "Every Caribbean island in The Caribbean Ledger: news and business coverage from across the region, island by island.",
+     "Every Caribbean island in The Caribbean Ledger: business and news coverage from across the region, island by island.",
      lambda a: _sec(a, {"islands"}) or _has(a, r"\bisland")),
     ("caribbean-weather", "Caribbean weather",
-     "Caribbean weather and climate coverage from The Caribbean Ledger: hurricanes, storms, drought and what they mean for the islands.",
-     lambda a: _sec(a, {"climate"}) or _has(a, r"\bweather|\bhurricane|\bstorm|\bclimate\b|\bdrought\b|\bflood")),
+     "Caribbean weather and climate coverage from The Caribbean Ledger: hurricanes, storms, drought, and what they mean for island economies.",
+     lambda a: _sec(a, {"climate"}) or _has(a, r"\bweather\b|\bhurricanes?\b|\bstorms?\b|\bclimate\b|\bdrought\b")),
     ("caribbean-governments", "Caribbean governments",
-     "Caribbean governments in The Caribbean Ledger: prime ministers, ministers and the decisions that shape each island's public life.",
+     "Caribbean governments in The Caribbean Ledger: prime ministers, ministers, cabinets, and the decisions that shape each island's public life.",
      lambda a: _has(a, r"\bgovernments?\b|\bprime minister|\bministers?\b|\bcabinet\b")),
     ("caribbean-diaspora", "Caribbean diaspora",
-     "Caribbean diaspora coverage from The Caribbean Ledger: the communities abroad, remittances and the link between the islands and their people overseas.",
-     lambda a: _has(a, r"\bdiaspora\b|\bremittance|\babroad\b")),
+     "Caribbean diaspora coverage from The Caribbean Ledger: the communities abroad, remittances, and the links between the islands and their people overseas.",
+     lambda a: _has(a, r"\bdiaspora\b|\bremittances?\b")),
     ("citizenship-by-investment", "Citizenship by investment (CBI)",
-     "Citizenship by investment (CBI) coverage from The Caribbean Ledger: programs, revenue, reforms and the policy debate across the region.",
-     lambda a: _has(a, r"\bcbi\b|citizenship by investment|citizenship-by-investment|passport program|economic citizenship")),
+     "Citizenship by investment (CBI) news from The Caribbean Ledger: how the programs work, the revenue they bring to island governments, the reforms under way, and the policy debate with regional and international partners.",
+     lambda a: _has(a, r"\bcbi\b|citizenship by investment|citizenship-by-investment|economic citizenship|passport programs?")),
 ] + [
-    (slug, name, f"{name} news and business coverage from The Caribbean Ledger: economy, policy, companies and public life.",
+    (slug, name, f"{name}: news and business coverage from The Caribbean Ledger, covering the economy, policy, companies, and public life.",
      (lambda pat: (lambda a: _has(a, pat)))(pat))
     for slug, (name, pat) in _COUNTRY.items()
 ]
@@ -108,14 +108,16 @@ _CSS = ("body{margin:0;background:#FBF6E9;color:#1F1B14;font-family:Georgia,'Tim
         "color:#7A6E56;letter-spacing:.04em;text-transform:uppercase;margin-top:4px}"
         "li .dek{font-size:16px;color:#4A4436;margin-top:4px}")
 
+def _json_dump(o):
+    return _json.dumps(o, ensure_ascii=False)
+
 def _topic_page_html(slug, title, desc, items, others):
     url = f"{BASE}/topics/{slug}.html"
     rows = []
     for a in items:
-        s = a["_slug"]
         when = a.get("filed") or ""
         dek = a.get("stand") or ""
-        rows.append(f'<li><a href="/stories/{esc(s)}.html">{esc(a.get("headline") or "")}</a>'
+        rows.append(f'<li><a href="/stories/{esc(a["_slug"])}.html">{esc(a.get("headline") or "")}</a>'
                     f'<div class="meta">{esc(a.get("sec") or "")}{(" · " + esc(when)) if when else ""}</div>'
                     f'<div class="dek">{esc(dek)}</div></li>')
     other_links = " · ".join(f'<a href="/topics/{esc(o)}.html">{esc(n)}</a>' for o, n in others[:12])
@@ -136,10 +138,6 @@ def _topic_page_html(slug, title, desc, items, others):
             f'<ul>{"".join(rows)}</ul>'
             f'<p style="margin-top:30px;font-family:Arial,sans-serif;font-size:14px">Browse more: {other_links}</p>'
             f'</div></body></html>')
-
-def _json_dump(o):
-    import json as _j
-    return _j.dumps(o, ensure_ascii=False)
 
 # Replicate the story slugs that build.py assigned (same order, same rules).
 _seen = set(); _story_rows = []
@@ -183,4 +181,4 @@ if _os.path.exists(_sm_path):
     _sm = _sm.replace("</urlset>", "\n".join(_add) + "\n</urlset>", 1)
     open(_sm_path, "w", encoding="utf-8").write(_sm)
 
-print("topic pages:", len(_built), "| topics with too few stories (skipped):", len(TOPICS) - len(_built))
+print("topic pages:", len(_built), "| topics skipped (too few stories):", len(TOPICS) - len(_built))
