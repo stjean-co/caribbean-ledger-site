@@ -6006,7 +6006,7 @@ function flipSlot(sec){
   return css+'<div class="flipslot"><div class="flipslot-box"><iframe src="'+src+'?embed=1&amp;v=20261122b" title="'+flipEsc(F.headline)+'" allow="fullscreen"></iframe></div>'
     +'<div class="flipslot-k">Flip edition'+(F.eyebrow?' &middot; '+flipEsc(F.eyebrow):'')+'</div>'
     +'<div class="flipslot-h" onclick="window.open(\''+full+'\',\'_blank\')">'+flipEsc(F.headline)+'</div>'
-    +'<a class="flipslot-l" href="'+full+'" target="_blank" rel="noopener">Read the full article</a></div>';
+    +(F.article?'<a class="flipslot-l" href="'+full+'" target="_blank" rel="noopener">Read the full article</a>':'')+'</div>';
 }
 function homeView(scope){
   var GS=(scope==='global');
