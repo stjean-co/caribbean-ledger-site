@@ -101,12 +101,22 @@ body {
   background: linear-gradient(to top, var(--shade), rgba(16, 14, 10, 0));
 }
 .name {
-  margin: 0 0 8px;
+  margin: 0;
   font-family: var(--serif);
   font-weight: 700;
   font-size: 22px;
   line-height: 1.15;
   color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.island {
+  margin: 2px 0 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--gold);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -165,6 +175,8 @@ body {
   <button class="arrow next" id="next" type="button" aria-label="Next beach"><span>&#8250;</span></button>
 
   <div class="caption">
+    <h2 class="name" id="name"></h2>
+    <p class="island" id="island"></p>
     <div class="dots" id="dots" role="group" aria-label="Choose a beach"></div>
   </div>
 </div>
@@ -216,6 +228,9 @@ function show(idx, animate) {
     photo.hidden = true;
     ph.hidden = false;
   }
+
+  $("name").textContent = b.name;
+  $("island").textContent = b.place;
 
   [...dotsWrap.children].forEach((d, i) => {
     d.setAttribute("aria-current", i === current ? "true" : "false");
