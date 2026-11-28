@@ -4220,7 +4220,7 @@ function tvHomeBand(){
           '<div class="tvb-pres"><span class="tvb-k">Presented by</span><a class="tvb-slot" onclick="go(&#39;advertise&#39;)"><span id="tvSlot">Sponsor slot open · Ledger TV</span> &rarr;</a></div>'+
         '</div>'+
       '</div>'+
-        '<div class="tvb-bk" style="margin-top:18px">'+sportBracketPanel()+'</div>'+
+        '<div class="tvb-bk hp-pair" style="margin-top:18px">'+sportBracketPanel()+hpCrosswordPanel()+'</div>'+
       '</div>'+
       '<div class="tvb-col tvb-r"><div class="tvb-lab">Most read</div><div class="mread">'+most+'</div></div>'+
     '</div>'+
@@ -8025,6 +8025,112 @@ function sportBracketPanel(){
     +'<img alt="" width="1" height="1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onload="bkRotInit(this)" style="position:absolute;width:1px;height:1px;opacity:0">'
     +'</section>';
 }
+var HPXW_CSS='.hp-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}'
++'.hp-pair>.spbk{margin:0}'
++'.hpx{margin:0 0 18px;padding:0 0 16px;border-bottom:1px solid var(--rule)}'
++'.hpx .h3-lab{margin-bottom:12px}'
++'.hpx-card{background:#0F3D44;color:#FBF6E9;border-radius:12px;border-top:3px solid #D9826B;padding:16px 16px 14px;box-shadow:0 10px 24px rgba(15,61,68,.14)}'
++'.hpx-k{font-family:JetBrains Mono,ui-monospace,monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#D9826B;font-weight:700}'
++'.hpx-t{font-family:Fraunces,Georgia,serif;font-size:20px;font-weight:900;line-height:1.15;margin:6px 0 10px;color:#FBF6E9}'
++'.hpx-grid{display:grid;gap:2px;background:#0a2a30;padding:2px;border-radius:4px}'
++'.hpx-cell{position:relative;aspect-ratio:1/1;background:#FBF6E9;border-radius:2px}'
++'.hpx-blk{aspect-ratio:1/1;background:#0a2a30;border-radius:2px}'
++'.hpx-in{width:100%;height:100%;border:0;background:transparent;text-align:center;font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(13px,2vw,19px);color:#0F3D44;text-transform:uppercase;padding:0;outline:none;caret-color:#0F3D44;border-radius:2px}'
++'.hpx-in:focus{background:#F2E3B0}'
++'.hpx-cell.ok .hpx-in{color:#1E7A4A}'
++'.hpx-cell.bad .hpx-in{color:#B0392B}'
++'.hpx-n{position:absolute;top:1px;left:3px;font-family:JetBrains Mono,ui-monospace,monospace;font-size:7px;color:#0F3D44;pointer-events:none}'
++'.hpx-sub{font-family:Georgia,serif;font-size:13px;color:#e6dfc8;margin:0 0 10px}'
++'.hpx-clues{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;font-size:11.5px;line-height:1.4;color:#e6dfc8}'
++'.hpx-clues h5{margin:0 0 4px;font-family:JetBrains Mono,ui-monospace,monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#8FD6C4}'
++'.hpx-clues ol{margin:0;padding-left:0;list-style:none}'
++'.hpx-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;margin-top:12px}'
++'.hpx-btn{font-family:JetBrains Mono,ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#0F3D44;background:#FBF6E9;border:0;border-radius:999px;padding:7px 12px;cursor:pointer}'
++'.hpx-go{font-family:JetBrains Mono,ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#FBF6E9;border-bottom:1px solid #D9826B;padding-bottom:2px;cursor:pointer;white-space:nowrap}'
++'.hpx-msg{font-family:JetBrains Mono,ui-monospace,monospace;font-size:10px;letter-spacing:.06em;color:#8FD6C4;min-height:14px;margin-top:8px}'
++'@media(max-width:760px){.hp-pair{grid-template-columns:1fr}}';
+var HPXW=null, HPXW_DIR='across';
+function hpXwBuild(){
+  var g=null;
+  try { XW_SEED=hashStr('hp-crossword:'+new Date().toISOString().slice(0,10)); g=xwBuild(XW_LEVELS[0]); }
+  finally { XW_SEED=null; }
+  g.across={}; g.down={};
+  g.entries.forEach(function(e){ var m=(e.dir==='across')?g.across:g.down; xwKeys(e).forEach(function(k){ m[k]=true; }); });
+  return g;
+}
+function hpCrosswordPanel(){
+  var g;
+  try { g=hpXwBuild(); } catch(e){ HPXW=null; return ''; }
+  HPXW=g;
+  var cells='';
+  for(var r=0;r<g.size;r++){
+    for(var c=0;c<g.size;c++){
+      var k=r+','+c;
+      if(g.cells[k]===undefined){ cells+='<div class="hpx-blk"></div>'; continue; }
+      cells+='<div class="hpx-cell">'+(g.num[k]?'<span class="hpx-n">'+g.num[k]+'</span>':'')
+        +'<input class="hpx-in" data-k="'+k+'" maxlength="1" autocomplete="off" spellcheck="false" aria-label="Row '+(r+1)+', column '+(c+1)+'" oninput="hpXwInput(this)" onkeydown="hpXwKey(event,this)" onfocus="hpXwFocus(this)"></div>';
+    }
+  }
+  var across=g.entries.filter(function(e){return e.dir==='across';}), down=g.entries.filter(function(e){return e.dir==='down';});
+  function li(e){ return '<li><b>'+e.n+'</b> '+esc(e.clue)+'</li>'; }
+  return '<section class="hpx" aria-label="Today&#39;s crossword"><style>'+HPXW_CSS+'</style>'
+    +'<div class="h3-lab">Today&#39;s crossword</div>'
+    +'<div class="hpx-card">'
+    +'<div class="hpx-k">Daily &middot; '+g.size+' by '+g.size+' &middot; '+g.entries.length+' answers</div>'
+    +'<div class="hpx-t">Play the Ledger crossword</div><div class="hpx-sub">Today&#39;s grid is ready. Solve it in your browser.</div>'
+    +'<div class="hpx-grid" style="grid-template-columns:repeat('+g.size+',minmax(0,1fr))">'+cells+'</div>'
+    +'<div class="hpx-clues"><div><h5>Across</h5><ol>'+across.map(li).join('')+'</ol></div><div><h5>Down</h5><ol>'+down.map(li).join('')+'</ol></div></div>'
+    +'<div class="hpx-foot"><button class="hpx-btn" type="button" onclick="hpXwCheck()">Check answers</button><button class="hpx-btn" type="button" onclick="hpXwClear()">Clear</button><a class="hpx-go" onclick="go(&#39;puzzles&#39;)">Play Crossword Run &rarr;</a></div>'
+    +'<div class="hpx-msg" id="hpXwMsg">Click a square and type. Arrow keys move around the grid.</div>'
+    +'</div></section>';
+}
+function hpXwCell(k){ return document.querySelector('.hpx-in[data-k="'+k+'"]'); }
+function hpXwFocus(el){
+  if(!HPXW) return;
+  var k=el.getAttribute('data-k');
+  if(!HPXW.across[k] && HPXW.down[k]) HPXW_DIR='down';
+  else if(!HPXW.down[k] && HPXW.across[k]) HPXW_DIR='across';
+}
+function hpXwStep(el,s){
+  if(!HPXW) return;
+  var p=el.getAttribute('data-k').split(','), r=+p[0], c=+p[1];
+  var dr=(HPXW_DIR==='down')?s:0, dc=(HPXW_DIR==='across')?s:0;
+  var n=hpXwCell((r+dr)+','+(c+dc));
+  if(n) n.focus();
+}
+function hpXwInput(el){
+  var v=(el.value||'').toUpperCase().replace(/[^A-Z]/g,'').slice(-1);
+  el.value=v;
+  if(el.parentNode) el.parentNode.classList.remove('ok','bad');
+  if(v) hpXwStep(el,1);
+}
+function hpXwKey(ev,el){
+  var p=el.getAttribute('data-k').split(','), r=+p[0], c=+p[1], go=null;
+  if(ev.key==='ArrowRight'){ HPXW_DIR='across'; go=[r,c+1]; }
+  else if(ev.key==='ArrowLeft'){ HPXW_DIR='across'; go=[r,c-1]; }
+  else if(ev.key==='ArrowDown'){ HPXW_DIR='down'; go=[r+1,c]; }
+  else if(ev.key==='ArrowUp'){ HPXW_DIR='down'; go=[r-1,c]; }
+  else if(ev.key==='Backspace' && !el.value){ ev.preventDefault(); hpXwStep(el,-1); return; }
+  if(go){ ev.preventDefault(); var n=hpXwCell(go[0]+','+go[1]); if(n) n.focus(); }
+}
+function hpXwCheck(){
+  if(!HPXW) return;
+  var ok=0, total=0;
+  document.querySelectorAll('.hpx-in').forEach(function(el){
+    var k=el.getAttribute('data-k'), cell=el.parentNode;
+    total++; cell.classList.remove('ok','bad');
+    if(!el.value) return;
+    if(el.value===HPXW.cells[k]){ cell.classList.add('ok'); ok++; } else { cell.classList.add('bad'); }
+  });
+  var m=document.getElementById('hpXwMsg');
+  if(m) m.textContent=(ok===total)?'Solved. A new grid arrives tomorrow.':(ok+' of '+total+' squares correct so far. Keep going.');
+}
+function hpXwClear(){
+  document.querySelectorAll('.hpx-in').forEach(function(el){ el.value=''; el.parentNode.classList.remove('ok','bad'); });
+  var m=document.getElementById('hpXwMsg');
+  if(m) m.textContent='Click a square and type. Arrow keys move around the grid.';
+}
+
 function bkRotShow(box,i){
   var s=box.querySelectorAll('.spbk-slide'), d=box.querySelectorAll('.spbk-dots i');
   for(var j=0;j<s.length;j++){ s[j].classList.toggle('on',j===i); if(d[j]) d[j].classList.toggle('on',j===i); }
