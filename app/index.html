@@ -7990,7 +7990,32 @@ var XW_CSS='.xw-grid{display:grid;gap:3px;background:#0a2c31;padding:6px;border-
 +'.xw-dp{font-size:13px;color:#cfe0dc;margin:0 0 10px;max-width:520px}'
 +'.xw-dlist{display:block}.xw-dgroup{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}.xw-dk{width:100%;font-family:JetBrains Mono,ui-monospace,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#cfe0dc;margin-bottom:2px}'
 +'.xw-dl{background:transparent;color:#FBF6E9;border:1px solid rgba(251,246,233,.4);border-radius:999px;padding:7px 12px;font-family:JetBrains Mono,ui-monospace,monospace;font-size:11px;letter-spacing:.06em;cursor:pointer}'
-+'@media(max-width:520px){.xw-clues{grid-template-columns:1fr}}';
++'@media(max-width:520px){.xw-clues{grid-template-columns:1fr}
+.wr-wrap{color:#000}
+.wr-side{background:#fff;border:2px solid #000;border-top:8px solid #000;border-radius:0}
+.wr-side *{color:#000}
+.wr-game{background:#fff;color:#000;border:2px solid #000;border-radius:0;box-shadow:none}
+.wr-game *{color:#000}
+.wr-kick,.wr-k,.wr-lv,.wr-len,.wr-msg,.wr-clue,.wr-slots,.wr-clock,.wr-stat,.wr-note,.wr-post,.wr-deck,.wr-small,.wr-rank,.wr-h,.wr-link,.xw-dk,.xw-dp,.xw-dhead,.xw-clues h4,.xw-clues ul,.xw-clues li b{color:#000}
+.wr-bar{background:#e5e5e5}
+.wr-bar i{background:#000 !important}
+.wr-in{background:#fff;color:#000;border:2px solid #000;border-radius:0}
+.wr-btn{background:#000;color:#fff;border:0;border-radius:0}
+.wr-btn *{color:#fff}
+.wr-ghost{background:#fff;color:#000;border:2px solid #000;border-radius:0}
+.wr-row{border-top:1px solid #000}
+.xw-grid{background:#000;padding:4px;border-radius:0;gap:2px}
+.xw-cell{background:#fff;color:#000;border-radius:0}
+.xw-blk{background:#000}
+.xw-n{color:#000}
+.xw-l,.xw-l{color:#000 !important}
+.xw-act{background:#e0e0e0}
+.xw-sel{background:#000}
+.xw-sel .xw-l{color:#fff !important}
+.xw-bad{background:#e0e0e0}
+.xw-clues li.xw-on{background:#e0e0e0}
+.xw-dl{background:#fff;color:#000;border:1px solid #000;border-radius:0}
+.wr-btn{background:#000 !important;color:#fff !important}}';
 
 var BK_ROT_MS=10000;
 var SPBK_CSS='@keyframes spbkfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}'
@@ -8028,17 +8053,17 @@ function sportBracketPanel(){
 var HPXW_CSS='.hp-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}'
 +'.hp-pair>.spbk{margin:0;display:flex;flex-direction:column}'
 +'.hp-pair>.spbk .spbk-card{flex:1 1 auto}'
-+'.hpx .spbk-card{background:#FFFFFF;color:#000000;border:2px solid #000000;border-top:8px solid #000000;border-radius:0;box-shadow:none}'
++'.hpx .spbk-card{background:#FFFFFF;color:#000000;border:2px solid #000000;border-top:8px solid #000000;border-radius:0;box-shadow:none;min-height:150px}'
 +'.hpx .spbk-k{color:#000000}'
-+'.hpx .spbk-t{color:#000000}'
-+'.hpx .spbk-sub{color:#000000}'
-+'.hpx-bw{position:absolute;right:16px;top:44px;display:grid;grid-template-columns:repeat(3,14px);gap:0;width:max-content}'
-+'.hpx-bw i{display:block;width:14px;height:14px;border:1px solid #000000;background:#FFFFFF}'
++'.hpx .spbk-t{color:#000000;font-size:15px;line-height:1.2;margin:6px 0 4px;max-width:58%}'
++'.hpx .spbk-sub{color:#000000;font-size:9px}'
++'.hpx-bw{position:absolute;right:16px;top:40px;display:grid;grid-template-columns:repeat(7,14px);gap:0;width:max-content}'
++'.hpx-bw i{display:block;width:14px;height:14px;border:1px solid #000000;background:#FFFFFF;box-sizing:border-box}'
 +'.hpx-bw i.k{background:#000000}'
 +'.hpx .spbk-go{color:#000000;border-bottom-color:#000000}'
 +'@media(max-width:760px){.hp-pair{grid-template-columns:1fr}}';
 function hpCrosswordPanel(){
-  var sq='<div class="hpx-bw" aria-hidden="true"><i></i><i class="k"></i><i></i><i></i><i></i><i class="k"></i><i></i><i class="k"></i><i></i></div>';
+  var sq='<div class="hpx-bw" aria-hidden="true"><i></i><i></i><i class="k"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="k"></i><i></i><i class="k"></i><i></i><i class="k"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="k"></i><i></i><i class="k"></i><i></i><i class="k"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="k"></i><i></i><i></i></div>';
   return '<section class="spbk hpx" aria-label="Play the Ledger crossword"><style>'+HPXW_CSS+'</style>'
     +'<div class="h3-lab">Crossword</div>'
     +'<div class="spbk-card"><div class="spbk-k">Daily &middot; 7 by 7</div><div class="spbk-t">Play the Ledger crossword</div><div class="spbk-sub">Today&#39;s grid is ready to solve</div>'+sq+'</div>'
