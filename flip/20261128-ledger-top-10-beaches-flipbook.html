@@ -1,0 +1,446 @@
+<title>Ledger Top 10 Beaches</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=JetBrains+Mono:wght@400;500&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+/* Layout: a flip viewer on the left, a share panel on the right; they stack on a phone.
+   Palette: paper and bronze, the Ledger's house tones. */
+:root {
+  --bg: #FBF6E9;
+  --fg: #1F1B14;
+  --muted: #6B6253;
+  --card: #FFFFFF;
+  --gold: #B89849;
+  --rule: #D9CBA5;
+  --accent-ink: #7A5F22;
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16140F;
+    --fg: #F3ECD9;
+    --muted: #A79C84;
+    --card: #221E16;
+    --gold: #D2B26A;
+    --rule: #4A3F28;
+    --accent-ink: #D2B26A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #16140F;
+  --fg: #F3ECD9;
+  --muted: #A79C84;
+  --card: #221E16;
+  --gold: #D2B26A;
+  --rule: #4A3F28;
+  --accent-ink: #D2B26A;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.55;
+  padding-block: 28px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overflow-x: hidden;
+}
+.wrap { max-width: 1040px; margin: 0 auto; }
+[hidden] { display: none !important; }
+
+.masthead { border-bottom: 2px solid var(--gold); padding-bottom: 14px; margin-bottom: 26px; }
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  margin: 0 0 8px;
+}
+h1 {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(30px, 6vw, 46px);
+  line-height: 1.08;
+  margin: 0 0 10px;
+  text-wrap: balance;
+}
+.standfirst { margin: 0; color: var(--muted); max-width: 60ch; font-size: 17px; }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 28px;
+  align-items: start;
+}
+@media (max-width: 760px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Flip viewer */
+.viewer {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 16px;
+  min-width: 0;
+}
+.count-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.figure {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-width: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #E9DBB6 0%, #CDB57A 100%);
+  transform-origin: center;
+}
+:root[data-theme="dark"] .figure,
+.figure.dark-ground { background: linear-gradient(135deg, #3A3122 0%, #2A2418 100%); }
+.figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: #5A4A24;
+  padding: 16px;
+}
+.figure.turn { animation: turn 0.45s ease; }
+@keyframes turn {
+  from { transform: perspective(900px) rotateY(-70deg); opacity: 0.25; }
+  to { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .figure.turn { animation: none; }
+}
+
+.entry { padding: 18px 2px 4px; min-height: 150px; }
+.rank {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  margin: 0 0 6px;
+}
+.name {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(24px, 4vw, 30px);
+  line-height: 1.15;
+  margin: 0 0 4px;
+  text-wrap: balance;
+}
+.place { font-family: var(--sans); font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+.blurb { margin: 0; font-size: 17px; max-width: 58ch; }
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.btn {
+  font-family: var(--sans);
+  font-size: 15px;
+  color: var(--fg);
+  background: transparent;
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  padding: 9px 16px;
+  cursor: pointer;
+  min-height: 44px;
+}
+.btn:hover { background: var(--rule); }
+.btn:focus-visible, .dot:focus-visible, .copy:focus-visible, input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--mono);
+  font-size: 11px;
+  cursor: pointer;
+  padding: 0;
+}
+.dot[aria-current="true"] { background: var(--gold); color: #1F1B14; }
+
+/* Share panel */
+.share {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 18px;
+  min-width: 0;
+}
+.share h2 {
+  font-family: var(--serif);
+  font-size: 20px;
+  margin: 0 0 6px;
+}
+.share p { margin: 0 0 14px; font-size: 15px; color: var(--muted); }
+.qr-box {
+  background: #FFFFFF;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 10px;
+  width: 100%;
+  max-width: 164px;
+  margin: 0 auto 12px;
+}
+.qr-box svg { width: 100%; height: auto; display: block; shape-rendering: crispEdges; }
+.qr-fallback { font-family: var(--sans); font-size: 14px; color: #1F1B14; margin: 0; }
+.url-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.url {
+  flex: 1 1 160px;
+  min-width: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 8px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--fg);
+}
+.copy {
+  font-family: var(--sans);
+  font-size: 14px;
+  padding: 8px 12px;
+  min-height: 40px;
+  border-radius: 4px;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: #1F1B14;
+  cursor: pointer;
+}
+
+footer {
+  margin-top: 32px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow">The Caribbean Ledger</p>
+    <h1>Top 10 Beaches</h1>
+    <p class="standfirst">Ten beaches the Ledger points to for a Caribbean trip, one at a time. Use the arrows or swipe to move through the list.</p>
+  </header>
+
+  <div class="layout">
+    <section class="viewer" aria-label="Beach flip viewer">
+      <div class="count-row">
+        <span id="count">No. 1 of 10</span>
+        <span id="region"></span>
+      </div>
+
+      <div class="figure" id="figure">
+        <img id="photo" alt="" hidden>
+        <div class="placeholder" id="placeholder">Photo to come</div>
+      </div>
+
+      <div class="entry">
+        <p class="rank" id="rank">Ledger pick 1</p>
+        <h2 class="name" id="name"></h2>
+        <p class="place" id="place"></p>
+        <p class="blurb" id="blurb"></p>
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="prev" type="button" aria-label="Previous beach">Previous</button>
+        <div class="dots" id="dots" role="group" aria-label="Choose a beach"></div>
+        <button class="btn" id="next" type="button" aria-label="Next beach">Next</button>
+      </div>
+    </section>
+
+    <aside class="share" aria-label="Share this page">
+      <h2>Share this list</h2>
+      <p>Scan the code with a phone camera to open this page and send it to friends.</p>
+      <div class="qr-box" id="qr" role="img" aria-label="QR code linking to this page"></div>
+      <div class="url-row">
+        <input class="url" id="url" type="text" readonly aria-label="Link to this page">
+        <button class="copy" id="copy" type="button">Copy link</button>
+      </div>
+    </aside>
+  </div>
+
+  <footer>The Caribbean Ledger, Top 10 Beaches</footer>
+</div>
+
+<script>
+// Each beach: name, place, the one-line reason it is listed, and an optional photo path.
+// Set photo to the file name of an uploaded photo once it arrives; leave it blank to show the placeholder.
+const beaches = [
+  { name: "Shoal Bay East", place: "Anguilla", region: "Leeward Islands",
+    blurb: "The only Caribbean beach in the World's 50 Best top 10 for 2026, and it rarely feels overcrowded.", photo: "ledger-top-10-photos/shoal-bay-east.png" },
+  { name: "Trunk Bay", place: "St John, U.S. Virgin Islands", region: "U.S. Virgin Islands",
+    blurb: "Cyan water and powder-white sand, with a signposted snorkel trail.", photo: "ledger-top-10-photos/trunk-bay.png" },
+  { name: "Grace Bay", place: "Providenciales, Turks and Caicos", region: "Turks and Caicos",
+    blurb: "Ranks 17th among the world's 50 best beaches for 2026, and an offshore barrier reef keeps the swimming calm.", photo: "ledger-top-10-photos/grace-bay.png" },
+  { name: "Rendezvous Bay", place: "Anguilla", region: "Leeward Islands",
+    blurb: "Two miles of white sand and a steady breeze, quieter than Shoal Bay.", photo: "ledger-top-10-photos/rendezvous-bay.png" },
+  { name: "Carlisle Bay", place: "Antigua", region: "Leeward Islands",
+    blurb: "A near-horseshoe bay with flat, clear water and some of the island's best snorkeling and diving.", photo: "ledger-top-10-photos/carlisle-bay.png" },
+  { name: "Flamenco Beach", place: "Culebra, Puerto Rico", region: "Puerto Rico",
+    blurb: "A white-sand crescent named on the World's 50 Best list for 2026.", photo: "ledger-top-10-photos/flamenco-beach.png" },
+  { name: "Eagle Beach", place: "Aruba", region: "ABC Islands",
+    blurb: "A wide strip of white sand on Aruba's west coast, among the world's best beaches for 2026.", photo: "ledger-top-10-photos/eagle-beach.png" },
+  { name: "Seven Mile Beach", place: "Grand Cayman, Cayman Islands", region: "Cayman Islands",
+    blurb: "A long stretch of sand on the island's west coast, among the world's best beaches for 2026.", photo: "ledger-top-10-photos/seven-mile-beach.png" },
+  { name: "Magens Bay", place: "St Thomas, U.S. Virgin Islands", region: "U.S. Virgin Islands",
+    blurb: "A sheltered bay on the north shore, among the world's best beaches for 2026.", photo: "ledger-top-10-photos/magens-bay.png" },
+  { name: "Princess Diana Beach", place: "Barbuda", region: "Leeward Islands",
+    blurb: "Named on the World's 50 Best list for 2026, on the quieter island north of Antigua.", photo: "ledger-top-10-photos/princess-diana-beach.png" }
+];
+
+let current = 0;
+const $ = (id) => document.getElementById(id);
+const figure = $("figure");
+const dotsWrap = $("dots");
+
+// Build the page dots once.
+beaches.forEach((b, idx) => {
+  const d = document.createElement("button");
+  d.type = "button";
+  d.className = "dot";
+  d.textContent = String(idx + 1);
+  d.setAttribute("aria-label", "Show " + b.name);
+  d.addEventListener("click", () => show(idx, true));
+  dotsWrap.appendChild(d);
+});
+
+function show(idx, animate) {
+  current = (idx + beaches.length) % beaches.length;
+  const b = beaches[current];
+  const n = current + 1;
+
+  $("count").textContent = "No. " + n + " of " + beaches.length;
+  $("region").textContent = b.region;
+  $("rank").textContent = "Ledger pick " + n;
+  $("name").textContent = b.name;
+  $("place").textContent = b.place;
+  $("blurb").textContent = b.blurb;
+
+  const photo = $("photo");
+  const ph = $("placeholder");
+  if (b.photo) {
+    photo.src = b.photo;
+    photo.alt = b.name + ", " + b.place;
+    photo.hidden = false;
+    ph.hidden = true;
+  } else {
+    photo.removeAttribute("src");
+    photo.alt = "";
+    photo.hidden = true;
+    ph.hidden = false;
+  }
+
+  [...dotsWrap.children].forEach((d, idx) => {
+    d.setAttribute("aria-current", idx === current ? "true" : "false");
+  });
+
+  if (animate) {
+    figure.classList.remove("turn");
+    void figure.offsetWidth;
+    figure.classList.add("turn");
+  }
+}
+
+$("prev").addEventListener("click", () => show(current - 1, true));
+$("next").addEventListener("click", () => show(current + 1, true));
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight") show(current + 1, true);
+  if (e.key === "ArrowLeft") show(current - 1, true);
+});
+
+// Swipe on touch screens.
+let touchX = null;
+figure.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+figure.addEventListener("touchend", (e) => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1), true);
+  touchX = null;
+});
+
+// QR code for the address of this page, so viewers can scan it and share.
+function drawQR() {
+  let url = "";
+  try { url = window.location.href; } catch (e) { url = ""; }
+  $("url").value = url;
+  const box = $("qr");
+  if (typeof qrcode !== "function" || !url) {
+    box.innerHTML = '<p class="qr-fallback">The QR code could not load. Use the link below.</p>';
+    return;
+  }
+  try {
+    const qr = qrcode(0, "M");
+    qr.addData(url);
+    qr.make();
+    box.innerHTML = qr.createSvgTag(4, 2);
+  } catch (e) {
+    box.innerHTML = '<p class="qr-fallback">The QR code could not load. Use the link below.</p>';
+  }
+}
+
+$("copy").addEventListener("click", async () => {
+  const field = $("url");
+  try {
+    await navigator.clipboard.writeText(field.value);
+    $("copy").textContent = "Copied";
+  } catch (e) {
+    field.focus();
+    field.select();
+    $("copy").textContent = "Link selected";
+  }
+});
+
+drawQR();
+show(0, false);
+</script>
