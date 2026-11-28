@@ -1097,4 +1097,5 @@ _flipdir = os.path.join(ROOT, "flip")
 if os.path.isdir(_flipdir):
     shutil.copytree(_flipdir, os.path.join(OUT, "flip"), dirs_exist_ok=True)
 
+exec(open(os.path.join(ROOT, "topics_build.py"), encoding="utf-8").read())  # topic pages for search
 print("BUILD OK | pages:", len(idx), "images:", len(os.listdir(OUT+'/images')), "news-sitemap:", len(newsitems), "rss:", min(40,len(rssitems)), "domain:", host, "analytics:", (GA_ID or "off"), "pages tagged:", ga_injected)
