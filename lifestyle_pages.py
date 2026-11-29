@@ -708,7 +708,7 @@ def landing_data(records, groups):
     return data
 
 
-def page_shell(title, kick, heading, deck, bg_html, buttons, find_html, body_html, extra_js="", foot_html=""):
+def page_shell(title, kick, heading, deck, bg_html, buttons, find_html, body_html, extra_js="", foot_html="", subnav=""):
     return """<!doctype html>
 <html lang="en">
 <head>
@@ -737,6 +737,7 @@ def page_shell(title, kick, heading, deck, bg_html, buttons, find_html, body_htm
     %(find)s
   </div>
 </section>
+%(subnav)s
 <main class="lah-wrap" id="sections">
 %(body)s
 </main>
@@ -745,7 +746,8 @@ def page_shell(title, kick, heading, deck, bg_html, buttons, find_html, body_htm
 </body>
 </html>
 """ % dict(title=esc(title), desc=esc(deck)[:300], css=PAGE_CSS, bg=bg_html, kick=esc(kick), heading=esc(heading),
-           deck=esc(deck), buttons=buttons, find=find_html, body=body_html, foot=foot_html, extra_js=extra_js)
+           deck=esc(deck), buttons=buttons, find=find_html, body=body_html, foot=foot_html, extra_js=extra_js,
+           subnav=subnav)
 
 
 def island_block(name, recs, photos, prefix):
@@ -876,8 +878,9 @@ def build(root, out, arts, story_slugs):
         '<a class="lah-btn" href="#laArtWall">Art &darr;</a>',
         find_html,
         life_landing.body(la_records, story_slugs, _story_image_urls(out, la_records, story_slugs)),
-        landing_extra,
+        landing_extra + life_landing.LOCK_JS,
         foot,
+        subnav=life_landing.subnav_html("life"),
     )
     # Same identity as the home page: the TCL seal in the header and the site's icon in the tab.
     seal_svg = open(os.path.join(root, "assets", "tcl-seal-compact.svg"), encoding="utf-8").read().replace(
@@ -887,6 +890,31 @@ def build(root, out, arts, story_slugs):
                               '<meta name="viewport" content="width=device-width,initial-scale=1">' + life_landing.FAVICON, 1)
     landing = landing.replace("</head>", "<style>" + life_landing.CSS + "</style></head>", 1)
     open(os.path.join(la_dir, "index.html"), "w", encoding="utf-8").write(landing)
+
+    # Sub-pillars (Arts, Books, Food & Drink, Style, Travel): one page each under dist/la/<slug>/.
+    imgs = _story_image_urls(out, la_records, story_slugs)
+    seal_style = 'width:34px;height:34px;vertical-align:middle;margin-right:10px;display:inline-block'
+    seal_svg = open(os.path.join(root, "assets", "tcl-seal-compact.svg"), encoding="utf-8").read().replace(
+        'class="seal"', 'class="tcl-seal" style="%s" focusable="false"' % seal_style, 1)
+    for i, page in enumerate(life_landing.SUB_PAGES):
+        bg_url = pool[(i * 3) % len(pool)] if pool else ""
+        bg_html = '<div class="lah-bg" style="background-image:url(\'%s\')"></div>' % esc(bg_url)
+        page_html = page_shell(
+            "%s" % page["title"], "Life & Arts", page["title"], page["deck"], bg_html,
+            '<a class="lah-btn" href="/la/index.html">&larr; Life &amp; Arts</a>',
+            "",
+            life_landing.subpage_body(page, la_records, story_slugs, imgs),
+            life_landing.LOCK_JS,
+            foot,
+            subnav=life_landing.subnav_html(page["slug"]),
+        )
+        page_html = page_html.replace('<span class="lah-seal">TCL</span>', seal_svg, 1)
+        page_html = page_html.replace('<meta name="viewport" content="width=device-width,initial-scale=1">',
+                                      '<meta name="viewport" content="width=device-width,initial-scale=1">' + life_landing.FAVICON, 1)
+        page_html = page_html.replace("</head>", "<style>" + life_landing.CSS + "</style></head>", 1)
+        sub_dir = os.path.join(la_dir, page["slug"])
+        os.makedirs(sub_dir, exist_ok=True)
+        open(os.path.join(sub_dir, "index.html"), "w", encoding="utf-8").write(page_html)
 
     # Island pages do not carry a Life & Arts section. Any left from earlier builds is removed here.
     cleaned = 0
