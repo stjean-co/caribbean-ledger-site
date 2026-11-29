@@ -708,7 +708,7 @@ def landing_data(records, groups):
     return data
 
 
-def page_shell(title, kick, heading, deck, bg_html, buttons, find_html, body_html, extra_js="", foot_html="", subnav=""):
+def page_shell(title, kick, heading, deck, bg_html, buttons, find_html, body_html, extra_js="", foot_html="", subnav="", topbar=""):
     return """<!doctype html>
 <html lang="en">
 <head>
@@ -720,12 +720,9 @@ def page_shell(title, kick, heading, deck, bg_html, buttons, find_html, body_htm
 <style>%(css)s</style>
 </head>
 <body>
+%(topbar)s
 <section class="lah" id="top">
   %(bg)s
-  <div class="lah-top">
-    <a class="lah-brand" href="/"><span class="lah-seal">TCL</span><span>The Caribbean <b>Ledger</b></span></a>
-    <nav class="lah-nav"><a href="/la/index.html">Life &amp; Arts</a><a href="/">Home</a></nav>
-  </div>
   <div class="lah-body">
     <div class="lah-kick">%(kick)s</div>
     <h1 class="lah-title">%(heading)s</h1>
@@ -747,7 +744,7 @@ def page_shell(title, kick, heading, deck, bg_html, buttons, find_html, body_htm
 </html>
 """ % dict(title=esc(title), desc=esc(deck)[:300], css=PAGE_CSS, bg=bg_html, kick=esc(kick), heading=esc(heading),
            deck=esc(deck), buttons=buttons, find=find_html, body=body_html, foot=foot_html, extra_js=extra_js,
-           subnav=subnav)
+           subnav=subnav, topbar=topbar)
 
 
 def island_block(name, recs, photos, prefix):
@@ -870,6 +867,7 @@ def build(root, out, arts, story_slugs):
     foot = site_footer(root)
     landing_extra = (JS_ROTATE % ("[" + ",".join(jsq(p) for p in pool) + "]") +
                      JS_FIND % ("{" + ",".join("%s:%s" % (jsq(k), jsq(v)) for k, v in find_map.items()) + "}"))
+    seal_raw = open(os.path.join(root, "assets", "tcl-seal-compact.svg"), encoding="utf-8").read()
     landing = page_shell(
         "Life & Arts", "The Caribbean Ledger · Culture", "Life & Arts",
         "Art, music, food, travel, style and the culture of the lime, island by island. %d stories filed so far." % len(la_records),
@@ -881,6 +879,7 @@ def build(root, out, arts, story_slugs):
         landing_extra + life_landing.LOCK_JS,
         foot,
         subnav=life_landing.subnav_html("life"),
+        topbar=life_landing.topbar_html(seal_raw),
     )
     # Same identity as the home page: the TCL seal in the header and the site's icon in the tab.
     seal_svg = open(os.path.join(root, "assets", "tcl-seal-compact.svg"), encoding="utf-8").read().replace(
@@ -907,6 +906,7 @@ def build(root, out, arts, story_slugs):
             life_landing.LOCK_JS,
             foot,
             subnav=life_landing.subnav_html(page["slug"]),
+            topbar=life_landing.topbar_html(seal_raw),
         )
         page_html = page_html.replace('<span class="lah-seal">TCL</span>', seal_svg, 1)
         page_html = page_html.replace('<meta name="viewport" content="width=device-width,initial-scale=1">',
