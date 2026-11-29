@@ -532,7 +532,7 @@ a{color:inherit}
 .lah-bar .find{display:flex;gap:10px;align-items:center;color:rgba(249,244,232,.85)}
 .lah-bar input{background:rgba(255,255,255,.96);color:var(--ink);border:1px solid rgba(255,255,255,.6);border-radius:10px;padding:10px 14px;
   font-family:Inter,sans-serif;font-size:15px;letter-spacing:0;text-transform:none;min-width:280px}
-.lah-wrap{max-width:1200px;margin:0 auto;padding:56px 24px 40px}
+.lah-wrap{max-width:1280px;margin:0 auto;padding:56px 24px 40px}
 @media(max-width:900px){.lah-nav{display:none}}
 @media(max-width:560px){
   .lah-top{padding:16px 18px}.lah-body{padding:0 18px 28px}.lah-bar{padding:14px 18px}
@@ -887,8 +887,8 @@ def build(root, out, arts, story_slugs):
         life_landing.body(la_records, story_slugs, _story_image_urls(out, la_records, story_slugs)),
         landing_extra + life_landing.LOCK_JS,
         foot,
-        subnav=life_landing.subnav_html("life"),
-        topbar=life_landing.topbar_html(seal_raw),
+        subnav=life_landing.modal_html(),
+        topbar=life_landing.topbar_html(seal_raw, life_landing.nav_links_html("life")),
     )
     # Same identity as the home page: the TCL seal in the header and the site's icon in the tab.
     seal_svg = open(os.path.join(root, "assets", "tcl-seal-compact.svg"), encoding="utf-8").read().replace(
@@ -914,8 +914,8 @@ def build(root, out, arts, story_slugs):
             life_landing.subpage_body(page, la_records, story_slugs, imgs),
             life_landing.LOCK_JS,
             foot,
-            subnav=life_landing.subnav_html(page["slug"]),
-            topbar=life_landing.topbar_html(seal_raw),
+            subnav=life_landing.modal_html(),
+            topbar=life_landing.topbar_html(seal_raw, life_landing.nav_links_html(page["slug"])),
         )
         page_html = page_html.replace('<span class="lah-seal">TCL</span>', seal_svg, 1)
         page_html = page_html.replace('<meta name="viewport" content="width=device-width,initial-scale=1">',
