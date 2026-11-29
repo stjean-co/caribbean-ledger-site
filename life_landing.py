@@ -325,7 +325,6 @@ def subnav_html(active):
         else:
             out.append('<a class="%s" href="%s">%s</a>' % (on.strip(), esc(href), esc(label)))
     return ('<nav class="lah-sub" aria-label="Life &amp; Arts sections"><div class="lah-subin">%s</div></nav>'
-            + features_html() +
             '<div class="lah-coming" id="lahComing" role="dialog" aria-modal="true" aria-labelledby="lahComingT">'
             '<div class="lah-coming-box"><p class="lah-coming-k" id="lahComingK">Ledger Magazine</p>'
             '<h2 id="lahComingT">Coming soon</h2>'
@@ -371,7 +370,7 @@ def subpage_body(page, records, slugs, imgs):
 DRAWER = [("Home", "/#home"), ("Latest", "/#latest"), ("Business", "/#business"), ("News", "/#news"),
           ("Markets", "/#markets"), ("Economy", "/#economy"), ("Companies", "/#companies"),
           ("Politics", "/#politics"), ("Opinion", "/#opinion"), ("Global", "/#global"), ("Sport", "/#sport"),
-          ("Climate", "/#climate"), ("Africa", "/#africa"), ("Life & Arts", "/la/index.html"), ("Features", "/la/index.html#features"),
+          ("Climate", "/#climate"), ("Africa", "/#africa"), ("Life & Arts", "/la/index.html"),
           ("Islands", "/#islands"), ("Weather", "/#weather"), ("Subscribe", "/#subscribe"), ("About", "/#about")]
 
 
@@ -434,6 +433,15 @@ HEADER_CSS = """
 
 CSS = CSS + HEADER_CSS
 
+PTITLE_CSS = """
+.lah-ptitle{max-width:1200px;margin:0 auto;padding:40px 24px 8px}
+.lah-ptitle-k{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#E0643A;margin:0 0 8px}
+.lah-ptitle h1{font-family:'Fraunces',Georgia,serif;font-size:48px;line-height:1.05;font-weight:600;margin:0 0 10px;color:#1b1a17}
+.lah-ptitle-d{font-family:'Inter',system-ui,sans-serif;font-size:17px;line-height:1.5;color:#4a463d;margin:0;max-width:720px}
+@media (max-width:700px){.lah-ptitle{padding:28px 16px 4px}.lah-ptitle h1{font-size:36px}}
+"""
+CSS = CSS + PTITLE_CSS
+
 FEATURE_CSS = """
 .lah-feat{max-width:1200px;margin:0 auto;padding:34px 24px 8px}
 .lah-feat-h{margin:0 0 18px}
@@ -460,15 +468,5 @@ ITC_TEXT = ("The long conversation. One guest, one hour, on the record. Twelve e
             "with the leaders shaping the region, across finance, sport, policy and more.")
 POD_TEXT = "The Ledger's audio conversations with the people behind the stories."
 
-
-def features_html():
-    return ('<section class="lah-feat" id="features"><div class="lah-feat-h"><p class="lah-feat-k">Life &amp; Arts</p>'
-            '<h2>Features</h2></div><div class="lah-feat-grid">'
-            '<article class="lah-fc"><p class="lah-fc-k">Series</p><h3>In the Chair</h3><p>%s</p>'
-            '<span class="lah-fc-tag">Premieres 15 January 2027</span></article>'
-            '<button type="button" class="lah-fc lah-fc-lock" data-lah-lock="Ledger Podcast">'
-            '<span class="lah-fc-k">Podcast</span><h3>Ledger Podcast</h3><p>%s</p>'
-            '<span class="lah-fc-tag lock">Coming soon</span></button>'
-            '</div></section>') % (esc(ITC_TEXT), esc(POD_TEXT))
 
 CSS = CSS + FEATURE_CSS

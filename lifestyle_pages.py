@@ -829,6 +829,15 @@ def _story_image_urls(out, la_records, story_slugs):
     return urls
 
 
+
+def _sub_page_without_hero(doc, page):
+    """Sub-pillar pages open like FT: top bar, sub-pillar bar, then the section title. No hero photograph."""
+    doc, n = re.subn(r'<section class="lah" id="top">.*?</section>\n', '', doc, count=1, flags=re.S)
+    assert n == 1, "hero not found"
+    title = ('<div class="lah-ptitle"><p class="lah-ptitle-k">Life &amp; Arts</p><h1>%s</h1>'
+             '<p class="lah-ptitle-d">%s</p></div>') % (esc(page["title"]), esc(page["deck"]))
+    return doc.replace('<main class="lah-wrap" id="sections">', title + '\n<main class="lah-wrap" id="sections">', 1)
+
 def build(root, out, arts, story_slugs):
     la_dir = os.path.join(out, "la")
     os.makedirs(la_dir, exist_ok=True)
@@ -912,6 +921,7 @@ def build(root, out, arts, story_slugs):
         page_html = page_html.replace('<meta name="viewport" content="width=device-width,initial-scale=1">',
                                       '<meta name="viewport" content="width=device-width,initial-scale=1">' + life_landing.FAVICON, 1)
         page_html = page_html.replace("</head>", "<style>" + life_landing.CSS + "</style></head>", 1)
+        page_html = _sub_page_without_hero(page_html, page)
         sub_dir = os.path.join(la_dir, page["slug"])
         os.makedirs(sub_dir, exist_ok=True)
         open(os.path.join(sub_dir, "index.html"), "w", encoding="utf-8").write(page_html)
