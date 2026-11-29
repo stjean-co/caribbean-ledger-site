@@ -2075,6 +2075,11 @@ footer{background:var(--ink);color:var(--paper);padding:44px 0 26px}
 .ticker .tterm{flex:none;display:flex;align-items:center;padding:0 18px;background:transparent;border-left:1px solid rgba(255,255,255,.14);color:var(--paper)}
 .ticker .tterm a{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
 .ticker .tterm .tpow{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#b9b3a5;white-space:nowrap}
+/* compact ticker: more market tape, less wording */
+.ticker .tdate,.ticker .twx,.ticker .tterm .tpow{display:none!important}
+.ticker .tick{padding:0 16px!important;font-size:12.5px!important}
+.ticker .tlbl{padding:0 12px!important;letter-spacing:.08em!important;font-size:10px!important}
+.ticker .tterm{padding:0 12px!important}
 @keyframes tickscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:820px){.ticker .tterm{display:none}}
 
@@ -4350,7 +4355,7 @@ function tickerBar(){
   const cell=t=>`<span class="tick"><b>${t[0]}</b><span class="${t[3]}">${t[1]} ${t[3]==='up'?'&#9650;':t[3]==='dn'?'&#9660;':''}${t[2].replace(/^[+-]/,'')}</span></span>`;
   const run=TICKS.map(cell).join('');
   const dstr='Snapshot, '+SJMM_FEED.drawn;
-  return `<div class="ticker"><span class="tdate">${dstr}</span><div class="tlbl"><b></b>Markets · SJMM · Aggregator readings</div>
+  return `<div class="ticker"><span class="tdate">${dstr}</span><div class="tlbl"><b></b>SJMM · Aggregator</div>
     <div class="tview"><div class="ttrack">${run}${run}</div></div>
     <a class="twx" href="#" onclick="go('weather');return false;" title="Caribbean weather"><span class="wi">&#9728;</span><b>84&deg;</b> Sint Maarten</a>
     <div class="tterm"><a role="button" onclick="go('subscribe')" style="display:inline-block;background:#1b1a17;color:#FBF6E9 !important;padding:4px 11px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:2px;margin-right:14px;text-decoration:none;cursor:pointer">Subscribe</a><span class="tpow">Powered by SJMM</span></div></div>`;
