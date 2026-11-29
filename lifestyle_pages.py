@@ -21,6 +21,8 @@ import re
 import struct
 import unicodedata
 
+import life_landing
+
 MIN_PX = 1600
 
 SECTIONS = [
@@ -808,6 +810,26 @@ def island_pages_in(out):
     return found
 
 
+def _story_image_urls(out, la_records, story_slugs):
+    """Each Life & Arts story's picture as published in dist/images/ (the same file build.py writes), or its own path."""
+    urls = {}
+    for a in la_records:
+        aid, raw = a.get("id"), (a.get("img") or "")
+        if not aid or not raw:
+            continue
+        if raw.startswith("data:"):
+            m = re.match(r"data:image/(\w[\w+]*);base64,", raw)
+            if not m:
+                continue
+            ext = {"jpeg": "jpg", "jpg": "jpg", "png": "png", "webp": "webp", "gif": "gif", "svg+xml": "svg"}.get(m.group(1), "jpg")
+            slug = story_slugs.get(aid)
+            if slug and os.path.exists(os.path.join(out, "images", "%s.%s" % (slug, ext))):
+                urls[aid] = "/images/%s.%s" % (slug, ext)
+        else:
+            urls[aid] = raw if raw.startswith("/") else "/" + raw
+    return urls
+
+
 def build(root, out, arts, story_slugs):
     la_dir = os.path.join(out, "la")
     os.makedirs(la_dir, exist_ok=True)
@@ -824,7 +846,18 @@ def build(root, out, arts, story_slugs):
     # Every photograph, at any size, fills the popups. Only those at least MIN_PX wide reach the hero rotation.
     photos = all_photos(root, la_records, islands)
     groups = group(photos)
-    pool = ["/" + p["rel"] for p in interleave(group([p for p in photos if p["w"] >= MIN_PX]))] or photo_pool(root)
+    # Hero rotation: the Caribbean's own carnival, festival, music and fashion photographs. Tourism views (beaches,
+    # falls, forts) are not in the rotation. The Ledger's fashion lookbook photographs are added to it.
+    hero_photos = [p for p in photos if p["w"] >= MIN_PX and p["section"] in ("carnival", "arts")]
+    cap_pool = ["/" + p["rel"] for p in interleave(group(hero_photos))]
+    look_pool = ["/img/fashion-look-%s.jpg" % n for n in ("08", "11", "12", "13", "10")]
+    pool = []
+    for i in range(max(len(cap_pool), len(look_pool))):
+        if i < len(look_pool):
+            pool.append(look_pool[i])
+        if i < len(cap_pool):
+            pool.append(cap_pool[i])
+    pool = pool or photo_pool(root)
     first_bg = pool[0] if pool else ""
     bg_landing = '<div class="lah-bg" id="lahBg" style="background-image:url(\'%s\')"></div>' % esc(first_bg)
     find_map = {name: "/island/%s" % f for name, f, _slug in islands}
@@ -834,18 +867,25 @@ def build(root, out, arts, story_slugs):
         '<option value="%s"></option>' % esc(n) for n in sorted(find_map))
     foot = site_footer(root)
     landing_extra = (JS_ROTATE % ("[" + ",".join(jsq(p) for p in pool) + "]") +
-                     JS_FIND % ("{" + ",".join("%s:%s" % (jsq(k), jsq(v)) for k, v in find_map.items()) + "}") +
-                     modal_block(landing_data(la_records, groups)))
+                     JS_FIND % ("{" + ",".join("%s:%s" % (jsq(k), jsq(v)) for k, v in find_map.items()) + "}"))
     landing = page_shell(
         "Life & Arts", "The Caribbean Ledger · Culture", "Life & Arts",
         "Art, music, food, travel, style and the culture of the lime, island by island. %d stories filed so far." % len(la_records),
         bg_landing,
-        '<a class="lah-btn" href="#sections">Explore Life &amp; Arts &darr;</a>',
+        '<a class="lah-btn" href="#sections">Explore Life &amp; Arts &darr;</a>'
+        '<a class="lah-btn" href="#laArtWall">Art &darr;</a>',
         find_html,
-        landing_body(la_records, groups),
+        life_landing.body(la_records, story_slugs, _story_image_urls(out, la_records, story_slugs)),
         landing_extra,
         foot,
     )
+    # Same identity as the home page: the TCL seal in the header and the site's icon in the tab.
+    seal_svg = open(os.path.join(root, "assets", "tcl-seal-compact.svg"), encoding="utf-8").read().replace(
+        'class="seal"', 'class="tcl-seal" style="width:34px;height:34px;vertical-align:middle;margin-right:10px;display:inline-block" focusable="false"', 1)
+    landing = landing.replace('<span class="lah-seal">TCL</span>', seal_svg, 1)
+    landing = landing.replace('<meta name="viewport" content="width=device-width,initial-scale=1">',
+                              '<meta name="viewport" content="width=device-width,initial-scale=1">' + life_landing.FAVICON, 1)
+    landing = landing.replace("</head>", "<style>" + life_landing.CSS + "</style></head>", 1)
     open(os.path.join(la_dir, "index.html"), "w", encoding="utf-8").write(landing)
 
     # Island pages do not carry a Life & Arts section. Any left from earlier builds is removed here.

@@ -10546,7 +10546,7 @@ function lifestyleView(){
   function pillarFresh(p,n){return all.filter(function(a){return lifePillarOf(a)===p&&!shown[a.id];}).slice(0,n);}
   function pillarRow(p,title,sub,sid){var items=pillarFresh(p,10);if(items.length<2)return '';return lifeArtRow(title,sub,items,sid);}
   var carnImg=(typeof CARN_IMG!=='undefined'&&CARN_IMG['carn_hero'])?CARN_IMG['carn_hero'].img:((typeof CARN_IMG!=='undefined'&&CARN_IMG['carn_trinidad'])?CARN_IMG['carn_trinidad'].img:'');
-  var laHero=lavHero({kick:'The Caribbean Ledger &middot; Culture',title:'Life & Arts',sub:'Art, music, food, travel, style and the culture of the lime, across the Caribbean.',tabs:lifeHeroTabs('lifestyle'),search:true});
+  var laHero=lavHero({kick:'The Caribbean Ledger &middot; Culture',title:'Life & Arts',sub:'Art, music, food, travel, style and the culture of the lime, across the Caribbean.',tabs:lifeHeroTabs('lifestyle')+'<a onclick="laScrollTo(&#39;laArtWall&#39;)">Art</a>',search:true});
   var nativeAd=(typeof ledAd==='function')?ledAd('Your brand, beside the culture the Caribbean exports to the world.'):'';
   var sound=(typeof lifeSoundModule==='function')?lifeSoundModule():'';
   var out=laHero+'<div class="wrap lav-page" style="padding-top:12px">'+lavCss()
@@ -10620,13 +10620,25 @@ function lavCss(){return '<style>'
 +'.lav-look{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}'
 +'.lav-lk{margin:0}.lav-lkimg{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:#0B2545}.lav-lkimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}'
 +'.lav-lk figcaption{font-family:var(--body);font-size:14px;line-height:1.4;color:var(--ink2);margin-top:8px}'
++'.lav-art{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:20px}'
++'.lav-aw{margin:0;background:#fff;border:1px solid var(--rule);border-radius:4px;overflow:hidden}'
++'.lav-awimg{position:relative;aspect-ratio:1/1;display:flex;align-items:flex-end;justify-content:flex-start;padding:12px}'
++'.lav-awtag{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(11,37,69,.55);padding:5px 8px;border-radius:2px}'
++'.lav-awtx{padding:12px 14px 14px}.lav-awtx h4{font-family:var(--serif);font-size:17px;line-height:1.25;font-weight:600;margin:8px 0 0;color:var(--ink)}'
 +'@media(max-width:1000px){.lav-festrow{grid-template-columns:repeat(2,1fr)}.lav-musicgrid,.lav-style{grid-template-columns:1fr}.lav-grid3,.lav-lime{grid-template-columns:1fr 1fr}}'
-+'@media(max-width:700px){.lav-look{grid-template-columns:1fr 1fr}.lav-festrow,.lav-grid3,.lav-lime,.lav-mini{grid-template-columns:1fr}.lav-t{font-size:27px}.lav-ovtx h3{font-size:25px}.lav-carn,.lav-dark{padding:26px 18px}.lav-no{font-size:30px;min-width:44px}.lav-t8{flex-basis:230px}}'
++'@media(max-width:700px){.lav-art{grid-template-columns:1fr 1fr}.lav-look{grid-template-columns:1fr 1fr}.lav-festrow,.lav-grid3,.lav-lime,.lav-mini{grid-template-columns:1fr}.lav-t{font-size:27px}.lav-ovtx h3{font-size:25px}.lav-carn,.lav-dark{padding:26px 18px}.lav-no{font-size:30px;min-width:44px}.lav-t8{flex-basis:230px}}'
 +'</style>';}
 function lavLook(){
   var L=[['01','Carnival, the head wrap and the bodysuit'],['02','The sheer and the feather'],['03','Green, feathers and the crystal line'],['04','Purple fringe and the Carnival headdress'],['05','Blue and pink, on the street'],['06','Feathers, pearls and the white line'],['07','Steps, colour and the group look'],['08','Orange star, the full headdress'],['09','The costume walk, in the street'],['10','Pattern and the long line'],['11','Six looks on the runway'],['12','Palm leaf and print'],['13','Caribbean style, in colour']];
   return '<section class="lav-sec"><div class="lav-hd"><span class="lav-bar"></span><h2 class="lav-t">The look: Carnival and Caribbean fashion</h2><p class="lav-sub">Costume, runway and the street, from the Ledger lookbook.</p></div><div class="lav-look">'
     +L.map(function(x){return '<figure class="lav-lk"><div class="lav-lkimg"><img src="/img/fashion-look-'+x[0]+'.jpg" alt="'+esc(x[1])+'" loading="lazy"></div><figcaption>'+esc(x[1])+'</figcaption></figure>';}).join('')
+    +'</div></section>';
+}
+function lavArtWall(){
+  var A=[['Edna Manley','Jamaica'],['Edouard Duval-Carrié','Haiti'],['Amelia Peláez','Cuba'],['John Dunkley','Jamaica'],['Michel-Jean Cazabon','Trinidad and Tobago'],['Ebony G. Patterson','Jamaica'],['Nari Ward','Jamaica'],['Hulda Guzmán','Dominican Republic'],['Daniel Lind-Ramos','Puerto Rico'],['Vaughn Anslyn','Nevis']];
+  var G=['linear-gradient(135deg,#0F83A6,#4FC3A1)','linear-gradient(135deg,#E0643A,#F2B134)','linear-gradient(135deg,#C2185B,#E0643A)','linear-gradient(135deg,#2BB394,#0B2545)','linear-gradient(135deg,#F2B134,#7CB342)','linear-gradient(135deg,#7E57C2,#0F83A6)','linear-gradient(135deg,#0B2545,#E0643A)','linear-gradient(135deg,#4FC3A1,#C2185B)','linear-gradient(135deg,#B89849,#0F83A6)','linear-gradient(135deg,#E0643A,#7E57C2)'];
+  return '<section class="lav-sec" id="laArtWall"><div class="lav-hd"><span class="lav-bar"></span><h2 class="lav-t">The Caribbean art wall</h2><p class="lav-sub">Ten artists from across the region, from Jamaica and Haiti to Cuba, Trinidad and Tobago, the Dominican Republic, Puerto Rico and Nevis. Their work and profiles are coming to the Ledger, one wall at a time.</p></div>'
+    +'<div class="lav-art">'+A.map(function(x,i){return '<article class="lav-aw"><div class="lav-awimg" style="background:'+G[i]+'"><span class="lav-awtag">Artwork coming</span></div><div class="lav-awtx"><span class="lav-chip" style="background:#0B2545">'+esc(x[1])+'</span><h4>'+esc(x[0])+'</h4></div></article>';}).join('')
     +'</div></section>';
 }
 function lavBuild(all){
@@ -10653,6 +10665,7 @@ function lavBuild(all){
     +'<div class="lav-style"><div>'+lavOv(style[0])+'</div><div>'+style.slice(1,4).map(lavSide).join('')+'</div></div></section>';}
   else{html+='<section class="lav-sec">'+lavHead('Style and fashion','','')+lavOpen('style','Caribbean fashion and costume stories land here first.')+'</section>';}
   html+=lavLook();
+  html+=lavArtWall();
   html+=ledAd('The Caribbean at leisure. Put your brand in the room.','lifestyle');
   /* 4. Beach, island and the trip worth taking */
   var trips=take(8,function(x){return x.sub==='Travel'||x.sub==='Island Hopping'||x.sub==='Waterfalls'||x.sub==='Beach Restaurants'||x.sub==='Regattas';});

@@ -1,0 +1,266 @@
+"""Life & Arts landing body for dist/la/index.html.
+
+The layout matches the Life & Arts design in app/index.html (carnival and festival circuit, the sound of the
+region, style and screen, the fashion lookbook, the Caribbean art wall, beach and island, taste, the lime, and the
+desk list). Each card links to its own story page. Pictures come from the story's own image in dist/images/.
+Stories with no picture show a gradient placeholder, never a broken image.
+
+Visible copy here follows the house style: no em dashes.
+"""
+import html as _html
+import re
+
+def esc(s):
+    return _html.escape(str(s or ""), quote=True)
+
+GENRES = [
+    ("Soca", "#E0643A", re.compile(r"\bsoca\b", re.I)),
+    ("Calypso", "#F2B134", re.compile(r"calypso|sparrow", re.I)),
+    ("Zouk and Kassav", "#C2185B", re.compile(r"kassav|zouk", re.I)),
+    ("Bouyon", "#2BB394", re.compile(r"bouyon", re.I)),
+    ("Reggae", "#7CB342", re.compile(r"reggae|sumfest|dancehall", re.I)),
+    ("Steelpan", "#B89849", re.compile(r"steel ?pan", re.I)),
+    ("Lyrics", "#7E57C2", re.compile(r"lyric", re.I)),
+]
+
+LOOKBOOK = [
+    ("01", "Carnival, the head wrap and the bodysuit"), ("02", "The sheer and the feather"),
+    ("03", "Green, feathers and the crystal line"), ("04", "Purple fringe and the Carnival headdress"),
+    ("05", "Blue and pink, on the street"), ("06", "Feathers, pearls and the white line"),
+    ("07", "Steps, colour and the group look"), ("08", "Orange star, the full headdress"),
+    ("09", "The costume walk, in the street"), ("10", "Pattern and the long line"),
+    ("11", "Six looks on the runway"), ("12", "Palm leaf and print"), ("13", "Caribbean style, in colour"),
+]
+
+# The ten artists, spelled as the Ledger has confirmed them.
+ARTISTS = [
+    ("Edna Manley", "Jamaica"), ("Edouard Duval-Carrié", "Haiti"), ("Amelia Peláez", "Cuba"),
+    ("John Dunkley", "Jamaica"), ("Michel-Jean Cazabon", "Trinidad and Tobago"), ("Ebony G. Patterson", "Jamaica"),
+    ("Nari Ward", "Jamaica"), ("Hulda Guzmán", "Dominican Republic"), ("Daniel Lind-Ramos", "Puerto Rico"),
+    ("Vaughn Anslyn", "Nevis"),
+]
+ART_GRADIENTS = [
+    "linear-gradient(135deg,#0F83A6,#4FC3A1)", "linear-gradient(135deg,#E0643A,#F2B134)",
+    "linear-gradient(135deg,#C2185B,#E0643A)", "linear-gradient(135deg,#2BB394,#0B2545)",
+    "linear-gradient(135deg,#F2B134,#7CB342)", "linear-gradient(135deg,#7E57C2,#0F83A6)",
+    "linear-gradient(135deg,#0B2545,#E0643A)", "linear-gradient(135deg,#4FC3A1,#C2185B)",
+    "linear-gradient(135deg,#B89849,#0F83A6)", "linear-gradient(135deg,#E0643A,#7E57C2)",
+]
+
+FAVICON = '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%27100%27%20r%3D%2796%27%20fill%3D%27%23000000%27%2F%3E%3Ctext%20x%3D%27100%27%20y%3D%27129%27%20fill%3D%27%23FFFFFF%27%20font-family%3D%27Georgia%2Cserif%27%20font-weight%3D%27900%27%20font-size%3D%2778%27%20text-anchor%3D%27middle%27%20letter-spacing%3D%27-4%27%3ETCL%3C%2Ftext%3E%3C%2Fsvg%3E">'
+
+CSS = """.lav-page{max-width:1240px}.lav-sec{margin:52px 0 0;padding:0 4px}.lav-hd{margin:0 0 20px}.lav-bar{display:block;width:72px;height:7px;background:linear-gradient(90deg,#E0643A,#F2B134,#2BB394,#0F83A6);margin-bottom:14px;border-radius:2px}.lav-t{font-family:'Fraunces',Georgia,serif;font-size:34px;font-weight:700;line-height:1.08;color:#1b1a17;margin:0;letter-spacing:-.01em}.lav-t a{color:#E0643A;text-decoration:none;cursor:pointer;margin-left:6px}.lav-sub{font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.5;color:#4a463d;margin:10px 0 0;max-width:720px}.lav-hd-dark .lav-t{color:#FBF6E9}.lav-hd-dark .lav-sub{color:#cfe3ea}.lav-k{display:block;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#E0643A;margin-bottom:6px}.lav-chip{display:inline-block;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;padding:5px 10px;border-radius:2px;margin:0 0 10px}.lav-by{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;color:#6b6558;letter-spacing:.03em}.lav-carn{background:linear-gradient(118deg,#0B2545 0%,#0F83A6 52%,#E0643A 100%);border-radius:6px;padding:36px 30px 30px;position:relative;overflow:hidden;color:#fff}.lav-carn:before{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(242,177,52,.55),rgba(242,177,52,0) 70%)}.lav-carn .lav-t{color:#fff}.lav-carn .lav-t a{color:#F2B134}.lav-carn .lav-sub{color:#e6f4f8}.lav-festrow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px;position:relative}.lav-fest{display:block;background:rgba(11,37,69,.42);border-radius:4px;overflow:hidden;cursor:pointer;color:#fff}.lav-festimg{position:relative;aspect-ratio:4/5;overflow:hidden}.lav-festtx{padding:14px 16px 18px}.lav-festtx .lav-chip{margin-bottom:8px}.lav-festtx h4{font-family:'Fraunces',Georgia,serif;font-size:18px;line-height:1.25;font-weight:600;margin:0 0 8px;color:#fff}.lav-festtx .lav-by{color:#dbeff5}.lav-dark{background:#0B2545;border-radius:6px;padding:36px 30px 32px;margin-top:52px;color:#FBF6E9}.lav-dark .lav-sec-in{margin:0}.lav-genres{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}.lav-gchip{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;padding:8px 14px;border-radius:99px;cursor:default}.lav-gchip.off{background:transparent!important;border:1px dashed #6f8aa3;color:#a9bfcf}.lav-musicgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;align-items:start}.lav-dark .lav-ov{background:#081a33}.lav-num{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid rgba(251,246,233,.16);cursor:pointer;color:#FBF6E9}.lav-no{font-family:'Fraunces',Georgia,serif;font-size:38px;font-weight:700;line-height:1;min-width:58px}.lav-num h4{font-family:'Fraunces',Georgia,serif;font-size:20px;line-height:1.25;font-weight:600;margin:0}.lav-num .lav-k{margin-bottom:6px}.lav-open{padding:20px 22px;border:1px dashed #6f8aa3;border-radius:4px;color:#dbe7ef}.lav-open h4{font-family:'Fraunces',Georgia,serif;font-size:20px;margin:0 0 8px;color:#fff}.lav-open p{font-family:'Inter',system-ui,sans-serif;font-size:15px;line-height:1.5;margin:0}.lav-ph{position:absolute;inset:0;background:linear-gradient(135deg,#0F83A6 0%,#2BB394 45%,#E0643A 100%)}.lav-ov{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;cursor:pointer;color:#fff;border-radius:4px;background:#1b1a17}.lav-ovimg{position:absolute;inset:0}.lav-ov:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,37,69,0) 25%,rgba(11,37,69,.92) 100%)}.lav-ovtx{position:absolute;left:0;right:0;bottom:0;padding:22px 26px;z-index:2}.lav-ovtx .lav-k{color:#4FC3A1}.lav-ovtx h3{font-family:'Fraunces',Georgia,serif;font-size:32px;line-height:1.12;font-weight:600;color:#fff;margin:4px 0 0}.lav-ovtx p{font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.5;color:#f3ead6;margin:10px 0 0;max-width:640px}.lav-style{display:grid;grid-template-columns:1.6fr 1fr;gap:30px;align-items:start}.lav-si{display:block;padding:0 0 18px;margin-bottom:18px;border-bottom:1px solid #E6DCC6;cursor:pointer;color:#1b1a17}.lav-si h4{font-family:'Fraunces',Georgia,serif;font-size:22px;line-height:1.25;font-weight:600;margin:8px 0 8px}.lav-rail{display:flex;gap:18px;overflow-x:auto;padding:4px 2px 18px;scroll-snap-type:x mandatory}.lav-t8{flex:0 0 268px;scroll-snap-align:start;cursor:pointer;color:#1b1a17}.lav-t8img{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:4px;margin-bottom:12px;border-bottom:5px solid #2BB394}.lav-t8 h4{font-family:'Fraunces',Georgia,serif;font-size:19px;line-height:1.25;font-weight:600;margin:4px 0 0}.lav-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.lav-c{display:block;cursor:pointer;color:#1b1a17}.lav-cimg{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:3px;margin-bottom:12px;border-top:5px solid #E0643A}.lav-c h4{font-family:'Fraunces',Georgia,serif;font-size:20px;line-height:1.25;font-weight:600;margin:6px 0}.lav-c p{font-family:'Inter',system-ui,sans-serif;font-size:14.5px;line-height:1.5;color:#4a463d;margin:0 0 8px}.lav-lime{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.lav-lime .lav-c{background:#fff;padding:0 0 18px;border:1px solid #E6DCC6;border-radius:4px;overflow:hidden}.lav-lime .lav-cimg{margin:0 0 14px;border-radius:0;border-top:0;border-bottom:5px solid #F2B134}.lav-lime .lav-k,.lav-lime h4,.lav-lime p,.lav-lime .lav-by{padding-left:18px;padding-right:18px}.lav-mini{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:6px}.lav-m{display:grid;grid-template-columns:132px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid #E6DCC6;cursor:pointer;color:#1b1a17}.lav-mi{position:relative;aspect-ratio:1/1;overflow:hidden;border-radius:3px}.lav-m h4{font-family:'Fraunces',Georgia,serif;font-size:19px;line-height:1.25;font-weight:600;margin:6px 0 8px}.lav-look{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}.lav-lk{margin:0}.lav-lkimg{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:#0B2545}.lav-lkimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.lav-lk figcaption{font-family:'Inter',system-ui,sans-serif;font-size:14px;line-height:1.4;color:#4a463d;margin-top:8px}.lav-art{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:20px}.lav-aw{margin:0;background:#fff;border:1px solid #E6DCC6;border-radius:4px;overflow:hidden}.lav-awimg{position:relative;aspect-ratio:1/1;display:flex;align-items:flex-end;justify-content:flex-start;padding:12px}.lav-awtag{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(11,37,69,.55);padding:5px 8px;border-radius:2px}.lav-awtx{padding:12px 14px 14px}.lav-awtx h4{font-family:'Fraunces',Georgia,serif;font-size:17px;line-height:1.25;font-weight:600;margin:8px 0 0;color:#1b1a17}@media(max-width:1000px){.lav-festrow{grid-template-columns:repeat(2,1fr)}.lav-musicgrid,.lav-style{grid-template-columns:1fr}.lav-grid3,.lav-lime{grid-template-columns:1fr 1fr}}@media(max-width:700px){.lav-art{grid-template-columns:1fr 1fr}.lav-look{grid-template-columns:1fr 1fr}.lav-festrow,.lav-grid3,.lav-lime,.lav-mini{grid-template-columns:1fr}.lav-t{font-size:27px}.lav-ovtx h3{font-size:25px}.lav-carn,.lav-dark{padding:26px 18px}.lav-no{font-size:30px;min-width:44px}.lav-t8{flex-basis:230px}}"""
+
+
+def _genre(a):
+    t = " ".join([a.get("headline") or "", a.get("stand") or "", a.get("sub") or ""])
+    for k, c, rx in GENRES:
+        if rx.search(t):
+            return k, c
+    return "Music", "#0F83A6"
+
+
+def _img(a, imgs):
+    src = imgs.get(a.get("id"))
+    if src:
+        return ('<img src="%s" alt="" loading="lazy" style="width:100%%;height:100%%;object-fit:cover;display:block">'
+                % esc(src))
+    return '<div class="lav-ph"></div>'
+
+
+def _href(a, slugs):
+    slug = slugs.get(a.get("id"))
+    return "/stories/%s.html" % slug if slug else "#"
+
+
+def _eb(a):
+    return esc(a.get("eyebrow") or a.get("sec") or "")
+
+
+def _by(a):
+    return esc(a.get("byline") or "The Caribbean Ledger")
+
+
+def _chip(k, c):
+    return '<span class="lav-chip" style="background:%s">%s</span>' % (c, esc(k))
+
+
+def _head(title, desc="", dark=False):
+    return ('<div class="lav-hd%s"><span class="lav-bar"></span><h2 class="lav-t">%s</h2>%s</div>'
+            % (" lav-hd-dark" if dark else "", esc(title),
+               ('<p class="lav-sub">%s</p>' % esc(desc)) if desc else ""))
+
+
+def _open(name, line):
+    return ('<div class="lav-open"><span class="lav-k">Desk opening</span><h4>The %s desk is opening</h4>'
+            '<p>%s</p></div>' % (esc(name), esc(line)))
+
+
+def _side(a, slugs):
+    return ('<a class="lav-si" href="%s"><span class="lav-k">%s</span><h4>%s</h4><div class="lav-by">%s</div></a>'
+            % (_href(a, slugs), _eb(a), esc(a.get("headline")), _by(a)))
+
+
+def _card(a, slugs, imgs):
+    stand = ('<p>%s</p>' % esc(a.get("stand"))) if a.get("stand") else ""
+    return ('<a class="lav-c" href="%s"><div class="lav-cimg">%s</div><span class="lav-k">%s</span><h4>%s</h4>%s'
+            '<div class="lav-by">%s</div></a>') % (_href(a, slugs), _img(a, imgs), _eb(a),
+                                                   esc(a.get("headline")), stand, _by(a))
+
+
+def _tall(a, slugs, imgs):
+    return ('<a class="lav-t8" href="%s"><div class="lav-t8img">%s</div><span class="lav-k">%s</span><h4>%s</h4></a>'
+            % (_href(a, slugs), _img(a, imgs), _eb(a), esc(a.get("headline"))))
+
+
+def _fest(a, slugs, imgs):
+    return ('<a class="lav-fest" href="%s"><div class="lav-festimg">%s</div><div class="lav-festtx">'
+            '<span class="lav-chip" style="background:#E0643A">Festival</span><h4>%s</h4>'
+            '<div class="lav-by">%s</div></div></a>'
+            % (_href(a, slugs), _img(a, imgs), esc(a.get("headline")), esc(a.get("filed") or "")))
+
+
+def _num(a, i, c, slugs):
+    return ('<a class="lav-num" href="%s"><span class="lav-no" style="color:%s">%s%d</span><div>'
+            '<span class="lav-k" style="color:%s">%s</span><h4>%s</h4></div></a>'
+            % (_href(a, slugs), c, "0" if i < 9 else "", i + 1, c, esc(_genre(a)[0]), esc(a.get("headline"))))
+
+
+def _mini(a, slugs, imgs):
+    return ('<a class="lav-m" href="%s"><div class="lav-mi">%s</div><div><span class="lav-k">%s</span><h4>%s</h4>'
+            '<div class="lav-by">%s</div></div></a>'
+            % (_href(a, slugs), _img(a, imgs), _eb(a), esc(a.get("headline")), esc(a.get("filed") or "")))
+
+
+def _lookbook():
+    figs = "".join(
+        '<figure class="lav-lk"><div class="lav-lkimg"><img src="/img/fashion-look-%s.jpg" alt="%s" loading="lazy">'
+        '</div><figcaption>%s</figcaption></figure>' % (n, esc(cap), esc(cap)) for n, cap in LOOKBOOK)
+    return ('<section class="lav-sec"><div class="lav-hd"><span class="lav-bar"></span>'
+            '<h2 class="lav-t">The look: Carnival and Caribbean fashion</h2>'
+            '<p class="lav-sub">Costume, runway and the street, from the Ledger lookbook.</p></div>'
+            '<div class="lav-look">%s</div></section>' % figs)
+
+
+def _artwall():
+    tiles = "".join(
+        '<article class="lav-aw"><div class="lav-awimg" style="background:%s"><span class="lav-awtag">Artwork coming'
+        '</span></div><div class="lav-awtx"><span class="lav-chip" style="background:#0B2545">%s</span>'
+        '<h4>%s</h4></div></article>' % (ART_GRADIENTS[i], esc(isl), esc(name))
+        for i, (name, isl) in enumerate(ARTISTS))
+    return ('<section class="lav-sec" id="laArtWall"><div class="lav-hd"><span class="lav-bar"></span>'
+            '<h2 class="lav-t">The Caribbean art wall</h2><p class="lav-sub">Ten artists from across the region, from '
+            'Jamaica and Haiti to Cuba, Trinidad and Tobago, the Dominican Republic, Puerto Rico and Nevis. Their work '
+            'and profiles are coming to the Ledger, one wall at a time.</p></div>'
+            '<div class="lav-art">%s</div></section>' % tiles)
+
+
+def body(records, slugs, imgs):
+    """The Life & Arts landing body. records: Lifestyle and Life & Arts stories, newest first."""
+    used = set()
+    allr = [a for a in records if a.get("headline")]
+
+    def take(n, keep=None):
+        out = []
+        for a in allr:
+            if len(out) >= n:
+                break
+            if a.get("id") in used:
+                continue
+            if keep is None or keep(a):
+                out.append(a)
+                used.add(a.get("id"))
+        return out
+
+    def hit(a, rx):
+        return bool(rx.search(a.get("headline") or ""))
+
+    html = []
+
+    # 1. Carnival and the festival circuit
+    fest_rx = re.compile(r"festival|carnival|regatta|fete|sumfest", re.I)
+    fest = take(4, lambda a: a.get("sub") in ("Festivals", "Regattas") or hit(a, fest_rx))
+    html.append('<section class="lav-sec"><div class="lav-carn">%s%s</div></section>' % (
+        _head("Carnival and the festival circuit",
+              "Mas, regattas, reggae, jazz and the weekends that sell the region to the world.", dark=True),
+        ('<div class="lav-festrow">%s</div>' % "".join(_fest(a, slugs, imgs) for a in fest)) if fest else
+        _open("festival", "The festival circuit desk files its first season stories here.")))
+
+    # 2. The sound of the region
+    music_rx = re.compile(r"soca|calypso|kassav|zouk|bouyon|reggae|steel ?pan|lyric|sparrow", re.I)
+    music = take(7, lambda a: a.get("sub") in ("Music", "Music Exports") or hit(a, music_rx))
+    music.sort(key=lambda a: _genre(a)[0] == "Music")
+    counts = {}
+    for a in music:
+        counts[_genre(a)[0]] = counts.get(_genre(a)[0], 0) + 1
+    chips = "".join(
+        ('<span class="lav-gchip" style="background:%s">%s &middot; %d</span>' % (c, esc(k), counts[k]))
+        if counts.get(k) else
+        ('<span class="lav-gchip off">%s &middot; desk opening</span>' % esc(k))
+        for k, c, _rx in GENRES)
+    if len(music) >= 2:
+        k0, c0 = _genre(music[0])
+        lead = ('<a class="lav-ov" href="%s"><div class="lav-ovimg">%s</div><div class="lav-ovtx">%s'
+                '<span class="lav-k">%s</span><h3>%s</h3>%s</div></a>') % (
+            _href(music[0], slugs), _img(music[0], imgs), _chip(k0, c0), _eb(music[0]),
+            esc(music[0].get("headline")),
+            ('<p>%s</p>' % esc(music[0].get("stand"))) if music[0].get("stand") else "")
+        nums = "".join(_num(a, i, _genre(a)[1], slugs) for i, a in enumerate(music[1:6]))
+        music_body = '<div class="lav-musicgrid"><div>%s</div><div>%s</div></div>' % (lead, nums)
+    else:
+        music_body = _open("sound", "The soca, calypso, zouk, bouyon and lyrics desks are filing their first stories here.")
+    html.append('<section class="lav-sec"><div class="lav-dark">%s<div class="lav-genres">%s</div>%s</div></section>' % (
+        _head("The sound of the region",
+              "Soca, calypso, zouk, bouyon and the lyrics that move the Caribbean from the road to the dance floor.",
+              dark=True), chips, music_body))
+
+    # 3. Style, fashion and screen
+    style_rx = re.compile(r"fashion|style|design|costume|painter|artist", re.I)
+    style = take(4, lambda a: a.get("sub") in ("Fashion", "Film", "Visual Art") or hit(a, style_rx))
+    if style:
+        html.append('<section class="lav-sec">%s<div class="lav-style"><div>%s</div><div>%s</div></div></section>' % (
+            _head("Style, fashion and screen", "The Caribbean dresses, paints and films itself, and the region is "
+                  "starting to bank it."),
+            ('<a class="lav-ov" href="%s"><div class="lav-ovimg">%s</div><div class="lav-ovtx"><span class="lav-k">%s'
+             '</span><h3>%s</h3>%s</div></a>') % (
+                _href(style[0], slugs), _img(style[0], imgs), _eb(style[0]), esc(style[0].get("headline")),
+                ('<p>%s</p>' % esc(style[0].get("stand"))) if style[0].get("stand") else ""),
+            "".join(_side(a, slugs) for a in style[1:4])))
+    else:
+        html.append('<section class="lav-sec">%s%s</section>' % (
+            _head("Style and fashion"), _open("style", "Caribbean fashion and costume stories land here first.")))
+
+    # 4. Lookbook and the art wall
+    html.append(_lookbook())
+    html.append(_artwall())
+
+    # 5. Beach, island and the trip worth taking
+    trips = take(8, lambda a: a.get("sub") in ("Travel", "Island Hopping", "Waterfalls", "Beach Restaurants", "Regattas"))
+    if trips:
+        html.append('<section class="lav-sec">%s<div class="lav-rail">%s</div></section>' % (
+            _head("Beach, island and the trip worth taking",
+                  "Where everyone wants to travel, and the routes, springs and sailing that make the Caribbean worth the flight."),
+            "".join(_tall(a, slugs, imgs) for a in trips)))
+
+    # 6. Taste of the Caribbean
+    food = take(3, lambda a: a.get("sub") in ("Cuisine", "Street Food", "Rum & Provenance", "Food Economy"))
+    if food:
+        html.append('<section class="lav-sec">%s<div class="lav-grid3">%s</div></section>' % (
+            _head("Taste of the Caribbean", "Roti, jerk, doubles, sorrel and the rum that tastes of home."),
+            "".join(_card(a, slugs, imgs) for a in food)))
+
+    # 7. The lime
+    lime = take(3, lambda a: a.get("sub") in ("The Lime", "Rum Shops", "Cookouts", "Market Day"))
+    if lime:
+        html.append('<section class="lav-sec">%s<div class="lav-lime">%s</div></section>' % (
+            _head("The lime, the rum shop and the cookout", "Caribbean social life, told as culture."),
+            "".join(_card(a, slugs, imgs) for a in lime)))
+
+    # 8. Desk list
+    rest = take(8)
+    if rest:
+        html.append('<section class="lav-sec">%s<div class="lav-mini">%s</div></section>' % (
+            _head("More from the desk", "Everything else filed across Life and Arts."),
+            "".join(_mini(a, slugs, imgs) for a in rest)))
+
+    return '<div class="lav-page">%s</div>' % "".join(html)
