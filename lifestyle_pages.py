@@ -834,8 +834,9 @@ def _sub_page_without_hero(doc, page):
     """Sub-pillar pages open like FT: top bar, sub-pillar bar, then the section title. No hero photograph."""
     doc, n = re.subn(r'<section class="lah" id="top">.*?</section>\n', '', doc, count=1, flags=re.S)
     assert n == 1, "hero not found"
-    title = ('<div class="lah-ptitle"><p class="lah-ptitle-k">Life &amp; Arts</p><h1>%s</h1>'
-             '<p class="lah-ptitle-d">%s</p></div>') % (esc(page["title"]), esc(page["deck"]))
+    title = ('<div class="lah-ptitle"><div class="lah-ptitle-row"><div><p class="lah-ptitle-k">Life &amp; Arts</p>'
+             '<h1>%s</h1><p class="lah-ptitle-d">%s</p></div><a class="lah-subscribe" href="/#subscribe">Subscribe</a>'
+             '</div></div>') % (esc(page["title"]), esc(page["deck"]))
     return doc.replace('<main class="lah-wrap" id="sections">', title + '\n<main class="lah-wrap" id="sections">', 1)
 
 def build(root, out, arts, story_slugs):
@@ -882,7 +883,8 @@ def build(root, out, arts, story_slugs):
         "Art, music, food, travel, style and the culture of the lime, island by island. %d stories filed so far." % len(la_records),
         bg_landing,
         '<a class="lah-btn" href="#sections">Explore Life &amp; Arts &darr;</a>'
-        '<a class="lah-btn" href="#laArtWall">Art &darr;</a>',
+        '<a class="lah-btn" href="#laArtWall">Art &darr;</a>'
+        '<a class="lah-btn" href="/#subscribe">Subscribe</a>',
         find_html,
         life_landing.body(la_records, story_slugs, _story_image_urls(out, la_records, story_slugs)),
         landing_extra + life_landing.LOCK_JS,

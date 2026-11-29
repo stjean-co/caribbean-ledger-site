@@ -133,9 +133,9 @@ def _fest(a, slugs, imgs):
 
 
 def _num(a, i, c, slugs):
-    return ('<a class="lav-num" href="%s"><span class="lav-no" style="color:%s">%s%d</span><div>'
+    return ('<a class="lav-num" data-genre="%s" href="%s"><span class="lav-no" style="color:%s">%s%d</span><div>'
             '<span class="lav-k" style="color:%s">%s</span><h4>%s</h4></div></a>'
-            % (_href(a, slugs), c, "0" if i < 9 else "", i + 1, c, esc(_genre(a)[0]), esc(a.get("headline"))))
+            % (esc(_genre(a)[0]), _href(a, slugs), c, "0" if i < 9 else "", i + 1, c, esc(_genre(a)[0]), esc(a.get("headline"))))
 
 
 def _mini(a, slugs, imgs):
@@ -203,13 +203,13 @@ def body(records, slugs, imgs):
     music = take(7, lambda a: a.get("sub") in ("Music", "Music Exports") or hit(a, music_rx))
     music.sort(key=lambda a: _genre(a)[0] == "Music")
     counts = {}
-    for a in music:
+    for a in music[:6]:
         counts[_genre(a)[0]] = counts.get(_genre(a)[0], 0) + 1
-    chips = "".join(
-        ('<span class="lav-gchip" style="background:%s">%s &middot; %d</span>' % (c, esc(k), counts[k]))
-        if counts.get(k) else
-        ('<span class="lav-gchip off">%s &middot; desk opening</span>' % esc(k))
-        for k, c, _rx in GENRES)
+    chips = ('<button type="button" class="lav-gchip all on" data-lah-genre="all" aria-pressed="true">All &middot; %d</button>'
+             % min(len(music), 6)) + "".join(
+        ('<button type="button" class="lav-gchip" style="background:%s" data-lah-genre="%s" aria-pressed="false">%s &middot; %d</button>'
+         % (c, esc(k), esc(k), counts[k]))
+        for k, c, _rx in GENRES if counts.get(k))
     if len(music) >= 2:
         k0, c0 = _genre(music[0])
         lead = ('<a class="lav-ov" href="%s"><div class="lav-ovimg">%s</div><div class="lav-ovtx">%s'
@@ -217,6 +217,7 @@ def body(records, slugs, imgs):
             _href(music[0], slugs), _img(music[0], imgs), _chip(k0, c0), _eb(music[0]),
             esc(music[0].get("headline")),
             ('<p>%s</p>' % esc(music[0].get("stand"))) if music[0].get("stand") else "")
+        lead = lead.replace('<a class="lav-ov" href=', '<a class="lav-ov" data-genre="%s" href=' % esc(k0), 1)
         nums = "".join(_num(a, i, _genre(a)[1], slugs) for i, a in enumerate(music[1:6]))
         music_body = '<div class="lav-musicgrid"><div>%s</div><div>%s</div></div>' % (lead, nums)
     else:
@@ -391,11 +392,11 @@ def topbar_html(seal_raw, nav_html=""):
             '<span class="lah-menu-lbl">Sections</span></button><span class="lah-div" aria-hidden="true"></span>'
             '<a class="lah-mast" href="/">%s<span class="lah-mast-t">The Caribbean <b>Ledger</b></span></a></div>'
             '%s'
-            '<div class="lah-hdr-r"><a class="lah-subscribe" href="/#subscribe">Subscribe</a></div>'
             '</div></header>'
             '<div class="lah-drawer" id="lahDrawer" aria-hidden="true"><div class="lah-dpanel" role="dialog" '
             'aria-label="All sections"><div class="lah-dhead"><span>Sections</span>'
             '<button type="button" class="lah-dx" data-lah-close aria-label="Close">&times;</button></div>'
+            '<a class="lah-subscribe lah-dsub" href="/#subscribe">Subscribe</a>'
             '<nav class="lah-dlist">%s</nav></div></div>') % (seal, nav_html, links)
 
 
@@ -420,7 +421,6 @@ HEADER_CSS = """
 .lah-mast{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:#1b1a17;font-family:'Fraunces',Georgia,serif;font-size:22px;font-weight:600;white-space:nowrap}
 .lah-mast-t b{color:#0B2545;font-weight:800}
 .lah-hdr-nav{flex:1 1 auto;min-width:0;align-self:stretch;display:flex;justify-content:flex-start;padding-left:14px}
-.lah-hdr-r{flex:0 0 auto;margin-left:auto}
 .lah-subscribe{display:inline-block;background:#1b1a17;color:#FBF6E9;font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:14px;padding:11px 20px;border-radius:2px;text-decoration:none}
 .lah-subscribe:hover{background:#0F83A6}
 .lah-drawer{position:fixed;inset:0;background:rgba(11,37,69,.55);display:none;z-index:70}
@@ -431,19 +431,23 @@ HEADER_CSS = """
 .lah-dlist{display:flex;flex-direction:column}
 .lah-dlist a{font-family:'Fraunces',Georgia,serif;font-size:22px;color:#1b1a17;text-decoration:none;padding:12px 0;border-bottom:1px solid #E6DCC6}
 .lah-dlist a:hover{color:#0F83A6}
-@media (max-width:1180px){
-  .lah-hdr-in{flex-wrap:wrap;height:auto;padding:0 16px;gap:0 16px;row-gap:0}
+.lah-dsub{display:block;text-align:center;margin:0 0 18px;padding:13px 20px}
+@media (max-width:1240px){
+  .lah-mast{font-size:20px}
+  .lah-navin{gap:16px}
+  .lah-navin a,.lah-sublock{font-size:13.5px}
+}
+@media (max-width:1000px){
+  .lah-hdr-in{flex-wrap:wrap;height:auto;padding:0 16px;gap:0;row-gap:0}
   .lah-hdr-l{height:64px}
-  .lah-hdr-nav{order:3;flex:0 0 100%;justify-content:flex-start;border-top:1px solid #E6DCC6;height:50px}
+  .lah-hdr-nav{order:3;flex:0 0 100%;justify-content:flex-start;padding-left:0;border-top:1px solid #E6DCC6;height:50px}
   .lah-navin{height:50px;gap:18px}
-  .lah-hdr-r{margin-left:auto}
 }
 @media (max-width:600px){
   .lah-hdr-l{gap:12px}
   .lah-mast{font-size:16px;gap:8px;overflow:hidden}
   .lah-mast .tcl-seal{width:30px!important;height:30px!important}
   .lah-mast-t{overflow:hidden;text-overflow:ellipsis}
-  .lah-subscribe{padding:8px 12px;font-size:13px}
   .lah-navin{gap:16px}
 }
 """
@@ -451,11 +455,15 @@ HEADER_CSS = """
 CSS = CSS + HEADER_CSS
 
 PTITLE_CSS = """
-.lah-ptitle{max-width:1280px;margin:0 auto;padding:40px 24px 8px}
+.lah-ptitle{max-width:1280px;margin:0 auto;padding:34px 24px 0}
+.lah-ptitle-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.lah-ptitle-row .lah-subscribe{flex:0 0 auto;margin-bottom:8px}
+.lah-ptitle + .lah-wrap{padding-top:22px}
+.lah-ptitle + .lah-wrap .lav-sec:first-child{margin-top:0}
 .lah-ptitle-k{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#E0643A;margin:0 0 8px}
 .lah-ptitle h1{font-family:'Fraunces',Georgia,serif;font-size:48px;line-height:1.05;font-weight:600;margin:0 0 10px;color:#1b1a17}
 .lah-ptitle-d{font-family:'Inter',system-ui,sans-serif;font-size:17px;line-height:1.5;color:#4a463d;margin:0;max-width:720px}
-@media (max-width:700px){.lah-ptitle{padding:28px 16px 4px}.lah-ptitle h1{font-size:36px}}
+@media (max-width:700px){.lah-ptitle{padding:26px 16px 0}.lah-ptitle h1{font-size:36px}.lah-ptitle-row{flex-direction:column;align-items:flex-start}}
 """
 CSS = CSS + PTITLE_CSS
 
@@ -477,6 +485,12 @@ FEATURE_CSS = """
 """
 
 LOCK_JS = LOCK_JS + MENU_JS
+GENRE_JS = """<script>(function(){var chips=document.querySelectorAll('[data-lah-genre]');if(!chips.length)return;
+function pick(k){chips.forEach(function(c){var on=c.getAttribute('data-lah-genre')===k;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on?'true':'false');});
+document.querySelectorAll('[data-genre]').forEach(function(e){var show=(k==='all')||e.getAttribute('data-genre')===k;e.style.display=show?'':'none';});
+var n=1;document.querySelectorAll('.lav-num').forEach(function(e){if(e.style.display==='none')return;var no=e.querySelector('.lav-no');if(no)no.textContent=(n<10?'0':'')+n;n++;});}
+chips.forEach(function(c){c.addEventListener('click',function(){pick(c.getAttribute('data-lah-genre'));});});})();</script>"""
+LOCK_JS = LOCK_JS + GENRE_JS
 
 # ---------------------------------------------------------------------------
 # Features band: shown under the sub-pillar bar on the Life & Arts landing and on every sub-pillar page.
@@ -487,3 +501,11 @@ POD_TEXT = "The Ledger's audio conversations with the people behind the stories.
 
 
 CSS = CSS + FEATURE_CSS
+
+GENRE_CSS = """
+button.lav-gchip{border:0;cursor:pointer;line-height:1.2}
+.lav-gchip.all{background:transparent!important;border:1px solid #FBF6E9;color:#FBF6E9}
+.lav-gchip.on{box-shadow:0 0 0 2px #0B2545,0 0 0 4px #FBF6E9}
+.lav-gchip:hover{filter:brightness(1.08)}
+"""
+CSS = CSS + GENRE_CSS
