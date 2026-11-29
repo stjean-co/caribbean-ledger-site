@@ -239,6 +239,74 @@ def wimg(slug, uri):
     if not m: return None
     ext={"jpeg":"jpg","jpg":"jpg","png":"png","webp":"webp","gif":"gif","svg+xml":"svg"}.get(m.group(1),"jpg")
     fn=f"{slug}.{ext}"; open(f"{OUT}/images/{fn}","wb").write(base64.b64decode(m.group(2))); return fn
+POLL_JS = r'''
+(function(){
+  var SB='https://fxiwvlnjbccmqjcnjvlh.supabase.co/rest/v1/';
+  var KEY='sb_publishable_ytWfHGjWBq2O_sJzC2MOIA_eXvfAG90';
+  var CSS='.artpoll{margin:30px 0 26px;padding:22px 24px;background:#fff;border:1px solid #E4DAC0;border-radius:4px;font-family:Arial,sans-serif;color:#211E17}'
+   +'.artpoll .ap-k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8F6E2E;margin-bottom:8px}'
+   +'.artpoll .ap-q{font-family:Georgia,serif;font-size:20px;line-height:1.3;margin:0 0 14px;color:#0F1B2D}'
+   +'.artpoll .ap-opts{display:flex;flex-wrap:wrap;gap:10px}'
+   +'.artpoll .ap-btn{font:inherit;font-size:14px;padding:10px 16px;background:#FBF6E9;color:#211E17;border:1px solid #B89849;border-radius:4px;cursor:pointer}'
+   +'.artpoll .ap-btn:hover{background:#F3E9CD}.artpoll .ap-btn:disabled{opacity:.6;cursor:default}'
+   +'.artpoll .ap-row{margin:12px 0}.artpoll .ap-lab{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}'
+   +'.artpoll .ap-bar{height:14px;background:#F3E9CD;border-radius:3px;overflow:hidden}.artpoll .ap-fill{height:100%;background:#8F6E2E}'
+   +'.artpoll .ap-msg{font-size:13px;color:#7C7460;margin-top:10px}'
+   +'.artpoll .ap-note{font-size:12px;color:#7C7460;margin-top:14px;line-height:1.4}';
+  function css(){ if(document.getElementById('artpoll-css')) return; var s=document.createElement('style'); s.id='artpoll-css'; s.textContent=CSS; document.head.appendChild(s); }
+  function hdr(){ return {apikey:KEY,'Content-Type':'application/json'}; }
+  function voterKey(){
+    try{
+      var k=localStorage.getItem('tcl_poll_voter');
+      if(!k){ k=(window.crypto&&crypto.randomUUID)?crypto.randomUUID().replace(/-/g,''):(Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)); localStorage.setItem('tcl_poll_voter',k); }
+      return k;
+    }catch(e){ return null; }
+  }
+  function getVoted(id){ try{ return localStorage.getItem('tcl_poll_voted_'+id); }catch(e){ return null; } }
+  function setVoted(id,c){ try{ localStorage.setItem('tcl_poll_voted_'+id,c); }catch(e){} }
+  function showResults(root,rows){
+    var opts=root.querySelector('.ap-opts'), res=root.querySelector('.ap-res'), mine=getVoted(root.getAttribute('data-poll'));
+    if(opts) opts.style.display='none';
+    var any=rows.some(function(r){return r.pct!==null;});
+    var html='';
+    root.querySelectorAll('.ap-btn').forEach(function(btn){
+      var k=btn.getAttribute('data-k'), l=btn.getAttribute('data-l');
+      var row=rows.filter(function(r){return r.choice===k;})[0];
+      var p=(row&&row.pct!==null&&row.pct!==undefined)?row.pct:0;
+      html+='<div class="ap-row"><div class="ap-lab"><span>'+l+(mine===k?' (your vote)':'')+'</span><span>'+(any?p+'%':'')+'</span></div><div class="ap-bar"><div class="ap-fill" style="width:'+p+'%"></div></div></div>';
+    });
+    html+='<div class="ap-msg">'+(any?'Share of reader votes. Results are not a forecast.':'Be the first to vote.')+'</div>';
+    res.innerHTML=html; res.hidden=false;
+  }
+  function load(root){
+    var id=root.getAttribute('data-poll');
+    fetch(SB+'article_poll_results?poll_id=eq.'+encodeURIComponent(id)+'&select=choice,pct',{headers:hdr()})
+      .then(function(r){ if(!r.ok) throw new Error('x'); return r.json(); })
+      .then(function(rows){ showResults(root,rows); })
+      .catch(function(){ var res=root.querySelector('.ap-res'); res.textContent='Results are unavailable right now.'; res.hidden=false; });
+  }
+  function vote(root,k){
+    var id=root.getAttribute('data-poll'), voter=voterKey();
+    root.querySelectorAll('.ap-btn').forEach(function(b){ b.disabled=true; });
+    fetch(SB+'article_poll_votes',{method:'POST',headers:Object.assign(hdr(),{Prefer:'return=minimal'}),body:JSON.stringify({poll_id:id,voter_key:voter,choice:k})})
+      .then(function(r){ if(r.ok||r.status===409){ setVoted(id,k); load(root); } else { throw new Error('vote'); } })
+      .catch(function(){ root.querySelectorAll('.ap-btn').forEach(function(b){ b.disabled=false; }); var res=root.querySelector('.ap-res'); res.textContent='Your vote could not be recorded. Please try again.'; res.hidden=false; });
+  }
+  window.TCLPollInit=function(){
+    css();
+    document.querySelectorAll('.artpoll[data-poll]:not([data-ready])').forEach(function(root){
+      root.setAttribute('data-ready','1');
+      var id=root.getAttribute('data-poll');
+      root.querySelectorAll('.ap-btn').forEach(function(btn){
+        btn.addEventListener('click',function(){ vote(root,btn.getAttribute('data-k')); });
+      });
+      if(getVoted(id)) load(root);
+    });
+  };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',window.TCLPollInit); else window.TCLPollInit();
+})();
+'''
+
 def blocks(bs):
     o=[]
     for b in (bs or []):
@@ -261,6 +329,9 @@ def blocks(bs):
             _cap=b.get('cap') or ''
             _capx=f"<figcaption>{esc(_cap)}</figcaption>" if _cap else ""
             o.append(f"<figure{_fc}><img src='{esc(_src)}' alt='{esc(b.get('alt') or '')}'>{_capx}</figure>")
+        elif t=="poll":
+            _ch="".join(f"<button type=\"button\" class=\"ap-btn\" data-k=\"{esc(c.get('k'))}\" data-l=\"{esc(c.get('l'))}\">{esc(c.get('l'))}</button>" for c in (b.get("choices") or []))
+            o.append(f"<div class='artpoll' data-poll='{esc(b.get('id'))}'><div class='ap-k'>Reader poll</div><div class='ap-q'>{esc(b.get('q'))}</div><div class='ap-opts'>{_ch}</div><div class='ap-res' hidden></div><div class='ap-note'>{esc(b.get('note'))}</div></div><script>{POLL_JS}</script>")
         elif t in ("q","quote"): o.append(f"<blockquote>{esc(b.get('x') or b.get('text'))}</blockquote>")
     return "\n".join(o)
 CSS=""":root{--paper:#FBF6E9;--ink:#211E17;--ink2:#4A4436;--muted:#7C7460;--navy:#0F1B2D;--gold:#8F6E2E;--rule:#E4DAC0}
