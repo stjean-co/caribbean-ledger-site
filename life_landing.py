@@ -325,16 +325,17 @@ def subnav_html(active):
         else:
             out.append('<a class="%s" href="%s">%s</a>' % (on.strip(), esc(href), esc(label)))
     return ('<nav class="lah-sub" aria-label="Life &amp; Arts sections"><div class="lah-subin">%s</div></nav>'
+            + features_html() +
             '<div class="lah-coming" id="lahComing" role="dialog" aria-modal="true" aria-labelledby="lahComingT">'
-            '<div class="lah-coming-box"><p class="lah-coming-k">Ledger Magazine</p>'
+            '<div class="lah-coming-box"><p class="lah-coming-k" id="lahComingK">Ledger Magazine</p>'
             '<h2 id="lahComingT">Coming soon</h2>'
-            '<p>The Ledger Magazine is on its way. Watch this space.</p>'
+            '<p id="lahComingP">The Ledger Magazine is on its way. Watch this space.</p>'
             '<button type="button" class="lah-coming-x" id="lahComingX">Close</button></div></div>') % "".join(out)
 
 
 LOCK_JS = """<script>(function(){var m=document.getElementById('lahComing');if(!m)return;
 function shut(){m.classList.remove('on');}
-document.querySelectorAll('[data-lah-lock]').forEach(function(b){b.addEventListener('click',function(){m.classList.add('on');var x=document.getElementById('lahComingX');if(x)x.focus();});});
+document.querySelectorAll('[data-lah-lock]').forEach(function(b){b.addEventListener('click',function(){var n=b.getAttribute('data-lah-lock')||'This section';var k=document.getElementById('lahComingK'),pp=document.getElementById('lahComingP');if(k)k.textContent=n;if(pp)pp.textContent=n+' is on its way. Watch this space.';m.classList.add('on');var x=document.getElementById('lahComingX');if(x)x.focus();});});
 var x=document.getElementById('lahComingX');if(x)x.addEventListener('click',shut);
 m.addEventListener('click',function(e){if(e.target===m)shut();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')shut();});})();</script>"""
@@ -370,7 +371,7 @@ def subpage_body(page, records, slugs, imgs):
 DRAWER = [("Home", "/#home"), ("Latest", "/#latest"), ("Business", "/#business"), ("News", "/#news"),
           ("Markets", "/#markets"), ("Economy", "/#economy"), ("Companies", "/#companies"),
           ("Politics", "/#politics"), ("Opinion", "/#opinion"), ("Global", "/#global"), ("Sport", "/#sport"),
-          ("Climate", "/#climate"), ("Africa", "/#africa"), ("Life & Arts", "/la/index.html"),
+          ("Climate", "/#climate"), ("Africa", "/#africa"), ("Life & Arts", "/la/index.html"), ("Features", "/la/index.html#features"),
           ("Islands", "/#islands"), ("Weather", "/#weather"), ("Subscribe", "/#subscribe"), ("About", "/#about")]
 
 
@@ -432,4 +433,42 @@ HEADER_CSS = """
 """
 
 CSS = CSS + HEADER_CSS
+
+FEATURE_CSS = """
+.lah-feat{max-width:1200px;margin:0 auto;padding:34px 24px 8px}
+.lah-feat-h{margin:0 0 18px}
+.lah-feat-k,.lah-fc-k{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#E0643A;margin:0 0 6px}
+.lah-feat-h h2{font-family:'Fraunces',Georgia,serif;font-size:30px;font-weight:600;margin:0;color:#1b1a17}
+.lah-feat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.lah-fc{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:#fff;border:1px solid #E6DCC6;border-top:5px solid #0F83A6;border-radius:4px;padding:22px 24px;margin:0;font-family:'Inter',system-ui,sans-serif;color:#1b1a17;width:100%;box-sizing:border-box}
+.lah-fc h3{font-family:'Fraunces',Georgia,serif;font-size:24px;font-weight:600;margin:2px 0 8px;color:#1b1a17}
+.lah-fc p{font-size:15px;line-height:1.5;color:#4a463d;margin:0 0 16px}
+.lah-fc-tag{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FBF6E9;background:#0B2545;padding:6px 10px;border-radius:2px}
+.lah-fc-tag.lock{background:#6b6558}
+.lah-fc-lock{cursor:pointer;font:inherit}
+.lah-fc .lah-fc-k{font-size:11px;color:#E0643A;margin:0 0 6px}
+.lah-fc-lock:hover{border-top-color:#E0643A}
+@media (max-width:700px){.lah-feat-grid{grid-template-columns:1fr}.lah-feat-h h2{font-size:26px}}
+"""
+
 LOCK_JS = LOCK_JS + MENU_JS
+
+# ---------------------------------------------------------------------------
+# Features band: shown under the sub-pillar bar on the Life & Arts landing and on every sub-pillar page.
+# In the Chair premieres 15 January 2027. The Ledger Podcast is locked and opens a "Coming soon" window.
+ITC_TEXT = ("The long conversation. One guest, one hour, on the record. Twelve episodes a year, one every month, "
+            "with the leaders shaping the region, across finance, sport, policy and more.")
+POD_TEXT = "The Ledger's audio conversations with the people behind the stories."
+
+
+def features_html():
+    return ('<section class="lah-feat" id="features"><div class="lah-feat-h"><p class="lah-feat-k">Life &amp; Arts</p>'
+            '<h2>Features</h2></div><div class="lah-feat-grid">'
+            '<article class="lah-fc"><p class="lah-fc-k">Series</p><h3>In the Chair</h3><p>%s</p>'
+            '<span class="lah-fc-tag">Premieres 15 January 2027</span></article>'
+            '<button type="button" class="lah-fc lah-fc-lock" data-lah-lock="Ledger Podcast">'
+            '<span class="lah-fc-k">Podcast</span><h3>Ledger Podcast</h3><p>%s</p>'
+            '<span class="lah-fc-tag lock">Coming soon</span></button>'
+            '</div></section>') % (esc(ITC_TEXT), esc(POD_TEXT))
+
+CSS = CSS + FEATURE_CSS

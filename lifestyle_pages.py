@@ -720,7 +720,6 @@ def page_shell(title, kick, heading, deck, bg_html, buttons, find_html, body_htm
 <style>%(css)s</style>
 </head>
 <body>
-%(topbar)s
 <section class="lah" id="top">
   %(bg)s
   <div class="lah-body">
@@ -734,6 +733,7 @@ def page_shell(title, kick, heading, deck, bg_html, buttons, find_html, body_htm
     %(find)s
   </div>
 </section>
+%(topbar)s
 %(subnav)s
 <main class="lah-wrap" id="sections">
 %(body)s
