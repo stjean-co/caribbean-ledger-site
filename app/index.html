@@ -6289,6 +6289,12 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
   var _photoFirst = ART.filter(function(a){return a&&a.id==='20261130-economy-sagicor-one-caribbean-digitization'&&a.headline;})[0] || _heroPool[0] || null;
   var heroLeftArts = _photoFirst ? [_photoFirst] : _heroPool.slice(0,1);
   var heroRightArts = _heroPool.filter(function(a){return heroLeftArts.indexOf(a)<0;}).slice(0,2);
+  var _mcArt = allArticles().filter(function(a){return a&&a.id==='20261130-jm-manning-cup-final-set'&&a.headline;})[0] || null;
+  var _rFirst = _mcArt || heroRightArts[0] || null;
+  var _rRest = _heroPool.filter(function(a){return a!==_rFirst && heroLeftArts.indexOf(a)<0;}).slice(0,2);
+  var _rFirstHTML = _rFirst ? ('<div class="fth-first"><div class="fth-ep-cov" onclick="open_(\''+_rFirst.id+'\')">'+coverArt(_rFirst)+'</div><span class="fth-eb">'+esc2(_rFirst.sec||'Feature')+'</span><h3 onclick="open_(\''+_rFirst.id+'\')">'+esc2(_rFirst.headline)+'</h3>'+(_rFirst.stand?'<div class="fth-sf3">'+esc2(_rFirst.stand)+'</div>':'')+'</div>') : '';
+  var rightColHTML = '<style>.fth-rc .fth-ep-cov{position:relative;aspect-ratio:4/3;overflow:hidden;background:#e7dfd0;cursor:pointer;margin-top:12px}.fth-rc .fth-ep-cov>*{position:absolute;inset:0;width:100%;height:100%}.fth-rc .fth-ep-cov img{object-fit:cover}.fth-rc .fth-first h3{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:19px;line-height:1.16;color:var(--ink);margin:10px 0 0;cursor:pointer}.fth-rc .fth-first .fth-eb{display:block;margin-top:12px}.fth-rc .fth-first .fth-sf3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-family:Georgia,serif;font-size:16px;line-height:1.45;color:#33302a;margin-top:10px;text-align:justify;text-justify:inter-word}.fth-rc .fth-first .cov-scrim-s,.fth-rc .fth-first .cov-tcl{display:none!important}</style>'
+    + '<div class="fth-rc"><div class="fth-h">Sports</div>'+_rFirstHTML+_rRest.map(tstory).join('')+'</div>';
   var _ltFirst = heroLeftArts[0];
   var _ltFirstHTML = _ltFirst ? ('<div class="fth-first"><div class="fth-ep-cov" onclick="open_(\''+_ltFirst.id+'\')">'+coverArt(_ltFirst)+'</div><span class="fth-eb">'+esc2(_ltFirst.sec||'Feature')+'</span><h3 onclick="open_(\''+_ltFirst.id+'\')">'+esc2(_ltFirst.headline)+'</h3>'+(_ltFirst.stand?'<div class="fth-sf3">'+esc2(_ltFirst.stand)+'</div>':'')+'</div>') : '';
   var editorsPicksHTML = '<style>.fth-ep-cov{position:relative;aspect-ratio:4/3;overflow:hidden;background:#e7dfd0;cursor:pointer;margin-top:12px}.fth-ep-cov>*{position:absolute;inset:0;width:100%;height:100%}.fth-ep-cov img{object-fit:cover}.fth-ep h3{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:19px;line-height:1.16;color:var(--ink);margin:10px 0 0;cursor:pointer}.fth-ep .fth-eb{margin-top:12px}.fth-inchair{margin:26px 0 8px}</style>'
@@ -6298,7 +6304,7 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
     + '<section class="fth-hero">'
     +   '<div class="fth-col fth-ltext"><style>.fth-ltext .fth-first h3{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:19px;line-height:1.16;color:var(--ink);margin:10px 0 0;cursor:pointer}.fth-ltext .fth-first .fth-eb{display:block;margin-top:12px}.fth-ltext .fth-first .fth-sf3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-family:Georgia,serif;font-size:16px;line-height:1.45;color:#33302a;margin-top:10px;text-align:justify;text-justify:inter-word}.fth-ltext .spbk{margin-top:22px}.fth-ltext .fth-first .fth-ep-cov{width:100%;max-width:100%}@media(max-width:1000px){.fth-ltext .fth-first .fth-ep-cov{width:100%}}</style><div class="fth-h">Top stories</div>'+_ltFirstHTML+heroLeftArts.slice(1).map(tstory).join('')+'</div>'
     +   '<div class="fth-col fth-lead">'+leadMediaHTML+'</div>'
-    +   '<div class="fth-col fth-ep">'+flipSlot('home')+editorsPicksHTML+'</div>'
+    +   '<div class="fth-col fth-ep">'+rightColHTML+'</div>'
     + '</section>'
     + tvHomeBand()
     + '<div class="fth-inchair">'+inChairRail()+'</div>'
