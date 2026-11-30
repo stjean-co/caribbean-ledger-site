@@ -4170,15 +4170,15 @@ function tvHomeBand(){
   /* Stories held off the Ledger TV band's Latest list (kept on their section pages). Removing them does not pull replacements in: the list is cut to the five rows first. */
   var _tvSkipL=['20261124-politics-guyana-essequibo-oil-ruling','20261106-policy-skn-step-permanent-path','20261109-ly-paraguay-ueno-investigation','20261120-policy-brantley-eccu-transition'];
   var _tvSkipHL=[/^Mia Mottley takes the debt-and-climate/i,/^A Milan court puts Revolut/i,/^Guyana stands weeks from a million/i,/^A year after Melissa/i,/^Glenmuir and Cornwall set the pace/i];
-  var kept=pool.filter(function(a){return _tvSkipL.indexOf(a.id)<0 && !/former state-company|Sint Maarten.s utility/i.test(a.headline||'') && !_tvSkipHL.some(function(re){return re.test(a.headline||'');});});
-  var _tg=pool.filter(function(a){return a.id==='20261125-economy-caribbean-thanksgiving-money';})[0];
-  if(_tg){kept=kept.filter(function(a){return a.id!==_tg.id;}); kept.splice(1,0,_tg);}
+  /* Cadence: a story held in the top-left column or the Big Read never repeats in this band. Its space goes to other stories. */
+  var _brNow=allArticles().filter(function(a){return a&&a.bigRead;})[0];
+  var _cadenceOut=['20261130-economy-sagicor-one-caribbean-digitization','20261130-jm-pioj-q3-gdp','20261123-gl-guyana-uaru-big-read'];
+  if(_brNow) _cadenceOut.push(_brNow.id);
+  /* Ledger placement: the Jamaica GDP story leads the right column (Most read slot), in the thumbnail format. */
+  var _tvPlaced=pool.filter(function(a){return a.id==='20261130-jm-pioj-q3-gdp';})[0];
+  var kept=pool.filter(function(a){return _cadenceOut.indexOf(a.id)<0 && _tvSkipL.indexOf(a.id)<0 && !/former state-company|Sint Maarten.s utility/i.test(a.headline||'') && !_tvSkipHL.some(function(re){return re.test(a.headline||'');});});
   var left=kept.slice(0,TV_LEFT_N).map(row).join('');
-  var _tvEss=pool.filter(function(a){return a.id==='20261124-politics-guyana-essequibo-oil-ruling';})[0];
-  var _mostArr=kept.slice(6).filter(function(a){return a.id!=='20261123-gl-guyana-uaru-big-read';});
-  if(_tvEss) _mostArr.unshift(_tvEss);
-  var _tvNew=['20261127-sport-jamaica-lacovia-dacosta-final','20261127-politics-guyana-ccj'].map(function(id){return pool.filter(function(a){return a.id===id;})[0];}).filter(Boolean);
-  _mostArr=_tvNew.concat(_mostArr.filter(function(a){return _tvNew.indexOf(a)<0;}));
+  var _mostArr=(_tvPlaced?[_tvPlaced]:[]).concat(kept.slice(TV_LEFT_N));
   var most=_mostArr.slice(0,TV_MOST_N).map(mrRow).join('');
   var watch=TV_WATCH.map(function(w){return '<div class="tvb-wrow" onclick="tvOpenFull()"><div class="tvb-thumb"><span class="tvb-play">&#9654;</span></div><div class="tvb-ey">'+esc(w.sub)+'</div><div class="tvb-wt">'+esc(w.name)+'</div></div>';}).join('');
   return '<section class="tvb">'+
