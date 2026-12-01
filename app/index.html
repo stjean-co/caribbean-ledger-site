@@ -6111,6 +6111,8 @@ function homeView(scope){
   var used = {}; if(lead) used[lead.id]=1;
   var _epArt = null; used['20261120-policy-brantley-eccu-transition']=1;
   function take(list,n){var out=[];for(var j=0;j<list.length&&out.length<n;j++){var a=list[j];if(a&&!used[a.id]){used[a.id]=1;out.push(a);}}return out;}
+  /* Politics row claims its four newest stories before the cover and other rows take them, so the row always shows the latest Politics stories. */
+  var _politicsRow = take(byRecency(bySec('Politics')),4);
   var rest = pool.filter(function(a){return !lead||a.id!==lead.id;});
   var global = take(byRecency(bySec('Global Lens')),4);
   var _bahArt = ART.filter(function(a){return a&&a.id==='20261106-markets-bahamas-suspicious-transactions';})[0]; if(_bahArt&&!_bahArt.headline) _bahArt=null;
@@ -6121,7 +6123,7 @@ function homeView(scope){
   var markets = take(byRecency(bySec('Markets')),4);
   var _econPool = byRecency(bySec('Economy').concat(bySec('Finance')).filter(function(a){return a && a.id!=='20261120-pr-virtual-power-plant' && a.id!=='20261124-economy-bahamas-two-sets-of-numbers';}));var _econBahamas = ART.filter(function(a){return a && a.id==='20261124-economy-bahamas-two-sets-of-numbers' && a.headline;})[0] || null;var economy = take(_econPool,3); if(_econBahamas){ economy.splice(1,0,_econBahamas); economy=economy.slice(0,4); }
   var companies = take(byRecency(bySec('Companies')),4);
-  var politics = take(byRecency(bySec('Politics')),4);
+  var politics = _politicsRow;
   var policy = take(byRecency(bySec('Policy')),4);
   var sports = take(byRecency(bySec('Sport')),4);
   var lifestyle = take(byRecency(bySec('Lifestyle')),4);
