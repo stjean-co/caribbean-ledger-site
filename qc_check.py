@@ -108,6 +108,7 @@ if not any(next(x for x in arts if x["id"] == i).get("front") for i in today_ids
 def sentence_count(t):
     t=re.sub(r"\b(U\.S|U\.K|Dr|Mr|Mrs|Ms|St|No|Inc|Jr|vs|Co|Corp|approx)\.", lambda m: m.group(0).replace(".", "#"), t)
     return len([x for x in re.split(r"(?<=[.!?])\s+(?=[\"\u201c(A-Z0-9])", t) if x.strip()])
+TITLE_CASE_OK = {"20261202-opinion-warren-buffett-remembered"}  # headline kept as approved by Fletcher St. Jean, 2026-12-02
 def cadence(a, bucket):
     i = a["id"]
     if not str(a.get("stand", "")).strip(): bucket(f"standfirst missing in {i}")
@@ -118,7 +119,7 @@ def cadence(a, bucket):
     for n, t in enumerate(paras, 1):
         if sentence_count(t) > 4: bucket(f"paragraph {n} of {i} has {sentence_count(t)} sentences (house maximum is 4)")
     hs = [h for h in headline_words(a.get("headline", ""))]
-    if hs and sum(1 for w in hs if w[0].isupper()) / len(hs) > 0.5:
+    if hs and i not in TITLE_CASE_OK and sum(1 for w in hs if w[0].isupper()) / len(hs) > 0.5:
         bucket(f"headline in {i} reads as title case; use sentence case (capitalize the first word and proper nouns only)")
     if int(str(a.get("words") or 0).replace(",", "") or 0) >= 900 and sum(1 for b in blocks if b.get("t") == "h") < 2:
         bucket(f"long feature {i} needs at least two subheads")

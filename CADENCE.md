@@ -168,3 +168,7 @@ Approved by Fletcher St. Jean, 2026-11-11.
 - Going forward, every Cuba story is published in Spanish as well as English, and each pair carries the same tkey.
 - Under each story in the article view, two links appear: "English" and "Español". This is a layout change to the article view in app/index.html (the trlinks block in articleView), made on Fletcher St. Jean's written instruction of 2026-12-02 to place two links under the article, one in Spanish and one in English.
 - Pending: the Warren Buffett article for the top-left column of the home page (byline "Fletcher St. Jean, President & CEO, The Caribbean Ledger"). The _photoFirst slot is unchanged until the final text is confirmed.
+
+## Top-left slot: Warren Buffett (added 2026-12-02)
+- By instruction of Fletcher St. Jean, 2026-12-02: the Warren Buffett article (20261202-opinion-warren-buffett-remembered, byline "Fletcher St. Jean, President & CEO, The Caribbean Ledger", cover photo supplied by Fletcher St. Jean, no credit line) takes the home page top-left column. It replaces the "America's biggest bank failure" story (20261201-business-usvi-united-fidelity-first-citizens) in the _photoFirst slot of app/index.html.
+- Exceptions for this article, by instruction of Fletcher St. Jean, 2026-12-02: the headline is kept in title case as approved (qc_check.py TITLE_CASE_OK), and the dateline is "OMAHA." as the first words of the first paragraph.
