@@ -4174,6 +4174,10 @@ function tvHomeBand(){
   var _brNow=allArticles().filter(function(a){return a&&a.bigRead;})[0];
   var _cadenceOut=['20261130-economy-sagicor-one-caribbean-digitization','20261130-jm-pioj-q3-gdp','20261123-gl-guyana-uaru-big-read'];
   if(_brNow) _cadenceOut.push(_brNow.id);
+  /* The Big Read's other language edition is the same story, so it is held here too. */
+  if(_brNow&&_brNow.tkey) allArticles().forEach(function(a){ if(a&&a.tkey===_brNow.tkey) _cadenceOut.push(a.id); });
+  /* The top-left home page story (the _photoFirst slot) never repeats in this band either. Keep this id in step with that slot. */
+  _cadenceOut.push('20261202-opinion-warren-buffett-remembered');
   /* Ledger placement: the Jamaica GDP story leads the right column (Most read slot), in the thumbnail format. */
   var _tvPlaced=pool.filter(function(a){return a.id==='20261130-jm-pioj-q3-gdp';})[0];
   var kept=pool.filter(function(a){return _cadenceOut.indexOf(a.id)<0 && _tvSkipL.indexOf(a.id)<0 && !/former state-company|Sint Maarten.s utility/i.test(a.headline||'') && !_tvSkipHL.some(function(re){return re.test(a.headline||'');});});

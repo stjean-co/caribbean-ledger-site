@@ -172,3 +172,8 @@ Approved by Fletcher St. Jean, 2026-11-11.
 ## Top-left slot: Warren Buffett (added 2026-12-02)
 - By instruction of Fletcher St. Jean, 2026-12-02: the Warren Buffett article (20261202-opinion-warren-buffett-remembered, byline "Fletcher St. Jean, President & CEO, The Caribbean Ledger", cover photo supplied by Fletcher St. Jean, no credit line) takes the home page top-left column. It replaces the "America's biggest bank failure" story (20261201-business-usvi-united-fidelity-first-citizens) in the _photoFirst slot of app/index.html.
 - Exceptions for this article, by instruction of Fletcher St. Jean, 2026-12-02: the headline is kept in title case as approved (qc_check.py TITLE_CASE_OK), and the dateline is "OMAHA." as the first words of the first paragraph.
+
+## Ledger TV band: never repeat the Big Read or top-left stories (instruction of Fletcher St. Jean, 2026-12-02)
+- A story placed in the Big Read, the home page top-left column, or the top-right column never appears in either Ledger TV column (Latest on the left, Most read on the right). Those spaces are for other stories, including stories from earlier days.
+- The Big Read's other language edition is the same story, so it is held out of Ledger TV with it. The Cuba Spanish edition (20261202-cuba-who-fuel-blockade-es) is held out for this reason.
+- Ordering: every home page section is sorted newest first (byRecency). A newer story takes first preference, and older stories move down.
