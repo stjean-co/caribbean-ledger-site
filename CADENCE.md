@@ -161,3 +161,10 @@ Approved by Fletcher St. Jean, 2026-11-11.
 - A story in the home page top-left column (Top stories) or in the Big Read never appears in the Ledger TV band's left column (Latest) or right column (Most read). Its space goes to other stories.
 - The Jamaica GDP story (20261130-jm-pioj-q3-gdp) holds the top slot of the Ledger TV right column in thumbnail format, as approved.
 - Both Ledger TV columns list stories by recency. Old stories are not pinned into them, and the right column starts where the left column ends, so no story appears in both.
+
+## Big Read and bilingual Cuba stories (added 2026-12-02)
+- By instruction of Fletcher St. Jean, 2026-12-02: the Cuba Big Read replaces the Nevis Destiny Big Read. The Nevis story (20261201-politics-nevis-destiny-big-read) now carries "bigRead": false. The Cuba English Big Read is 20261202-cuba-who-fuel-blockade-strike-report, byline "The Caribbean Ledger - Politics".
+- The Cuba Big Read is also published in Spanish: 20261202-cuba-who-fuel-blockade-es, byline "The Caribbean Ledger - Política". The two versions share the tkey "cuba-who-fuel-blockade-2026-12-02". The Spanish version is not a Big Read ("bigRead": false, "front": false).
+- Going forward, every Cuba story is published in Spanish as well as English, and each pair carries the same tkey.
+- Under each story in the article view, two links appear: "English" and "Español". This is a layout change to the article view in app/index.html (the trlinks block in articleView), made on Fletcher St. Jean's written instruction of 2026-12-02 to place two links under the article, one in Spanish and one in English.
+- Pending: the Warren Buffett article for the top-left column of the home page (byline "Fletcher St. Jean, President & CEO, The Caribbean Ledger"). The _photoFirst slot is unchanged until the final text is confirmed.

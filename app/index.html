@@ -13808,6 +13808,8 @@ function articleView(id){
     series=`<div class="serieslink"><div class="n">${esc(sib[0].series.split('·')[0].trim())}</div>
       ${sib.map(s=>`<a class="${s.id===a.id?'cur':''}" onclick="open_('${s.id}')">${esc(s.series.split('·').pop().trim())} · ${esc(s.headline)}${s.id===a.id?' (reading)':''}</a>`).join('')}</div>`;
   }
+  const _tr=a.tkey?ART.filter(function(x){return x&&x.tkey===a.tkey&&x.headline;}).sort(function(x,y){return (x.lang==='en'?0:1)-(y.lang==='en'?0:1);}):[];
+  const trHTML=_tr.length>1?`<div class="trlinks" style="margin:26px 0 6px;padding:14px 16px;border:1px solid var(--rule);border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase"><span style="opacity:.7;margin-right:10px">Read this story in</span>${_tr.map(function(x){return `<a onclick="open_('${x.id}')" style="cursor:pointer;color:var(--gold-d);font-weight:700;margin-right:16px">${x.lang==='es'?'Español':'English'}</a>`;}).join('')}</div>`:'';
   const src=a.sources?`<div class="srcbox"><b style="color:var(--ink)">Sources: </b>${esc(a.sources)}</div>`:'';
   const disc=a.kind==='desk'?`<div class="disc">Reported and compiled by The Caribbean Ledger, reviewed by an editor before publication.</div>`:'';
   return `<div class="wrap"><div class="art">
@@ -13819,7 +13821,7 @@ function articleView(id){
     <div class="abyl"><span class="byl-who">${authorAvatar(a.byline)}<span>By ${esc(a.byline)}</span></span><span>Filed ${esc(a.filed)} · ${readMin(a.words)} min read</span></div>
     ${shareRow(a)}
     ${ledgerPlayer(a)}
-    ${body}${src}${disc}${series}${relatedBox(a.id)}${commentsSection(a)}
+    ${body}${trHTML}${src}${disc}${series}${relatedBox(a.id)}${commentsSection(a)}
     <div style="margin-top:30px"><a class="all" onclick="artBack()">← ${_bl}</a></div>
   </div></div>`;
 }
