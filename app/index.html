@@ -4178,11 +4178,12 @@ function tvHomeBand(){
   if(_brNow&&_brNow.tkey) allArticles().forEach(function(a){ if(a&&a.tkey===_brNow.tkey) _cadenceOut.push(a.id); });
   /* The top-left home page story (the _photoFirst slot) never repeats in this band either. Keep this id in step with that slot. */
   _cadenceOut.push('20261202-opinion-warren-buffett-remembered');
+  _cadenceOut.push('20261202-sport-stephan-pascal-feature');
   /* Ledger placement: the Jamaica GDP story leads the right column (Most read slot), in the thumbnail format. */
-  var _tvPlaced=pool.filter(function(a){return a.id==='20261130-jm-pioj-q3-gdp';})[0];
+  var _tvPlaced=['20261202-sport-stephan-pascal-feature','20261130-jm-pioj-q3-gdp'].map(function(id){return allArticles().filter(function(a){return a&&a.id===id;})[0];}).filter(Boolean);
   var kept=pool.filter(function(a){return _cadenceOut.indexOf(a.id)<0 && _tvSkipL.indexOf(a.id)<0 && !/former state-company|Sint Maarten.s utility/i.test(a.headline||'') && !_tvSkipHL.some(function(re){return re.test(a.headline||'');});});
   var left=kept.slice(0,TV_LEFT_N).map(row).join('');
-  var _mostArr=(_tvPlaced?[_tvPlaced]:[]).concat(kept.slice(TV_LEFT_N));
+  var _mostArr=_tvPlaced.concat(kept.slice(TV_LEFT_N));
   var most=_mostArr.slice(0,TV_MOST_N).map(mrRow).join('');
   var watch=TV_WATCH.map(function(w){return '<div class="tvb-wrow" onclick="tvOpenFull()"><div class="tvb-thumb"><span class="tvb-play">&#9654;</span></div><div class="tvb-ey">'+esc(w.sub)+'</div><div class="tvb-wt">'+esc(w.name)+'</div></div>';}).join('');
   return '<section class="tvb">'+
@@ -6746,7 +6747,7 @@ function sportBody(){
   var __used={};
   ISLAND_SPORT_IDS.forEach(function(x){__used[x[0]]=1;});
   var take=function(n){var out=[];for(var i=0;i<SP.length&&out.length<n;i++){var a=SP[i];if(a&&!__used[a.id]){__used[a.id]=1;out.push(a);}}return out;};
-  var PIN_SPORT_LEAD='20261124-sports-caribbean-beach-games';
+  var PIN_SPORT_LEAD='20261202-sport-stephan-pascal-feature';
   var pinnedLead=SP.filter(function(a){return a&&a.id===PIN_SPORT_LEAD;})[0]||null;
   if(pinnedLead){__used[pinnedLead.id]=1;}
   var feat=take(1)[0]||null;

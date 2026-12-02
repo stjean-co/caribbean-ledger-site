@@ -109,12 +109,13 @@ def sentence_count(t):
     t=re.sub(r"\b(U\.S|U\.K|Dr|Mr|Mrs|Ms|St|No|Inc|Jr|vs|Co|Corp|approx)\.", lambda m: m.group(0).replace(".", "#"), t)
     return len([x for x in re.split(r"(?<=[.!?])\s+(?=[\"\u201c(A-Z0-9])", t) if x.strip()])
 TITLE_CASE_OK = {"20261202-opinion-warren-buffett-remembered"}  # headline kept as approved by Fletcher St. Jean, 2026-12-02
+DATELINE_OK = {"20261202-sport-stephan-pascal-feature"}  # dateline given by Fletcher St. Jean as Tuesday, December 1, 2026; no place supplied, 2026-12-02
 def cadence(a, bucket):
     i = a["id"]
     if not str(a.get("stand", "")).strip(): bucket(f"standfirst missing in {i}")
     blocks = a.get("blocks", [])
     paras = [b.get("x", "") for b in blocks if b.get("t") == "p"]
-    if paras and not re.match(r"^[A-Z][A-Z.' -]{2,}\. \S", paras[0]):
+    if paras and i not in DATELINE_OK and not re.match(r"^[A-Z][A-Z.' -]{2,}\. \S", paras[0]):
         bucket(f"dateline missing in {i}: open the first paragraph with a capitalized place, e.g. KINGSTON.")
     for n, t in enumerate(paras, 1):
         if sentence_count(t) > 4: bucket(f"paragraph {n} of {i} has {sentence_count(t)} sentences (house maximum is 4)")

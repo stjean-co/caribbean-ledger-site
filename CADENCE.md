@@ -177,3 +177,9 @@ Approved by Fletcher St. Jean, 2026-11-11.
 - A story placed in the Big Read, the home page top-left column, or the top-right column never appears in either Ledger TV column (Latest on the left, Most read on the right). Those spaces are for other stories, including stories from earlier days.
 - The Big Read's other language edition is the same story, so it is held out of Ledger TV with it. The Cuba Spanish edition (20261202-cuba-who-fuel-blockade-es) is held out for this reason.
 - Ordering: every home page section is sorted newest first (byRecency). A newer story takes first preference, and older stories move down.
+
+## Sports lead and Ledger TV top-right: Stephan Pascal feature (added 2026-12-02)
+- Article `20261202-sport-stephan-pascal-feature` is the Sports page top-middle big-picture lead (`PIN_SPORT_LEAD`).
+- Instruction of Fletcher St. Jean (2026-12-02): the article sits at the top of the Ledger TV right column, ahead of the Jamaica GDP story. This is an explicit exception to the rule that top-right stories never appear in the TV left column; it is excluded from the TV left column through `_cadenceOut`.
+- Byline: "The Caribbean Ledger - Sports".
+- Layout: four body photos alternate right, left, right, left with text wrapping. Photos carry captions and no credit line.
