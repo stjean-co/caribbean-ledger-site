@@ -1,0 +1,5 @@
+/version.json
+  Cache-Control: no-store
+
+/ledger-live.js
+  Cache-Control: public, max-age=300

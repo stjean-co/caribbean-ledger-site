@@ -1,0 +1,95 @@
+{
+  "mode": "apply",
+  "source_rows": 1179,
+  "unique_articles": 836,
+  "valid_articles": 826,
+  "rejected_articles": [
+    {
+      "id": "20261124-policy-barbados-ai-summit",
+      "errors": [
+        "unknown kind \"lead\""
+      ]
+    },
+    {
+      "id": "20261123-islands-ag-cruise-growth",
+      "errors": [
+        "unknown kind \"pillar\""
+      ]
+    },
+    {
+      "id": "20261123-markets-ag-cruise-growth",
+      "errors": [
+        "unknown kind \"pillar\""
+      ]
+    },
+    {
+      "id": "hl-hegseth-20261112",
+      "errors": [
+        "unknown kind \"pillar\""
+      ]
+    },
+    {
+      "id": "hl-maritime-20261112",
+      "errors": [
+        "unknown kind \"pillar\""
+      ]
+    },
+    {
+      "id": "hl-privycouncil-20261112",
+      "errors": [
+        "unknown kind \"pillar\""
+      ]
+    },
+    {
+      "id": "hl-haiti-20261112",
+      "errors": [
+        "unknown kind \"pillar\""
+      ]
+    },
+    {
+      "id": "mkt-caribbean-risk-finance",
+      "errors": [
+        "unknown kind \"pillar\""
+      ]
+    },
+    {
+      "id": "pol-haiti-transition",
+      "errors": [
+        "unknown kind \"pillar\""
+      ]
+    },
+    {
+      "id": "spt-cnl-quarterfinals",
+      "errors": [
+        "unknown kind \"pillar\""
+      ]
+    }
+  ],
+  "conflicting_duplicates": 241,
+  "articles_by_status": {
+    "published": 545,
+    "archived": 281
+  },
+  "articles_by_kind": {
+    "desk": 618,
+    "feature": 21,
+    "report": 21,
+    "signed": 62,
+    "sub": 17,
+    "island": 49,
+    "lens": 2,
+    "focus": 7,
+    "globallens": 8,
+    "climate": 2,
+    "global": 1,
+    "article": 8,
+    "island-in-focus": 1,
+    "island-report": 8,
+    "lime": 1
+  },
+  "articles_with_photo": 337,
+  "unique_photos": 339,
+  "photo_bytes_inside_json_text": 48925476,
+  "photo_bytes_unique_files": 35768640,
+  "breaking_items": 2
+}
