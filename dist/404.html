@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>The Caribbean Ledger</title><meta name="robots" content="noindex"><link rel="canonical" href="https://www.caribbeanledger.com/"><meta http-equiv="refresh" content="0; url=https://www.caribbeanledger.com/"><script>location.replace("https://www.caribbeanledger.com/");</script><style>body{background:#FBF6E9;color:#0F1B2D;font-family:Georgia,serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0}</style><script>(function(){
+ var GA='G-K8WVQGYV3W';
+ window.dataLayer=window.dataLayer||[];
+ window.gtag=function(){dataLayer.push(arguments);};
+ gtag('consent','default',{analytics_storage:'denied'});
+ window.cljLoadAnalytics=function(){
+   if(window.__cljGA) return; window.__cljGA=1;
+   var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+GA; document.head.appendChild(s);
+   gtag('js',new Date()); gtag('config',GA,{anonymize_ip:true});
+ };
+ function get(){ try{ return localStorage.getItem('clj_consent'); }catch(e){ return null; } }
+ function save(v){ try{ localStorage.setItem('clj_consent',v); }catch(e){} }
+ if(get()==='yes') window.cljLoadAnalytics();
+ function banner(){
+   if(get()) return;
+   var b=document.createElement('div'); b.id='clj-consent'; b.setAttribute('role','dialog'); b.setAttribute('aria-label','Cookie choices');
+   b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#FFFFFF;color:#1b1a17;border-top:3px solid #1b1a17;padding:18px 20px;font:15px/1.5 Georgia,"Times New Roman",serif;box-shadow:none';
+   b.innerHTML='<div style="max-width:1100px;margin:0 auto;display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:space-between"><div style="flex:1 1 460px"><p style="margin:0 0 12px">At The Caribbean Ledger, we use cookies to make sure our website works properly, including keeping you signed in. With your permission, we also use cookies to understand how you use our website, so we can improve it and personalize your experience.</p><p style="margin:0 0 12px">You can accept all cookies by clicking on "Accept All Cookies", or reject the optional ones by clicking on "Reject All Cookies". You can change your choice at any time.</p><p style="margin:0;font-size:13px;color:#4A4436">For more information about the cookies on our website and how we use them, please see our <a href="ledger-home.html#privacy" style="color:#1b1a17;text-decoration:underline">Privacy Notice</a>.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button id="clj-no" style="background:#1b1a17;color:#FBF6E9;border:1px solid #1b1a17;border-radius:0;padding:12px 20px;font:600 14px system-ui,Arial,sans-serif;cursor:pointer">Reject All Cookies</button><button id="clj-yes" style="background:#FBF6E9;color:#1b1a17;border:1px solid #1b1a17;border-radius:0;padding:12px 20px;font:600 14px system-ui,Arial,sans-serif;cursor:pointer">Accept All Cookies</button></div></div>';
+   document.body.appendChild(b);
+   document.getElementById('clj-yes').onclick=function(){ save('yes'); window.cljLoadAnalytics(); b.remove(); };
+   document.getElementById('clj-no').onclick=function(){ save('no'); b.remove(); };
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',banner); else banner();
+})();</script></head><body>Taking you to The Caribbean Ledger&hellip;</body></html>

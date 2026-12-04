@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nevis Mango Festival Photo Album | The Caribbean Ledger</title>
+<meta name="description" content="Photos from the Nevis Mango Festival, July 2 to 5, 2026.">
+<style>
+:root{--paper:#FBF6E9;--ink:#1d1b16;--ink2:#4a463c;--gold:#B89849;--gold-d:#8a6d2c;--rule:#d8cfba}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#15130f;--ink:#f3eee2;--ink2:#c9c2b0;--gold:#d2b26a;--gold-d:#e0c283;--rule:#3a3429}}
+:root[data-theme="dark"]{--paper:#15130f;--ink:#f3eee2;--ink2:#c9c2b0;--gold:#d2b26a;--gold-d:#e0c283;--rule:#3a3429}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.top{padding:22px 0 0}
+.back{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:3px}
+.hd{padding:34px 0 22px;border-bottom:2px solid var(--ink);margin-bottom:26px}
+.eb{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-d);margin:0 0 10px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(30px,5vw,50px);line-height:1.08;margin:0 0 12px}
+.dek{font-size:17px;color:var(--ink2);max-width:760px;margin:0}
+.logo{display:block;width:min(420px,70%);margin:0 0 20px}
+.grid{columns:3 280px;column-gap:14px}
+.ph{margin:0 0 14px;break-inside:avoid}
+.ph-a{display:block;border-radius:6px;overflow:hidden;background:var(--rule)}
+.ph img{width:100%;height:auto;display:block;transition:transform .3s}
+.ph-a:hover img{transform:scale(1.02)}
+.note{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin:26px 0 40px}
+.lb{position:fixed;inset:0;background:rgba(10,9,7,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:88vh;border-radius:6px}
+.lb button{position:absolute;top:14px;right:16px;background:none;border:1px solid #d8cfba;color:#fff;font-size:22px;width:44px;height:44px;border-radius:50%;cursor:pointer}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"></head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="nevis-island-page.html">&larr; Back to Nevis</a></div>
+  <header class="hd">
+    <img class="logo" src="img/mango-album-logo.png" alt="Nevis Mango Festival logo">
+    <p class="eb">Photo album &middot; Nevis &middot; July 2 to 5, 2026</p>
+    <h1>The Nevis Mango Festival</h1>
+    <p class="dek">Four days of mango tastings, chef dinners and beach bar events across Nevis. More than 5,000 people came to the 2026 festival, according to Caribbean Journal.</p>
+  </header>
+  <main class="grid">
+<figure class="ph"><a href="img/mango-album-01.jpg" class="ph-a" onclick="mfOpen(this);return false;"><img src="img/mango-album-01.jpg" alt="Festival-goers laughing on the lawn at the Nevis Mango Festival, with the crowd behind them" loading="lazy"></a></figure><figure class="ph"><a href="img/mango-album-02.jpg" class="ph-a" onclick="mfOpen(this);return false;"><img src="img/mango-album-02.jpg" alt="Mango juice served in glasses with fresh mango slices at the Nevis Mango Festival" loading="lazy"></a></figure><figure class="ph"><a href="img/mango-album-03.jpg" class="ph-a" onclick="mfOpen(this);return false;"><img src="img/mango-album-03.jpg" alt="Festival-goers taste-testing mangoes blindfolded at the Nevis Mango Festival" loading="lazy"></a></figure><figure class="ph"><a href="img/mango-album-04.jpg" class="ph-a" onclick="mfOpen(this);return false;"><img src="img/mango-album-04.jpg" alt="A host holding up mangoes to the crowd at a Nevis Mango Festival stall" loading="lazy"></a></figure><figure class="ph"><a href="img/mango-album-05.jpg" class="ph-a" onclick="mfOpen(this);return false;"><img src="img/mango-album-05.jpg" alt="Mango cocktails garnished with mango and sugar rims" loading="lazy"></a></figure><figure class="ph"><a href="img/mango-album-06.jpg" class="ph-a" onclick="mfOpen(this);return false;"><img src="img/mango-album-06.jpg" alt="Two visitors enjoying mango treats at the Nevis Mango Festival" loading="lazy"></a></figure><figure class="ph"><a href="img/mango-album-08.jpg" class="ph-a" onclick="mfOpen(this);return false;"><img src="img/mango-album-08.jpg" alt="Festival-goers eating mango treats at the Nevis Mango Festival" loading="lazy"></a></figure>
+  </main>
+</div>
+<div class="lb" id="mfLb" onclick="mfClose()"><button aria-label="Close" onclick="mfClose()">&times;</button><img id="mfImg" alt=""></div>
+<script>
+function mfOpen(a){var l=document.getElementById('mfLb');document.getElementById('mfImg').src=a.getAttribute('href');document.getElementById('mfImg').alt=a.querySelector('img').alt;l.classList.add('on');}
+function mfClose(){document.getElementById('mfLb').classList.remove('on');}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')mfClose();});
+</script>
+</body>
+</html>

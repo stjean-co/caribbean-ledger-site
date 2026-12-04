@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Travel insurance | The Caribbean Ledger</title>
+<meta name="description" content="Travel insurance for Caribbean travellers. Choose a single trip or an annual plan, pick your age band, and get your exact quote in minutes.">
+<link rel="canonical" href="https://www.caribbeanledger.com/insurance/travel-insurance.html">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FBF6E9;--card:#FFFDF7;--ink:#1b1a17;--ink2:#4a4538;--navy:#0B2545;--gold:#B89849;--gold-d:#8a6d2b;--rule:#E4DCC6;--ok:#177a4c}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--navy)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+/* header */
+.top{border-bottom:1px solid var(--rule);background:var(--paper);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand svg{width:44px;height:44px;flex:0 0 44px}
+.brand b{font-family:Fraunces,Georgia,serif;font-size:15px;letter-spacing:.04em;display:block;line-height:1.1}
+.brand small{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d)}
+.top a.home{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);text-decoration:none}
+/* hero */
+.hero{padding:44px 0 26px}
+.eb{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);margin:0 0 12px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.01em;margin:0 0 14px;color:var(--navy)}
+.lede{font-size:clamp(16px,2vw,18px);color:var(--ink2);max-width:640px;margin:0}
+/* sections */
+.step{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:22px 22px 24px;margin:18px 0;box-shadow:0 6px 18px rgba(11,37,69,.06)}
+.step h2{font-family:Fraunces,Georgia,serif;font-size:21px;margin:0 0 4px;color:var(--navy)}
+.step .sub{font-size:14px;color:var(--ink2);margin:0 0 16px}
+.num{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;color:var(--gold-d);letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{position:relative;display:block;border:1.5px solid var(--rule);border-radius:12px;padding:16px 16px 15px;cursor:pointer;background:#fff;transition:border-color .15s,box-shadow .15s}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .t{font-weight:800;font-size:16px;color:var(--ink);display:block;margin-bottom:4px}
+.opt .d{font-size:14px;color:var(--ink2);display:block}
+.opt:has(input:checked){border-color:var(--navy);box-shadow:0 0 0 3px rgba(11,37,69,.10)}
+.opt:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+.deduct{display:none;margin-top:14px;padding-top:14px;border-top:1px dashed var(--rule)}
+.deduct.on{display:block}
+.deduct .lab{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d);margin:0 0 8px;display:block}
+.check{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--rule);border-radius:12px;padding:14px 16px;background:#fff;cursor:pointer}
+.check input{margin-top:4px;width:18px;height:18px;accent-color:var(--navy);flex:0 0 18px}
+.check .t{font-weight:700;display:block}
+.check .d{font-size:14px;color:var(--ink2);display:block}
+/* summary and cta */
+.sum{margin-top:18px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--navy);color:#FBF6E9;border-radius:14px;padding:20px 22px}
+.sum .yours{font-size:15px;line-height:1.5;margin:0;max-width:600px}
+.sum .yours b{color:#E7C873}
+.btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:800;font-size:15px;padding:13px 22px;border-radius:10px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#cfae5e}
+.note{font-size:13px;color:var(--ink2);margin:10px 2px 0}
+/* qr */
+.qrcard{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:14px;padding:20px}
+.qrcard .qr{width:172px;height:172px;padding:8px;background:#fff;border:1px solid var(--rule);border-radius:10px}
+.qrcard .qr svg{width:100%;height:100%;display:block}
+.qrcard h3{font-family:Fraunces,Georgia,serif;font-size:20px;margin:0 0 6px;color:var(--navy)}
+.qrcard p{margin:0 0 6px;color:var(--ink2);font-size:15px}
+.qrcard code{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--navy)}
+/* why */
+.why{background:transparent;border-left:3px solid var(--gold);padding:4px 0 4px 16px;margin:24px 0}
+.why h2{font-family:Fraunces,Georgia,serif;font-size:19px;margin:0 0 6px;color:var(--navy)}
+.why p{margin:0 0 8px;color:var(--ink2);font-size:15px}
+.legal{font-size:12.5px;color:#6b6556;border-top:1px solid var(--rule);margin-top:28px;padding:18px 0 40px}
+.legal p{margin:0 0 8px}
+footer{font-size:12.5px;color:#6b6556;text-align:center;padding:0 0 36px}
+@media (max-width:720px){
+  .opts{grid-template-columns:1fr}
+  .qrcard{grid-template-columns:1fr;justify-items:start}
+  .sum{flex-direction:column;align-items:flex-start}
+  .btn{width:100%;text-align:center;white-space:normal}
+  .top a.home{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="The Caribbean Ledger home">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><path id="tp-t" d="M28,100 a72,72 0 0 1 144,0"/><path id="tp-b" d="M40,104 a60,60 0 0 0 120,0"/></defs><circle cx="100" cy="100" r="96" fill="#1b1a17"/><circle cx="100" cy="100" r="90" fill="none" stroke="#B89849" stroke-width="2"/><circle cx="100" cy="100" r="82" fill="none" stroke="#1b1a17" stroke-width="0.7" opacity="0.5"/><text fill="#F9F4E8" font-family="'JetBrains Mono',monospace" font-size="13.5" letter-spacing="2.3" font-weight="600"><textPath href="#tp-t" startOffset="50%" text-anchor="middle">THE CARIBBEAN LEDGER</textPath></text><text fill="#F9F4E8" font-family="'JetBrains Mono',monospace" font-size="12" letter-spacing="3.2" font-weight="600"><textPath href="#tp-b" startOffset="50%" text-anchor="middle">EST · 2026</textPath></text><text x="100" y="120" fill="#B89849" font-family="'Fraunces',serif" font-weight="900" font-size="56" text-anchor="middle" letter-spacing="-3">TCL</text></svg>
+      <span><b>THE CARIBBEAN LEDGER</b><small>Travel insurance</small></span>
+    </a>
+    <a class="home" href="/">&larr; Back to the Ledger</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eb">Travel insurance &middot; Caribbean travellers</p>
+    <h1>Travel insurance in three choices.</h1>
+    <p class="lede">Pick your plan, tell us who is travelling, and tick business travel if it applies. Then get your exact quote from our insurer partner. No long forms, no hidden steps.</p>
+  </section>
+
+  <!-- Step 1: plan -->
+  <section class="step" aria-labelledby="s1">
+    <span class="num">Step 1 of 3</span>
+    <h2 id="s1">What kind of plan do you need?</h2>
+    <p class="sub">Two plans only. Choose the one that matches how you travel.</p>
+    <div class="opts" role="radiogroup" aria-label="Plan">
+      <label class="opt"><input type="radio" name="plan" value="Single trip" checked>
+        <span class="t">Single trip</span>
+        <span class="d">One holiday or one trip, from departure to return.</span></label>
+      <label class="opt"><input type="radio" name="plan" value="Annual plan">
+        <span class="t">Annual plan</span>
+        <span class="d">Covers up to 5 trips or holidays in a policy year. One policy, many trips.</span></label>
+    </div>
+  </section>
+
+  <!-- Step 2: who is travelling -->
+  <section class="step" aria-labelledby="s2">
+    <span class="num">Step 2 of 3</span>
+    <h2 id="s2">Who is travelling?</h2>
+    <p class="sub">Travellers aged 70 and over have their own choice of deductible, which sets the premium.</p>
+    <div class="opts" role="radiogroup" aria-label="Age band">
+      <label class="opt"><input type="radio" name="age" value="Under 70" checked>
+        <span class="t">Under 70</span>
+        <span class="d">Standard cover at the standard premium.</span></label>
+      <label class="opt"><input type="radio" name="age" value="70 and over">
+        <span class="t">70 and over</span>
+        <span class="d">Cover is available. Premiums are higher, so choose your deductible below.</span></label>
+    </div>
+    <div class="deduct" id="deduct">
+      <span class="lab">Deductible for travellers 70 and over</span>
+      <div class="opts" role="radiogroup" aria-label="Deductible">
+        <label class="opt"><input type="radio" name="ded" value="Standard deductible" checked>
+          <span class="t">Standard deductible</span>
+          <span class="d">Lower amount you pay on a claim. Premium is higher.</span></label>
+        <label class="opt"><input type="radio" name="ded" value="Higher deductible">
+          <span class="t">Higher deductible</span>
+          <span class="d">You pay more on a claim. Premium is lower.</span></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 3: business or private -->
+  <section class="step" aria-labelledby="s3">
+    <span class="num">Step 3 of 3</span>
+    <h2 id="s3">Is any of this travel for work?</h2>
+    <p class="sub">One policy covers private and business travel. There is no second product to buy.</p>
+    <label class="check"><input type="checkbox" id="biz">
+      <span><span class="t">This trip includes business travel</span>
+      <span class="d">Tick if any part of the trip is for work. Your quote will confirm business travel is included.</span></span></label>
+  </section>
+
+  <!-- Summary and handoff -->
+  <section class="sum" aria-label="Your choice">
+    <p class="yours" id="yours">Your choice: <b>Single trip</b>, <b>under 70</b>, private travel. Get your exact quote with our insurer partner.</p>
+    <a class="btn" id="go" href="https://www.nagico.com/" target="_blank" rel="noopener">Get my quote</a>
+  </section>
+  <p class="note">You complete the quote and purchase with our insurer partner. The Ledger does not take your payment details.</p>
+
+  <!-- Why one policy -->
+  <aside class="why">
+    <h2>Why one policy for private and business travel</h2>
+    <p>Most Caribbean travellers mix the two: a conference trip with a few days of holiday, or a family visit with a meeting in between. Two separate products make people guess which one applies, and many buy the wrong one. One policy with a single business tick keeps the choice simple and makes sure work travel is not left uncovered.</p>
+  </aside>
+
+  <!-- QR -->
+  <section class="qrcard" aria-label="QR code">
+    <div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges" role="img" focusable="false" aria-label="QR code to the Ledger travel insurance page"><rect width="41" height="41" fill="#fff"/><g fill="#0B2545"><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="15" y="2" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="20" y="2" width="1" height="1"/><rect x="21" y="2" width="1" height="1"/><rect x="23" y="2" width="1" height="1"/><rect x="25" y="2" width="1" height="1"/><rect x="26" y="2" width="1" height="1"/><rect x="28" y="2" width="1" height="1"/><rect x="30" y="2" width="1" height="1"/><rect x="32" y="2" width="1" height="1"/><rect x="33" y="2" width="1" height="1"/><rect x="34" y="2" width="1" height="1"/><rect x="35" y="2" width="1" height="1"/><rect x="36" y="2" width="1" height="1"/><rect x="37" y="2" width="1" height="1"/><rect x="38" y="2" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="15" y="3" width="1" height="1"/><rect x="19" y="3" width="1" height="1"/><rect x="22" y="3" width="1" height="1"/><rect x="23" y="3" width="1" height="1"/><rect x="24" y="3" width="1" height="1"/><rect x="27" y="3" width="1" height="1"/><rect x="28" y="3" width="1" height="1"/><rect x="30" y="3" width="1" height="1"/><rect x="32" y="3" width="1" height="1"/><rect x="38" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="13" y="4" width="1" height="1"/><rect x="14" y="4" width="1" height="1"/><rect x="17" y="4" width="1" height="1"/><rect x="18" y="4" width="1" height="1"/><rect x="20" y="4" width="1" height="1"/><rect x="22" y="4" width="1" height="1"/><rect x="23" y="4" width="1" height="1"/><rect x="26" y="4" width="1" height="1"/><rect x="27" y="4" width="1" height="1"/><rect x="28" y="4" width="1" height="1"/><rect x="29" y="4" width="1" height="1"/><rect x="32" y="4" width="1" height="1"/><rect x="34" y="4" width="1" height="1"/><rect x="35" y="4" width="1" height="1"/><rect x="36" y="4" width="1" height="1"/><rect x="38" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="14" y="5" width="1" height="1"/><rect x="15" y="5" width="1" height="1"/><rect x="17" y="5" width="1" height="1"/><rect x="19" y="5" width="1" height="1"/><rect x="21" y="5" width="1" height="1"/><rect x="22" y="5" width="1" height="1"/><rect x="23" y="5" width="1" height="1"/><rect x="26" y="5" width="1" height="1"/><rect x="27" y="5" width="1" height="1"/><rect x="30" y="5" width="1" height="1"/><rect x="32" y="5" width="1" height="1"/><rect x="34" y="5" width="1" height="1"/><rect x="35" y="5" width="1" height="1"/><rect x="36" y="5" width="1" height="1"/><rect x="38" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="12" y="6" width="1" height="1"/><rect x="14" y="6" width="1" height="1"/><rect x="15" y="6" width="1" height="1"/><rect x="18" y="6" width="1" height="1"/><rect x="19" y="6" width="1" height="1"/><rect x="21" y="6" width="1" height="1"/><rect x="27" y="6" width="1" height="1"/><rect x="28" y="6" width="1" height="1"/><rect x="30" y="6" width="1" height="1"/><rect x="32" y="6" width="1" height="1"/><rect x="34" y="6" width="1" height="1"/><rect x="35" y="6" width="1" height="1"/><rect x="36" y="6" width="1" height="1"/><rect x="38" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="14" y="7" width="1" height="1"/><rect x="15" y="7" width="1" height="1"/><rect x="16" y="7" width="1" height="1"/><rect x="17" y="7" width="1" height="1"/><rect x="19" y="7" width="1" height="1"/><rect x="20" y="7" width="1" height="1"/><rect x="22" y="7" width="1" height="1"/><rect x="23" y="7" width="1" height="1"/><rect x="25" y="7" width="1" height="1"/><rect x="26" y="7" width="1" height="1"/><rect x="27" y="7" width="1" height="1"/><rect x="28" y="7" width="1" height="1"/><rect x="30" y="7" width="1" height="1"/><rect x="32" y="7" width="1" height="1"/><rect x="38" y="7" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="12" y="8" width="1" height="1"/><rect x="14" y="8" width="1" height="1"/><rect x="16" y="8" width="1" height="1"/><rect x="18" y="8" width="1" height="1"/><rect x="20" y="8" width="1" height="1"/><rect x="22" y="8" width="1" height="1"/><rect x="24" y="8" width="1" height="1"/><rect x="26" y="8" width="1" height="1"/><rect x="28" y="8" width="1" height="1"/><rect x="30" y="8" width="1" height="1"/><rect x="32" y="8" width="1" height="1"/><rect x="33" y="8" width="1" height="1"/><rect x="34" y="8" width="1" height="1"/><rect x="35" y="8" width="1" height="1"/><rect x="36" y="8" width="1" height="1"/><rect x="37" y="8" width="1" height="1"/><rect x="38" y="8" width="1" height="1"/><rect x="11" y="9" width="1" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="15" y="9" width="1" height="1"/><rect x="16" y="9" width="1" height="1"/><rect x="17" y="9" width="1" height="1"/><rect x="18" y="9" width="1" height="1"/><rect x="21" y="9" width="1" height="1"/><rect x="22" y="9" width="1" height="1"/><rect x="23" y="9" width="1" height="1"/><rect x="27" y="9" width="1" height="1"/><rect x="28" y="9" width="1" height="1"/><rect x="29" y="9" width="1" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="7" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="9" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="11" y="10" width="1" height="1"/><rect x="12" y="10" width="1" height="1"/><rect x="13" y="10" width="1" height="1"/><rect x="14" y="10" width="1" height="1"/><rect x="16" y="10" width="1" height="1"/><rect x="17" y="10" width="1" height="1"/><rect x="18" y="10" width="1" height="1"/><rect x="20" y="10" width="1" height="1"/><rect x="22" y="10" width="1" height="1"/><rect x="23" y="10" width="1" height="1"/><rect x="26" y="10" width="1" height="1"/><rect x="28" y="10" width="1" height="1"/><rect x="29" y="10" width="1" height="1"/><rect x="30" y="10" width="1" height="1"/><rect x="31" y="10" width="1" height="1"/><rect x="34" y="10" width="1" height="1"/><rect x="36" y="10" width="1" height="1"/><rect x="37" y="10" width="1" height="1"/><rect x="38" y="10" width="1" height="1"/><rect x="2" y="11" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="5" y="11" width="1" height="1"/><rect x="7" y="11" width="1" height="1"/><rect x="10" y="11" width="1" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="14" y="11" width="1" height="1"/><rect x="15" y="11" width="1" height="1"/><rect x="16" y="11" width="1" height="1"/><rect x="22" y="11" width="1" height="1"/><rect x="24" y="11" width="1" height="1"/><rect x="28" y="11" width="1" height="1"/><rect x="29" y="11" width="1" height="1"/><rect x="31" y="11" width="1" height="1"/><rect x="33" y="11" width="1" height="1"/><rect x="34" y="11" width="1" height="1"/><rect x="36" y="11" width="1" height="1"/><rect x="37" y="11" width="1" height="1"/><rect x="3" y="12" width="1" height="1"/><rect x="7" y="12" width="1" height="1"/><rect x="8" y="12" width="1" height="1"/><rect x="9" y="12" width="1" height="1"/><rect x="13" y="12" width="1" height="1"/><rect x="14" y="12" width="1" height="1"/><rect x="16" y="12" width="1" height="1"/><rect x="20" y="12" width="1" height="1"/><rect x="23" y="12" width="1" height="1"/><rect x="24" y="12" width="1" height="1"/><rect x="26" y="12" width="1" height="1"/><rect x="27" y="12" width="1" height="1"/><rect x="28" y="12" width="1" height="1"/><rect x="29" y="12" width="1" height="1"/><rect x="30" y="12" width="1" height="1"/><rect x="32" y="12" width="1" height="1"/><rect x="38" y="12" width="1" height="1"/><rect x="4" y="13" width="1" height="1"/><rect x="5" y="13" width="1" height="1"/><rect x="10" y="13" width="1" height="1"/><rect x="11" y="13" width="1" height="1"/><rect x="13" y="13" width="1" height="1"/><rect x="15" y="13" width="1" height="1"/><rect x="17" y="13" width="1" height="1"/><rect x="19" y="13" width="1" height="1"/><rect x="29" y="13" width="1" height="1"/><rect x="30" y="13" width="1" height="1"/><rect x="33" y="13" width="1" height="1"/><rect x="34" y="13" width="1" height="1"/><rect x="35" y="13" width="1" height="1"/><rect x="36" y="13" width="1" height="1"/><rect x="37" y="13" width="1" height="1"/><rect x="38" y="13" width="1" height="1"/><rect x="4" y="14" width="1" height="1"/><rect x="5" y="14" width="1" height="1"/><rect x="6" y="14" width="1" height="1"/><rect x="8" y="14" width="1" height="1"/><rect x="9" y="14" width="1" height="1"/><rect x="11" y="14" width="1" height="1"/><rect x="12" y="14" width="1" height="1"/><rect x="18" y="14" width="1" height="1"/><rect x="21" y="14" width="1" height="1"/><rect x="22" y="14" width="1" height="1"/><rect x="26" y="14" width="1" height="1"/><rect x="29" y="14" width="1" height="1"/><rect x="32" y="14" width="1" height="1"/><rect x="38" y="14" width="1" height="1"/><rect x="3" y="15" width="1" height="1"/><rect x="7" y="15" width="1" height="1"/><rect x="9" y="15" width="1" height="1"/><rect x="10" y="15" width="1" height="1"/><rect x="11" y="15" width="1" height="1"/><rect x="13" y="15" width="1" height="1"/><rect x="16" y="15" width="1" height="1"/><rect x="17" y="15" width="1" height="1"/><rect x="19" y="15" width="1" height="1"/><rect x="24" y="15" width="1" height="1"/><rect x="25" y="15" width="1" height="1"/><rect x="28" y="15" width="1" height="1"/><rect x="29" y="15" width="1" height="1"/><rect x="30" y="15" width="1" height="1"/><rect x="31" y="15" width="1" height="1"/><rect x="34" y="15" width="1" height="1"/><rect x="35" y="15" width="1" height="1"/><rect x="3" y="16" width="1" height="1"/><rect x="5" y="16" width="1" height="1"/><rect x="6" y="16" width="1" height="1"/><rect x="7" y="16" width="1" height="1"/><rect x="8" y="16" width="1" height="1"/><rect x="11" y="16" width="1" height="1"/><rect x="13" y="16" width="1" height="1"/><rect x="15" y="16" width="1" height="1"/><rect x="16" y="16" width="1" height="1"/><rect x="17" y="16" width="1" height="1"/><rect x="19" y="16" width="1" height="1"/><rect x="21" y="16" width="1" height="1"/><rect x="22" y="16" width="1" height="1"/><rect x="23" y="16" width="1" height="1"/><rect x="24" y="16" width="1" height="1"/><rect x="27" y="16" width="1" height="1"/><rect x="29" y="16" width="1" height="1"/><rect x="32" y="16" width="1" height="1"/><rect x="34" y="16" width="1" height="1"/><rect x="35" y="16" width="1" height="1"/><rect x="36" y="16" width="1" height="1"/><rect x="37" y="16" width="1" height="1"/><rect x="38" y="16" width="1" height="1"/><rect x="2" y="17" width="1" height="1"/><rect x="3" y="17" width="1" height="1"/><rect x="4" y="17" width="1" height="1"/><rect x="5" y="17" width="1" height="1"/><rect x="10" y="17" width="1" height="1"/><rect x="14" y="17" width="1" height="1"/><rect x="15" y="17" width="1" height="1"/><rect x="19" y="17" width="1" height="1"/><rect x="20" y="17" width="1" height="1"/><rect x="21" y="17" width="1" height="1"/><rect x="28" y="17" width="1" height="1"/><rect x="30" y="17" width="1" height="1"/><rect x="31" y="17" width="1" height="1"/><rect x="33" y="17" width="1" height="1"/><rect x="35" y="17" width="1" height="1"/><rect x="36" y="17" width="1" height="1"/><rect x="2" y="18" width="1" height="1"/><rect x="3" y="18" width="1" height="1"/><rect x="8" y="18" width="1" height="1"/><rect x="9" y="18" width="1" height="1"/><rect x="10" y="18" width="1" height="1"/><rect x="11" y="18" width="1" height="1"/><rect x="12" y="18" width="1" height="1"/><rect x="13" y="18" width="1" height="1"/><rect x="16" y="18" width="1" height="1"/><rect x="17" y="18" width="1" height="1"/><rect x="18" y="18" width="1" height="1"/><rect x="19" y="18" width="1" height="1"/><rect x="21" y="18" width="1" height="1"/><rect x="22" y="18" width="1" height="1"/><rect x="23" y="18" width="1" height="1"/><rect x="25" y="18" width="1" height="1"/><rect x="27" y="18" width="1" height="1"/><rect x="29" y="18" width="1" height="1"/><rect x="32" y="18" width="1" height="1"/><rect x="36" y="18" width="1" height="1"/><rect x="37" y="18" width="1" height="1"/><rect x="38" y="18" width="1" height="1"/><rect x="4" y="19" width="1" height="1"/><rect x="5" y="19" width="1" height="1"/><rect x="6" y="19" width="1" height="1"/><rect x="12" y="19" width="1" height="1"/><rect x="14" y="19" width="1" height="1"/><rect x="18" y="19" width="1" height="1"/><rect x="19" y="19" width="1" height="1"/><rect x="20" y="19" width="1" height="1"/><rect x="22" y="19" width="1" height="1"/><rect x="25" y="19" width="1" height="1"/><rect x="26" y="19" width="1" height="1"/><rect x="28" y="19" width="1" height="1"/><rect x="29" y="19" width="1" height="1"/><rect x="33" y="19" width="1" height="1"/><rect x="35" y="19" width="1" height="1"/><rect x="36" y="19" width="1" height="1"/><rect x="4" y="20" width="1" height="1"/><rect x="6" y="20" width="1" height="1"/><rect x="7" y="20" width="1" height="1"/><rect x="8" y="20" width="1" height="1"/><rect x="9" y="20" width="1" height="1"/><rect x="10" y="20" width="1" height="1"/><rect x="11" y="20" width="1" height="1"/><rect x="12" y="20" width="1" height="1"/><rect x="14" y="20" width="1" height="1"/><rect x="15" y="20" width="1" height="1"/><rect x="17" y="20" width="1" height="1"/><rect x="19" y="20" width="1" height="1"/><rect x="22" y="20" width="1" height="1"/><rect x="24" y="20" width="1" height="1"/><rect x="25" y="20" width="1" height="1"/><rect x="28" y="20" width="1" height="1"/><rect x="29" y="20" width="1" height="1"/><rect x="30" y="20" width="1" height="1"/><rect x="32" y="20" width="1" height="1"/><rect x="34" y="20" width="1" height="1"/><rect x="35" y="20" width="1" height="1"/><rect x="38" y="20" width="1" height="1"/><rect x="2" y="21" width="1" height="1"/><rect x="4" y="21" width="1" height="1"/><rect x="5" y="21" width="1" height="1"/><rect x="11" y="21" width="1" height="1"/><rect x="13" y="21" width="1" height="1"/><rect x="14" y="21" width="1" height="1"/><rect x="15" y="21" width="1" height="1"/><rect x="16" y="21" width="1" height="1"/><rect x="26" y="21" width="1" height="1"/><rect x="27" y="21" width="1" height="1"/><rect x="28" y="21" width="1" height="1"/><rect x="29" y="21" width="1" height="1"/><rect x="30" y="21" width="1" height="1"/><rect x="31" y="21" width="1" height="1"/><rect x="33" y="21" width="1" height="1"/><rect x="35" y="21" width="1" height="1"/><rect x="38" y="21" width="1" height="1"/><rect x="2" y="22" width="1" height="1"/><rect x="3" y="22" width="1" height="1"/><rect x="5" y="22" width="1" height="1"/><rect x="7" y="22" width="1" height="1"/><rect x="8" y="22" width="1" height="1"/><rect x="10" y="22" width="1" height="1"/><rect x="11" y="22" width="1" height="1"/><rect x="15" y="22" width="1" height="1"/><rect x="17" y="22" width="1" height="1"/><rect x="18" y="22" width="1" height="1"/><rect x="19" y="22" width="1" height="1"/><rect x="24" y="22" width="1" height="1"/><rect x="26" y="22" width="1" height="1"/><rect x="28" y="22" width="1" height="1"/><rect x="30" y="22" width="1" height="1"/><rect x="31" y="22" width="1" height="1"/><rect x="32" y="22" width="1" height="1"/><rect x="33" y="22" width="1" height="1"/><rect x="34" y="22" width="1" height="1"/><rect x="35" y="22" width="1" height="1"/><rect x="4" y="23" width="1" height="1"/><rect x="6" y="23" width="1" height="1"/><rect x="12" y="23" width="1" height="1"/><rect x="13" y="23" width="1" height="1"/><rect x="14" y="23" width="1" height="1"/><rect x="17" y="23" width="1" height="1"/><rect x="21" y="23" width="1" height="1"/><rect x="22" y="23" width="1" height="1"/><rect x="23" y="23" width="1" height="1"/><rect x="24" y="23" width="1" height="1"/><rect x="25" y="23" width="1" height="1"/><rect x="28" y="23" width="1" height="1"/><rect x="29" y="23" width="1" height="1"/><rect x="31" y="23" width="1" height="1"/><rect x="34" y="23" width="1" height="1"/><rect x="36" y="23" width="1" height="1"/><rect x="37" y="23" width="1" height="1"/><rect x="5" y="24" width="1" height="1"/><rect x="6" y="24" width="1" height="1"/><rect x="8" y="24" width="1" height="1"/><rect x="9" y="24" width="1" height="1"/><rect x="10" y="24" width="1" height="1"/><rect x="12" y="24" width="1" height="1"/><rect x="14" y="24" width="1" height="1"/><rect x="15" y="24" width="1" height="1"/><rect x="16" y="24" width="1" height="1"/><rect x="17" y="24" width="1" height="1"/><rect x="18" y="24" width="1" height="1"/><rect x="19" y="24" width="1" height="1"/><rect x="20" y="24" width="1" height="1"/><rect x="24" y="24" width="1" height="1"/><rect x="25" y="24" width="1" height="1"/><rect x="26" y="24" width="1" height="1"/><rect x="29" y="24" width="1" height="1"/><rect x="30" y="24" width="1" height="1"/><rect x="32" y="24" width="1" height="1"/><rect x="33" y="24" width="1" height="1"/><rect x="35" y="24" width="1" height="1"/><rect x="38" y="24" width="1" height="1"/><rect x="2" y="25" width="1" height="1"/><rect x="4" y="25" width="1" height="1"/><rect x="7" y="25" width="1" height="1"/><rect x="9" y="25" width="1" height="1"/><rect x="10" y="25" width="1" height="1"/><rect x="13" y="25" width="1" height="1"/><rect x="17" y="25" width="1" height="1"/><rect x="18" y="25" width="1" height="1"/><rect x="19" y="25" width="1" height="1"/><rect x="22" y="25" width="1" height="1"/><rect x="23" y="25" width="1" height="1"/><rect x="24" y="25" width="1" height="1"/><rect x="25" y="25" width="1" height="1"/><rect x="29" y="25" width="1" height="1"/><rect x="30" y="25" width="1" height="1"/><rect x="32" y="25" width="1" height="1"/><rect x="33" y="25" width="1" height="1"/><rect x="34" y="25" width="1" height="1"/><rect x="35" y="25" width="1" height="1"/><rect x="36" y="25" width="1" height="1"/><rect x="37" y="25" width="1" height="1"/><rect x="38" y="25" width="1" height="1"/><rect x="2" y="26" width="1" height="1"/><rect x="4" y="26" width="1" height="1"/><rect x="5" y="26" width="1" height="1"/><rect x="6" y="26" width="1" height="1"/><rect x="8" y="26" width="1" height="1"/><rect x="10" y="26" width="1" height="1"/><rect x="11" y="26" width="1" height="1"/><rect x="14" y="26" width="1" height="1"/><rect x="16" y="26" width="1" height="1"/><rect x="17" y="26" width="1" height="1"/><rect x="18" y="26" width="1" height="1"/><rect x="19" y="26" width="1" height="1"/><rect x="20" y="26" width="1" height="1"/><rect x="23" y="26" width="1" height="1"/><rect x="26" y="26" width="1" height="1"/><rect x="29" y="26" width="1" height="1"/><rect x="30" y="26" width="1" height="1"/><rect x="32" y="26" width="1" height="1"/><rect x="33" y="26" width="1" height="1"/><rect x="38" y="26" width="1" height="1"/><rect x="2" y="27" width="1" height="1"/><rect x="3" y="27" width="1" height="1"/><rect x="5" y="27" width="1" height="1"/><rect x="6" y="27" width="1" height="1"/><rect x="9" y="27" width="1" height="1"/><rect x="11" y="27" width="1" height="1"/><rect x="12" y="27" width="1" height="1"/><rect x="13" y="27" width="1" height="1"/><rect x="15" y="27" width="1" height="1"/><rect x="16" y="27" width="1" height="1"/><rect x="18" y="27" width="1" height="1"/><rect x="21" y="27" width="1" height="1"/><rect x="22" y="27" width="1" height="1"/><rect x="23" y="27" width="1" height="1"/><rect x="27" y="27" width="1" height="1"/><rect x="28" y="27" width="1" height="1"/><rect x="29" y="27" width="1" height="1"/><rect x="30" y="27" width="1" height="1"/><rect x="31" y="27" width="1" height="1"/><rect x="34" y="27" width="1" height="1"/><rect x="35" y="27" width="1" height="1"/><rect x="2" y="28" width="1" height="1"/><rect x="3" y="28" width="1" height="1"/><rect x="4" y="28" width="1" height="1"/><rect x="5" y="28" width="1" height="1"/><rect x="7" y="28" width="1" height="1"/><rect x="8" y="28" width="1" height="1"/><rect x="11" y="28" width="1" height="1"/><rect x="12" y="28" width="1" height="1"/><rect x="13" y="28" width="1" height="1"/><rect x="18" y="28" width="1" height="1"/><rect x="19" y="28" width="1" height="1"/><rect x="20" y="28" width="1" height="1"/><rect x="21" y="28" width="1" height="1"/><rect x="22" y="28" width="1" height="1"/><rect x="25" y="28" width="1" height="1"/><rect x="26" y="28" width="1" height="1"/><rect x="27" y="28" width="1" height="1"/><rect x="28" y="28" width="1" height="1"/><rect x="29" y="28" width="1" height="1"/><rect x="31" y="28" width="1" height="1"/><rect x="32" y="28" width="1" height="1"/><rect x="36" y="28" width="1" height="1"/><rect x="37" y="28" width="1" height="1"/><rect x="38" y="28" width="1" height="1"/><rect x="2" y="29" width="1" height="1"/><rect x="4" y="29" width="1" height="1"/><rect x="6" y="29" width="1" height="1"/><rect x="7" y="29" width="1" height="1"/><rect x="10" y="29" width="1" height="1"/><rect x="12" y="29" width="1" height="1"/><rect x="15" y="29" width="1" height="1"/><rect x="17" y="29" width="1" height="1"/><rect x="20" y="29" width="1" height="1"/><rect x="22" y="29" width="1" height="1"/><rect x="24" y="29" width="1" height="1"/><rect x="25" y="29" width="1" height="1"/><rect x="30" y="29" width="1" height="1"/><rect x="31" y="29" width="1" height="1"/><rect x="33" y="29" width="1" height="1"/><rect x="35" y="29" width="1" height="1"/><rect x="36" y="29" width="1" height="1"/><rect x="37" y="29" width="1" height="1"/><rect x="2" y="30" width="1" height="1"/><rect x="4" y="30" width="1" height="1"/><rect x="6" y="30" width="1" height="1"/><rect x="8" y="30" width="1" height="1"/><rect x="9" y="30" width="1" height="1"/><rect x="11" y="30" width="1" height="1"/><rect x="12" y="30" width="1" height="1"/><rect x="13" y="30" width="1" height="1"/><rect x="14" y="30" width="1" height="1"/><rect x="15" y="30" width="1" height="1"/><rect x="16" y="30" width="1" height="1"/><rect x="22" y="30" width="1" height="1"/><rect x="24" y="30" width="1" height="1"/><rect x="26" y="30" width="1" height="1"/><rect x="27" y="30" width="1" height="1"/><rect x="29" y="30" width="1" height="1"/><rect x="30" y="30" width="1" height="1"/><rect x="31" y="30" width="1" height="1"/><rect x="32" y="30" width="1" height="1"/><rect x="33" y="30" width="1" height="1"/><rect x="34" y="30" width="1" height="1"/><rect x="35" y="30" width="1" height="1"/><rect x="36" y="30" width="1" height="1"/><rect x="10" y="31" width="1" height="1"/><rect x="14" y="31" width="1" height="1"/><rect x="17" y="31" width="1" height="1"/><rect x="20" y="31" width="1" height="1"/><rect x="21" y="31" width="1" height="1"/><rect x="22" y="31" width="1" height="1"/><rect x="24" y="31" width="1" height="1"/><rect x="27" y="31" width="1" height="1"/><rect x="30" y="31" width="1" height="1"/><rect x="34" y="31" width="1" height="1"/><rect x="36" y="31" width="1" height="1"/><rect x="2" y="32" width="1" height="1"/><rect x="3" y="32" width="1" height="1"/><rect x="4" y="32" width="1" height="1"/><rect x="5" y="32" width="1" height="1"/><rect x="6" y="32" width="1" height="1"/><rect x="7" y="32" width="1" height="1"/><rect x="8" y="32" width="1" height="1"/><rect x="10" y="32" width="1" height="1"/><rect x="12" y="32" width="1" height="1"/><rect x="17" y="32" width="1" height="1"/><rect x="18" y="32" width="1" height="1"/><rect x="21" y="32" width="1" height="1"/><rect x="23" y="32" width="1" height="1"/><rect x="24" y="32" width="1" height="1"/><rect x="25" y="32" width="1" height="1"/><rect x="26" y="32" width="1" height="1"/><rect x="27" y="32" width="1" height="1"/><rect x="30" y="32" width="1" height="1"/><rect x="32" y="32" width="1" height="1"/><rect x="34" y="32" width="1" height="1"/><rect x="38" y="32" width="1" height="1"/><rect x="2" y="33" width="1" height="1"/><rect x="8" y="33" width="1" height="1"/><rect x="10" y="33" width="1" height="1"/><rect x="11" y="33" width="1" height="1"/><rect x="12" y="33" width="1" height="1"/><rect x="16" y="33" width="1" height="1"/><rect x="17" y="33" width="1" height="1"/><rect x="18" y="33" width="1" height="1"/><rect x="19" y="33" width="1" height="1"/><rect x="20" y="33" width="1" height="1"/><rect x="24" y="33" width="1" height="1"/><rect x="25" y="33" width="1" height="1"/><rect x="27" y="33" width="1" height="1"/><rect x="29" y="33" width="1" height="1"/><rect x="30" y="33" width="1" height="1"/><rect x="34" y="33" width="1" height="1"/><rect x="37" y="33" width="1" height="1"/><rect x="2" y="34" width="1" height="1"/><rect x="4" y="34" width="1" height="1"/><rect x="5" y="34" width="1" height="1"/><rect x="6" y="34" width="1" height="1"/><rect x="8" y="34" width="1" height="1"/><rect x="10" y="34" width="1" height="1"/><rect x="14" y="34" width="1" height="1"/><rect x="16" y="34" width="1" height="1"/><rect x="23" y="34" width="1" height="1"/><rect x="24" y="34" width="1" height="1"/><rect x="25" y="34" width="1" height="1"/><rect x="26" y="34" width="1" height="1"/><rect x="28" y="34" width="1" height="1"/><rect x="29" y="34" width="1" height="1"/><rect x="30" y="34" width="1" height="1"/><rect x="31" y="34" width="1" height="1"/><rect x="32" y="34" width="1" height="1"/><rect x="33" y="34" width="1" height="1"/><rect x="34" y="34" width="1" height="1"/><rect x="37" y="34" width="1" height="1"/><rect x="2" y="35" width="1" height="1"/><rect x="4" y="35" width="1" height="1"/><rect x="5" y="35" width="1" height="1"/><rect x="6" y="35" width="1" height="1"/><rect x="8" y="35" width="1" height="1"/><rect x="10" y="35" width="1" height="1"/><rect x="11" y="35" width="1" height="1"/><rect x="12" y="35" width="1" height="1"/><rect x="13" y="35" width="1" height="1"/><rect x="14" y="35" width="1" height="1"/><rect x="15" y="35" width="1" height="1"/><rect x="18" y="35" width="1" height="1"/><rect x="20" y="35" width="1" height="1"/><rect x="26" y="35" width="1" height="1"/><rect x="28" y="35" width="1" height="1"/><rect x="32" y="35" width="1" height="1"/><rect x="35" y="35" width="1" height="1"/><rect x="37" y="35" width="1" height="1"/><rect x="2" y="36" width="1" height="1"/><rect x="4" y="36" width="1" height="1"/><rect x="5" y="36" width="1" height="1"/><rect x="6" y="36" width="1" height="1"/><rect x="8" y="36" width="1" height="1"/><rect x="12" y="36" width="1" height="1"/><rect x="13" y="36" width="1" height="1"/><rect x="14" y="36" width="1" height="1"/><rect x="16" y="36" width="1" height="1"/><rect x="17" y="36" width="1" height="1"/><rect x="18" y="36" width="1" height="1"/><rect x="19" y="36" width="1" height="1"/><rect x="20" y="36" width="1" height="1"/><rect x="21" y="36" width="1" height="1"/><rect x="22" y="36" width="1" height="1"/><rect x="25" y="36" width="1" height="1"/><rect x="26" y="36" width="1" height="1"/><rect x="28" y="36" width="1" height="1"/><rect x="30" y="36" width="1" height="1"/><rect x="31" y="36" width="1" height="1"/><rect x="34" y="36" width="1" height="1"/><rect x="35" y="36" width="1" height="1"/><rect x="37" y="36" width="1" height="1"/><rect x="38" y="36" width="1" height="1"/><rect x="2" y="37" width="1" height="1"/><rect x="8" y="37" width="1" height="1"/><rect x="11" y="37" width="1" height="1"/><rect x="12" y="37" width="1" height="1"/><rect x="13" y="37" width="1" height="1"/><rect x="15" y="37" width="1" height="1"/><rect x="18" y="37" width="1" height="1"/><rect x="19" y="37" width="1" height="1"/><rect x="21" y="37" width="1" height="1"/><rect x="22" y="37" width="1" height="1"/><rect x="25" y="37" width="1" height="1"/><rect x="28" y="37" width="1" height="1"/><rect x="31" y="37" width="1" height="1"/><rect x="32" y="37" width="1" height="1"/><rect x="34" y="37" width="1" height="1"/><rect x="36" y="37" width="1" height="1"/><rect x="37" y="37" width="1" height="1"/><rect x="38" y="37" width="1" height="1"/><rect x="2" y="38" width="1" height="1"/><rect x="3" y="38" width="1" height="1"/><rect x="4" y="38" width="1" height="1"/><rect x="5" y="38" width="1" height="1"/><rect x="6" y="38" width="1" height="1"/><rect x="7" y="38" width="1" height="1"/><rect x="8" y="38" width="1" height="1"/><rect x="10" y="38" width="1" height="1"/><rect x="11" y="38" width="1" height="1"/><rect x="14" y="38" width="1" height="1"/><rect x="15" y="38" width="1" height="1"/><rect x="17" y="38" width="1" height="1"/><rect x="18" y="38" width="1" height="1"/><rect x="22" y="38" width="1" height="1"/><rect x="26" y="38" width="1" height="1"/><rect x="30" y="38" width="1" height="1"/><rect x="31" y="38" width="1" height="1"/><rect x="33" y="38" width="1" height="1"/><rect x="35" y="38" width="1" height="1"/><rect x="38" y="38" width="1" height="1"/></g></svg></div>
+    <div>
+      <h3>Scan for a travel insurance quote</h3>
+      <p>Point your phone camera at the code. It opens this page, where you can choose your plan and get a quote in minutes.</p>
+      <p><code>caribbeanledger.com/insurance/travel-insurance</code></p>
+    </div>
+  </section>
+
+  <div class="legal">
+    <p>Travel insurance is subject to the insurer&rsquo;s policy wording, terms, exclusions and conditions. Cover, premiums and deductibles shown in your quote are the final terms. Read the policy wording before you buy.</p>
+    <p>The Caribbean Ledger provides this page for information. Where a purchase is made through our insurer partner, the Ledger may receive a referral fee. It does not change the premium you pay. This page is general information, not personal financial or insurance advice.</p>
+  </div>
+
+</main>
+
+<style>.lfoot{background:#262a33;color:#c3c8d0;margin:56px 0 0;padding:48px 0 0;font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;text-align:left}
+.lfoot *{box-sizing:border-box}
+.lfoot-in{max-width:1200px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:36px}
+.lfoot-brand .wm{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:21px;letter-spacing:-.01em;color:#fff;margin:0 0 12px}
+.lfoot-brand p{margin:0 0 20px;color:#9ea5b0;font-size:13px;max-width:40ch}
+.lfoot-sub h4{font-size:13px;font-weight:700;color:#fff;margin:0 0 8px}
+.lfoot-sub-row{display:flex;max-width:340px;height:38px}
+.lfoot-sub-row input{flex:1;min-width:0;border:1px solid #4a505c;border-right:0;background:#1f2229;color:#fff;font:inherit;font-size:13px;padding:0 12px;border-radius:3px 0 0 3px;outline:0}
+.lfoot-sub-row input::placeholder{color:#7d8593}
+.lfoot-sub-row input:focus{border-color:#8ea3bf}
+.lfoot-sub-row button{border:0;background:#fff;color:#262a33;font:inherit;font-size:13px;font-weight:700;padding:0 16px;border-radius:0 3px 3px 0;cursor:pointer}
+.lfoot-sub-row button:hover{background:#dfe4ec}
+.lfoot-sub-ok{font-size:13px;color:#cfe3c9;margin-top:4px;max-width:340px}
+.lfoot-contact{margin-top:18px}
+.lfoot-contact a{display:block;color:#c3c8d0;text-decoration:none;padding:2px 0}
+.lfoot-contact a:hover{color:#fff;text-decoration:underline}
+.lfoot-who{font-size:12px;color:#7d8593;margin-top:8px;max-width:36ch}
+.lfoot-col h4{font-size:13px;font-weight:700;color:#fff;margin:4px 0 12px}
+.lfoot-col a{display:block;color:#c3c8d0;text-decoration:none;padding:5px 0;cursor:pointer}
+.lfoot-col a:hover{color:#fff;text-decoration:underline}
+.lfoot-note{max-width:1200px;margin:36px auto 0;padding:22px 28px 0;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:#9ea5b0;line-height:1.6}
+.lfoot-note b{color:#c3c8d0;font-weight:600}
+.lfoot-bar{max-width:1200px;margin:0 auto;padding:16px 28px 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:#9ea5b0}
+.lfoot-bar a{color:#9ea5b0;text-decoration:none;cursor:pointer}
+.lfoot-bar a:hover{color:#fff;text-decoration:underline}
+@media(max-width:900px){.lfoot-in{grid-template-columns:1fr 1fr;gap:28px}.lfoot-brand{grid-column:1/-1}}
+@media(max-width:520px){.lfoot-in{padding:0 20px;gap:24px}.lfoot-note{padding:20px 20px 0}.lfoot-bar{padding:16px 20px 28px;flex-direction:column}}
+.lfoot-brand .wm{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:23px;letter-spacing:-.02em;color:#fff;margin-bottom:14px}
+.lfoot{background:#1b1a17;color:#d8cfba;padding:54px 0 0;margin-top:44px}
+.lfoot-in{max-width:var(--w);margin:0 auto;padding:0 var(--g);display:grid;grid-template-columns:2.4fr 1fr 1fr 1fr 1fr;gap:40px}
+.lfoot-brand .wm{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:23px;letter-spacing:-.02em;color:#fff;margin-bottom:14px}
+.lfoot-brand p{font-size:13.5px;line-height:1.6;color:#a49e92;max-width:34ch;margin:0 0 20px}
+.lfoot-brand .contact a{display:block;color:#d8cfba;text-decoration:none;font-size:13px;margin-top:4px}
+.lfoot-brand .contact a:hover{color:#fff}
+.lfoot-brand .contact .who{font-size:12px;color:#8a857a;margin-top:9px;line-height:1.5;max-width:32ch}
+.lfoot-col h4{font-family:'Inter',sans-serif;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8a857a;margin:0 0 14px}
+.lfoot-col a{display:block;font-size:13.5px;color:#d8cfba;text-decoration:none;padding:5px 0;cursor:pointer;transition:color .15s}
+.lfoot-col a:hover{color:#fff}
+.lfoot-note{max-width:var(--w);margin:38px auto 0;padding:0 var(--g);font-size:12px;color:#8a857a;line-height:1.65}
+.lfoot-bar{border-top:1px solid rgba(255,255,255,.12);margin-top:26px}
+.lfoot-bar .in{max-width:var(--w);margin:0 auto;padding:18px var(--g) 30px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:11.5px;color:#8a857a;line-height:1.6}
+.lfoot-bar .in a{color:#8a857a;text-decoration:none;cursor:pointer}
+.lfoot-bar .in a:hover{color:#d8cfba}
+@media(max-width:860px){.lfoot-in{grid-template-columns:1fr 1fr;gap:28px}.lfoot-brand{grid-column:1/-1}.lfoot-bar .in{flex-direction:column;gap:8px}}
+.lfoot{background:#262a33;color:#c3c8d0;margin:56px 0 0;padding:48px 0 0;font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;text-align:left}
+.lfoot *{box-sizing:border-box}
+.lfoot-in{max-width:1200px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:36px}
+.lfoot-brand .wm{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:21px;letter-spacing:-.01em;color:#fff;margin:0 0 12px}
+.lfoot-brand p{margin:0 0 20px;color:#9ea5b0;font-size:13px;max-width:40ch}
+.lfoot-sub h4{font-size:13px;font-weight:700;color:#fff;margin:0 0 8px}
+.lfoot-sub-row{display:flex;max-width:340px;height:38px}
+.lfoot-sub-row input{flex:1;min-width:0;border:1px solid #4a505c;border-right:0;background:#1f2229;color:#fff;font:inherit;font-size:13px;padding:0 12px;border-radius:3px 0 0 3px;outline:0}
+.lfoot-sub-row input::placeholder{color:#7d8593}
+.lfoot-sub-row input:focus{border-color:#8ea3bf}
+.lfoot-sub-row button{border:0;background:#fff;color:#262a33;font:inherit;font-size:13px;font-weight:700;padding:0 16px;border-radius:0 3px 3px 0;cursor:pointer}
+.lfoot-sub-row button:hover{background:#dfe4ec}
+.lfoot-sub-ok{font-size:13px;color:#cfe3c9;margin-top:4px;max-width:340px}
+.lfoot-contact{margin-top:18px}
+.lfoot-contact a{display:block;color:#c3c8d0;text-decoration:none;padding:2px 0}
+.lfoot-contact a:hover{color:#fff;text-decoration:underline}
+.lfoot-who{font-size:12px;color:#7d8593;margin-top:8px;max-width:36ch}
+.lfoot-col h4{font-size:13px;font-weight:700;color:#fff;margin:4px 0 12px}
+.lfoot-col a{display:block;color:#c3c8d0;text-decoration:none;padding:5px 0;cursor:pointer}
+.lfoot-col a:hover{color:#fff;text-decoration:underline}
+.lfoot-note{max-width:1200px;margin:36px auto 0;padding:22px 28px 0;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:#9ea5b0;line-height:1.6}
+.lfoot-note b{color:#c3c8d0;font-weight:600}
+.lfoot-bar{max-width:1200px;margin:0 auto;padding:16px 28px 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:#9ea5b0}
+.lfoot-bar a{color:#9ea5b0;text-decoration:none;cursor:pointer}
+.lfoot-bar a:hover{color:#fff;text-decoration:underline}
+@media(max-width:900px){.lfoot-in{grid-template-columns:1fr 1fr;gap:28px}.lfoot-brand{grid-column:1/-1}}
+@media(max-width:520px){.lfoot-in{padding:0 20px;gap:24px}.lfoot-note{padding:20px 20px 0}.lfoot-bar{padding:16px 20px 28px;flex-direction:column}}
+.lfoot{background:#262a33;color:#c3c8d0;margin:56px 0 0;padding:48px 0 0;font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;text-align:left}
+.lfoot *{box-sizing:border-box}
+.lfoot-in{max-width:1200px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:36px}
+.lfoot-brand .wm{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:21px;letter-spacing:-.01em;color:#fff;margin:0 0 12px}
+.lfoot-brand p{margin:0 0 20px;color:#9ea5b0;font-size:13px;max-width:40ch}
+.lfoot-sub h4{font-size:13px;font-weight:700;color:#fff;margin:0 0 8px}
+.lfoot-sub-row{display:flex;max-width:340px;height:38px}
+.lfoot-sub-row input{flex:1;min-width:0;border:1px solid #4a505c;border-right:0;background:#1f2229;color:#fff;font:inherit;font-size:13px;padding:0 12px;border-radius:3px 0 0 3px;outline:0}
+.lfoot-sub-row input::placeholder{color:#7d8593}
+.lfoot-sub-row input:focus{border-color:#8ea3bf}
+.lfoot-sub-row button{border:0;background:#fff;color:#262a33;font:inherit;font-size:13px;font-weight:700;padding:0 16px;border-radius:0 3px 3px 0;cursor:pointer}
+.lfoot-sub-row button:hover{background:#dfe4ec}
+.lfoot-sub-ok{font-size:13px;color:#cfe3c9;margin-top:4px;max-width:340px}
+.lfoot-contact{margin-top:18px}
+.lfoot-contact a{display:block;color:#c3c8d0;text-decoration:none;padding:2px 0}
+.lfoot-contact a:hover{color:#fff;text-decoration:underline}
+.lfoot-who{font-size:12px;color:#7d8593;margin-top:8px;max-width:36ch}
+.lfoot-col h4{font-size:13px;font-weight:700;color:#fff;margin:4px 0 12px}
+.lfoot-col a{display:block;color:#c3c8d0;text-decoration:none;padding:5px 0;cursor:pointer}
+.lfoot-col a:hover{color:#fff;text-decoration:underline}
+.lfoot-note{max-width:1200px;margin:36px auto 0;padding:22px 28px 0;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:#9ea5b0;line-height:1.6}
+.lfoot-note b{color:#c3c8d0;font-weight:600}
+.lfoot-bar{max-width:1200px;margin:0 auto;padding:16px 28px 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:#9ea5b0}
+.lfoot-bar a{color:#9ea5b0;text-decoration:none;cursor:pointer}
+.lfoot-bar a:hover{color:#fff;text-decoration:underline}
+@media(max-width:900px){.lfoot-in{grid-template-columns:1fr 1fr;gap:28px}.lfoot-brand{grid-column:1/-1}}
+@media(max-width:520px){.lfoot-in{padding:0 20px;gap:24px}.lfoot-note{padding:20px 20px 0}.lfoot-bar{padding:16px 20px 28px;flex-direction:column}}
+.lfoot{background:#262a33;color:#c3c8d0;margin:56px 0 0;padding:48px 0 0;font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;text-align:left}
+.lfoot *{box-sizing:border-box}
+.lfoot-in{max-width:1200px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:36px}
+.lfoot-brand .wm{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:21px;letter-spacing:-.01em;color:#fff;margin:0 0 12px}
+.lfoot-brand p{margin:0 0 20px;color:#9ea5b0;font-size:13px;max-width:40ch}
+.lfoot-sub h4{font-size:13px;font-weight:700;color:#fff;margin:0 0 8px}
+.lfoot-sub-row{display:flex;max-width:340px;height:38px}
+.lfoot-sub-row input{flex:1;min-width:0;border:1px solid #4a505c;border-right:0;background:#1f2229;color:#fff;font:inherit;font-size:13px;padding:0 12px;border-radius:3px 0 0 3px;outline:0}
+.lfoot-sub-row input::placeholder{color:#7d8593}
+.lfoot-sub-row input:focus{border-color:#8ea3bf}
+.lfoot-sub-row button{border:0;background:#fff;color:#262a33;font:inherit;font-size:13px;font-weight:700;padding:0 16px;border-radius:0 3px 3px 0;cursor:pointer}
+.lfoot-sub-row button:hover{background:#dfe4ec}
+.lfoot-sub-ok{font-size:13px;color:#cfe3c9;margin-top:4px;max-width:340px}
+.lfoot-contact{margin-top:18px}
+.lfoot-contact a{display:block;color:#c3c8d0;text-decoration:none;padding:2px 0}
+.lfoot-contact a:hover{color:#fff;text-decoration:underline}
+.lfoot-who{font-size:12px;color:#7d8593;margin-top:8px;max-width:36ch}
+.lfoot-col h4{font-size:13px;font-weight:700;color:#fff;margin:4px 0 12px}
+.lfoot-col a{display:block;color:#c3c8d0;text-decoration:none;padding:5px 0;cursor:pointer}
+.lfoot-col a:hover{color:#fff;text-decoration:underline}
+.lfoot-note{max-width:1200px;margin:36px auto 0;padding:22px 28px 0;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:#9ea5b0;line-height:1.6}
+.lfoot-note b{color:#c3c8d0;font-weight:600}
+.lfoot-bar{max-width:1200px;margin:0 auto;padding:16px 28px 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:#9ea5b0}
+.lfoot-bar a{color:#9ea5b0;text-decoration:none;cursor:pointer}
+.lfoot-bar a:hover{color:#fff;text-decoration:underline}
+@media(max-width:900px){.lfoot-in{grid-template-columns:1fr 1fr;gap:28px}.lfoot-brand{grid-column:1/-1}}
+@media(max-width:520px){.lfoot-in{padding:0 20px;gap:24px}.lfoot-note{padding:20px 20px 0}.lfoot-bar{padding:16px 20px 28px;flex-direction:column}}
+.lfoot{background:#262a33;color:#c3c8d0;margin:56px 0 0;padding:48px 0 0;font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;text-align:left}
+.lfoot *{box-sizing:border-box}
+.lfoot-in{max-width:1200px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:36px}
+.lfoot-brand .wm{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:21px;letter-spacing:-.01em;color:#fff;margin:0 0 12px}
+.lfoot-brand p{margin:0 0 20px;color:#9ea5b0;font-size:13px;max-width:40ch}
+.lfoot-sub h4{font-size:13px;font-weight:700;color:#fff;margin:0 0 8px}
+.lfoot-sub-row{display:flex;max-width:340px;height:38px}
+.lfoot-sub-row input{flex:1;min-width:0;border:1px solid #4a505c;border-right:0;background:#1f2229;color:#fff;font:inherit;font-size:13px;padding:0 12px;border-radius:3px 0 0 3px;outline:0}
+.lfoot-sub-row input::placeholder{color:#7d8593}
+.lfoot-sub-row input:focus{border-color:#8ea3bf}
+.lfoot-sub-row button{border:0;background:#fff;color:#262a33;font:inherit;font-size:13px;font-weight:700;padding:0 16px;border-radius:0 3px 3px 0;cursor:pointer}
+.lfoot-sub-row button:hover{background:#dfe4ec}
+.lfoot-sub-ok{font-size:13px;color:#cfe3c9;margin-top:4px;max-width:340px}
+.lfoot-contact{margin-top:18px}
+.lfoot-contact a{display:block;color:#c3c8d0;text-decoration:none;padding:2px 0}
+.lfoot-contact a:hover{color:#fff;text-decoration:underline}
+.lfoot-who{font-size:12px;color:#7d8593;margin-top:8px;max-width:36ch}
+.lfoot-col h4{font-size:13px;font-weight:700;color:#fff;margin:4px 0 12px}
+.lfoot-col a{display:block;color:#c3c8d0;text-decoration:none;padding:5px 0;cursor:pointer}
+.lfoot-col a:hover{color:#fff;text-decoration:underline}
+.lfoot-note{max-width:1200px;margin:36px auto 0;padding:22px 28px 0;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:#9ea5b0;line-height:1.6}
+.lfoot-note b{color:#c3c8d0;font-weight:600}
+.lfoot-bar{max-width:1200px;margin:0 auto;padding:16px 28px 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:#9ea5b0}
+.lfoot-bar a{color:#9ea5b0;text-decoration:none;cursor:pointer}
+.lfoot-bar a:hover{color:#fff;text-decoration:underline}
+@media(max-width:900px){.lfoot-in{grid-template-columns:1fr 1fr;gap:28px}.lfoot-brand{grid-column:1/-1}}
+@media(max-width:520px){.lfoot-in{padding:0 20px;gap:24px}.lfoot-note{padding:20px 20px 0}.lfoot-bar{padding:16px 20px 28px;flex-direction:column}}
+.lfoot{background:#262a33;color:#c3c8d0;margin:56px 0 0;padding:48px 0 0;font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;text-align:left}
+.lfoot *{box-sizing:border-box}
+.lfoot-in{max-width:1200px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:36px}
+.lfoot-brand .wm{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:21px;letter-spacing:-.01em;color:#fff;margin:0 0 12px}
+.lfoot-brand p{margin:0 0 20px;color:#9ea5b0;font-size:13px;max-width:40ch}
+.lfoot-sub h4{font-size:13px;font-weight:700;color:#fff;margin:0 0 8px}
+.lfoot-sub-row{display:flex;max-width:340px;height:38px}
+.lfoot-sub-row input{flex:1;min-width:0;border:1px solid #4a505c;border-right:0;background:#1f2229;color:#fff;font:inherit;font-size:13px;padding:0 12px;border-radius:3px 0 0 3px;outline:0}
+.lfoot-sub-row input::placeholder{color:#7d8593}
+.lfoot-sub-row input:focus{border-color:#8ea3bf}
+.lfoot-sub-row button{border:0;background:#fff;color:#262a33;font:inherit;font-size:13px;font-weight:700;padding:0 16px;border-radius:0 3px 3px 0;cursor:pointer}
+.lfoot-sub-row button:hover{background:#dfe4ec}
+.lfoot-sub-ok{font-size:13px;color:#cfe3c9;margin-top:4px;max-width:340px}
+.lfoot-contact{margin-top:18px}
+.lfoot-contact a{display:block;color:#c3c8d0;text-decoration:none;padding:2px 0}
+.lfoot-contact a:hover{color:#fff;text-decoration:underline}
+.lfoot-who{font-size:12px;color:#7d8593;margin-top:8px;max-width:36ch}
+.lfoot-col h4{font-size:13px;font-weight:700;color:#fff;margin:4px 0 12px}
+.lfoot-col a{display:block;color:#c3c8d0;text-decoration:none;padding:5px 0;cursor:pointer}
+.lfoot-col a:hover{color:#fff;text-decoration:underline}
+.lfoot-note{max-width:1200px;margin:36px auto 0;padding:22px 28px 0;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:#9ea5b0;line-height:1.6}
+.lfoot-note b{color:#c3c8d0;font-weight:600}
+.lfoot-bar{max-width:1200px;margin:0 auto;padding:16px 28px 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:#9ea5b0}
+.lfoot-bar a{color:#9ea5b0;text-decoration:none;cursor:pointer}
+.lfoot-bar a:hover{color:#fff;text-decoration:underline}
+@media(max-width:900px){.lfoot-in{grid-template-columns:1fr 1fr;gap:28px}.lfoot-brand{grid-column:1/-1}}
+@media(max-width:520px){.lfoot-in{padding:0 20px;gap:24px}.lfoot-note{padding:20px 20px 0}.lfoot-bar{padding:16px 20px 28px;flex-direction:column}}
+.lfoot{background:#262a33;color:#c3c8d0;margin:56px 0 0;padding:48px 0 0;font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;text-align:left}
+.lfoot *{box-sizing:border-box}
+.lfoot-in{max-width:1200px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:36px}
+.lfoot-brand .wm{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:21px;letter-spacing:-.01em;color:#fff;margin:0 0 12px}
+.lfoot-brand p{margin:0 0 20px;color:#9ea5b0;font-size:13px;max-width:40ch}
+.lfoot-sub h4{font-size:13px;font-weight:700;color:#fff;margin:0 0 8px}
+.lfoot-sub-row{display:flex;max-width:340px;height:38px}
+.lfoot-sub-row input{flex:1;min-width:0;border:1px solid #4a505c;border-right:0;background:#1f2229;color:#fff;font:inherit;font-size:13px;padding:0 12px;border-radius:3px 0 0 3px;outline:0}
+.lfoot-sub-row input::placeholder{color:#7d8593}
+.lfoot-sub-row input:focus{border-color:#8ea3bf}
+.lfoot-sub-row button{border:0;background:#fff;color:#262a33;font:inherit;font-size:13px;font-weight:700;padding:0 16px;border-radius:0 3px 3px 0;cursor:pointer}
+.lfoot-sub-row button:hover{background:#dfe4ec}
+.lfoot-sub-ok{font-size:13px;color:#cfe3c9;margin-top:4px;max-width:340px}
+.lfoot-contact{margin-top:18px}
+.lfoot-contact a{display:block;color:#c3c8d0;text-decoration:none;padding:2px 0}
+.lfoot-contact a:hover{color:#fff;text-decoration:underline}
+.lfoot-who{font-size:12px;color:#7d8593;margin-top:8px;max-width:36ch}
+.lfoot-col h4{font-size:13px;font-weight:700;color:#fff;margin:4px 0 12px}
+.lfoot-col a{display:block;color:#c3c8d0;text-decoration:none;padding:5px 0;cursor:pointer}
+.lfoot-col a:hover{color:#fff;text-decoration:underline}
+.lfoot-note{max-width:1200px;margin:36px auto 0;padding:22px 28px 0;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:#9ea5b0;line-height:1.6}
+.lfoot-note b{color:#c3c8d0;font-weight:600}
+.lfoot-bar{max-width:1200px;margin:0 auto;padding:16px 28px 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:#9ea5b0}
+.lfoot-bar a{color:#9ea5b0;text-decoration:none;cursor:pointer}
+.lfoot-bar a:hover{color:#fff;text-decoration:underline}
+@media(max-width:900px){.lfoot-in{grid-template-columns:1fr 1fr;gap:28px}.lfoot-brand{grid-column:1/-1}}
+@media(max-width:520px){.lfoot-in{padding:0 20px;gap:24px}.lfoot-note{padding:20px 20px 0}.lfoot-bar{padding:16px 20px 28px;flex-direction:column}}
+.lfoot{background:#262a33;color:#c3c8d0;margin:56px 0 0;padding:48px 0 0;font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;text-align:left}
+.lfoot *{box-sizing:border-box}
+.lfoot-in{max-width:1200px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:36px}
+.lfoot-brand .wm{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:21px;letter-spacing:-.01em;color:#fff;margin:0 0 12px}
+.lfoot-brand p{margin:0 0 20px;color:#9ea5b0;font-size:13px;max-width:40ch}
+.lfoot-sub h4{font-size:13px;font-weight:700;color:#fff;margin:0 0 8px}
+.lfoot-sub-row{display:flex;max-width:340px;height:38px}
+.lfoot-sub-row input{flex:1;min-width:0;border:1px solid #4a505c;border-right:0;background:#1f2229;color:#fff;font:inherit;font-size:13px;padding:0 12px;border-radius:3px 0 0 3px;outline:0}
+.lfoot-sub-row input::placeholder{color:#7d8593}
+.lfoot-sub-row input:focus{border-color:#8ea3bf}
+.lfoot-sub-row button{border:0;background:#fff;color:#262a33;font:inherit;font-size:13px;font-weight:700;padding:0 16px;border-radius:0 3px 3px 0;cursor:pointer}
+.lfoot-sub-row button:hover{background:#dfe4ec}
+.lfoot-sub-ok{font-size:13px;color:#cfe3c9;margin-top:4px;max-width:340px}
+.lfoot-contact{margin-top:18px}
+.lfoot-contact a{display:block;color:#c3c8d0;text-decoration:none;padding:2px 0}
+.lfoot-contact a:hover{color:#fff;text-decoration:underline}
+.lfoot-who{font-size:12px;color:#7d8593;margin-top:8px;max-width:36ch}
+.lfoot-col h4{font-size:13px;font-weight:700;color:#fff;margin:4px 0 12px}
+.lfoot-col a{display:block;color:#c3c8d0;text-decoration:none;padding:5px 0;cursor:pointer}
+.lfoot-col a:hover{color:#fff;text-decoration:underline}
+.lfoot-note{max-width:1200px;margin:36px auto 0;padding:22px 28px 0;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:#9ea5b0;line-height:1.6}
+.lfoot-note b{color:#c3c8d0;font-weight:600}
+.lfoot-bar{max-width:1200px;margin:0 auto;padding:16px 28px 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:#9ea5b0}
+.lfoot-bar a{color:#9ea5b0;text-decoration:none;cursor:pointer}
+.lfoot-bar a:hover{color:#fff;text-decoration:underline}
+@media(max-width:900px){.lfoot-in{grid-template-columns:1fr 1fr;gap:28px}.lfoot-brand{grid-column:1/-1}}
+@media(max-width:520px){.lfoot-in{padding:0 20px;gap:24px}.lfoot-note{padding:20px 20px 0}.lfoot-bar{padding:16px 20px 28px;flex-direction:column}}
+.lfoot{background:#262a33;color:#c3c8d0;margin:56px 0 0;padding:48px 0 0;font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;text-align:left}
+.lfoot *{box-sizing:border-box}
+.lfoot-in{max-width:1200px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:36px}
+.lfoot-brand .wm{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:21px;letter-spacing:-.01em;color:#fff;margin:0 0 12px}
+.lfoot-brand p{margin:0 0 20px;color:#9ea5b0;font-size:13px;max-width:40ch}
+.lfoot-sub h4{font-size:13px;font-weight:700;color:#fff;margin:0 0 8px}
+.lfoot-sub-row{display:flex;max-width:340px;height:38px}
+.lfoot-sub-row input{flex:1;min-width:0;border:1px solid #4a505c;border-right:0;background:#1f2229;color:#fff;font:inherit;font-size:13px;padding:0 12px;border-radius:3px 0 0 3px;outline:0}
+.lfoot-sub-row input::placeholder{color:#7d8593}
+.lfoot-sub-row input:focus{border-color:#8ea3bf}
+.lfoot-sub-row button{border:0;background:#fff;color:#262a33;font:inherit;font-size:13px;font-weight:700;padding:0 16px;border-radius:0 3px 3px 0;cursor:pointer}
+.lfoot-sub-row button:hover{background:#dfe4ec}
+.lfoot-sub-ok{font-size:13px;color:#cfe3c9;margin-top:4px;max-width:340px}
+.lfoot-contact{margin-top:18px}
+.lfoot-contact a{display:block;color:#c3c8d0;text-decoration:none;padding:2px 0}
+.lfoot-contact a:hover{color:#fff;text-decoration:underline}
+.lfoot-who{font-size:12px;color:#7d8593;margin-top:8px;max-width:36ch}
+.lfoot-col h4{font-size:13px;font-weight:700;color:#fff;margin:4px 0 12px}
+.lfoot-col a{display:block;color:#c3c8d0;text-decoration:none;padding:5px 0;cursor:pointer}
+.lfoot-col a:hover{color:#fff;text-decoration:underline}
+.lfoot-note{max-width:1200px;margin:36px auto 0;padding:22px 28px 0;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:#9ea5b0;line-height:1.6}
+.lfoot-note b{color:#c3c8d0;font-weight:600}
+.lfoot-bar{max-width:1200px;margin:0 auto;padding:16px 28px 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:#9ea5b0}
+.lfoot-bar a{color:#9ea5b0;text-decoration:none;cursor:pointer}
+.lfoot-bar a:hover{color:#fff;text-decoration:underline}
+@media(max-width:900px){.lfoot-in{grid-template-columns:1fr 1fr;gap:28px}.lfoot-brand{grid-column:1/-1}}
+@media(max-width:520px){.lfoot-in{padding:0 20px;gap:24px}.lfoot-note{padding:20px 20px 0}.lfoot-bar{padding:16px 20px 28px;flex-direction:column}}
+.lfoot{background:#262a33;color:#c3c8d0;margin:56px 0 0;padding:48px 0 0;font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;text-align:left}
+.lfoot *{box-sizing:border-box}
+.lfoot-in{max-width:1200px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:36px}
+.lfoot-brand .wm{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:21px;letter-spacing:-.01em;color:#fff;margin:0 0 12px}
+.lfoot-brand p{margin:0 0 20px;color:#9ea5b0;font-size:13px;max-width:40ch}
+.lfoot-sub h4{font-size:13px;font-weight:700;color:#fff;margin:0 0 8px}
+.lfoot-sub-row{display:flex;max-width:340px;height:38px}
+.lfoot-sub-row input{flex:1;min-width:0;border:1px solid #4a505c;border-right:0;background:#1f2229;color:#fff;font:inherit;font-size:13px;padding:0 12px;border-radius:3px 0 0 3px;outline:0}
+.lfoot-sub-row input::placeholder{color:#7d8593}
+.lfoot-sub-row input:focus{border-color:#8ea3bf}
+.lfoot-sub-row button{border:0;background:#fff;color:#262a33;font:inherit;font-size:13px;font-weight:700;padding:0 16px;border-radius:0 3px 3px 0;cursor:pointer}
+.lfoot-sub-row button:hover{background:#dfe4ec}
+.lfoot-sub-ok{font-size:13px;color:#cfe3c9;margin-top:4px;max-width:340px}
+.lfoot-contact{margin-top:18px}
+.lfoot-contact a{display:block;color:#c3c8d0;text-decoration:none;padding:2px 0}
+.lfoot-contact a:hover{color:#fff;text-decoration:underline}
+.lfoot-who{font-size:12px;color:#7d8593;margin-top:8px;max-width:36ch}
+.lfoot-col h4{font-size:13px;font-weight:700;color:#fff;margin:4px 0 12px}
+.lfoot-col a{display:block;color:#c3c8d0;text-decoration:none;padding:5px 0;cursor:pointer}
+.lfoot-col a:hover{color:#fff;text-decoration:underline}
+.lfoot-note{max-width:1200px;margin:36px auto 0;padding:22px 28px 0;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:#9ea5b0;line-height:1.6}
+.lfoot-note b{color:#c3c8d0;font-weight:600}
+.lfoot-bar{max-width:1200px;margin:0 auto;padding:16px 28px 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:#9ea5b0}
+.lfoot-bar a{color:#9ea5b0;text-decoration:none;cursor:pointer}
+.lfoot-bar a:hover{color:#fff;text-decoration:underline}
+@media(max-width:900px){.lfoot-in{grid-template-columns:1fr 1fr;gap:28px}.lfoot-brand{grid-column:1/-1}}
+@media(max-width:520px){.lfoot-in{padding:0 20px;gap:24px}.lfoot-note{padding:20px 20px 0}.lfoot-bar{padding:16px 20px 28px;flex-direction:column}}</style>
+<footer class="lfoot" role="contentinfo">
+  <div class="lfoot-in">
+    <div class="lfoot-brand">
+      <div class="wm">The Caribbean Ledger</div>
+      <p>Independent analysis of Caribbean finance, economics, and the forces shaping the region. Launching November 20, 2026.</p>
+      <form class="lfoot-sub" onsubmit="event.preventDefault();this.querySelector('.lfoot-sub-row').hidden=true;this.querySelector('.lfoot-sub-ok').hidden=false;return false;">
+        <h4>Subscribe</h4>
+        <div class="lfoot-sub-row"><input type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button></div>
+        <div class="lfoot-sub-ok" hidden>Thank you. You are on the list.</div>
+      </form>
+      <div class="lfoot-contact"><a href="mailto:info@caribbeanledger.com">info@caribbeanledger.com</a><a href="mailto:newsroom@caribbeanledger.com">newsroom@caribbeanledger.com</a><a href="mailto:advertising@caribbeanledger.com">advertising@caribbeanledger.com</a><a href="mailto:careers@caribbeanledger.com">careers@caribbeanledger.com</a><a href="tel:+17215875492">+1 (721) 587-5492</a></div>
+      
+    </div>
+    <div class="lfoot-col"><h4>News</h4>
+      <a href="/#markets">Markets</a><a href="/#economy">Economy</a><a href="/#finance">Finance</a><a href="/#companies">Companies</a><a href="/#pfinance">Personal Finance</a></div>
+    <div class="lfoot-col"><h4>Opinion &amp; World</h4>
+      <a href="/#policy">Policy</a><a href="/#politics">Politics</a><a href="/#global">Global Lens</a><a href="/#africa">Africa</a><a href="/#climate">Climate</a><a href="/#opinion">Opinion</a></div>
+    <div class="lfoot-col"><h4>Life &amp; Sport</h4>
+      <a href="/#lifestyle">Life &amp; Arts</a><a href="/#sport">Sport</a><a href="/#islands">Islands</a></div>
+    <div class="lfoot-col"><h4>The Ledger</h4>
+      <a href="/#about">About Us</a><a href="/#leadership">Leadership</a><a href="/#investors">Investors</a><a href="/#careers">Careers</a><a href="/#advertise">Advertise</a><a href="/#myledger">My Ledger 360</a></div>
+  </div>
+  <div class="lfoot-note"><b>Ownership and independence.</b> The Caribbean Ledger is published by St. Jean &amp; Co, a Caribbean advisory firm. The firm funds the publication; it does not direct it. Editorial decisions rest solely with the Ledger's editors.</div>
+  <div class="lfoot-bar"><span>&copy; 2026 The Caribbean Ledger &middot; caribbeanledger.com</span><span><a href="/#privacy">Privacy</a> &middot; <a href="/#terms">Terms</a> &middot; <a href="/#copyright">Copyright</a> &middot; Market data by SJMM, delayed</span></div>
+</footer>
+
+<script>
+(function(){
+  var deduct=document.getElementById('deduct');
+  var yours=document.getElementById('yours');
+  var go=document.getElementById('go');
+  function val(name){var el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:'';}
+  function refresh(){
+    var age=val('age');
+    deduct.classList.toggle('on', age==='70 and over');
+    var plan=val('plan'), ded=val('ded'), biz=document.getElementById('biz').checked;
+    var parts=['<b>'+plan+'</b>','<b>'+age.toLowerCase()+'</b>'];
+    if(age==='70 and over') parts.push('<b>'+ded.toLowerCase()+'</b>');
+    parts.push(biz?'<b>business and private</b> travel':'<b>private</b> travel');
+    yours.innerHTML='Your choice: '+parts.join(', ')+'. Get your exact quote with our insurer partner.';
+  }
+  document.querySelectorAll('input').forEach(function(i){i.addEventListener('change',refresh);});
+  refresh();
+})();
+</script>
+</body>
+</html>
