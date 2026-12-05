@@ -68,3 +68,23 @@ const tpl = fs.readFileSync(tplPath, 'utf8');
 if (tpl.split('/*__MD_DATA__*/null').length !== 2) { console.error('Template placeholder not found once. Nothing written.'); process.exit(1); }
 fs.writeFileSync(outPath, tpl.replace('/*__MD_DATA__*/null', () => json));
 console.log(`Markets page written: markets-data/index.html. New dated points today: ${added}. Series in store: ${Object.keys(store.series).length}.`);
+
+// Optional daily write of today's dated values to the Supabase market_quotes table.
+// Runs only when SUPABASE_URL and SUPABASE_SERVICE_KEY are set for this run. The key is never saved to the repo.
+const SB_URL = process.env.SUPABASE_URL, SB_KEY = process.env.SUPABASE_SERVICE_KEY;
+if (SB_URL && SB_KEY) {
+  const dated = rows.filter(r => r.value != null && ISO.test(r.as_of || '')).map(r => ({
+    series_key: r.key, as_of: r.as_of, value: r.value, label: r.label, market: r.market, category: r.category,
+    change_pct: r.change_pct, change_abs: r.change_abs, source: r.source, status: r.status, feed_date: feed.meta.feed_date,
+  }));
+  let res;
+  try { res = await fetch(`${SB_URL}/rest/v1/market_quotes?on_conflict=series_key,as_of`, {
+    method: 'POST',
+    headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' },
+    body: JSON.stringify(dated),
+  }); } catch (e) { console.error('Supabase write failed: ' + e.message); process.exit(1); }
+  if (!res.ok) { console.error('Supabase write failed: ' + res.status + ' ' + (await res.text())); process.exit(1); }
+  console.log(`Supabase market_quotes: ${dated.length} rows written.`);
+} else {
+  console.log('Supabase write skipped (no key given for this run).');
+}

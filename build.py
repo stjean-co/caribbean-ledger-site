@@ -874,6 +874,14 @@ _mdp = os.path.join(ROOT, "markets-data")
 if os.path.isdir(_mdp):
     shutil.copytree(_mdp, os.path.join(OUT, "markets-data"), dirs_exist_ok=True)
 
+# Markets Data page: the standard site footer replaces its placeholder in the published copy.
+_mdp_out = os.path.join(OUT, "markets-data", "index.html")
+if os.path.isfile(_mdp_out):
+    _mdp_html = open(_mdp_out, encoding="utf-8").read()
+    if _mdp_html.count("<!--SITE_FOOTER-->") != 1:
+        raise SystemExit("BUILD REFUSED: footer placeholder missing from markets-data/index.html")
+    open(_mdp_out, "w", encoding="utf-8").write(_mdp_html.replace("<!--SITE_FOOTER-->", SITE_FOOT))
+
 
 # ---------------------------------------------------------------------------
 # PRE-BUILD QC (qc_check.py): stops the build before any output if a story, photo, Big Read or cadence rule fails.
