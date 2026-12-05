@@ -195,7 +195,7 @@
       <button class="ctrl on" id="muteBtn">🔊 SOUND ON</button>
       <div class="cspacer"></div>
       <div class="nowsrc" id="nowSrc">SOURCE: Ledger graphics</div>
-      <button class="ctrl" id="fsBtn">⛶ FULL</button>
+      <button class="ctrl" id="fsBtn">⛶ EXPAND</button>
     </div>
 
     <div class="ticker">
@@ -249,6 +249,25 @@ const PLAYLIST = [
    phTag:"ECONOMY · PUBLIC FINANCE", phBig:"25.5 wks", phSub:"Import cover holds well above the three-month line."},
 ];
 
+/* ---------------- PROMO AND INTERVIEW WINDOWS ----------------
+   Nevis keeps Atlantic Standard Time (UTC-4) all year, so the windows are fixed in UTC.
+   Before Sunday, December 6 at 5:00 PM AST: the trailer only, looping.
+   Sunday, December 6 at 5:00 PM AST to Monday, December 7 at 12:00 PM AST: the Premier interview only,
+   looping, with Expand shown.
+   From Monday, December 7 at 12:00 PM AST: the regular rotation returns and Expand is hidden.
+   Set INTERVIEW_SRC to the interview file URL once it is supplied. Until then the interview window
+   shows the trailer, so the channel never goes blank. */
+const TRAILER={seg:"LEDGER TV", topic:"LEDGER TV · PROMO", name:"Destiny: The Trailer", kind:"mp4",
+  src:"/media/ledger-destiny-trailer.mp4", dur:47, sub:"Ledger original trailer"};
+const INTERVIEW_SRC="";
+const INTERVIEW={seg:"IN THE CHAIR", topic:"IN THE CHAIR", name:"Premier Brantley Interview on Destiny Development", kind:"mp4",
+  src:INTERVIEW_SRC, dur:3600, sub:"The interview, in full"};
+const WINDOW_INTERVIEW_START=Date.UTC(2026,11,6,21,0);   /* Sunday, December 6, 5:00 PM AST */
+const WINDOW_INTERVIEW_END=Date.UTC(2026,11,7,16,0);     /* Monday, December 7, 12:00 PM AST */
+function channelMode(t){ if(t<WINDOW_INTERVIEW_START) return 'promo'; if(t<WINDOW_INTERVIEW_END) return 'interview'; return 'channel'; }
+function listFor(m){ if(m==='promo') return [TRAILER]; if(m==='interview') return [INTERVIEW_SRC?INTERVIEW:TRAILER]; return PLAYLIST; }
+let mode=channelMode(Date.now()), LIST=listFor(mode), started=false;
+
 const vid=document.getElementById('vid'), ph=document.getElementById('ph'),
   bumper=document.getElementById('bumper'),
   bumpWord=document.getElementById('bumpWord'), lower=document.getElementById('lower'),
@@ -272,7 +291,7 @@ setInterval(()=>{document.getElementById('clock').textContent=new Date().toLocal
 function fmt(d){return d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});}
 function buildRail(active){
   const now=new Date();
-  schedule.innerHTML=PLAYLIST.map((p,i)=>{
+  schedule.innerHTML=LIST.map((p,i)=>{
     const t=new Date(now.getTime()+i*4*60000);
     const badge=p.kind==='graphics'?'GRAPHICS':(p.kind==='mp4'?'FILM':(p.kind==='open'?'OPEN':'EMBED'));
     const thumb=p.yt?`<img class="up-thumb" src="https://i.ytimg.com/vi/${p.yt}/mqdefault.jpg" alt="" loading="lazy" onerror="this.className='up-thumb up-thumb-ph';this.removeAttribute('src');this.textContent='TCL'">`:(p.poster?`<img class="up-thumb" src="${p.poster}" alt="" loading="lazy" onerror="this.style.display='none'">`:`<div class="up-thumb up-thumb-ph">TCL</div>`);
@@ -301,7 +320,7 @@ function playBumper(word,cb){
 
 function startItem(){
   clearTimeout(phTimer);
-  const p=PLAYLIST[idx];
+  const p=LIST[idx];
   buildRail(idx);
   if(p.kind==='open'){
     hideAll();lower.classList.remove('show');
@@ -322,14 +341,23 @@ function startItem(){
     }
   });
 }
-function next(){idx=(idx+1)%PLAYLIST.length;startItem();}
-function prev(){idx=(idx-1+PLAYLIST.length)%PLAYLIST.length;startItem();}
+function next(){idx=(idx+1)%LIST.length;startItem();}
+function prev(){idx=(idx-1+LIST.length)%LIST.length;startItem();}
 vid.addEventListener('ended',next);
 vid.addEventListener('error',()=>setTimeout(next,400));
 
 document.getElementById('nextBtn').onclick=next;
 document.getElementById('prevBtn').onclick=prev;
 document.getElementById('fsBtn').onclick=()=>{const w=document.querySelector('.stagewrap');(w.requestFullscreen||w.webkitRequestFullscreen).call(w);};
+fsBtn.style.display=(mode==='interview')?'':'none';
+function applyMode(force){
+  const m=channelMode(Date.now());
+  if(m===mode && !force) return;
+  mode=m; LIST=listFor(m); idx=0;
+  fsBtn.style.display=(m==='interview')?'':'none';
+  if(started) startItem(); else buildRail(0);
+}
+setInterval(()=>applyMode(false),15000);
 muteBtn.onclick=()=>{
   soundOn=!soundOn;
   muteBtn.classList.toggle('on',soundOn);
@@ -349,7 +377,7 @@ function wakeControls(){ ctrlBar.classList.add('show'); clearTimeout(ctrlT); ctr
 document.querySelector('.stagewrap').addEventListener('mousemove',wakeControls);
 
 /* start gate: one click unlocks audio, then the channel runs */
-gate.onclick=()=>{gate.style.display='none';wakeControls();startItem();};
+gate.onclick=()=>{gate.style.display='none';wakeControls();started=true;startItem();};
 </script>
 </body>
 </html>

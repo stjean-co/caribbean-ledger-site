@@ -36,8 +36,33 @@ def ga_tag():
     return '<script>' + CONSENT_JS.replace('__GA_ID__', GA_ID) + '</script>'
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT  = os.path.join(ROOT, "dist")
-if os.path.exists(OUT): shutil.rmtree(OUT)
-os.makedirs(OUT + "/stories"); os.makedirs(OUT + "/images")
+# Clear the old build. On Windows (OneDrive folders) another program can briefly hold a folder,
+# so retry each removal, and if Windows still refuses, warn and carry on instead of stopping.
+def _clear_old_build(path):
+    import stat, time
+    def _remove(p, is_dir):
+        for _ in range(4):
+            try:
+                if is_dir:
+                    os.rmdir(p)
+                else:
+                    os.chmod(p, stat.S_IWRITE)
+                    os.remove(p)
+                return True
+            except FileNotFoundError:
+                return True
+            except OSError:
+                time.sleep(1)
+        print("WARNING: could not clear " + p + " (Windows is holding it). Build continues.")
+        return False
+    for root_dir, dirs, files in os.walk(path, topdown=False):
+        for f in files:
+            _remove(os.path.join(root_dir, f), False)
+        for d in dirs:
+            _remove(os.path.join(root_dir, d), True)
+    _remove(path, True)
+_clear_old_build(OUT)
+os.makedirs(OUT + "/stories", exist_ok=True); os.makedirs(OUT + "/images", exist_ok=True)
 import sys as _sys0
 _sys0.path.insert(0, ROOT)
 import lifestyle_pages as _lp0
@@ -886,7 +911,7 @@ if os.path.isfile(_mdp_out):
 # ---------------------------------------------------------------------------
 # PRE-BUILD QC (qc_check.py): stops the build before any output if a story, photo, Big Read or cadence rule fails.
 import subprocess as _qcsp
-_qc = _qcsp.run(["python3", os.path.join(ROOT, "qc_check.py")])
+_qc = _qcsp.run([_sys0.executable, os.path.join(ROOT, "qc_check.py")])  # same interpreter as this build (works on Windows, where "python3" is often missing)
 if _qc.returncode != 0:
     raise SystemExit("QC check failed: build stopped, live site unchanged")
 

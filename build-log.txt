@@ -1,0 +1,62 @@
+QC: 555 stories, newest edition December 05, 2026, 1 stories in it, Big Read = ['20261204-chronicles-bousquet-cip-2027']
+WARN cover not embedded as data URI: 20261025-gd-election
+WARN cover not embedded as data URI: 20261025-gy-oil
+WARN cover not embedded as data URI: 20261025-jm-schoolboy
+WARN cover not embedded as data URI: 20261025-kn-citizenship
+WARN cover not embedded as data URI: 20261022-gd-election-feature
+WARN missing photo news-img/oct22-grenada-ballot-box.png in 20261022-gd-election-feature
+WARN missing photo news-img/oct22-jm-pension-senate-chamber.jpg in 20261022-jm-pension-reform
+WARN missing photo news-img/oct22-jm-pension-parliament-building.jpg in 20261022-jm-pension-reform
+WARN missing photo news-img/oct22-ve-energy-tanker.jpg in 20261022-global-venezuela-energy
+WARN missing photo news-img/oct22-sxm-government.jpg in 20261022-sx-kingdom
+WARN cover not embedded as data URI: ed1018_a0
+WARN cover not embedded as data URI: ed1018_a1
+WARN cover not embedded as data URI: ed1018_a2
+WARN cover not embedded as data URI: ed1018_a3
+WARN cover not embedded as data URI: ed1018_a4
+WARN ... 980 more legacy warnings (older stories, not blocking)
+QC PASSED: wording, photos, Big Read, cadence and lead checks.
+C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\build.py:1133: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  BUILD_ID = _dt.datetime.utcnow().strftime("%Y%m%d%H%M%S")
+WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\flip\ledger-top-10-photos (Windows is holding it). Build continues.
+WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\img\big-read-saint-lucia (Windows is holding it). Build continues.
+WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\img\digitization (Windows is holding it). Build continues.
+WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\img\logos (Windows is holding it). Build continues.
+WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\img\teams (Windows is holding it). Build continues.
+WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\island\img\nevis-blues (Windows is holding it). Build continues.
+WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\island\data (Windows is holding it). Build continues.
+WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\island\img (Windows is holding it). Build continues.
+WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\la\arts (Windows is holding it). Build continues.
+WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\la\books (Windows is holding it). Build continues.
+WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\la\food-drink (Windows is holding it). Build continues.
+WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\la\img (Windows is holding it). Build continues.
+WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\la\style (Windows is holding it). Build continues.
+WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\la\travel (Windows is holding it). Build continues.
+WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\flip (Windows is holding it). Build continues.
+WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\images (Windows is holding it). Build continues.
+WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\img (Windows is holding it). Build continues.
+WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\insurance (Windows is holding it). Build continues.
+WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\island (Windows is holding it). Build continues.
+WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\la (Windows is holding it). Build continues.
+WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\markets-data (Windows is holding it). Build continues.
+WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\media (Windows is holding it). Build continues.
+WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\news-img (Windows is holding it). Build continues.
+WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\stories (Windows is holding it). Build continues.
+WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\topics (Windows is holding it). Build continues.
+WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\wxsky (Windows is holding it). Build continues.
+WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist (Windows is holding it). Build continues.
+EDITORS PICK: slot line not found once; top-right pick left unchanged
+story-address: 555 story links wired
+front-door: 100.0MB -> 8.32MB  (photos 699, audio 0, video 0 externalized)
+seo: crawlable homepage index injected (40 headlines, 40 sections)
+lifestyle and arts: 87 photographs (18 in the hero rotation); Life & Arts section removed from 0 island pages; 50 stories filed
+QC PASSED: old design absent, overlap fix in place, story rules met.
+consent notice added to 22 pages
+TCL seal added to 642 pages
+sport middle format added to 1 pages
+life and arts page added to 0 pages
+templates updated: 1 files; 1 sport templates; 0 life and arts templates
+live update added to 620 pages, build 20261205152619
+back-to-top: added to 646 pages; home frame script on 1 page
+topic pages: 32 | topics skipped (too few stories): 0
+BUILD OK | pages: 555 images: 383 news-sitemap: 4 rss: 40 domain: www.caribbeanledger.com analytics: G-K8WVQGYV3W pages tagged: 599
