@@ -8642,7 +8642,19 @@ function marketsDataBand(){
     +'<div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:15px;padding-top:13px;border-top:1px solid var(--rule)"><span style="font-family:JetBrains Mono,monospace;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-d)">Dollar pegs</span>'+pegrow+'</div>'
     +'</div><div class="mkb-sep" style="background:var(--gold)"></div>'+adCol+'</div></section>';
 }
+function mdbBandLine(){
+  var el=document.getElementById('mkband-chart'); if(!el) return;
+  var p=(SJMM_FEED.jse||[]).filter(function(q){return q&&typeof q.v==='number';});
+  if(p.length<2){ el.innerHTML='<div style="font-size:12px;color:var(--ink2);line-height:1.5">JSE Main Index history builds with each daily feed.</div>'; return; }
+  var W=520,H=150,vals=p.map(function(q){return q.v;}),lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals),pad=((hi-lo)*0.1)||1;
+  lo-=pad; hi+=pad;
+  var d=vals.map(function(v,i){var x=i/(vals.length-1)*(W-8)+4,y=H-6-((v-lo)/(hi-lo))*(H-12);return (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}).join(' ');
+  var up=vals[vals.length-1]>=vals[0];
+  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="100%" height="'+H+'" role="img" aria-label="JSE Main Index history"><path d="'+d+'" fill="none" stroke="'+(up?'#1d7a3c':'#c0182b')+'" stroke-width="2" stroke-linejoin="round"/></svg>'
+    +'<div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--ink2)">JSE Main Index, '+p.length+' sessions, '+p[0].d+' to '+p[p.length-1].d+'</div>';
+}
 function marketsDataBandDraw(){
+  try{ if(typeof SJMM_FEED!=='undefined' && SJMM_FEED.jse && SJMM_FEED.jse.length){ mdbBandLine(); return; } }catch(e){}
   try{
     var comp=sjmmComposite(), base0=comp[0]||1;
     var el=document.getElementById('mkband-chart');
@@ -9188,6 +9200,7 @@ function mdpPage(){
 }
 
 function marketsView(tabKey){
+  if(tabKey==='markets'||tabKey==='mk_terminal'){ location.href='markets-data/'; return ''; }
   if(tabKey==='markets'||tabKey==='mk_terminal') return mdpPage();
   var cfg=MK_CFG[tabKey]||MK_CFG.markets;
   var SP=byRecency(ART.filter(function(a){if(!a||!a.headline)return false;if(cfg.secs.indexOf(a.sec)<0)return false;if(cfg.match&&(cfg.strict||a.sec!=='Markets')&&!cfg.match.test((a.headline||'')+' '+(a.stand||'')+' '+(a.eyebrow||'')+' '+(a.sub||'')))return false;return true;}));

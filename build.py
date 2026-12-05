@@ -63,6 +63,16 @@ for _static in ("img", "media"):
     if os.path.isdir(_sp):
         shutil.copytree(_sp, os.path.join(OUT, _static), dirs_exist_ok=True)
 _front = open(os.path.join(ROOT, "app", "index.html"), encoding="utf-8", errors="ignore").read()
+# Homepage band and ticker: market_band.json is written by build_market_page.mjs each day and placed into the SJMM_FEED line.
+_mband = os.path.join(ROOT, "market_band.json")
+if os.path.isfile(_mband):
+    _mbtxt = open(_mband, encoding="utf-8").read().strip()
+    _mb_start = _front.find("\nvar SJMM_FEED=")
+    if _mb_start < 0 or _front.find("\nvar SJMM_FEED=", _mb_start + 1) >= 0:
+        raise SystemExit("BUILD REFUSED: SJMM_FEED line not found exactly once in app/index.html")
+    _mb_end = _front.find("\n", _mb_start + 1)
+    _front = _front[:_mb_start + 1] + "var SJMM_FEED=" + _mbtxt + ";" + _front[_mb_end:]
+
 # Keep the front-page ART array (homepage, pillar rows, Big Read, search) generated from
 # content/articles.json plus content/archive.json. Nothing is dropped: every id in
 # content/manifest.json must still exist, or the build stops.
@@ -858,6 +868,11 @@ if os.path.isdir(_newsimg):
 _wxsky = os.path.join(ROOT, "wxsky")
 if os.path.isdir(_wxsky):
     shutil.copytree(_wxsky, os.path.join(OUT, "wxsky"), dirs_exist_ok=True)
+
+# Markets Data page (markets-data/index.html, built from the SJMM feed): published as dist/markets-data/
+_mdp = os.path.join(ROOT, "markets-data")
+if os.path.isdir(_mdp):
+    shutil.copytree(_mdp, os.path.join(OUT, "markets-data"), dirs_exist_ok=True)
 
 
 # ---------------------------------------------------------------------------

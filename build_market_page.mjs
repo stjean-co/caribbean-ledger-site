@@ -1,4 +1,4 @@
-// Builds the Markets Data page (market-data.html) from the daily SJMM feed.
+// Builds the Markets Data page (markets-data/index.html) from the daily SJMM feed.
 // Run from the caribbean-ledger-site folder each day after the feed is saved:
 //   node build_market_page.mjs ledger_market_feed_YYYY-MM-DD.json
 // Keeps market_store.json, which adds one dated point per series each day, so the
@@ -15,7 +15,9 @@ const feed = JSON.parse(fs.readFileSync(feedPath, 'utf8'));
 const storePath = path.join(root, 'market_store.json');
 const seedPath = path.join(root, 'market_history_sourced_2026-12-05.json');
 const tplPath = path.join(root, 'market-data.template.html');
-const outPath = path.join(root, 'market-data.html');
+const outDir = path.join(root, 'markets-data');
+fs.mkdirSync(outDir, { recursive: true });
+const outPath = path.join(outDir, 'index.html');
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 let store;
@@ -52,9 +54,17 @@ const data = {
   store: store.series,
 };
 // Keep the embedded JSON safe inside a script tag.
+// Homepage band and ticker data: the site build copies this into app/index.html (market_band.json).
+const band = {
+  drawn: feed.meta.drawn,
+  global: feed.global_markets,
+  carib: feed.caribbean_markets,
+  jse: (store.series.jse_main_index ? store.series.jse_main_index.points : []),
+};
+fs.writeFileSync(path.join(root, 'market_band.json'), JSON.stringify(band));
 const LS = String.fromCharCode(0x2028), PS = String.fromCharCode(0x2029);
 const json = JSON.stringify(data).split('<').join('\\u003c').split(LS).join('\\u2028').split(PS).join('\\u2029');
 const tpl = fs.readFileSync(tplPath, 'utf8');
 if (tpl.split('/*__MD_DATA__*/null').length !== 2) { console.error('Template placeholder not found once. Nothing written.'); process.exit(1); }
 fs.writeFileSync(outPath, tpl.replace('/*__MD_DATA__*/null', () => json));
-console.log(`Markets page written: market-data.html. New dated points today: ${added}. Series in store: ${Object.keys(store.series).length}.`);
+console.log(`Markets page written: markets-data/index.html. New dated points today: ${added}. Series in store: ${Object.keys(store.series).length}.`);
