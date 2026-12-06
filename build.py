@@ -907,6 +907,11 @@ if os.path.isfile(_mdp_out):
         raise SystemExit("BUILD REFUSED: footer placeholder missing from markets-data/index.html")
     open(_mdp_out, "w", encoding="utf-8").write(_mdp_html.replace("<!--SITE_FOOTER-->", SITE_FOOT))
 
+# The Ledger Daily Digest: one brief per island, a latest and a dated edition each build (digest_build.py).
+import digest_build as _digest
+_digest_n = _digest.build(ROOT, OUT, SITE_FOOT)
+print("digest: %d island briefs" % _digest_n)
+
 
 # ---------------------------------------------------------------------------
 # PRE-BUILD QC (qc_check.py): stops the build before any output if a story, photo, Big Read or cadence rule fails.
