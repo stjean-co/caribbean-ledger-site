@@ -166,7 +166,7 @@
    document.getElementById('clj-no').onclick=function(){ save('no'); b.remove(); };
  }
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',banner); else banner();
-})();</script><meta name="ledger-build" content="20261206222757"><script src="/ledger-live.js" defer></script></head>
+})();</script><meta name="ledger-build" content="20261206230418"><script src="/ledger-live.js" defer></script></head>
 <body>
 <header>
   <div class="seal">TCL</div>
@@ -191,7 +191,7 @@
       </div>
     </div>
 
-    <img id="cardFull" alt="Premier Brantley interview moves to Monday, December 7, 2026 at 7:00 PM" src="img/premier-brantley-schedule-card.png">
+    <img id="cardFull" alt="Premier Brantley interview moves to tomorrow, Monday, December 7, 2026 at 7:00 PM" src="img/premier-brantley-schedule-card.png">
     <div class="bug"><span class="dot"></span> LIVE</div>
     <div class="brandbug"><div class="bseal">TCL</div><div class="btxt"><b>CARIBBEAN LEDGER TV</b><span>THE CARIBBEAN LEDGER</span></div></div>
     <div class="crumb" id="crumb"></div>
@@ -240,7 +240,7 @@
 
   <aside>
     <div class="rail-h">ON THE LEDGER</div><a class="rail-story" href="https://www.caribbeanledger.com/stories/20261201-economy-jamaica-caricom-trade.html"><div class="rs-k">ECONOMY | JAMAICA</div><div class="rs-h">Jamaica's import bill climbs as its regional trade falls away</div><div class="rs-s">Imports rose to US$5.39 billion in January to August 2026 while exports to the rest of CARICOM fell 23.2%. Read the story and the two charts.</div></a><div class="rail-h">COMING UP</div>
-    <a class="rail-story" href="img/premier-brantley-schedule-card.png" style="padding:0;overflow:hidden"><img src="img/premier-brantley-schedule-card.png" alt="Schedule update: Premier Brantley interview moves to Monday, December 7, 2026 at 7:00 PM" style="display:block;width:100%;height:auto"></a>
+    <a class="rail-story" href="img/premier-brantley-schedule-card.png" style="padding:0;overflow:hidden"><img src="img/premier-brantley-schedule-card.png" alt="Schedule update: Premier Brantley interview moves to tomorrow, Monday, December 7, 2026 at 7:00 PM" style="display:block;width:100%;height:auto"></a>
     <div id="schedule"></div>
     <div class="rail-note">
       <b>Sourcing.</b> Footage loads from cleared lanes only: official government and CARICOM feeds, UN Web TV, Creative Commons licensed video, licensed newswire, and Ledger-produced segments. Self-hosted clips play with no call to YouTube.
@@ -287,24 +287,26 @@ const TRAILER={seg:"LEDGER TV", topic:"LEDGER TV · PROMO", name:"Destiny: The T
   src:"/media/ledger-destiny-trailer.mp4", dur:47, sub:"Ledger original trailer"};
 const INTERVIEW_SRC="";   /* Part 1 file URL, set once hosted */
 const INTERVIEW2_SRC=""; /* Part 2 file URL, set once hosted */
-const INTERVIEW={seg:"IN THE CHAIR", topic:"IN THE CHAIR", name:"Premier Brantley Interview on the Destiny Project", kind:"mp4",
-  src:INTERVIEW_SRC, dur:3780, sub:"The full interview"};
+const INTERVIEW={seg:"IN THE CHAIR", topic:"IN THE CHAIR", name:"Premier Brantley Interview on the Destiny Project, Part 1", kind:"mp4",
+  src:INTERVIEW_SRC, dur:1800, sub:"Part 1 of 2"};
 const INTERVIEW2={seg:"IN THE CHAIR", topic:"IN THE CHAIR", name:"Premier Brantley Interview on the Destiny Project, Part 2", kind:"mp4",
   src:INTERVIEW2_SRC, dur:1800, sub:"Part 2 of 2"};
-const HOLD_PRE={seg:"IN THE CHAIR", topic:"IN THE CHAIR", name:"Premier Brantley Interview", kind:"graphics", dur:99999, sub:"Premier Brantley on the Destiny Project",
-  phTag:"IN THE CHAIR · PART 1", phBig:"COMING UP", phSub:"Premier Brantley on the Destiny Project. Monday, December 7, 2026, at 7:00 PM."};
-const HOLD_P1={seg:"IN THE CHAIR", topic:"IN THE CHAIR", name:"Thank you for watching", kind:"graphics", dur:99999, sub:"Premier Brantley on the Destiny Project",
-  phTag:"IN THE CHAIR", phBig:"THANK YOU", phSub:"The Premier Brantley interview on the Destiny Project. Stay tuned to Ledger TV."};
+const HOLD_PRE={seg:"IN THE CHAIR", topic:"IN THE CHAIR", name:"Premier Brantley Interview, Part 1", kind:"graphics", dur:99999, sub:"Premier Brantley on the Destiny Project",
+  phTag:"IN THE CHAIR · PART 1", phBig:"COMING UP", phSub:"Premier Brantley on the Destiny Project. Part 1 is on the way."};
+const HOLD_P1={seg:"IN THE CHAIR", topic:"IN THE CHAIR", name:"Part 2 airs Monday, December 7, 2026, at 7:00 PM", kind:"graphics", dur:99999, sub:"Premier Brantley on the Destiny Project",
+  phTag:"IN THE CHAIR · PART 2", phBig:"7:00 PM", phSub:"Monday, December 7, 2026. Stay tuned to Ledger TV."};
 const HOLD_P2={seg:"IN THE CHAIR", topic:"IN THE CHAIR", name:"Part 2 is on the way", kind:"graphics", dur:99999, sub:"Premier Brantley on the Destiny Project",
   phTag:"IN THE CHAIR · PART 2", phBig:"PART 2", phSub:"Premier Brantley on the Destiny Project. Part 2 is on the way."};
 const CARD={seg:"SCHEDULE", topic:"SCHEDULE", name:"Premier Brantley interview on the Destiny Project", kind:"card", dur:99999, sub:"Monday, December 7, 2026, at 7:00 PM"};
-const WINDOW_P1_START=Date.UTC(2026,11,7,23,0);  /* Monday, December 7, 7:00 PM AST: full interview */
-const WINDOW_P2_START=Date.UTC(2026,11,8,0,10);   /* Monday, December 7, 8:10 PM AST: interview ends */
-const WINDOW_P2_END=Date.UTC(2026,11,8,0,10);      /* Monday, December 7, 8:10 PM AST (same as end) */
+const WINDOW_P1_START=Date.UTC(2026,11,6,21,30);  /* Sunday, December 6, 5:30 PM AST: Part 1 */
+const WINDOW_P2_START=Date.UTC(2026,11,7,23,0);   /* Monday, December 7, 7:00 PM AST: Part 2 */
+const WINDOW_P2_END=Date.UTC(2026,11,8,3,0);      /* Monday, December 7, 11:00 PM AST */
 function channelMode(t){ if(t<WINDOW_P1_START) return 'promo'; if(t<WINDOW_P2_START) return 'interview'; if(t<WINDOW_P2_END) return 'interview2'; return 'channel'; }
 function listFor(m){
+  /* Until the interview file is hosted, the channel shows the schedule card only. */
+  if(!INTERVIEW_SRC) return [CARD];
   if(m==='promo') return [CARD];
-  if(m==='interview') return INTERVIEW_SRC?[INTERVIEW,HOLD_P1]:[CARD];
+  if(m==='interview') return [INTERVIEW,HOLD_P1];
   if(m==='interview2') return INTERVIEW2_SRC?[INTERVIEW2,HOLD_P2]:[HOLD_P2];
   return PLAYLIST;
 }
