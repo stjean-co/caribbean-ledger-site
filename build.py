@@ -259,6 +259,20 @@ if os.path.exists(_tvsrc):
     _tv = _tv.replace("https://caribbeanledger.com/", "https://www.caribbeanledger.com/")
     open(os.path.join(OUT, "tv.html"), "w", encoding="utf-8").write(_tv)
     print("ledger-tv: published tv.html (%.2fMB)" % (len(_tv) / 1048576))
+# Ledger TV channel page (app/ledger-tv.html), its self-hosted media, and the schedule card.
+_ltv = os.path.join(ROOT, "app", "ledger-tv.html")
+if os.path.exists(_ltv):
+    shutil.copyfile(_ltv, os.path.join(OUT, "ledger-tv.html"))
+    print("ledger-tv: published ledger-tv.html")
+_ltv_media = os.path.join(ROOT, "app", "ledger-tv-media")
+if os.path.isdir(_ltv_media):
+    shutil.copytree(_ltv_media, os.path.join(OUT, "ledger-tv-media"), dirs_exist_ok=True)
+    print("ledger-tv: copied ledger-tv-media")
+_card = os.path.join(ROOT, "img", "premier-brantley-schedule-card.png")
+if os.path.exists(_card):
+    os.makedirs(os.path.join(OUT, "img"), exist_ok=True)
+    shutil.copyfile(_card, os.path.join(OUT, "img", "premier-brantley-schedule-card.png"))
+    print("ledger-tv: published schedule card")
 
 def slugify(s):
     s = re.sub(r"[’'\"]", "", s or "")

@@ -16,57 +16,5 @@ WARN cover not embedded as data URI: ed1018_a3
 WARN cover not embedded as data URI: ed1018_a4
 WARN ... 980 more legacy warnings (older stories, not blocking)
 QC PASSED: wording, photos, Big Read, cadence and lead checks.
-C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\build.py:1145: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\build.py:1159: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   BUILD_ID = _dt.datetime.utcnow().strftime("%Y%m%d%H%M%S")
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\digest\2026-12-06 (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\digest\img (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\flip\ledger-top-10-photos (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\images\20261021-reg-twospeed.jpg (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\images\20261028-oil-russia.jpg (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\images\20261104-gl-visa-record-revenue.jpg (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\images\aeromexico-mbj-0929.jpg (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\img\8566c640b8047800.jpg (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\img\ea43f5d2ff2686ad.jpg (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\img\big-read-saint-lucia (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\img\digitization (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\img\logos (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\img\teams (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\island\img\nevis-blues (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\island\data (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\island\img (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\la\arts (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\la\books (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\la\food-drink (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\la\img (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\la\style (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\la\travel (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\digest (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\flip (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\images (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\img (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\insurance (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\island (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\la (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\markets-data (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\media (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\news-img (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\stories (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\topics (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\wxsky (Windows is holding it). Build continues.
-WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist (Windows is holding it). Build continues.
-EDITORS PICK: slot line not found once; top-right pick left unchanged
-story-address: 557 story links wired
-front-door: 100.9MB -> 8.34MB  (photos 704, audio 0, video 0 externalized)
-seo: crawlable homepage index injected (40 headlines, 40 sections)
-lifestyle and arts: 87 photographs (18 in the hero rotation); Life & Arts section removed from 0 island pages; 50 stories filed
-digest: 11 island briefs
-QC PASSED: old design absent, overlap fix in place, story rules met.
-consent notice added to 24 pages
-TCL seal added to 646 pages
-sport middle format added to 1 pages
-life and arts page added to 0 pages
-templates updated: 1 files; 1 sport templates; 0 life and arts templates
-live update added to 624 pages, build 20261206070132
-back-to-top: added to 650 pages; home frame script on 1 page
-topic pages: 32 | topics skipped (too few stories): 0
-BUILD OK | pages: 557 images: 385 news-sitemap: 3 rss: 40 domain: www.caribbeanledger.com analytics: G-K8WVQGYV3W pages tagged: 601
