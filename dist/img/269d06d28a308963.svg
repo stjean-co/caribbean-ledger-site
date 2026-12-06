@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" role="img" aria-label="St. Kitts and Nevis: CBI revenue as a share of GDP" style="width:100%;height:auto">
+<text x="52" y="22" fill="#1d1b16" font-size="14" font-weight="600" font-family="Georgia,serif">St. Kitts and Nevis: CBI revenue as a share of GDP</text>
+<line x1="52" x2="550" y1="252.0" y2="252.0" stroke="#c9bd9b" stroke-width="1"/>
+<text x="46" y="256.0" fill="#6b6457" font-size="12" font-family="monospace" text-anchor="end">0</text>
+<line x1="52" x2="550" y1="202.5" y2="202.5" stroke="#c9bd9b" stroke-width="1"/>
+<text x="46" y="206.5" fill="#6b6457" font-size="12" font-family="monospace" text-anchor="end">7</text>
+<line x1="52" x2="550" y1="153.1" y2="153.1" stroke="#c9bd9b" stroke-width="1"/>
+<text x="46" y="157.1" fill="#6b6457" font-size="12" font-family="monospace" text-anchor="end">14</text>
+<line x1="52" x2="550" y1="103.6" y2="103.6" stroke="#c9bd9b" stroke-width="1"/>
+<text x="46" y="107.6" fill="#6b6457" font-size="12" font-family="monospace" text-anchor="end">21</text>
+<line x1="52" x2="550" y1="54.1" y2="54.1" stroke="#c9bd9b" stroke-width="1"/>
+<text x="46" y="58.1" fill="#6b6457" font-size="12" font-family="monospace" text-anchor="end">28</text>
+<rect x="88.6" y="69.7" width="89.5" height="182.3" rx="3" fill="#B89849"/>
+<text x="133.3" y="63.7" fill="#1d1b16" font-size="12" font-weight="600" font-family="monospace" text-anchor="middle">25.8%</text>
+<text x="133.3" y="270" fill="#6b6457" font-size="12" font-family="monospace" text-anchor="middle">2022</text>
+<rect x="251.3" y="191.2" width="89.5" height="60.8" rx="3" fill="#B89849"/>
+<text x="296.0" y="185.2" fill="#1d1b16" font-size="12" font-weight="600" font-family="monospace" text-anchor="middle">8.6%</text>
+<text x="296.0" y="270" fill="#6b6457" font-size="12" font-family="monospace" text-anchor="middle">2024</text>
+<rect x="413.9" y="214.5" width="89.5" height="37.5" rx="3" fill="#B89849"/>
+<text x="458.7" y="208.5" fill="#1d1b16" font-size="12" font-weight="600" font-family="monospace" text-anchor="middle">5.3%</text>
+<text x="458.7" y="270" fill="#6b6457" font-size="12" font-family="monospace" text-anchor="middle">2025</text>
+<text x="52" y="292" fill="#6b6457" font-size="12" font-family="monospace">Percent of GDP</text>
+</svg>

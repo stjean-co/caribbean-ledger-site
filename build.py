@@ -132,6 +132,13 @@ if _front.count(_ep_old) == 1:
     _front = _front.replace(_ep_old, _ep_new, 1)
 else:
     print("EDITORS PICK: slot line not found once; top-right pick left unchanged")
+# Top-left home page story (the _photoFirst slot). Change HOME_TOPLEFT_ID to move the slot.
+HOME_TOPLEFT_ID = "20261206-gonzalez-returns-caracas"
+_tl_old = "20261203-sports-reggae-girlz-final-world-cup-olympics"
+if _front.count(_tl_old) >= 1:
+    _front = _front.replace(_tl_old, HOME_TOPLEFT_ID)
+else:
+    print("TOP-LEFT: slot id found %d times, expected 2; top-left left unchanged" % _front.count(_tl_old))
 # Breaking News (mid-day): content/breaking.json feeds the strip under the front-page masthead
 # and the Breaking page. It is separate from articles.json, so the morning-edition QC is unaffected.
 _brk_path = os.path.join(ROOT, "content", "breaking.json")
