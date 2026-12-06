@@ -166,7 +166,7 @@
    document.getElementById('clj-no').onclick=function(){ save('no'); b.remove(); };
  }
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',banner); else banner();
-})();</script><meta name="ledger-build" content="20261206230418"><script src="/ledger-live.js" defer></script></head>
+})();</script><meta name="ledger-build" content="20261206234230"><script src="/ledger-live.js" defer></script></head>
 <body>
 <header>
   <div class="seal">TCL</div>
@@ -428,6 +428,9 @@ tickZones(); setInterval(tickZones,15000);
 const ctrlBar=document.getElementById('controls'); let ctrlT=null;
 function wakeControls(){ ctrlBar.classList.add('show'); clearTimeout(ctrlT); ctrlT=setTimeout(()=>ctrlBar.classList.remove('show'),2500); }
 document.querySelector('.stagewrap').addEventListener('mousemove',wakeControls);
+
+/* Card-only (no audio): show the card straight away, no click needed. */
+if(LIST.length && LIST.every(it=>it.kind==='card')){gate.style.display='none';started=true;startItem();}
 
 /* start gate: one click unlocks audio, then the channel runs */
 gate.onclick=()=>{gate.style.display='none';wakeControls();started=true;startItem();};
