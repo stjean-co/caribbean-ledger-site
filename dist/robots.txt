@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://www.caribbeanledger.com/sitemap.xml
-Sitemap: https://www.caribbeanledger.com/news-sitemap.xml
