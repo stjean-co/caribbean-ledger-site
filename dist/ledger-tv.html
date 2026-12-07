@@ -166,7 +166,7 @@
    document.getElementById('clj-no').onclick=function(){ save('no'); b.remove(); };
  }
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',banner); else banner();
-})();</script><meta name="ledger-build" content="20261207074626"><script src="/ledger-live.js" defer></script></head>
+})();</script><meta name="ledger-build" content="20261207222709"><script src="/ledger-live.js" defer></script></head>
 <body>
 <header>
   <div class="seal">TCL</div>
@@ -239,7 +239,7 @@
   </div>
 
   <aside>
-    <div class="rail-h">ON THE LEDGER</div><a class="rail-story" href="https://www.caribbeanledger.com/stories/20261201-economy-jamaica-caricom-trade.html"><div class="rs-k">ECONOMY | JAMAICA</div><div class="rs-h">Jamaica's import bill climbs as its regional trade falls away</div><div class="rs-s">Imports rose to US$5.39 billion in January to August 2026 while exports to the rest of CARICOM fell 23.2%. Read the story and the two charts.</div></a><div class="rail-h">COMING UP</div>
+    <div class="rail-h">COMING UP</div>
     <a class="rail-story" href="img/premier-brantley-schedule-card.png" style="padding:0;overflow:hidden"><img src="img/premier-brantley-schedule-card.png" alt="Schedule update: Premier Brantley interview moves to tomorrow, Monday, December 7, 2026 at 7:00 PM" style="display:block;width:100%;height:auto"></a>
     <div id="schedule"></div>
     <div class="rail-note">
@@ -277,18 +277,17 @@ const PLAYLIST = [
 
 /* ---------------- PROMO AND INTERVIEW WINDOWS ----------------
    Nevis keeps Atlantic Standard Time (UTC-4) all year, so the windows are fixed in UTC.
-   Before Sunday, December 6 at 5:00 PM AST: the trailer only, looping.
-   Sunday, December 6 at 5:00 PM AST to Monday, December 7 at 12:00 PM AST: the Premier interview only,
-   looping, with Expand shown.
-   From Monday, December 7 at 12:00 PM AST: the regular rotation returns and Expand is hidden.
-   Set INTERVIEW_SRC to the interview file URL once it is supplied. Until then the interview window
-   shows the trailer, so the channel never goes blank. */
+   Until Monday, December 7 at 7:00 PM AST: the schedule card only.
+   Monday, December 7 at 7:00 PM AST through Sunday, December 13 at 11:59 PM AST: the full Premier
+   Brantley interview, looping continuously.
+   From Monday, December 14 at 12:00 AM AST: the regular rotation returns.
+   Until INTERVIEW_SRC is set, the schedule card shows in every window. */
 const TRAILER={seg:"LEDGER TV", topic:"LEDGER TV · PROMO", name:"Destiny: The Trailer", kind:"mp4",
   src:"/media/ledger-destiny-trailer.mp4", dur:47, sub:"Ledger original trailer"};
-const INTERVIEW_SRC="";   /* Part 1 file URL, set once hosted */
+const INTERVIEW_SRC="https://github.com/stjean-co/caribbean-ledger-site/releases/download/ledger-tv-2026-12-07/TCL.Interview.4K.mp4";   /* Full interview file URL (GitHub release) */
 const INTERVIEW2_SRC=""; /* Part 2 file URL, set once hosted */
-const INTERVIEW={seg:"IN THE CHAIR", topic:"IN THE CHAIR", name:"Premier Brantley Interview on the Destiny Project, Part 1", kind:"mp4",
-  src:INTERVIEW_SRC, dur:1800, sub:"Part 1 of 2"};
+const INTERVIEW={seg:"IN THE CHAIR", topic:"IN THE CHAIR", name:"Premier Brantley Interview on the Destiny Project", kind:"mp4",
+  src:INTERVIEW_SRC, dur:3840, sub:"Full interview"};
 const INTERVIEW2={seg:"IN THE CHAIR", topic:"IN THE CHAIR", name:"Premier Brantley Interview on the Destiny Project, Part 2", kind:"mp4",
   src:INTERVIEW2_SRC, dur:1800, sub:"Part 2 of 2"};
 const HOLD_PRE={seg:"IN THE CHAIR", topic:"IN THE CHAIR", name:"Premier Brantley Interview, Part 1", kind:"graphics", dur:99999, sub:"Premier Brantley on the Destiny Project",
@@ -298,15 +297,14 @@ const HOLD_P1={seg:"IN THE CHAIR", topic:"IN THE CHAIR", name:"Part 2 airs Monda
 const HOLD_P2={seg:"IN THE CHAIR", topic:"IN THE CHAIR", name:"Part 2 is on the way", kind:"graphics", dur:99999, sub:"Premier Brantley on the Destiny Project",
   phTag:"IN THE CHAIR · PART 2", phBig:"PART 2", phSub:"Premier Brantley on the Destiny Project. Part 2 is on the way."};
 const CARD={seg:"SCHEDULE", topic:"SCHEDULE", name:"Premier Brantley interview on the Destiny Project", kind:"card", dur:99999, sub:"Monday, December 7, 2026, at 7:00 PM"};
-const WINDOW_P1_START=Date.UTC(2026,11,6,21,30);  /* Sunday, December 6, 5:30 PM AST: Part 1 */
-const WINDOW_P2_START=Date.UTC(2026,11,7,23,0);   /* Monday, December 7, 7:00 PM AST: Part 2 */
-const WINDOW_P2_END=Date.UTC(2026,11,8,3,0);      /* Monday, December 7, 11:00 PM AST */
-function channelMode(t){ if(t<WINDOW_P1_START) return 'promo'; if(t<WINDOW_P2_START) return 'interview'; if(t<WINDOW_P2_END) return 'interview2'; return 'channel'; }
+const WINDOW_START=Date.UTC(2026,11,7,23,0);  /* Monday, December 7, 2026, 7:00 PM AST: full interview airs */
+const WINDOW_END=Date.UTC(2026,11,14,4,0);    /* Monday, December 14, 12:00 AM AST: interview loops through Sunday, December 13 */
+function channelMode(t){ if(t<WINDOW_START) return 'promo'; if(t<WINDOW_END) return 'interview'; return 'channel'; }
 function listFor(m){
   /* Until the interview file is hosted, the channel shows the schedule card only. */
   if(!INTERVIEW_SRC) return [CARD];
   if(m==='promo') return [CARD];
-  if(m==='interview') return [INTERVIEW,HOLD_P1];
+  if(m==='interview') return [INTERVIEW];
   if(m==='interview2') return INTERVIEW2_SRC?[INTERVIEW2,HOLD_P2]:[HOLD_P2];
   return PLAYLIST;
 }
