@@ -105,6 +105,19 @@ from sync_art import sync_art, check_manifest
 arts = json.load(open(os.path.join(ROOT, "content", "articles.json"), encoding="utf-8"))
 arts = arts["articles"] if isinstance(arts, dict) else arts
 archive = json.load(open(os.path.join(ROOT, "content", "archive.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "content", "archive.json")) else []
+
+# Dec 8 stories are held in content/articles-dec8.json until they can be written into articles.json.
+# Their ids replace any copy in articles.json. If one of them is the Big Read, it is the only Big Read.
+_EXTRA_PATH = os.path.join(ROOT, "content", "articles-dec8.json")
+if os.path.exists(_EXTRA_PATH):
+    _extra = json.load(open(_EXTRA_PATH, encoding="utf-8"))
+    _extra_ids = {x.get("id") for x in _extra}
+    arts = [x for x in arts if x.get("id") not in _extra_ids]
+    if any(x.get("bigRead") for x in _extra):
+        for x in arts:
+            x["bigRead"] = False
+    arts = _extra + arts
+
 check_manifest(arts, archive, os.path.join(ROOT, "content", "manifest.json"))
 # SINGLE SOURCE GUARD: content/articles.json is the only place a story or the Big Read is set.
 # A story that exists only in app/index.html would be silently dropped at the next build, and
@@ -139,6 +152,23 @@ if _front.count(_tl_old) >= 1:
     _front = _front.replace(_tl_old, HOME_TOPLEFT_ID)
 else:
     print("TOP-LEFT: slot id found %d times, expected 2; top-left left unchanged" % _front.count(_tl_old))
+# Dec 8 homepage placements (temporary until app/index.html can be updated directly).
+# Each pair must match app/index.html exactly once; a pair already applied is skipped.
+_DEC8_PLACEMENTS = [
+ ("var _epArt = ART.filter(function(a){return a&&a.id==='20261207-policy-antigua-throne-speech';", "var _epArt = ART.filter(function(a){return a&&a.id==='20261208-business-sandals-royal-caribbean-ceo';"),
+ ("var _photoFirst = ART.filter(function(a){return a&&a.id==='20261207-lifestyle-kingston-festival'", "var _photoFirst = ART.filter(function(a){return a&&a.id==='20261208-globallens-oil-whipsaw-caribbean'"),
+ ("var _tvLeftPlaced=allArticles().filter(function(a){return a&&a.id==='20261203-politics-caricom-arrest-warrant-treaty';});", "var _tvLeftPlaced=['20261208-globallens-ai-cyber-outages-caribbean','20261208-business-ssl-fraud-bolt-court'].map(function(id){return allArticles().filter(function(a){return a&&a.id===id;})[0];}).filter(Boolean);"),
+ ("var _tvPlaced=['20261202-sport-stephan-pascal-feature','20261130-jm-pioj-q3-gdp']", "var _tvPlaced=['20261208-politics-haiti-carrefour-salvadoran-force','20261130-jm-pioj-q3-gdp']"),
+ ("_cadenceOut.push('20261203-sports-reggae-girlz-final-world-cup-olympics');", "_cadenceOut.push('20261208-globallens-oil-whipsaw-caribbean');"),
+ ("_cadenceOut.push('20261202-sport-stephan-pascal-feature');", "_cadenceOut.push('20261202-sport-stephan-pascal-feature','20261203-politics-caricom-arrest-warrant-treaty','20261207-sports-reggae-girlz-final','20261208-globallens-ai-cyber-outages-caribbean','20261208-business-ssl-fraud-bolt-court','20261208-politics-haiti-carrefour-salvadoran-force');"),
+]
+for _old, _new in _DEC8_PLACEMENTS:
+    if _front.count(_old) == 1:
+        _front = _front.replace(_old, _new, 1)
+    elif _front.count(_new) == 1:
+        pass
+    else:
+        print("DEC8 placement not found once; left unchanged:", _old[:70])
 # Breaking News (mid-day): content/breaking.json feeds the strip under the front-page masthead
 # and the Breaking page. It is separate from articles.json, so the morning-edition QC is unaffected.
 _brk_path = os.path.join(ROOT, "content", "breaking.json")
@@ -990,7 +1020,7 @@ def _qc_failures():
                 if k in ("img", "src", "audio"):
                     continue
                 yield from _strings(v)
-    for x in json.load(open(os.path.join(ROOT, "content", "articles.json"), encoding="utf-8")):
+    for x in json.load(open(os.path.join(ROOT, "content", "articles.json"), encoding="utf-8")) + (json.load(open(_EXTRA_PATH, encoding="utf-8")) if os.path.exists(_EXTRA_PATH) else []):
         txt = " ".join(_strings(x))
         if "\u2014" in txt:
             fails.append("em dash in story " + str(x.get("id")))
