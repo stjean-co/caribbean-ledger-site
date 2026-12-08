@@ -73,6 +73,7 @@
   .lt-sub{color:var(--muted);font-size:15px;margin-top:2px}
   .lt-credit{color:var(--dim);font-family:'Courier New',monospace;font-size:11px;letter-spacing:.06em;margin-top:6px;display:none}
   .lt-credit.show{display:block}
+  .bugsub{position:absolute;top:54px;left:16px;z-index:4;display:none;font-family:'Courier New',monospace;font-size:11px;letter-spacing:.22em;font-weight:700;color:var(--gold);background:rgba(11,20,32,.55);padding:4px 10px;border:1px solid var(--line);border-radius:3px}
   .crumb{position:absolute;left:22px;bottom:62px;z-index:8;pointer-events:none;display:none;
     font-family:'Courier New',monospace;font-size:9px;letter-spacing:.12em;color:rgba(159,176,199,.5)}
 
@@ -174,6 +175,7 @@
 
     <img id="cardFull" alt="Premier Brantley interview moves to tomorrow, Monday, December 7, 2026 at 7:00 PM" src="img/premier-brantley-schedule-card.png">
     <div class="bug"><span class="dot"></span> LIVE</div>
+    <div class="bugsub" id="bugSub">IN THE CHAIR</div>
     <div class="brandbug"><div class="bseal">TCL</div><div class="btxt"><b>CARIBBEAN LEDGER TV</b><span>THE CARIBBEAN LEDGER</span></div></div>
     <div class="crumb" id="crumb"></div>
 
@@ -320,6 +322,9 @@ function buildRail(active){
   schedule.querySelectorAll('.up-item').forEach(el=>el.onclick=()=>{idx=+el.dataset.i;startItem();});
 }
 function showLower(p){
+  const inChair=p.seg==='IN THE CHAIR';
+  document.getElementById('bugSub').style.display=inChair?'block':'none';
+  if(inChair){ lower.classList.remove('show'); return; }
   ltTopic.textContent=p.topic;ltName.textContent=p.name;ltSub.textContent=p.sub;
   document.getElementById('ltCredit').classList.remove('show');
   const cr=document.getElementById('crumb');
@@ -336,6 +341,7 @@ function playBumper(word,cb){
 
 function startItem(){
   clearTimeout(phTimer);
+  document.getElementById('bugSub').style.display='none';
   const p=LIST[idx];
   if(p.kind==='card'){
     hideAll();lower.classList.remove('show');
@@ -382,7 +388,11 @@ volEl.oninput=()=>{ vid.volume=+volEl.value; if(+volEl.value>0 && !soundOn){ sou
 function next(){idx=(idx+1)%LIST.length;startItem();}
 function prev(){idx=(idx-1+LIST.length)%LIST.length;startItem();}
 vid.addEventListener('ended',next);
-vid.addEventListener('error',()=>setTimeout(next,400));
+vid.addEventListener('error',()=>{
+  /* During the interview, resume at the same point after a network hiccup instead of skipping ahead. */
+  if(mode==='interview' && curKind==='mp4'){ const t=vid.currentTime||0; setTimeout(()=>{ vid.src=INTERVIEW_SRC; vid.currentTime=t; playVid(); },1500); }
+  else setTimeout(next,400);
+});
 
 document.getElementById('nextBtn').onclick=next;
 document.getElementById('prevBtn').onclick=prev;

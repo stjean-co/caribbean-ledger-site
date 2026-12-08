@@ -169,6 +169,9 @@ for _old, _new in _DEC8_PLACEMENTS:
         pass
     else:
         print("DEC8 placement not found once; left unchanged:", _old[:70])
+# Ledger TV Latest column: rows sit at the top instead of being centred in stretched space,
+# so the first story lines up with the Most Read photo and the middle story fits above the rest.
+_front = _front.replace("</head>", '<style id="tv-latest-top">.tvb-row{flex:0 0 auto!important;justify-content:flex-start!important}.tvb-row:first-child{padding-top:0}</style></head>', 1)
 # Breaking News (mid-day): content/breaking.json feeds the strip under the front-page masthead
 # and the Breaking page. It is separate from articles.json, so the morning-edition QC is unaffected.
 _brk_path = os.path.join(ROOT, "content", "breaking.json")
