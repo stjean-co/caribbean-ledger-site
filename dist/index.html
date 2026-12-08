@@ -450,7 +450,7 @@ body .sp-page .h3-center .card .m{font-family:'JetBrains Mono',monospace;font-si
   body .sp-page .h3-center .card > p,
   body .sp-page .h3-center .card > .m{margin-left:20px!important;margin-right:20px!important}
 }
-</style><meta name="ledger-build" content="20261208145152"><script src="/ledger-live.js" defer></script></head><body>
+</style><meta name="ledger-build" content="20261208213504"><script src="/ledger-live.js" defer></script></head><body>
 <script>window.addEventListener("message",function(e){var d=e.data;if(!d||typeof d.__ledgerNav!=="string")return;var h=d.__ledgerNav;if(/^la\/[a-z0-9-]+\.html$/.test(h)){window.location.href=new URL(h,window.location.href).href;}});</script>
 <div id="boot" style="display: none;">The Caribbean Ledger</div>
 <button id="homebtn" title="Home . The Caribbean Ledger front page" onclick="load(&#39;ledger-home.html&#39;)" style="display:none;position:fixed;top:14px;left:14px;z-index:50;background:#1b1a17;color:#F9F4E8;border:1px solid #1b1a17;border-radius:999px;padding:8px 15px 8px 13px;font-family:-apple-system,Segoe UI,Roboto,sans-serif;font-size:12px;font-weight:700;letter-spacing:.03em;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25);display:none;align-items:center;gap:7px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5l9-8 9 8"></path><path d="M5 10v10h5v-6h4v6h5V10"></path></svg>The Caribbean Ledger</button>
@@ -4322,9 +4322,9 @@ function tvHomeBand(){
   /* Ledger placement: the Jamaica GDP story leads the right column (Most read slot), in the thumbnail format. */
   var _tvPlaced=['20261208-politics-haiti-carrefour-salvadoran-force','20261130-jm-pioj-q3-gdp'].map(function(id){return allArticles().filter(function(a){return a&&a.id===id;})[0];}).filter(Boolean);
   var kept=pool.filter(function(a){return _cadenceOut.indexOf(a.id)<0 && _tvSkipL.indexOf(a.id)<0 && !/former state-company|Sint Maarten.s utility/i.test(a.headline||'') && !_tvSkipHL.some(function(re){return re.test(a.headline||'');});});
-  var _tvLeftPlaced=['20261208-globallens-ai-cyber-outages-caribbean','20261208-business-ssl-fraud-bolt-court','20261208-sports-mount-pleasant-caribbean-cup'].map(function(id){return allArticles().filter(function(a){return a&&a.id===id;})[0];}).filter(Boolean);
+  var _tvLeftPlaced=['20261208-globallens-ai-cyber-outages-caribbean','20261208-sports-mount-pleasant-caribbean-cup','20261208-business-ssl-fraud-bolt-court'].map(function(id){return allArticles().filter(function(a){return a&&a.id===id;})[0];}).filter(Boolean);
   var _kept2=kept.filter(function(a){return a.id!=='20261203-politics-caricom-arrest-warrant-treaty';});
-  var _lrow=function(a){return '<div class="mrow tvb-row" onclick="open_(\''+esc(a.id)+'\')"><div class="bd">'+'<div class="tvb-th"><img src="'+esc(a.img||'')+'" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>'+'<div class="e">'+esc(a.sec||'')+'</div><h4>'+esc(a.headline||'')+'</h4></div></div>';}; var left=_tvLeftPlaced.map(_lrow).concat(_kept2.slice(0,TV_LEFT_N-_tvLeftPlaced.length).map(row)).join('');
+  var _lrow=function(a){return '<div class="mrow tvb-row" onclick="open_(\''+esc(a.id)+'\')"><div class="bd">'+'<div class="tvb-th"><img src="'+esc(a.img||'')+'" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>'+'<div class="e">'+esc(a.sec||'')+'</div><h4>'+esc(a.headline||'')+'</h4></div></div>';}; var _lIds=_tvLeftPlaced.map(function(p){return p.id;}); var left=_tvLeftPlaced.map(_lrow).concat(_kept2.filter(function(a){return _lIds.indexOf(a.id)<0;}).slice(0,TV_LEFT_N-_tvLeftPlaced.length).map(row)).join('');
   var _mostArr=_tvPlaced.concat(_kept2.slice(TV_LEFT_N-_tvLeftPlaced.length));
   var most=_mostArr.slice(0,TV_MOST_N).map(mrRow).join('');
   var watch=TV_WATCH.map(function(w){return '<div class="tvb-wrow" onclick="tvOpenFull()"><div class="tvb-thumb"><span class="tvb-play">&#9654;</span></div><div class="tvb-ey">'+esc(w.sub)+'</div><div class="tvb-wt">'+esc(w.name)+'</div></div>';}).join('');

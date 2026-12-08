@@ -157,7 +157,7 @@ else:
 _DEC8_PLACEMENTS = [
  ("var _epArt = ART.filter(function(a){return a&&a.id==='20261207-policy-antigua-throne-speech';", "var _epArt = ART.filter(function(a){return a&&a.id==='20261208-business-sandals-royal-caribbean-ceo';"),
  ("var _photoFirst = ART.filter(function(a){return a&&a.id==='20261207-lifestyle-kingston-festival'", "var _photoFirst = ART.filter(function(a){return a&&a.id==='20261208-globallens-oil-whipsaw-caribbean'"),
- ("var _tvLeftPlaced=allArticles().filter(function(a){return a&&a.id==='20261203-politics-caricom-arrest-warrant-treaty';});", "var _tvLeftPlaced=['20261208-globallens-ai-cyber-outages-caribbean','20261208-business-ssl-fraud-bolt-court','20261208-sports-mount-pleasant-caribbean-cup'].map(function(id){return allArticles().filter(function(a){return a&&a.id===id;})[0];}).filter(Boolean);"),
+ ("var _tvLeftPlaced=allArticles().filter(function(a){return a&&a.id==='20261203-politics-caricom-arrest-warrant-treaty';});", "var _tvLeftPlaced=['20261208-globallens-ai-cyber-outages-caribbean','20261208-sports-mount-pleasant-caribbean-cup','20261208-business-ssl-fraud-bolt-court'].map(function(id){return allArticles().filter(function(a){return a&&a.id===id;})[0];}).filter(Boolean);"),
  ("var _tvPlaced=['20261202-sport-stephan-pascal-feature','20261130-jm-pioj-q3-gdp']", "var _tvPlaced=['20261208-politics-haiti-carrefour-salvadoran-force','20261130-jm-pioj-q3-gdp']"),
  ("_cadenceOut.push('20261203-sports-reggae-girlz-final-world-cup-olympics');", "_cadenceOut.push('20261208-globallens-oil-whipsaw-caribbean');"),
  ("_cadenceOut.push('20261202-sport-stephan-pascal-feature');", "_cadenceOut.push('20261202-sport-stephan-pascal-feature','20261203-politics-caricom-arrest-warrant-treaty','20261207-sports-reggae-girlz-final','20261208-globallens-ai-cyber-outages-caribbean','20261208-business-ssl-fraud-bolt-court','20261208-politics-haiti-carrefour-salvadoran-force');"),
@@ -176,7 +176,7 @@ _LATEST_OLD = "var left=_tvLeftPlaced.concat(_kept2.slice(0,TV_LEFT_N-_tvLeftPla
 _LATEST_NEW = ("var _lrow=function(a){return '<div class=\"mrow tvb-row\" onclick=\"open_(\\''+esc(a.id)+'\\')\"><div class=\"bd\">'"
                "+'<div class=\"tvb-th\"><img src=\"'+esc(a.img||'')+'\" alt=\"\" style=\"position:absolute;inset:0;width:100%;height:100%;object-fit:cover\"></div>'"
                "+'<div class=\"e\">'+esc(a.sec||'')+'</div><h4>'+esc(a.headline||'')+'</h4></div></div>';};"
-               " var left=_tvLeftPlaced.map(_lrow).concat(_kept2.slice(0,TV_LEFT_N-_tvLeftPlaced.length).map(row)).join('');")
+               " var _lIds=_tvLeftPlaced.map(function(p){return p.id;}); var left=_tvLeftPlaced.map(_lrow).concat(_kept2.filter(function(a){return _lIds.indexOf(a.id)<0;}).slice(0,TV_LEFT_N-_tvLeftPlaced.length).map(row)).join('');")
 if _front.count(_LATEST_OLD) == 1:
     _front = _front.replace(_LATEST_OLD, _LATEST_NEW, 1)
 else:
