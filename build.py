@@ -169,6 +169,18 @@ for _old, _new in _DEC8_PLACEMENTS:
         pass
     else:
         print("DEC8 placement not found once; left unchanged:", _old[:70])
+
+# Ledger TV Latest column: the three placed stories use a plain row (their own photo, section and headline),
+# so each one renders the same way. Other stories keep the existing row.
+_LATEST_OLD = "var left=_tvLeftPlaced.concat(_kept2.slice(0,TV_LEFT_N-_tvLeftPlaced.length)).map(row).join('');"
+_LATEST_NEW = ("var _lrow=function(a){return '<div class=\"mrow tvb-row\" onclick=\"open_(\\''+esc(a.id)+'\\')\"><div class=\"bd\">'"
+               "+'<div class=\"tvb-th\"><img src=\"'+esc(a.img||'')+'\" alt=\"\" style=\"position:absolute;inset:0;width:100%;height:100%;object-fit:cover\"></div>'"
+               "+'<div class=\"e\">'+esc(a.sec||'')+'</div><h4>'+esc(a.headline||'')+'</h4></div></div>';};"
+               " var left=_tvLeftPlaced.map(_lrow).concat(_kept2.slice(0,TV_LEFT_N-_tvLeftPlaced.length).map(row)).join('');")
+if _front.count(_LATEST_OLD) == 1:
+    _front = _front.replace(_LATEST_OLD, _LATEST_NEW, 1)
+else:
+    print("LATEST list not found once; left unchanged")
 # Ledger TV Latest column: rows sit at the top instead of being centred in stretched space,
 # so the first story lines up with the Most Read photo and the middle story fits above the rest.
 _front = _front.replace("</head>", '<style id="tv-latest-top">.tvb-row{flex:0 0 auto!important;justify-content:flex-start!important}.tvb-row:first-child{padding-top:0}</style></head>', 1)
