@@ -183,7 +183,7 @@ else:
     print("LATEST list not found once; left unchanged")
 # Ledger TV Latest column: rows sit at the top instead of being centred in stretched space,
 # so the first story lines up with the Most Read photo and the middle story fits above the rest.
-_front = _front.replace("</head>", '<style id="tv-latest-top">.tvb-row{flex:0 0 auto!important;justify-content:flex-start!important}.tvb-row:first-child{padding-top:0}</style></head>', 1)
+_front = _front.replace("</head>", '<style id="tv-latest-top">.tvb-row{flex:0 0 auto!important;justify-content:flex-start!important}.tvb-row:first-child{padding-top:0}.tvb-row>.bd{justify-content:flex-start!important;align-content:flex-start!important;padding-top:0!important;margin-top:0!important}.tvb-row .tvb-th{margin-top:0!important;align-self:flex-start!important}</style></head>', 1)
 # Breaking News (mid-day): content/breaking.json feeds the strip under the front-page masthead
 # and the Breaking page. It is separate from articles.json, so the morning-edition QC is unaffected.
 _brk_path = os.path.join(ROOT, "content", "breaking.json")
