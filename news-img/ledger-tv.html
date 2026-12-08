@@ -125,6 +125,10 @@
     font-weight:900;letter-spacing:.14em;padding:14px 30px;border-radius:4px;font-size:15px;border:0}
   .gate .g-note{margin-top:16px;color:var(--dim);font-size:12px;font-family:'Courier New',monospace;letter-spacing:.06em}
 
+  .soundnote{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:12;display:none;text-align:center}
+  .soundnote.show{display:block}
+  .sn-btn{background:var(--gold);color:#0b1420;font-family:'Courier New',monospace;font-weight:900;letter-spacing:.14em;padding:14px 28px;border-radius:4px;font-size:15px;border:0;cursor:pointer}
+  .sn-txt{margin-top:12px;color:var(--dim);font-size:12px;font-family:'Courier New',monospace;letter-spacing:.06em}
   aside{background:linear-gradient(180deg,#0d1728,#0b1420);border-left:1px solid var(--line);padding:16px 16px 18px;overflow:auto}
   .rail-h{font-family:'Courier New',monospace;color:var(--gold);letter-spacing:.2em;font-size:12px;font-weight:700;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
   .up-item{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid rgba(200,168,90,.12);cursor:pointer}
@@ -195,6 +199,7 @@
       <button class="ctrl" id="prevBtn">◀ PREV</button>
       <button class="ctrl" id="nextBtn">NEXT ▶</button>
       <button class="ctrl on" id="muteBtn">🔊 SOUND ON</button>
+      <input type="range" id="vol" min="0" max="1" step="0.05" value="1" title="Volume" style="width:110px;accent-color:#E8CF88">
       <div class="cspacer"></div>
       <div class="nowsrc" id="nowSrc">SOURCE: Ledger graphics</div>
       <button class="ctrl" id="fsBtn">⛶ EXPAND</button>
@@ -205,19 +210,14 @@
       <div class="tk-track"><div class="tk-move" id="tape"></div></div>
     </div>
 
-    <div class="gate" id="gate">
-      <div class="g-seal">TCL</div>
-      <div class="g-brand">THE CARIBBEAN LEDGER</div>
-      <div class="g-title">LEDGER TV</div>
-      <div class="g-sub">Every island. One Caribbean.</div>
-      <button class="g-btn">▶ START BROADCAST WITH SOUND</button>
-      <div class="g-note">Your browser requires one click before any channel can play audio.</div>
+    <div class="soundnote" id="soundNote">
+      <button class="sn-btn" id="soundBtn">🔊 TURN SOUND ON</button>
+      <div class="sn-txt">Your browser started the channel muted. Click to hear it.</div>
     </div>
   </div>
 
   <aside>
     <div class="rail-h">COMING UP</div>
-    <a class="rail-story" href="img/premier-brantley-schedule-card.png" style="padding:0;overflow:hidden"><img src="img/premier-brantley-schedule-card.png" alt="Schedule update: Premier Brantley interview moves to tomorrow, Monday, December 7, 2026 at 7:00 PM" style="display:block;width:100%;height:auto"></a>
     <div id="schedule"></div>
     <div class="rail-note">
       <b>Sourcing.</b> Footage loads from cleared lanes only: official government and CARICOM feeds, UN Web TV, Creative Commons licensed video, licensed newswire, and Ledger-produced segments. Self-hosted clips play with no call to YouTube.
@@ -238,9 +238,6 @@
 const OPEN_MP4="ledger-tv-media/m01.webm";
 const OPEN_WEBM="ledger-tv-media/m02.webm";
 const PLAYLIST = [
-  {seg:"LEDGER", topic:"THE CARIBBEAN LEDGER", name:"Introducing The Caribbean Ledger", kind:"mp4", src:"/media/ledger-demo.mp4", dur:190,
-   sub:"Ledger-produced walkthrough"},
-
   {seg:"OPEN", topic:"CHANNEL OPEN", name:"Ledger TV", sub:"Every island. One Caribbean.", kind:"open"},
   {seg:"TOURISM", topic:"CARIBBEAN TOURISM", name:"Harbor and Bridge", kind:"mp4", src:"ledger-tv-media/m03.webm", dur:23,
    sub:"Original Ledger footage"},
@@ -275,7 +272,7 @@ const HOLD_P2={seg:"IN THE CHAIR", topic:"IN THE CHAIR", name:"Part 2 is on the 
   phTag:"IN THE CHAIR · PART 2", phBig:"PART 2", phSub:"Premier Brantley on the Destiny Project. Part 2 is on the way."};
 const CARD={seg:"SCHEDULE", topic:"SCHEDULE", name:"Premier Brantley interview on the Destiny Project", kind:"card", dur:99999, sub:"Monday, December 7, 2026, at 7:00 PM"};
 const WINDOW_START=Date.UTC(2026,11,7,23,0);  /* Monday, December 7, 2026, 7:00 PM AST: full interview airs */
-const WINDOW_END=Date.UTC(2026,11,14,4,0);    /* Monday, December 14, 12:00 AM AST: interview loops through Sunday, December 13 */
+const WINDOW_END=Date.UTC(2026,11,12,4,0);    /* Saturday, December 12, 12:00 AM AST: interview loops until 11:59 PM Friday, December 11 */
 function channelMode(t){ if(t<WINDOW_START) return 'promo'; if(t<WINDOW_END) return 'interview'; return 'channel'; }
 function listFor(m){
   /* Until the interview file is hosted, the channel shows the schedule card only. */
@@ -283,7 +280,7 @@ function listFor(m){
   if(m==='promo') return [CARD];
   if(m==='interview') return [INTERVIEW];
   if(m==='interview2') return INTERVIEW2_SRC?[INTERVIEW2,HOLD_P2]:[HOLD_P2];
-  return PLAYLIST;
+  return [INTERVIEW].concat(PLAYLIST);
 }
 let mode=channelMode(Date.now()), LIST=listFor(mode), started=false;
 
@@ -294,7 +291,7 @@ const vid=document.getElementById('vid'), ph=document.getElementById('ph'),
   ltSub=document.getElementById('ltSub'), phTag=document.getElementById('phTag'),
   phBig=document.getElementById('phBig'), phSub=document.getElementById('phSub'),
   tape=document.getElementById('tape'), schedule=document.getElementById('schedule'),
-  nowSrc=document.getElementById('nowSrc'), gate=document.getElementById('gate'),
+  nowSrc=document.getElementById('nowSrc'), soundNote=document.getElementById('soundNote'), soundBtn=document.getElementById('soundBtn'), volEl=document.getElementById('vol'),
   muteBtn=document.getElementById('muteBtn');
 
 let idx=0, phTimer=null, soundOn=true, curKind='', curYt='';
@@ -354,14 +351,14 @@ function startItem(){
     hideAll();lower.classList.remove('show');
     vid.style.display='block';vid.removeAttribute('src');
     vid.innerHTML='<source src="'+OPEN_WEBM+'" type="video/webm"><source src="'+OPEN_MP4+'" type="video/webm">';
-    vid.muted=!soundOn;vid.load();vid.play().catch(()=>{});
+    vid.muted=!soundOn;vid.load();playVid();
     nowSrc.textContent='SOURCE: The Caribbean Ledger';curKind='open';return;
   }
   playBumper(p.seg,()=>{
     hideAll();
     if(p.kind==='mp4' && p.src){
       vid.style.display='block';vid.innerHTML='';vid.src=p.src;vid.currentTime=0;vid.muted=!soundOn;
-      vid.play().catch(()=>{});nowSrc.textContent='SOURCE: self-hosted film (no YouTube)';curKind='mp4';showLower(p);
+      playVid();nowSrc.textContent='SOURCE: self-hosted film (no YouTube)';curKind='mp4';showLower(p);
     } else {
       ph.style.display='flex';phTag.textContent=p.phTag;phBig.textContent=p.phBig;phSub.textContent=p.phSub;
       nowSrc.textContent='SOURCE: Ledger graphics';curKind='graphics';showLower(p);
@@ -369,6 +366,19 @@ function startItem(){
     }
   });
 }
+function syncSound(){ muteBtn.classList.toggle('on',soundOn); muteBtn.textContent=soundOn?'🔊 SOUND ON':'🔇 MUTED'; vid.muted=!soundOn; }
+function playVid(){
+  vid.volume=+volEl.value; vid.muted=!soundOn;
+  const pr=vid.play();
+  if(pr && pr.catch){ pr.catch(err=>{
+    if(err && err.name==='NotAllowedError'){
+      soundOn=false; syncSound(); soundNote.classList.add('show');
+      vid.muted=true; vid.play().catch(()=>{});
+    }
+  }); }
+}
+soundBtn.onclick=()=>{ soundOn=true; syncSound(); soundNote.classList.remove('show'); vid.muted=false; vid.play().catch(()=>{}); };
+volEl.oninput=()=>{ vid.volume=+volEl.value; if(+volEl.value>0 && !soundOn){ soundOn=true; syncSound(); soundNote.classList.remove('show'); } };
 function next(){idx=(idx+1)%LIST.length;startItem();}
 function prev(){idx=(idx-1+LIST.length)%LIST.length;startItem();}
 vid.addEventListener('ended',next);
@@ -404,11 +414,8 @@ const ctrlBar=document.getElementById('controls'); let ctrlT=null;
 function wakeControls(){ ctrlBar.classList.add('show'); clearTimeout(ctrlT); ctrlT=setTimeout(()=>ctrlBar.classList.remove('show'),2500); }
 document.querySelector('.stagewrap').addEventListener('mousemove',wakeControls);
 
-/* Card-only (no audio): show the card straight away, no click needed. */
-if(LIST.length && LIST.every(it=>it.kind==='card')){gate.style.display='none';started=true;startItem();}
-
-/* start gate: one click unlocks audio, then the channel runs */
-gate.onclick=()=>{gate.style.display='none';wakeControls();started=true;startItem();};
+/* Start on load: autoplay with sound when the browser allows it; otherwise playVid() starts it muted with a Turn sound on button. */
+started=true; startItem();
 </script>
 </body>
 </html>
