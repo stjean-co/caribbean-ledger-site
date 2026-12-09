@@ -177,6 +177,15 @@ _LATEST_NEW = ("var _lrow=function(a){return '<div class=\"mrow tvb-row\" onclic
                "+'<div class=\"tvb-th\"><img src=\"'+esc(a.img||'')+'\" alt=\"\" style=\"position:absolute;inset:0;width:100%;height:100%;object-fit:cover\"></div>'"
                "+'<div class=\"e\">'+esc(a.sec||'')+'</div><h4>'+esc(a.headline||'')+'</h4></div></div>';};"
                " var _lIds=_tvLeftPlaced.map(function(p){return p.id;}); var left=_tvLeftPlaced.map(_lrow).concat(_kept2.filter(function(a){return _lIds.indexOf(a.id)<0;}).slice(0,TV_LEFT_N-_tvLeftPlaced.length).map(row)).join('');")
+# The Latest column is drawn inside the Ledger TV srcdoc frame, which has its own CSS.
+# Stretching rule is replaced there, so the stories stack from the top instead of spreading out.
+_SRCDOC_STRETCH_OLD = "'.tvb-l .tvb-row{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}'"
+_SRCDOC_STRETCH_NEW = "'.tvb-l .tvb-row{flex:0 0 auto;display:flex;flex-direction:column;justify-content:flex-start}'"
+if _front.count(_SRCDOC_STRETCH_OLD) == 1:
+    _front = _front.replace(_SRCDOC_STRETCH_OLD, _SRCDOC_STRETCH_NEW, 1)
+    print("Latest column stretch rule replaced in TV frame")
+else:
+    print("Latest stretch rule count:", _front.count(_SRCDOC_STRETCH_OLD), "- left unchanged")
 if _front.count(_LATEST_OLD) == 1:
     _front = _front.replace(_LATEST_OLD, _LATEST_NEW, 1)
 else:
