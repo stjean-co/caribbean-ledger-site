@@ -1,32 +1,56 @@
-# Makes the Markets pillar use the same view as the Economy pillar, inside the main site.
-#  1. app/index.html: the Markets view is built by economyView (the Economy layout, with the site header,
-#     ticker, ad band, thumbnails and right rail), using a Markets story set. Stories come from the site's
-#     market and economy sections, so new stories appear automatically.
-#  2. build.py no longer builds the separate static Markets page (markets_landing.py), which is retired.
+# Makes Markets use the same pillar view as Economy, inside the main site.
+#  - Markets articles use the Economy layout: bronze lead, thumbnail rows, "Most Read" rail.
+#  - Under the Markets title there are exactly two links: Markets and Markets Data.
+#  - The Markets sub-pillars (Equities, Bonds and Debt, Currencies, Central Banks) are removed from the header.
+#  - build.py no longer builds the retired standalone Markets page (markets_landing.py).
 # Run from the caribbean-ledger-site folder:  python apply_markets_landing.py
-# Safe to run twice. Each anchor must occur exactly once; otherwise nothing is written.
+# Safe to run any number of times, on the original site file or on one that already has an earlier version of this patch.
 import os, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BUILD = os.path.join(ROOT, 'build.py')
 APP = os.path.join(ROOT, 'app', 'index.html')
 
-APP_MARK = "mk_home:{title:'Markets'"
-
-# Each entry: (anchor, replacement). The anchor must occur exactly once in the file.
+# (alternatives, replacement). The replacement is skipped when already present.
+# Exactly one alternative must occur once in the file; otherwise nothing is written.
 APP_EDITS = [
-    ("var ECON_CFG={",
-     "var ECON_CFG={\n"
-     "  mk_home:{title:'Markets',eyebrow:'Markets',blurb:'Caribbean exchanges, listed companies, currencies and the money that moves them, from The Caribbean Ledger.',"
-     "secs:['Markets','Market','Companies','Finance','Economy'],leftSecs:['Markets','Market','Companies','Finance','Economy'],match:null,src:'markets'},"),
-    ("margin-bottom:3px\">Economy</div><h1>",
-     "margin-bottom:3px\">'+esc(cfg.eyebrow||'Economy')+'</div><h1>"),
-    ("<div class=\"h3-lab\">Latest in Economy</div>",
-     "<div class=\"h3-lab\">Latest in '+esc(cfg.eyebrow||'Economy')+'</div>"),
-    ("return a&&a.headline&&['Economy','Companies','Finance'].indexOf(a.sec)>=0;})),6);",
-     "return a&&a.headline&&(cfg.leftSecs||['Economy','Companies','Finance']).indexOf(a.sec)>=0;})),6);"),
-    ("else if(key==='markets'){v.innerHTML=marketsView('markets');try{marketsDataBandDraw();}catch(e){}}",
-     "else if(key==='markets'){v.innerHTML=economyView('mk_home');}"),
+    # Markets route: the Economy-format pillar view.
+    ([
+        "else if(key==='markets'){v.innerHTML=marketsView('markets');try{marketsDataBandDraw();}catch(e){}}",
+        "else if(key==='markets'){v.innerHTML=economyView('mk_home');}",
+    ], "else if(key==='markets'){v.innerHTML=landView('markets');}"),
+
+    # Markets layout config (title, description), next to Economy's.
+    (["economy:{t:'Economy',d:"],
+     "markets:{t:'Markets',d:'Caribbean exchanges, listed companies, currencies and the money that moves them, from The Caribbean Ledger.',subs:[]},\n  economy:{t:'Economy',d:"),
+
+    # Markets stories: market, companies, finance and economy sections.
+    (["  else if(key==='companies') items=bySec('Companies');"],
+     "  else if(key==='companies') items=bySec('Companies');\n  else if(key==='markets') items=[].concat(bySec('Markets'),bySec('Market'),bySec('Companies'),bySec('Finance'),bySec('Economy'));"),
+
+    # Same layout as Economy: bronze lead and thumbnail rows.
+    (["else if(['economy','policy','global'].indexOf(key)>=0) body=pillarMkLayout(key,items,L);"],
+     "else if(['economy','policy','global','markets'].indexOf(key)>=0) body=pillarMkLayout(key,items,L);"),
+    (["var PL_RAIL={economy:'Most Read',"],
+     "var PL_RAIL={markets:'Most Read',economy:'Most Read',"),
+
+    # Under the Markets title: two links only.
+    (["  const _gtabs=(key==='global')?globalTabs('global'):"],
+     "  const _gtabs=(key==='markets')?marketsTwoTabs():(key==='global')?globalTabs('global'):"),
+    (["function economyTabs(active){"],
+     "function marketsTwoTabs(){\n"
+     "  var tabs=[['markets','Markets'],['mk_terminal','Markets Data']];\n"
+     "  return '<div class=\"lifetabs\">'+tabs.map(function(t){return '<a class=\"'+(t[0]==='markets'?'on':'')+'\" onclick=\"go(&#39;'+t[0]+'&#39;)\">'+esc(t[1])+'</a>';}).join('')+'</div>';\n"
+     "}\n"
+     "function economyTabs(active){"),
+
+    # Header: keep the full pillar bar on Markets, as on Economy.
+    (["function mkTopNav(key){\n  var nav="],
+     "function mkTopNav(key){\n  return; // Markets uses the same header as Economy\n  var nav="),
+
+    # Rail and cross-links: same as Economy.
+    (["'subscribe','economy','policy','global'].includes(key)"],
+     "'subscribe','economy','policy','global','markets'].includes(key)"),
 ]
 
 BUILD_BLOCK = (
@@ -48,33 +72,35 @@ def fail(msg):
 
 app = read(APP)
 build = read(BUILD)
-need_app = APP_MARK not in app
-need_build = BUILD_BLOCK in build or 'markets_landing.py' in build
+eol = '\r\n' if '\r\n' in app else '\n'
 
-if not need_app and not need_build:
-    print('Markets pillar is already connected. Nothing changed.')
-    sys.exit(0)
+todo = []
+for alts, new in APP_EDITS:
+    new_e = new.replace('\n', eol)
+    if new_e in app:
+        continue  # already in place
+    hits = [a.replace('\n', eol) for a in alts if app.count(a.replace('\n', eol)) == 1]
+    if len(hits) != 1:
+        fail('app/index.html: could not find exactly one place to edit (%s).' % alts[0][:60])
+    todo.append((hits[0], new))
 
-if need_app:
-    eol = '\r\n' if '\r\n' in app else '\n'
-    for anchor, new in APP_EDITS:
-        n = app.count(anchor)
-        if n != 1:
-            fail('app/index.html: an anchor was found %d times (%s).' % (n, anchor[:60]))
-        app = app.replace(anchor, new.replace('\n', eol), 1)
+for old, new in todo:
+    app = app.replace(old, new.replace('\n', eol), 1)
 
+need_build = 'markets_landing.py' in build
 if need_build:
-    eol = '\r\n' if '\r\n' in build else '\n'
     block = BUILD_BLOCK.replace('\n', eol)
     if build.count(block) == 1:
         build = build.replace(block, '', 1)
-    elif build.count('markets_landing.py') == 0:
-        pass
     else:
         fail('build.py: the markets_landing block is not in the expected form.')
 
-if need_app:
+if not todo and not need_build:
+    print('Markets pillar is already connected. Nothing changed.')
+    sys.exit(0)
+
+if todo:
     write(APP, app)
 if need_build:
     write(BUILD, build)
-print('Markets pillar connected: Markets now uses the Economy layout inside the site.')
+print('Markets pillar connected: Markets uses the Economy layout, with Markets and Markets Data links.')

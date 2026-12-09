@@ -5,52 +5,96 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Markets Data | The Caribbean Ledger</title>
 <style>
-:root{--bg:#fdf3e8;--ink:#1b1b1b;--muted:#6b6258;--up:#1d7a3c;--dn:#c0182b;--name:#9b2347;--rule:#111;--grid:#e6d9c8;--pend:#a79d8f;--card:#fffaf3;--gold:#b89849}
+:root{--bg:#fdf6ec;--ink:#1b1b1b;--muted:#6b6258;--up:#1d7a3c;--dn:#c0182b;--name:#9b2347;--rule:#111;--grid:#e3d6c3;--pend:#a79d8f;--card:#fffaf2;--gold:#b89849}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17130f;--ink:#f3ece1;--muted:#a89c8b;--up:#4cc27a;--dn:#ff6b7a;--name:#f08aa6;--rule:#f3ece1;--grid:#3a322a;--pend:#6f655a;--card:#211b15;--gold:#d4b56a}}
 :root[data-theme="dark"]{--bg:#17130f;--ink:#f3ece1;--muted:#a89c8b;--up:#4cc27a;--dn:#ff6b7a;--name:#f08aa6;--rule:#f3ece1;--grid:#3a322a;--pend:#6f655a;--card:#211b15;--gold:#d4b56a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.4}
-.mdx{max-width:1180px;margin:0 auto;padding:28px 16px 48px;overflow-x:hidden}
-.mdx-top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:12px}
-.mdx h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:52px;line-height:1;margin:0}
-.mdx-sub{color:var(--muted);margin:8px 0 0;font-size:13px}
-.mdx-search{border:1px solid var(--rule);background:transparent;color:var(--ink);padding:9px 12px;min-width:240px;font-size:14px;border-radius:0}
-.mdx-sec{margin-top:26px}
-.mdx-bar{height:8px;background:var(--rule);margin-bottom:14px}
-.mdx-head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:10px}
-.mdx h2{font-family:Georgia,serif;font-weight:400;font-size:30px;margin:0}
-.mdx-tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--grid)}
-.mdx-tabs button{background:none;border:0;color:var(--muted);font:inherit;font-size:15px;padding:8px 14px;cursor:pointer;border-bottom:3px solid transparent}
-.mdx-tabs button[aria-selected="true"]{color:var(--ink);background:var(--card);border-bottom-color:var(--rule)}
-.mdx-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
-.mdx-chip{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--grid);border-radius:999px;padding:4px 6px 4px 9px;font-size:12.5px}.mdx-chip:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--c)}
-.mdx-chip button{background:none;border:0;color:var(--name);font-size:15px;cursor:pointer;line-height:1;padding:0 2px}
-.mdx-add{background:transparent;border:1px dashed var(--muted);color:var(--ink);font:inherit;font-size:13px;padding:6px 10px}
-.mdx-chart{position:relative;background:var(--card);border:1px solid var(--grid);border-radius:12px;padding:8px 6px 2px;min-height:0}.mdx-chart.sm{}
+.tcl-mast{background:var(--card);border-bottom:1px solid var(--grid)}
+.tcl-mast-in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.tcl-brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:Georgia,"Times New Roman",serif;font-size:18px}
+.tcl-brand img{width:38px;height:38px;display:block}
+.tcl-sect{margin-left:auto;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tcl-pillars{max-width:1240px;margin:0 auto;padding:0 16px;display:flex;gap:22px;flex-wrap:wrap;border-top:1px solid var(--grid)}
+.tcl-pillars a{font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:var(--ink);padding:11px 0 10px;border-bottom:3px solid transparent}
+.tcl-pillars a[aria-current='page']{border-bottom-color:var(--ink)}
+.tcl-pillars a:hover{text-decoration:underline}
+.mdx-backrow{max-width:1240px;margin:0 auto;padding:14px 16px 0;display:flex;gap:18px;flex-wrap:wrap}
+.mdx-back{font:700 12px/1 Inter,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.mdx-back:hover{text-decoration:underline}
+.mdx{max-width:1240px;margin:0 auto;padding:20px 16px 48px;overflow-x:hidden}
+.mdx-title{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+.mdx h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:32px;line-height:1.1;margin:0}
+.mdx-sub{color:var(--muted);margin:6px 0 0;font-size:12.5px}
+.mdx-search{border:1px solid var(--rule);background:transparent;color:var(--ink);padding:8px 10px;min-width:220px;font:inherit;font-size:13.5px;border-radius:0}
+.mdx-quick{margin-top:16px;border-top:1px solid var(--rule);padding-top:10px}
+.mdx-quick-hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;font-size:12px;color:var(--muted)}
+.mdx-quick-hd b{color:var(--ink);font-size:13px}
+.mdx-quick-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.mdx-qcard{padding:6px 12px;border-right:1px solid var(--grid);min-width:0}
+.mdx-qcard:first-child{padding-left:0}
+.mdx-qcard:last-child{border-right:0}
+.mdx-qname{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mdx-qval{font-size:15px;font-variant-numeric:tabular-nums;margin-top:3px}
+.mdx-qchg{font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.mdx-qspark{width:100%;height:30px;display:block;margin-top:4px}
+.mdx-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;margin-top:22px}
+.mdx-main{min-width:0}
+.mdx-sec{margin-top:24px}
+.mdx-bar{height:5px;background:var(--rule);margin-bottom:12px}
+.mdx h2{font-family:Georgia,serif;font-weight:400;font-size:22px;margin:0;line-height:1.2}
+.mdx-head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-end;margin-bottom:10px}
+.mdx-tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--grid)}
+.mdx-tabs button{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;padding:7px 10px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.mdx-tabs button[aria-selected="true"]{color:var(--ink);font-weight:700;border-bottom-color:var(--rule)}
+.mdx-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px;align-items:center}
+.mdx-chip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--grid);border-left:4px solid var(--c);padding:3px 4px 3px 8px;font-size:12.5px}
+.mdx-chip button{background:none;border:0;color:var(--muted);font-size:15px;cursor:pointer;line-height:1;padding:0 3px}
+.mdx-add{background:var(--card);border:1px dashed var(--muted);color:var(--ink);font:inherit;font-size:12.5px;padding:4px 8px}
+.mdx-chart{position:relative;background:var(--card);border:1px solid var(--grid);padding:6px 4px 2px}
 .mdx-chart svg{display:block;width:100%;height:auto}
-.mdx-tip{position:absolute;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--grid);border-radius:8px;box-shadow:0 6px 18px rgba(20,14,6,.14);font-size:12px;line-height:1.5;padding:7px 10px;display:none;white-space:nowrap;z-index:2;font-variant-numeric:tabular-nums}
-.mdx-tbl{width:100%;border-collapse:collapse;margin-top:12px;background:var(--card);display:block;overflow-x:auto}
-.mdx-tbl th{font-weight:400;color:var(--muted);text-align:right;font-size:13px;padding:8px 10px;border-bottom:1px solid var(--grid)}
+.mdx-tip{position:absolute;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--grid);box-shadow:0 6px 18px rgba(20,14,6,.14);font-size:12px;line-height:1.5;padding:6px 9px;display:none;white-space:nowrap;z-index:2;font-variant-numeric:tabular-nums}
+.mdx-tbl{width:100%;border-collapse:collapse;margin-top:10px;display:block;overflow-x:auto}
+.mdx-tbl th{font-weight:700;color:var(--ink);text-align:right;font-size:12.5px;padding:7px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
 .mdx-tbl th:first-child,.mdx-tbl td:first-child{text-align:left}
-.mdx-tbl td{padding:10px;border-bottom:1px solid var(--grid);text-align:right;vertical-align:middle;font-variant-numeric:tabular-nums}
-.mdx-tbl tr:nth-child(even) td{background:rgba(184,152,73,.07)}
-.mdx-name{color:var(--name);font-weight:700;text-decoration:none;border-left:4px solid var(--c);padding-left:8px}
-.mdx-name small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.mdx-tbl td{padding:9px 8px;border-bottom:1px solid var(--grid);text-align:right;vertical-align:middle;font-variant-numeric:tabular-nums;font-size:13.5px;white-space:nowrap}
+.mdx-name{color:var(--name);font-weight:700;text-decoration:none;border-left:4px solid var(--c);padding-left:8px;display:inline-block}
+.mdx-name small{display:block;color:var(--muted);font-weight:400;font-size:11.5px}
 .up{color:var(--up);font-weight:700}.dn{color:var(--dn);font-weight:700}.flat{color:var(--muted)}
-.mdx-pend{color:var(--pend);font-style:italic;font-size:13px}
-.mdx-range{position:relative;height:8px;background:var(--grid);margin:4px 0 2px;min-width:140px}
-.mdx-range i{position:absolute;top:-4px;width:2px;height:16px;background:var(--ink)}
-.mdx-range-lbl{font-size:11px;color:var(--muted);display:flex;justify-content:space-between;min-width:140px}
-.mdx-spark{width:96px;height:28px}.mdx-delta{display:inline-block;font-size:12px;font-weight:600;padding:2px 7px;border-radius:999px;margin-left:6px;font-variant-numeric:tabular-nums}.mdx-delta.up{background:rgba(29,122,60,.12);color:var(--up)}.mdx-delta.dn{background:rgba(192,24,43,.11);color:var(--dn)}.mdx-delta.flat{background:var(--grid);color:var(--muted)}
-.mdx-pill{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:12px;background:var(--grid);color:var(--ink)}
-.mdx-grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.mdx-card{background:var(--card);border:1px solid var(--grid);border-radius:12px;padding:12px 12px 8px}.mdx-cardhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 2px 6px}.mdx-cardname{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.mdx-cardval{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
-.mdx-card h3{font-family:Georgia,serif;font-weight:400;font-size:20px;margin:0 0 6px}
-.mdx-note{color:var(--muted);font-size:12px;margin:8px 0 0}
-.mdx-foot{margin-top:28px;color:var(--muted);font-size:12px;border-top:1px solid var(--grid);padding-top:12px}.mdx-pb{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0 0 14px;color:var(--muted);font-size:11px;letter-spacing:.02em}.mdx-pb img{height:20px;width:auto;display:block}.mdx-pb b{font-weight:600;color:var(--ink)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mdx-pb img{filter:invert(1)}}:root[data-theme="dark"] .mdx-pb img{filter:invert(1)}
-.mdx-empty{padding:40px 12px;text-align:center;color:var(--muted)}
-@media (max-width:1000px){.mdx h1{font-size:40px}.mdx-grid2{grid-template-columns:1fr}.mdx-col-m{display:none}.mdx-tbl td,.mdx-tbl th{padding:8px 6px}}
-@media (max-width:640px){.mdx-tbl .mdx-col-s{display:none}.mdx h2{font-size:24px}}
+.mdx-pend{color:var(--pend);font-style:italic;font-size:12.5px}
+.mdx-note{color:var(--muted);font-size:12px}
+.mdx-spark{width:96px;height:28px;display:block;margin-left:auto}
+.mdx-card{background:var(--card);border:1px solid var(--grid);padding:10px 12px 8px}
+.mdx-cardhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 6px}
+.mdx-cardname{font-size:12px;font-weight:700}
+.mdx-cardval{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.mdx-delta{display:inline-block;font-size:12px;font-weight:600;margin-left:6px}
+.mdx-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mdx-side{min-width:0}
+.mdx-side h2{margin-bottom:12px}
+.mdx-tool{background:var(--card);border:1px solid var(--grid);padding:14px;margin-bottom:12px}
+.mdx-tool-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.mdx-tool h3{font-family:Georgia,serif;font-weight:400;font-size:17px;margin:0;color:var(--name)}
+.mdx-tool p{font-size:13px;margin:0 0 8px}
+.mdx-tool a{color:var(--name);font-weight:700;font-size:13px}
+.mdx-soon{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--grid);padding:2px 7px;white-space:nowrap}
+.mdx-calc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.mdx-calc label{font-size:11.5px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.mdx-calc input{font:inherit;font-size:13px;padding:6px 7px;border:1px solid var(--grid);background:var(--bg);color:var(--ink);border-radius:0;width:100%}
+.mdx-calc-out{margin-top:10px;border-top:1px solid var(--grid);padding-top:8px}
+.mdx-calc-out div{display:flex;justify-content:space-between;font-size:13px;padding:3px 0}
+.mdx-calc-out b{font-variant-numeric:tabular-nums}
+.mdx-foot{margin-top:30px;color:var(--muted);font-size:12px;border-top:1px solid var(--grid);padding-top:12px}
+.mdx-pb{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0 0 12px;font-size:11px}
+.mdx-pb img{height:20px;width:auto;display:block}
+.mdx-pb b{font-weight:600;color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mdx-pb img{filter:invert(1)}}
+:root[data-theme="dark"] .mdx-pb img{filter:invert(1)}
+.mdx-src{white-space:normal;min-width:150px;max-width:240px;font-size:11.5px;line-height:1.35}
+.mdx-empty{padding:28px 12px;text-align:center;color:var(--muted);font-size:13px}
+@media (max-width:960px){.mdx-layout{grid-template-columns:1fr}.mdx-col-m{display:none}}
+@media (max-width:820px){.mdx-quick-row{grid-template-columns:repeat(2,minmax(0,1fr))}.mdx-qcard:nth-child(2){border-right:0}.mdx-qcard:nth-child(3){padding-left:0}}
+@media (max-width:640px){.mdx-name{white-space:normal;max-width:150px}.mdx-tbl td,.mdx-tbl th{white-space:normal}.mdx h1{font-size:26px}.mdx h2{font-size:19px}.mdx-col-s{display:none}.mdx-tbl td,.mdx-tbl th{padding:7px 5px}.mdx-grid2{grid-template-columns:1fr}.mdx-search{min-width:0;width:100%}}
 </style>
 <script>(function(){
  var GA='G-K8WVQGYV3W';
@@ -75,60 +119,116 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Helvetica Neue"
    document.getElementById('clj-no').onclick=function(){ save('no'); b.remove(); };
  }
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',banner); else banner();
-})();</script><meta name="ledger-build" content="20261209013356"><script src="/ledger-live.js" defer></script></head>
+})();</script><meta name="ledger-build" content="20261209033739"><script src="/ledger-live.js" defer></script></head>
 <body>
+<header class="tcl-mast">
+  <div class="tcl-mast-in">
+    <a class="tcl-brand" href="../"><img src="tcl-seal-compact.svg" alt="The Caribbean Ledger seal" width="38" height="38">The Caribbean Ledger</a>
+    <span class="tcl-sect">Markets Data</span>
+  </div>
+  <nav class="tcl-pillars" aria-label="Pillars">
+    <a href="../">Home</a><a href="../#markets">Markets</a><a href="../#economy">Economy</a><a href="../#policy">Policy &amp; Politics</a><a href="../#global">Global Lens</a><a href="../#sport">Sport</a><a href="../#lifestyle">Life &amp; Arts</a><a href="../#myledger">My Ledger 360</a>
+  </nav>
+</header>
+<div class="mdx-backrow"><a class="mdx-back" href="../">&larr; Back to the front page</a><a class="mdx-back" href="../#markets">&larr; Back to Markets</a></div>
+
 <div class="mdx" id="mdx-root">
-  <header class="mdx-top">
+  <div class="mdx-title">
     <div>
       <h1>Markets Data</h1>
       <p class="mdx-sub" id="mdx-sub"></p>
     </div>
     <input class="mdx-search" id="mdx-q" type="search" placeholder="Search securities" aria-label="Search securities">
-  </header>
+  </div>
 
-  <section class="mdx-sec" aria-labelledby="h-eq">
-    <div class="mdx-bar"></div>
-    <div class="mdx-head">
-      <h2 id="h-eq">Equity indices</h2>
-      <div class="mdx-tabs" role="tablist" id="mdx-tabs"></div>
-    </div>
-    <div class="mdx-chips" id="mdx-chips"></div>
-    <div class="mdx-chart" id="mdx-eq-chart"><div class="mdx-tip" id="mdx-eq-tip"></div></div>
-    <table class="mdx-tbl" id="mdx-eq-tbl"></table>
+  <section class="mdx-quick" aria-label="Quick view">
+    <div class="mdx-quick-hd"><b>Quick view</b><span>Latest completed sessions</span></div>
+    <div class="mdx-quick-row" id="mdx-quick"></div>
   </section>
 
-  <section class="mdx-sec" aria-labelledby="h-cb">
-    <div class="mdx-bar"></div>
-    <div class="mdx-head"><h2 id="h-cb">Caribbean exchanges</h2></div>
-    <div class="mdx-chart" id="mdx-cb-chart"><div class="mdx-tip" id="mdx-cb-tip"></div></div>
-    <table class="mdx-tbl" id="mdx-cb-tbl"></table>
-  </section>
+  <div class="mdx-layout">
+    <main class="mdx-main">
 
-  <section class="mdx-sec" aria-labelledby="h-fx">
-    <div class="mdx-bar"></div>
-    <div class="mdx-head"><h2 id="h-fx">Currencies</h2></div>
-    <div class="mdx-grid2">
-      <div class="mdx-card"><div class="mdx-cardhead"><span class="mdx-cardname">USD/JMD</span><span class="mdx-cardval" id="mdx-jmd-val"></span></div><div class="mdx-chart" id="mdx-jmd-chart"><div class="mdx-tip" id="mdx-jmd-tip"></div></div></div>
-      <div class="mdx-card"><div class="mdx-cardhead"><span class="mdx-cardname">USD/TTD</span><span class="mdx-cardval" id="mdx-ttd-val"></span></div><div class="mdx-chart" id="mdx-ttd-chart"><div class="mdx-tip" id="mdx-ttd-tip"></div></div></div>
-    </div>
-    <table class="mdx-tbl" id="mdx-fx-tbl"></table>
-  </section>
+      <section class="mdx-sec" id="mdx-eq" aria-labelledby="h-eq">
+        <div class="mdx-bar"></div>
+        <div class="mdx-head">
+          <h2 id="h-eq">Equity indices</h2>
+          <div class="mdx-tabs" role="tablist" id="mdx-tabs"></div>
+        </div>
+        <div class="mdx-chips" id="mdx-chips"></div>
+        <div class="mdx-chart" id="mdx-eq-chart"><div class="mdx-tip" id="mdx-eq-tip"></div></div>
+        <table class="mdx-tbl" id="mdx-eq-tbl"></table>
+      </section>
 
-  <section class="mdx-sec" aria-labelledby="h-pr">
-    <div class="mdx-bar"></div>
-    <div class="mdx-head"><h2 id="h-pr">Policy rates and pegs</h2></div>
-    <table class="mdx-tbl" id="mdx-pr-tbl"></table>
-  </section>
+      <section class="mdx-sec" aria-labelledby="h-cb">
+        <div class="mdx-bar"></div>
+        <div class="mdx-head"><h2 id="h-cb">Caribbean exchanges</h2></div>
+        <div class="mdx-chart" id="mdx-cb-chart"><div class="mdx-tip" id="mdx-cb-tip"></div></div>
+        <table class="mdx-tbl" id="mdx-cb-tbl"></table>
+      </section>
 
-  <section class="mdx-sec" aria-labelledby="h-cm">
-    <div class="mdx-bar"></div>
-    <div class="mdx-grid2">
-      <div class="mdx-card"><h3 id="h-cm">Commodities</h3><p class="mdx-pend">Pending. No sourced commodity price is in the SJMM daily feed, so none is shown.</p></div>
-      <div class="mdx-card"><h3>Bonds</h3><p class="mdx-pend">Pending. No sourced bond yield is in the SJMM daily feed, so none is shown. Policy rates are listed above.</p></div>
-    </div>
-  </section>
+      <section class="mdx-sec" aria-labelledby="h-fx">
+        <div class="mdx-bar"></div>
+        <div class="mdx-head"><h2 id="h-fx">Currencies</h2></div>
+        <div class="mdx-grid2">
+          <div class="mdx-card"><div class="mdx-cardhead"><span class="mdx-cardname">USD/JMD</span><span class="mdx-cardval" id="mdx-jmd-val"></span></div><div class="mdx-chart" id="mdx-jmd-chart"><div class="mdx-tip" id="mdx-jmd-tip"></div></div></div>
+          <div class="mdx-card"><div class="mdx-cardhead"><span class="mdx-cardname">USD/TTD</span><span class="mdx-cardval" id="mdx-ttd-val"></span></div><div class="mdx-chart" id="mdx-ttd-chart"><div class="mdx-tip" id="mdx-ttd-tip"></div></div></div>
+        </div>
+        <table class="mdx-tbl" id="mdx-fx-tbl"></table>
+      </section>
 
-  <div class="mdx-foot"><div class="mdx-pb"><span>Data provided by</span><img src="sjmm-logo.png" alt="St. Jean Money &amp; Markets" onerror="var p=this.parentNode;this.remove();p.insertAdjacentHTML('beforeend','<b>SJMM</b>')"></div><div id="mdx-foot"></div></div>
+      <section class="mdx-sec" aria-labelledby="h-pr">
+        <div class="mdx-bar"></div>
+        <div class="mdx-head"><h2 id="h-pr">Policy rates</h2></div>
+        <table class="mdx-tbl" id="mdx-pr-tbl"></table>
+      </section>
+
+      <section class="mdx-sec" aria-labelledby="h-cm">
+        <div class="mdx-bar"></div>
+        <div class="mdx-grid2">
+          <div class="mdx-card"><h2 id="h-cm" style="font-size:18px;margin-bottom:6px">Commodities</h2><p class="mdx-pend">Pending. No sourced commodity price is in the daily feed, so none is shown.</p></div>
+          <div class="mdx-card"><h2 style="font-size:18px;margin-bottom:6px">Bonds</h2><p class="mdx-pend">Pending. No sourced bond yield is in the daily feed, so none is shown. Policy rates are listed above.</p></div>
+        </div>
+      </section>
+
+      <div class="mdx-foot">
+        <div class="mdx-pb"><span>Data provided by</span><img src="sjmm-logo.png" alt="St. Jean Money &amp; Markets" onerror="var p=this.parentNode;this.remove();p.insertAdjacentHTML('beforeend','<b>SJMM</b>')"></div>
+        <div id="mdx-foot"></div>
+      </div>
+    </main>
+
+    <aside class="mdx-side" aria-label="Explore our tools">
+      <div class="mdx-bar"></div>
+      <h2>Explore our tools</h2>
+
+      <div class="mdx-tool" id="calc">
+        <div class="mdx-tool-hd"><h3>Growth Calculator</h3></div>
+        <p>Explore the time value of money, the impact of regular contributions, and the power of saving over longer timeframes.</p>
+        <div class="mdx-calc">
+          <label>Starting amount<input id="c-p" type="number" min="0" value="10000"></label>
+          <label>Monthly contribution<input id="c-m" type="number" min="0" value="250"></label>
+          <label>Annual return (%)<input id="c-r" type="number" min="0" step="0.1" value="6"></label>
+          <label>Years<input id="c-y" type="number" min="0" max="60" value="10"></label>
+        </div>
+        <div class="mdx-calc-out">
+          <div><span>Future value</span><b id="c-fv">n/a</b></div>
+          <div><span>Total contributed</span><b id="c-tc">n/a</b></div>
+          <div><span>Growth</span><b id="c-g">n/a</b></div>
+        </div>
+        <p class="mdx-note" style="margin-top:8px">Illustrative only. Monthly compounding at the rate entered. Not a forecast and not investment advice.</p>
+      </div>
+
+      <div class="mdx-tool"><div class="mdx-tool-hd"><h3>Alerts</h3><span class="mdx-soon">Coming soon</span></div><p>Create detailed alerts and get notified when an index moves.</p></div>
+      <div class="mdx-tool"><div class="mdx-tool-hd"><h3>Watchlists</h3><span class="mdx-soon">Coming soon</span></div><p>Monitor a select list of markets in one place.</p></div>
+      <div class="mdx-tool"><div class="mdx-tool-hd"><h3>Portfolio</h3><span class="mdx-soon">Coming soon</span></div><p>See how trades would have performed from years past or start from the present.</p></div>
+      <div class="mdx-tool"><div class="mdx-tool-hd"><h3>Data archive</h3><span class="mdx-soon">Coming soon</span></div><p>Download PDF copies of reports from the newspaper markets data page.</p></div>
+      <div class="mdx-tool"><div class="mdx-tool-hd"><h3>World markets</h3></div><p>View the performance of global markets and browse by region.</p><a href="#mdx-eq">Go to equity indices</a></div>
+      <div class="mdx-tool"><div class="mdx-tool-hd"><h3>Equities screener</h3><span class="mdx-soon">Coming soon</span></div><p>Find companies based on country, sector and other equity characteristics.</p></div>
+      <div class="mdx-tool"><div class="mdx-tool-hd"><h3>Funds overview</h3><span class="mdx-soon">Coming soon</span></div><p>View funds that move the market, screen for funds and read relevant news.</p></div>
+    </aside>
+  </div>
+</div>
+
 <style>.lfoot{background:#262a33;color:#c3c8d0;margin:56px 0 0;padding:48px 0 0;font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;text-align:left}
 .lfoot *{box-sizing:border-box}
 .lfoot-in{max-width:1200px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:36px}
@@ -463,38 +563,40 @@ footer.lfoot .lfoot-bar a:hover{color:#d8cfba}
 <div class="lfoot-note"><b>Independence.</b> The Caribbean Ledger is an independent publication with a Caribbean focus, covering business, markets, economy, policy and politics, sport, and lifestyle and arts. Editorial decisions rest solely with the Ledger's editors.</div>
 <div class="lfoot-bar"><span>&copy; 2026 The Caribbean Ledger &middot; caribbeanledger.com</span><span><a href="/#standards">Standards</a> &middot; <a href="/#privacy">Privacy</a> &middot; <a href="/#terms">Terms</a> &middot; <a href="/#copyright">Copyright</a> &middot; Market data by SJMM, delayed</span></div>
 </footer>
-</div>
 
-<script type="application/json" id="mdx-data">{"meta":{"drawn":"December 5, 2026","feed_date":"2026-12-05","market_status":"Saturday. The Caribbean exchanges and the major global exchanges are closed, so each row carries the latest posted completed session, not a live price: Friday, December 4, 2026 for most markets; December 3, 2026 for Egypt (EGX trades Sunday to Thursday); November 30, 2026 for Kenya (latest posted session)."},"rows":[{"key":"dow_jones","label":"Dow Jones Industrial Average","market":"United States","category":"equity_index","value":50760.79,"change_pct":-0.77,"change_abs":-396.08,"unit":"index","as_of":"2026-12-04","source":"Trading Economics (aggregator)","status":"confirmed_aggregator","note":"Friday December 4 session. The page news stream carried a divergent print (50,787, -0.72%); the quote-box figure is carried."},{"key":"sp_500","label":"S&P 500","market":"United States","category":"equity_index","value":7297.07,"change_pct":-1.47,"change_abs":-108.91,"unit":"index","as_of":"2026-12-04","source":"Trading Economics (US 500 CFD, aggregator)","status":"confirmed_aggregator","note":"Friday December 4 session; page labels it the US Top 500 Index."},{"key":"nasdaq_composite","label":"Nasdaq Composite","market":"United States","category":"equity_index","value":24186.78,"change_pct":-2.37,"change_abs":-586.24,"unit":"index","as_of":"2026-12-04","source":"investing.com (aggregator, IXIC)","status":"confirmed_aggregator","note":"Friday December 4 close. The Trading Economics US page carried only the Nasdaq 100 (Tech 100), not the Composite, so the Composite is taken from investing.com and badged as an aggregator reading."},{"key":"ftse_100","label":"FTSE 100","market":"United Kingdom","category":"equity_index","value":10976.26,"change_pct":0.46,"change_abs":49.74,"unit":"index","as_of":"2026-12-04","source":"Trading Economics (GB100 CFD, aggregator)","status":"confirmed_aggregator","note":"Friday December 4 session. Page news stream carried a divergent print (10,987, +0.56%); the quote-box figure is carried."},{"key":"nikkei_225","label":"Nikkei 225","market":"Japan","category":"equity_index","value":59944.73,"change_pct":-2.7,"change_abs":-1665.17,"unit":"index","as_of":"2026-12-04","source":"Trading Economics (CFD, aggregator)","status":"confirmed_aggregator","note":"Friday December 4 session."},{"key":"hang_seng","label":"Hang Seng","market":"Hong Kong","category":"equity_index","value":22272.52,"change_pct":-1.17,"change_abs":-264.1,"unit":"index","as_of":"2026-12-04","source":"Trading Economics (HK50 CFD, aggregator)","status":"confirmed_aggregator","note":"Friday December 4 session."},{"key":"shanghai_composite","label":"Shanghai Composite","market":"China","category":"equity_index","value":3618.69,"change_pct":-1.24,"change_abs":-45.33,"unit":"index","as_of":"2026-12-04","source":"Trading Economics (CFD, aggregator)","status":"confirmed_aggregator","note":"Friday December 4 session."},{"key":"bse_sensex","label":"BSE Sensex","market":"India","category":"equity_index","value":83796.94,"change_pct":0.52,"change_abs":429.57,"unit":"index","as_of":"2026-12-04","source":"Trading Economics (CFD, aggregator)","status":"confirmed_aggregator","note":"Friday December 4 session."},{"key":"ftse_jse_all_share","label":"FTSE/JSE All Share","market":"South Africa","category":"equity_index","value":109827.36,"change_pct":0.14,"change_abs":148.09,"unit":"index","as_of":"2026-12-04","source":"Trading Economics (aggregator)","status":"confirmed_aggregator","note":"Friday December 4 session. The page daily-change widget read 0%, which conflicts with the stated previous close of 109,679.27; the change is computed from the two stated levels (+148.09, +0.14%)."},{"key":"ngx_all_share","label":"NGX All-Share","market":"Nigeria","category":"equity_index","value":240788.73,"change_pct":1.85,"change_abs":4374.78,"unit":"index","as_of":"2026-12-04","source":"Trading Economics (aggregator)","status":"confirmed_aggregator","note":"Friday December 4 session; page labels it the NSE All Share, the same benchmark."},{"key":"egx_30","label":"EGX 30","market":"Egypt","category":"equity_index","value":50909.88,"change_pct":-0.39,"change_abs":-198.63,"unit":"index","as_of":"2026-12-03","source":"Trading Economics (aggregator)","status":"confirmed_aggregator","note":"Latest session December 3 (EGX trades Sunday to Thursday, closed Friday). Summary text said closed flat, conflicting with the listed -0.39%; the specific daily-change figure is carried."},{"key":"nse_20","label":"NSE 20","market":"Kenya","category":"equity_index","value":4085.68,"change_pct":-0.44,"change_abs":-17.87,"unit":"index","as_of":"2026-11-30","source":"Trading Economics (aggregator)","status":"confirmed_aggregator","note":"Latest posted session November 30, 2026; the aggregator has not posted a newer session. Stale by several trading days, so held off the moving tape."},{"key":"jse_main_index","label":"JSE Main Index","market":"Jamaica","category":"equity_index","value":396193.7,"change_pct":-0.38,"change_abs":-1510.02,"unit":"index","as_of":"2026-12-04","source":"Trading Economics (aggregator CFD tracking the JSE Main Index)","status":"confirmed_aggregator","note":"Completed Friday December 4 session; previous close 397,703.72 (the December 3 close), coherent. Below 400,000."},{"key":"ttse_composite_index","label":"TTSE Composite Index","market":"Trinidad and Tobago","category":"equity_index","value":1018.2,"change_pct":null,"change_abs":null,"unit":"index","as_of":"2026-09-30","source":"Central Bank of Trinidad and Tobago, Capital Market Monthly","status":"confirmed","note":"Monthly figure, no daily change; no daily TTSE print reached. Static, off the tape."},{"key":"usd_jmd","label":"USD/JMD","market":"Jamaica","category":"fx_reference","value":158.396,"change_pct":0.27,"change_abs":0.431,"unit":"JMD per USD","as_of":"2026-12-01","source":"Trading Economics (aggregator spot)","status":"confirmed_aggregator","note":"Latest posted session December 1; no fresh December 2, 3, or 4 session posted. Aggregator spot, not the official Bank of Jamaica weighted-average selling rate."},{"key":"usd_ttd","label":"USD/TTD","market":"Trinidad and Tobago","category":"fx_reference","value":6.7863,"change_pct":0.08,"change_abs":0.0057,"unit":"TTD per USD","as_of":"2026-12-04","source":"fxfeed.io (aggregator market reference)","status":"confirmed_aggregator","note":"Completed Friday December 4 reading 6.78629, up from 6.78056 on December 2 per the source daily table (the table carried no December 3 row). Not the official Central Bank of Trinidad and Tobago reference rate."},{"key":"eccb_xcd_usd_peg","label":"EC$/USD peg","market":"Eastern Caribbean","category":"fx_peg","value":2.7,"change_pct":0,"change_abs":0,"unit":"XCD per USD","as_of":"Standing","source":"Eastern Caribbean Central Bank, exchange-rate arrangement","status":"confirmed_standing","note":"Fixed peg. Static, off the tape."},{"key":"usd_bbd_peg","label":"USD/BBD peg","market":"Barbados","category":"fx_peg","value":2,"change_pct":0,"change_abs":0,"unit":"BBD per USD","as_of":"Standing","source":"Central Bank of Barbados","status":"confirmed_standing","note":"Fixed peg. Static, off the tape."},{"key":"usd_bsd_peg","label":"USD/BSD peg","market":"Bahamas","category":"fx_peg","value":1,"change_pct":0,"change_abs":0,"unit":"BSD per USD","as_of":"Standing","source":"Central Bank of The Bahamas","status":"confirmed_standing","note":"Fixed peg. Static, off the tape."},{"key":"boj_policy_rate","label":"BOJ policy rate","market":"Jamaica","category":"policy_rate","value":6.5,"change_pct":0,"change_abs":0,"unit":"%","as_of":"2026-11-18","source":"Bank of Jamaica (November 18, 2026 decision, raised 50 bps to 6.50%)","status":"confirmed_standing","note":"11-year high; next scheduled decision December 18, 2026. Static, off the tape."},{"key":"cbtt_repo_rate","label":"CBTT repo rate","market":"Trinidad and Tobago","category":"policy_rate","value":3.5,"change_pct":0,"change_abs":0,"unit":"%","as_of":"2026-06-26","source":"Central Bank of Trinidad and Tobago, repurchase rate","status":"confirmed_standing","note":"Last confirmed decision. Static, off the tape."},{"key":"cbob_discount_rate","label":"Central Bank of The Bahamas discount rate","market":"Bahamas","category":"policy_rate","value":4,"change_pct":0,"change_abs":0,"unit":"%","as_of":"2026-02-01","source":"Central Bank of The Bahamas discount rate","status":"confirmed_standing","note":"Standing policy rate. Static, off the tape."},{"key":"cbb_bank_rate","label":"Central Bank of Barbados Bank Rate","market":"Barbados","category":"policy_rate","value":2,"change_pct":0,"change_abs":0,"unit":"%","as_of":"2026-08-01","source":"Central Bank of Barbados bank rate","status":"confirmed_standing","note":"Standing policy rate. Static, off the tape."},{"key":"bsx_index","label":"BSX Index","market":"Bermuda","category":"equity_index","value":3451.13,"change_pct":0,"change_abs":0,"unit":"index","as_of":"2026-12-04","source":"Trading Economics (aggregator tracking the BSX Index)","status":"confirmed_aggregator","note":"Aggregator advanced to a December 4 session, closed flat at 3,451.13, stepping down from the 3,664.87 level carried through late November. Flat on the session, so off the tape."},{"key":"bisx_all_share_index","label":"BISX All Share Index","market":"Bahamas","category":"equity_index","value":3376.43,"change_pct":-0.43,"change_abs":-14.46,"unit":"index","as_of":"2026-12-04","source":"Bahamas International Securities Exchange, index-information page (primary)","status":"confirmed","note":"Primary print reached fresh this run: 3,376.43 as of December 4, 2026 4:09 PM, day change -14.46 points (-0.43%). Pending on most recent runs behind a permission wall, confirmed from primary source today."}],"store":{"usd_jmd":{"source":"Trading Economics (aggregator spot)","points":[{"d":"2026-09-06","v":158.1182},{"d":"2026-09-07","v":158.5424},{"d":"2026-09-08","v":158.6622},{"d":"2026-09-09","v":158.3781},{"d":"2026-09-10","v":157.7484},{"d":"2026-09-11","v":158.2729},{"d":"2026-09-12","v":157.9008},{"d":"2026-09-13","v":157.9126},{"d":"2026-09-14","v":157.9721},{"d":"2026-09-15","v":157.6086},{"d":"2026-09-16","v":157.4533},{"d":"2026-09-17","v":158.6095},{"d":"2026-09-18","v":157.7874},{"d":"2026-09-19","v":157.6983},{"d":"2026-09-20","v":157.5595},{"d":"2026-09-21","v":157.6651},{"d":"2026-09-22","v":157.6489},{"d":"2026-09-23","v":157.6687},{"d":"2026-09-24","v":157.914},{"d":"2026-09-25","v":157.7206},{"d":"2026-09-26","v":158.1847},{"d":"2026-09-27","v":158.0227},{"d":"2026-09-28","v":158.1883},{"d":"2026-09-30","v":158.2708},{"d":"2026-10-02","v":158.3056},{"d":"2026-10-03","v":158.2993},{"d":"2026-10-05","v":158.1837},{"d":"2026-10-06","v":158.2455},{"d":"2026-10-07","v":158.7857},{"d":"2026-10-08","v":158.7344},{"d":"2026-10-09","v":158.3005},{"d":"2026-10-10","v":158.4875},{"d":"2026-10-11","v":158.4395},{"d":"2026-10-12","v":158.5483},{"d":"2026-10-13","v":158.3365},{"d":"2026-10-14","v":158.3481},{"d":"2026-10-15","v":158.6144},{"d":"2026-10-16","v":158.9491},{"d":"2026-10-17","v":158.4696},{"d":"2026-10-18","v":158.4437},{"d":"2026-10-19","v":159.2022},{"d":"2026-10-20","v":158.8241},{"d":"2026-10-21","v":158.6335},{"d":"2026-10-22","v":158.7697},{"d":"2026-10-23","v":158.7357},{"d":"2026-10-24","v":158.7836},{"d":"2026-10-25","v":158.4652},{"d":"2026-10-26","v":158.4807},{"d":"2026-10-27","v":158.78},{"d":"2026-10-28","v":159.0371},{"d":"2026-10-29","v":158.4941},{"d":"2026-10-30","v":158.6788},{"d":"2026-10-31","v":158.7904},{"d":"2026-11-01","v":158.7474},{"d":"2026-11-02","v":159.2799},{"d":"2026-11-03","v":158.8231},{"d":"2026-11-04","v":157.762},{"d":"2026-11-05","v":158.2732},{"d":"2026-11-06","v":158.7124},{"d":"2026-11-07","v":158.7087},{"d":"2026-11-08","v":158.6551},{"d":"2026-11-09","v":158.8398},{"d":"2026-11-10","v":158.3854},{"d":"2026-11-11","v":159.2335},{"d":"2026-11-12","v":160.3301},{"d":"2026-11-13","v":158.7501},{"d":"2026-11-14","v":158.4533},{"d":"2026-11-15","v":158.188},{"d":"2026-11-16","v":158.292},{"d":"2026-11-17","v":158.7207},{"d":"2026-11-18","v":158.8514},{"d":"2026-11-19","v":158.4498},{"d":"2026-11-20","v":158.5366},{"d":"2026-11-21","v":158.3611},{"d":"2026-11-22","v":158.0741},{"d":"2026-11-23","v":158.0197},{"d":"2026-11-24","v":159.1108},{"d":"2026-11-25","v":158.4623},{"d":"2026-11-26","v":157.7032},{"d":"2026-11-27","v":158.0292},{"d":"2026-11-28","v":158.1678},{"d":"2026-11-29","v":157.3529},{"d":"2026-11-30","v":158.5935},{"d":"2026-12-01","v":158.396}]},"usd_ttd":{"source":"fxfeed.io (aggregator market reference)","points":[{"d":"2026-09-06","v":6.7474},{"d":"2026-09-07","v":6.7815},{"d":"2026-09-08","v":6.7721},{"d":"2026-09-09","v":6.773},{"d":"2026-09-10","v":6.7882},{"d":"2026-09-11","v":6.7897},{"d":"2026-09-12","v":6.7864},{"d":"2026-09-13","v":6.756},{"d":"2026-09-14","v":6.7891},{"d":"2026-09-15","v":6.7851},{"d":"2026-09-16","v":6.7818},{"d":"2026-09-17","v":6.7994},{"d":"2026-09-18","v":6.7883},{"d":"2026-09-19","v":6.7931},{"d":"2026-09-20","v":6.7612},{"d":"2026-09-21","v":6.7885},{"d":"2026-09-22","v":6.7933},{"d":"2026-09-23","v":6.7959},{"d":"2026-09-24","v":6.8038},{"d":"2026-09-25","v":6.7997},{"d":"2026-09-26","v":6.7816},{"d":"2026-09-27","v":6.7809},{"d":"2026-09-28","v":6.7951},{"d":"2026-09-30","v":6.7864},{"d":"2026-10-02","v":6.7915},{"d":"2026-10-03","v":6.7785},{"d":"2026-10-05","v":6.7764},{"d":"2026-10-06","v":6.7707},{"d":"2026-10-07","v":6.7784},{"d":"2026-10-08","v":6.784},{"d":"2026-10-09","v":6.7803},{"d":"2026-10-10","v":6.766},{"d":"2026-10-11","v":6.7682},{"d":"2026-10-12","v":6.7943},{"d":"2026-10-13","v":6.8005},{"d":"2026-10-14","v":6.8005},{"d":"2026-10-15","v":6.7896},{"d":"2026-10-16","v":6.7882},{"d":"2026-10-17","v":6.7849},{"d":"2026-10-18","v":6.7524},{"d":"2026-10-19","v":6.7923},{"d":"2026-10-20","v":6.7887},{"d":"2026-10-21","v":6.7893},{"d":"2026-10-22","v":6.7869},{"d":"2026-10-23","v":6.7889},{"d":"2026-10-24","v":6.7877},{"d":"2026-10-25","v":6.7451},{"d":"2026-10-26","v":6.782},{"d":"2026-10-27","v":6.7968},{"d":"2026-10-28","v":6.7907},{"d":"2026-10-29","v":6.7854},{"d":"2026-10-30","v":6.7806},{"d":"2026-10-31","v":6.7803},{"d":"2026-11-01","v":6.7577},{"d":"2026-11-02","v":6.7889},{"d":"2026-11-03","v":6.7634},{"d":"2026-11-04","v":6.7537},{"d":"2026-11-05","v":6.7718},{"d":"2026-11-06","v":6.7736},{"d":"2026-11-07","v":6.781},{"d":"2026-11-08","v":6.7649},{"d":"2026-11-09","v":6.7853},{"d":"2026-11-10","v":6.7734},{"d":"2026-11-11","v":6.7985},{"d":"2026-11-12","v":6.8228},{"d":"2026-11-13","v":6.7974},{"d":"2026-11-14","v":6.7903},{"d":"2026-11-15","v":6.7669},{"d":"2026-11-16","v":6.79},{"d":"2026-11-17","v":6.7818},{"d":"2026-11-18","v":6.7737},{"d":"2026-11-19","v":6.7818},{"d":"2026-11-20","v":6.7886},{"d":"2026-11-21","v":6.7829},{"d":"2026-11-22","v":6.7227},{"d":"2026-11-23","v":6.7797},{"d":"2026-11-24","v":6.7963},{"d":"2026-11-25","v":6.7783},{"d":"2026-11-26","v":6.778},{"d":"2026-11-27","v":6.7843},{"d":"2026-11-28","v":6.7843},{"d":"2026-11-29","v":6.7353},{"d":"2026-11-30","v":6.7941},{"d":"2026-12-01","v":6.7887},{"d":"2026-12-04","v":6.7863}]},"jse_main_index":{"source":"Trading Economics (aggregator CFD tracking the JSE Main Index)","points":[{"d":"2026-09-25","v":370983.97},{"d":"2026-10-26","v":383393},{"d":"2026-10-28","v":382879.56},{"d":"2026-10-29","v":384404.53},{"d":"2026-10-30","v":385199.03},{"d":"2026-11-05","v":386800.12},{"d":"2026-11-06","v":387081.2},{"d":"2026-11-09","v":385479.62},{"d":"2026-11-11","v":387663.94},{"d":"2026-11-13","v":387955.94},{"d":"2026-11-17","v":398111.1},{"d":"2026-11-19","v":397319.44},{"d":"2026-11-20","v":401631.06},{"d":"2026-11-23","v":405260.34},{"d":"2026-11-24","v":398956.88},{"d":"2026-11-25","v":401239.8},{"d":"2026-11-26","v":399424},{"d":"2026-11-27","v":397069.72},{"d":"2026-11-30","v":397825.34},{"d":"2026-12-01","v":395237.06},{"d":"2026-12-03","v":397703.72},{"d":"2026-12-04","v":396193.7}]},"bsx_index":{"source":"Trading Economics (aggregator tracking the BSX Index)","points":[{"d":"2026-10-26","v":3653.35},{"d":"2026-11-06","v":3463.38},{"d":"2026-11-17","v":3664.87},{"d":"2026-12-04","v":3451.13}]},"bisx_all_share_index":{"source":"Bahamas International Securities Exchange, index-information page (primary)","points":[{"d":"2026-10-26","v":3290.71},{"d":"2026-11-03","v":3359.72},{"d":"2026-11-05","v":3365.71},{"d":"2026-11-13","v":3375.2},{"d":"2026-11-17","v":3390.13},{"d":"2026-11-20","v":3388.63},{"d":"2026-12-04","v":3376.43}]},"dow_jones":{"source":"Trading Economics (aggregator)","points":[{"d":"2026-12-04","v":50760.79}]},"sp_500":{"source":"Trading Economics (US 500 CFD, aggregator)","points":[{"d":"2026-12-04","v":7297.07}]},"nasdaq_composite":{"source":"investing.com (aggregator, IXIC)","points":[{"d":"2026-12-04","v":24186.78}]},"ftse_100":{"source":"Trading Economics (GB100 CFD, aggregator)","points":[{"d":"2026-12-04","v":10976.26}]},"nikkei_225":{"source":"Trading Economics (CFD, aggregator)","points":[{"d":"2026-12-04","v":59944.73}]},"hang_seng":{"source":"Trading Economics (HK50 CFD, aggregator)","points":[{"d":"2026-12-04","v":22272.52}]},"shanghai_composite":{"source":"Trading Economics (CFD, aggregator)","points":[{"d":"2026-12-04","v":3618.69}]},"bse_sensex":{"source":"Trading Economics (CFD, aggregator)","points":[{"d":"2026-12-04","v":83796.94}]},"ftse_jse_all_share":{"source":"Trading Economics (aggregator)","points":[{"d":"2026-12-04","v":109827.36}]},"ngx_all_share":{"source":"Trading Economics (aggregator)","points":[{"d":"2026-12-04","v":240788.73}]},"egx_30":{"source":"Trading Economics (aggregator)","points":[{"d":"2026-12-03","v":50909.88}]},"nse_20":{"source":"Trading Economics (aggregator)","points":[{"d":"2026-11-30","v":4085.68}]},"ttse_composite_index":{"source":"Central Bank of Trinidad and Tobago, Capital Market Monthly","points":[{"d":"2026-09-30","v":1018.2}]},"boj_policy_rate":{"source":"Bank of Jamaica (November 18, 2026 decision, raised 50 bps to 6.50%)","points":[{"d":"2026-11-18","v":6.5}]},"cbtt_repo_rate":{"source":"Central Bank of Trinidad and Tobago, repurchase rate","points":[{"d":"2026-06-26","v":3.5}]},"cbob_discount_rate":{"source":"Central Bank of The Bahamas discount rate","points":[{"d":"2026-02-01","v":4}]},"cbb_bank_rate":{"source":"Central Bank of Barbados bank rate","points":[{"d":"2026-08-01","v":2}]}}}</script>
+<script type="application/json" id="mdx-data">{"meta":{"drawn":"December 7, 2026","feed_date":"2026-12-07","market_status":"Monday, a trading day. Asian and European December 7 sessions closed before the 5:00pm St. Kitts draw and carry fresh December 7 closes (Nikkei, Hang Seng, Shanghai, FTSE 100, Sensex, EGX 30). The US session is still open at the 21:00 UTC draw, so the US indices carry their completed Friday, December 4 session. The Jamaica JSE and USD/JMD carry the completed December 4 session, their latest posted close because the aggregator posts the next session the following business day. USD/TTD and the BISX All Share Index refreshed to December 7. South Africa and Kenya were not reached fresh and carry December 4."},"rows":[{"key":"dow_jones","label":"Dow Jones Industrial Average","market":"United States","category":"equity_index","value":50760.79,"change_pct":-0.77,"change_abs":-396.08,"unit":"index","as_of":"2026-12-04","source":"Trading Economics (aggregator)","status":"confirmed_aggregator","note":"Completed Friday December 4 session, carried. The US session was still open at the 21:00 UTC draw, so December 7 is not yet a posted close. Previous close 51,156.87."},{"key":"sp_500","label":"S&P 500","market":"United States","category":"equity_index","value":7297.07,"change_pct":-1.47,"change_abs":-108.91,"unit":"index","as_of":"2026-12-04","source":"Trading Economics (US 500 CFD, aggregator)","status":"confirmed_aggregator","note":"Completed Friday December 4 session, carried; page labels it the US Top 500 Index. Previous close 7,405.98. The US December 7 session was still open at the draw."},{"key":"nasdaq_composite","label":"Nasdaq Composite","market":"United States","category":"equity_index","value":24186.78,"change_pct":-2.37,"change_abs":-586.24,"unit":"index","as_of":"2026-12-04","source":"investing.com (aggregator, IXIC)","status":"confirmed_aggregator","note":"Completed Friday December 4 close, previous close 24,773.02, reconfirmed this run. The Trading Economics US page carries only the Nasdaq 100 (Tech 100), so the Composite is taken from investing.com. The US December 7 session was still open at the draw."},{"key":"ftse_100","label":"FTSE 100","market":"United Kingdom","category":"equity_index","value":10976.93,"change_pct":0.01,"change_abs":0.67,"unit":"index","as_of":"2026-12-07","source":"ad-hoc-news.de (London market report)","status":"confirmed_aggregator","note":"Completed Monday December 7 session; closed essentially flat at 10,976.93, up 0.67 points (+0.01%), previous close 10,976.26 (December 4)."},{"key":"nikkei_225","label":"Nikkei 225","market":"Japan","category":"equity_index","value":59623.36,"change_pct":-0.54,"change_abs":-321.37,"unit":"index","as_of":"2026-12-07","source":"ad-hoc-news.de (Tokyo market report)","status":"confirmed_aggregator","note":"Completed Monday December 7 session, down 321.37 points (-0.54%), previous close 59,944.73 (December 4). Second day lower on AI-related selling."},{"key":"hang_seng","label":"Hang Seng","market":"Hong Kong","category":"equity_index","value":22351.86,"change_pct":0.36,"change_abs":79.34,"unit":"index","as_of":"2026-12-07","source":"ad-hoc-news.de (Hong Kong market report)","status":"confirmed_aggregator","note":"Completed Monday December 7 session, up 79.34 points (+0.36%), previous close 22,272.52 (December 4)."},{"key":"shanghai_composite","label":"Shanghai Composite","market":"China","category":"equity_index","value":3600.62,"change_pct":-0.5,"change_abs":-18.07,"unit":"index","as_of":"2026-12-07","source":"ad-hoc-news.de (Shanghai market report)","status":"confirmed_aggregator","note":"Completed Monday December 7 session, down 18.07 points (-0.50%), previous close 3,618.69 (December 4)."},{"key":"bse_sensex","label":"BSE Sensex","market":"India","category":"equity_index","value":84478.13,"change_pct":0.81,"change_abs":681.19,"unit":"index","as_of":"2026-12-07","source":"Univest (India market report)","status":"confirmed_aggregator","note":"Completed Monday December 7 session, up 681.19 points (+0.81%), previous close 83,796.94 (December 4), coherent."},{"key":"ftse_jse_all_share","label":"FTSE/JSE All Share","market":"South Africa","category":"equity_index","value":109827.36,"change_pct":0.14,"change_abs":148.09,"unit":"index","as_of":"2026-12-04","source":"Trading Economics (aggregator)","status":"confirmed_aggregator","note":"December 7 session not reached this run (Trading Economics South Africa page and market-data mirrors unreachable), so the last confirmed December 4 session is carried and held off the moving tape."},{"key":"ngx_all_share","label":"NGX All-Share","market":"Nigeria","category":"equity_index","value":240788.73,"change_pct":1.85,"change_abs":4374.78,"unit":"index","as_of":"2026-12-04","source":"Trading Economics (aggregator)","status":"confirmed_aggregator","note":"Trading Economics aggregator's latest posted completed session is December 4 at 240,788.73 (+1.85%), carried. Nigerian outlets reported a December 7 sell-off (All-Share down about 1.6% to 1.8%, to roughly 236,957), a divergent news-stream print not yet on the aggregator; not carried."},{"key":"egx_30","label":"EGX 30","market":"Egypt","category":"equity_index","value":51325.31,"change_pct":1.01,"change_abs":null,"unit":"index","as_of":"2026-12-07","source":"Amwal Al Ghad (Egyptian market report)","status":"confirmed","note":"Completed Monday December 7 session, up 1.01% to 51,325.31 (EGX trades Sunday to Thursday). The source stated only the percent change, not the point change or previous close, so change_abs is left null. The Trading Economics Egypt page was not reached this run."},{"key":"nse_20","label":"NSE 20","market":"Kenya","category":"equity_index","value":4078.02,"change_pct":0.34,"change_abs":13.69,"unit":"index","as_of":"2026-12-04","source":"Trading Economics (aggregator)","status":"confirmed_aggregator","note":"December 7 session not reached fresh (Trading Economics Kenya page returned a stale April stored copy); the last confirmed December 4 session is carried and held off the moving tape. A December 7 weekly wrap reported the NSE 20 down about 0.6% week-on-week but stated no index level."},{"key":"jse_main_index","label":"JSE Main Index","market":"Jamaica","category":"equity_index","value":396193.7,"change_pct":-0.38,"change_abs":-1510.02,"unit":"index","as_of":"2026-12-04","source":"Trading Economics (aggregator CFD tracking the JSE Main Index)","status":"confirmed_aggregator","note":"Completed Friday December 4 session, previous close 397,703.72, below 400,000. Carried as the latest posted close; no December 7 session had posted at the 5:00pm Monday draw. The Trading Economics quote page returned a stale September copy; the country page confirmed the December 4 session."},{"key":"ttse_composite_index","label":"TTSE Composite Index","market":"Trinidad and Tobago","category":"equity_index","value":1018.2,"change_pct":null,"change_abs":null,"unit":"index","as_of":"2026-09-30","source":"Central Bank of Trinidad and Tobago, Capital Market Monthly","status":"confirmed","note":"Monthly figure, no daily change; no daily TTSE print reached. Static, off the tape."},{"key":"usd_jmd","label":"USD/JMD","market":"Jamaica","category":"fx_reference","value":157.864,"change_pct":-0.22,"change_abs":-0.346,"unit":"JMD per USD","as_of":"2026-12-04","source":"Trading Economics (aggregator spot)","status":"confirmed_aggregator","note":"Completed Friday December 4 session, 157.8640, down 0.22% (-0.3460), previous 158.2100; the JMD holds below 158. Carried as the latest posted close; no December 7 session had posted at the draw. Aggregator spot, not the official Bank of Jamaica weighted-average selling rate."},{"key":"usd_ttd","label":"USD/TTD","market":"Trinidad and Tobago","category":"fx_reference","value":6.7779,"change_pct":-0.12,"change_abs":-0.0084,"unit":"TTD per USD","as_of":"2026-12-07","source":"fxfeed.io (aggregator market reference)","status":"confirmed_aggregator","note":"Completed Monday December 7 reading 6.77786 (6.7779), down from 6.78629 on December 4 per the source daily table (about -0.12%). The table carried no December 3 row; the Saturday December 5 and Sunday December 6 rows are weekend non-session readings not used. Not the official Central Bank of Trinidad and Tobago reference rate."},{"key":"eccb_xcd_usd_peg","label":"EC$/USD peg","market":"Eastern Caribbean","category":"fx_peg","value":2.7,"change_pct":0,"change_abs":0,"unit":"XCD per USD","as_of":"Standing","source":"Eastern Caribbean Central Bank, exchange-rate arrangement","status":"confirmed_standing","note":"Fixed peg. Static, off the tape."},{"key":"usd_bbd_peg","label":"USD/BBD peg","market":"Barbados","category":"fx_peg","value":2,"change_pct":0,"change_abs":0,"unit":"BBD per USD","as_of":"Standing","source":"Central Bank of Barbados","status":"confirmed_standing","note":"Fixed peg. Static, off the tape."},{"key":"usd_bsd_peg","label":"USD/BSD peg","market":"Bahamas","category":"fx_peg","value":1,"change_pct":0,"change_abs":0,"unit":"BSD per USD","as_of":"Standing","source":"Central Bank of The Bahamas","status":"confirmed_standing","note":"Fixed peg. Static, off the tape."},{"key":"boj_policy_rate","label":"BOJ policy rate","market":"Jamaica","category":"policy_rate","value":6.5,"change_pct":0,"change_abs":0,"unit":"%","as_of":"2026-11-18","source":"Bank of Jamaica (November 18, 2026 decision, raised 50 bps to 6.50%)","status":"confirmed_standing","note":"11-year high; next scheduled decision December 18, 2026. Static, off the tape."},{"key":"cbtt_repo_rate","label":"CBTT repo rate","market":"Trinidad and Tobago","category":"policy_rate","value":3.5,"change_pct":0,"change_abs":0,"unit":"%","as_of":"2026-06-26","source":"Central Bank of Trinidad and Tobago, repurchase rate","status":"confirmed_standing","note":"Last confirmed decision. Static, off the tape."},{"key":"cbob_discount_rate","label":"Central Bank of The Bahamas discount rate","market":"Bahamas","category":"policy_rate","value":4,"change_pct":0,"change_abs":0,"unit":"%","as_of":"2026-02-01","source":"Central Bank of The Bahamas discount rate","status":"confirmed_standing","note":"Standing policy rate. Static, off the tape."},{"key":"cbb_bank_rate","label":"Central Bank of Barbados Bank Rate","market":"Barbados","category":"policy_rate","value":2,"change_pct":0,"change_abs":0,"unit":"%","as_of":"2026-08-01","source":"Central Bank of Barbados bank rate","status":"confirmed_standing","note":"Standing policy rate. Static, off the tape."},{"key":"bsx_index","label":"BSX Index","market":"Bermuda","category":"equity_index","value":3451.13,"change_pct":0,"change_abs":0,"unit":"index","as_of":"2026-12-04","source":"Trading Economics (aggregator tracking the BSX Index)","status":"confirmed_aggregator","note":"Last confirmed completed session December 4 at 3,451.13, flat (0 / 0%). The Trading Economics quote page returned a stale November copy this run; December 4 carried. Flat on the session, so off the tape."},{"key":"bisx_all_share_index","label":"BISX All Share Index","market":"Bahamas","category":"equity_index","value":3376.43,"change_pct":0,"change_abs":0,"unit":"index","as_of":"2026-12-07","source":"Bahamas International Securities Exchange, index-information page (primary)","status":"confirmed","note":"Primary print reached fresh December 7: All Share Index 3,376.43, day change 0.00 points (0.00%), YTD +8.51% (+264.79). Level unchanged from the December 4 print, flat on the Monday session, so off the tape."}],"store":{"usd_jmd":{"source":"Trading Economics (aggregator spot)","points":[{"d":"2026-09-06","v":158.1182},{"d":"2026-09-07","v":158.5424},{"d":"2026-09-08","v":158.6622},{"d":"2026-09-09","v":158.3781},{"d":"2026-09-10","v":157.7484},{"d":"2026-09-11","v":158.2729},{"d":"2026-09-12","v":157.9008},{"d":"2026-09-13","v":157.9126},{"d":"2026-09-14","v":157.9721},{"d":"2026-09-15","v":157.6086},{"d":"2026-09-16","v":157.4533},{"d":"2026-09-17","v":158.6095},{"d":"2026-09-18","v":157.7874},{"d":"2026-09-19","v":157.6983},{"d":"2026-09-20","v":157.5595},{"d":"2026-09-21","v":157.6651},{"d":"2026-09-22","v":157.6489},{"d":"2026-09-23","v":157.6687},{"d":"2026-09-24","v":157.914},{"d":"2026-09-25","v":157.7206},{"d":"2026-09-26","v":158.1847},{"d":"2026-09-27","v":158.0227},{"d":"2026-09-28","v":158.1883},{"d":"2026-09-30","v":158.2708},{"d":"2026-10-02","v":158.3056},{"d":"2026-10-03","v":158.2993},{"d":"2026-10-05","v":158.1837},{"d":"2026-10-06","v":158.2455},{"d":"2026-10-07","v":158.7857},{"d":"2026-10-08","v":158.7344},{"d":"2026-10-09","v":158.3005},{"d":"2026-10-10","v":158.4875},{"d":"2026-10-11","v":158.4395},{"d":"2026-10-12","v":158.5483},{"d":"2026-10-13","v":158.3365},{"d":"2026-10-14","v":158.3481},{"d":"2026-10-15","v":158.6144},{"d":"2026-10-16","v":158.9491},{"d":"2026-10-17","v":158.4696},{"d":"2026-10-18","v":158.4437},{"d":"2026-10-19","v":159.2022},{"d":"2026-10-20","v":158.8241},{"d":"2026-10-21","v":158.6335},{"d":"2026-10-22","v":158.7697},{"d":"2026-10-23","v":158.7357},{"d":"2026-10-24","v":158.7836},{"d":"2026-10-25","v":158.4652},{"d":"2026-10-26","v":158.4807},{"d":"2026-10-27","v":158.78},{"d":"2026-10-28","v":159.0371},{"d":"2026-10-29","v":158.4941},{"d":"2026-10-30","v":158.6788},{"d":"2026-10-31","v":158.7904},{"d":"2026-11-01","v":158.7474},{"d":"2026-11-02","v":159.2799},{"d":"2026-11-03","v":158.8231},{"d":"2026-11-04","v":157.762},{"d":"2026-11-05","v":158.2732},{"d":"2026-11-06","v":158.7124},{"d":"2026-11-07","v":158.7087},{"d":"2026-11-08","v":158.6551},{"d":"2026-11-09","v":158.8398},{"d":"2026-11-10","v":158.3854},{"d":"2026-11-11","v":159.2335},{"d":"2026-11-12","v":160.3301},{"d":"2026-11-13","v":158.7501},{"d":"2026-11-14","v":158.4533},{"d":"2026-11-15","v":158.188},{"d":"2026-11-16","v":158.292},{"d":"2026-11-17","v":158.7207},{"d":"2026-11-18","v":158.8514},{"d":"2026-11-19","v":158.4498},{"d":"2026-11-20","v":158.5366},{"d":"2026-11-21","v":158.3611},{"d":"2026-11-22","v":158.0741},{"d":"2026-11-23","v":158.0197},{"d":"2026-11-24","v":159.1108},{"d":"2026-11-25","v":158.4623},{"d":"2026-11-26","v":157.7032},{"d":"2026-11-27","v":158.0292},{"d":"2026-11-28","v":158.1678},{"d":"2026-11-29","v":157.3529},{"d":"2026-11-30","v":158.5935},{"d":"2026-12-01","v":158.396},{"d":"2026-12-04","v":157.864}]},"usd_ttd":{"source":"fxfeed.io (aggregator market reference)","points":[{"d":"2026-09-06","v":6.7474},{"d":"2026-09-07","v":6.7815},{"d":"2026-09-08","v":6.7721},{"d":"2026-09-09","v":6.773},{"d":"2026-09-10","v":6.7882},{"d":"2026-09-11","v":6.7897},{"d":"2026-09-12","v":6.7864},{"d":"2026-09-13","v":6.756},{"d":"2026-09-14","v":6.7891},{"d":"2026-09-15","v":6.7851},{"d":"2026-09-16","v":6.7818},{"d":"2026-09-17","v":6.7994},{"d":"2026-09-18","v":6.7883},{"d":"2026-09-19","v":6.7931},{"d":"2026-09-20","v":6.7612},{"d":"2026-09-21","v":6.7885},{"d":"2026-09-22","v":6.7933},{"d":"2026-09-23","v":6.7959},{"d":"2026-09-24","v":6.8038},{"d":"2026-09-25","v":6.7997},{"d":"2026-09-26","v":6.7816},{"d":"2026-09-27","v":6.7809},{"d":"2026-09-28","v":6.7951},{"d":"2026-09-30","v":6.7864},{"d":"2026-10-02","v":6.7915},{"d":"2026-10-03","v":6.7785},{"d":"2026-10-05","v":6.7764},{"d":"2026-10-06","v":6.7707},{"d":"2026-10-07","v":6.7784},{"d":"2026-10-08","v":6.784},{"d":"2026-10-09","v":6.7803},{"d":"2026-10-10","v":6.766},{"d":"2026-10-11","v":6.7682},{"d":"2026-10-12","v":6.7943},{"d":"2026-10-13","v":6.8005},{"d":"2026-10-14","v":6.8005},{"d":"2026-10-15","v":6.7896},{"d":"2026-10-16","v":6.7882},{"d":"2026-10-17","v":6.7849},{"d":"2026-10-18","v":6.7524},{"d":"2026-10-19","v":6.7923},{"d":"2026-10-20","v":6.7887},{"d":"2026-10-21","v":6.7893},{"d":"2026-10-22","v":6.7869},{"d":"2026-10-23","v":6.7889},{"d":"2026-10-24","v":6.7877},{"d":"2026-10-25","v":6.7451},{"d":"2026-10-26","v":6.782},{"d":"2026-10-27","v":6.7968},{"d":"2026-10-28","v":6.7907},{"d":"2026-10-29","v":6.7854},{"d":"2026-10-30","v":6.7806},{"d":"2026-10-31","v":6.7803},{"d":"2026-11-01","v":6.7577},{"d":"2026-11-02","v":6.7889},{"d":"2026-11-03","v":6.7634},{"d":"2026-11-04","v":6.7537},{"d":"2026-11-05","v":6.7718},{"d":"2026-11-06","v":6.7736},{"d":"2026-11-07","v":6.781},{"d":"2026-11-08","v":6.7649},{"d":"2026-11-09","v":6.7853},{"d":"2026-11-10","v":6.7734},{"d":"2026-11-11","v":6.7985},{"d":"2026-11-12","v":6.8228},{"d":"2026-11-13","v":6.7974},{"d":"2026-11-14","v":6.7903},{"d":"2026-11-15","v":6.7669},{"d":"2026-11-16","v":6.79},{"d":"2026-11-17","v":6.7818},{"d":"2026-11-18","v":6.7737},{"d":"2026-11-19","v":6.7818},{"d":"2026-11-20","v":6.7886},{"d":"2026-11-21","v":6.7829},{"d":"2026-11-22","v":6.7227},{"d":"2026-11-23","v":6.7797},{"d":"2026-11-24","v":6.7963},{"d":"2026-11-25","v":6.7783},{"d":"2026-11-26","v":6.778},{"d":"2026-11-27","v":6.7843},{"d":"2026-11-28","v":6.7843},{"d":"2026-11-29","v":6.7353},{"d":"2026-11-30","v":6.7941},{"d":"2026-12-01","v":6.7887},{"d":"2026-12-04","v":6.7863},{"d":"2026-12-07","v":6.7779}]},"jse_main_index":{"source":"Trading Economics (aggregator CFD tracking the JSE Main Index)","points":[{"d":"2026-09-25","v":370983.97},{"d":"2026-10-26","v":383393},{"d":"2026-10-28","v":382879.56},{"d":"2026-10-29","v":384404.53},{"d":"2026-10-30","v":385199.03},{"d":"2026-11-05","v":386800.12},{"d":"2026-11-06","v":387081.2},{"d":"2026-11-09","v":385479.62},{"d":"2026-11-11","v":387663.94},{"d":"2026-11-13","v":387955.94},{"d":"2026-11-17","v":398111.1},{"d":"2026-11-19","v":397319.44},{"d":"2026-11-20","v":401631.06},{"d":"2026-11-23","v":405260.34},{"d":"2026-11-24","v":398956.88},{"d":"2026-11-25","v":401239.8},{"d":"2026-11-26","v":399424},{"d":"2026-11-27","v":397069.72},{"d":"2026-11-30","v":397825.34},{"d":"2026-12-01","v":395237.06},{"d":"2026-12-03","v":397703.72},{"d":"2026-12-04","v":396193.7}]},"bsx_index":{"source":"Trading Economics (aggregator tracking the BSX Index)","points":[{"d":"2026-10-26","v":3653.35},{"d":"2026-11-06","v":3463.38},{"d":"2026-11-17","v":3664.87},{"d":"2026-12-04","v":3451.13}]},"bisx_all_share_index":{"source":"Bahamas International Securities Exchange, index-information page (primary)","points":[{"d":"2026-10-26","v":3290.71},{"d":"2026-11-03","v":3359.72},{"d":"2026-11-05","v":3365.71},{"d":"2026-11-13","v":3375.2},{"d":"2026-11-17","v":3390.13},{"d":"2026-11-20","v":3388.63},{"d":"2026-12-04","v":3376.43},{"d":"2026-12-07","v":3376.43}]},"dow_jones":{"source":"Trading Economics (aggregator)","points":[{"d":"2026-12-04","v":50760.79}]},"sp_500":{"source":"Trading Economics (US 500 CFD, aggregator)","points":[{"d":"2026-12-04","v":7297.07}]},"nasdaq_composite":{"source":"investing.com (aggregator, IXIC)","points":[{"d":"2026-12-04","v":24186.78}]},"ftse_100":{"source":"ad-hoc-news.de (London market report)","points":[{"d":"2026-12-04","v":10976.26},{"d":"2026-12-07","v":10976.93}]},"nikkei_225":{"source":"ad-hoc-news.de (Tokyo market report)","points":[{"d":"2026-12-04","v":59944.73},{"d":"2026-12-07","v":59623.36}]},"hang_seng":{"source":"ad-hoc-news.de (Hong Kong market report)","points":[{"d":"2026-12-04","v":22272.52},{"d":"2026-12-07","v":22351.86}]},"shanghai_composite":{"source":"ad-hoc-news.de (Shanghai market report)","points":[{"d":"2026-12-04","v":3618.69},{"d":"2026-12-07","v":3600.62}]},"bse_sensex":{"source":"Univest (India market report)","points":[{"d":"2026-12-04","v":83796.94},{"d":"2026-12-07","v":84478.13}]},"ftse_jse_all_share":{"source":"Trading Economics (aggregator)","points":[{"d":"2026-12-04","v":109827.36}]},"ngx_all_share":{"source":"Trading Economics (aggregator)","points":[{"d":"2026-12-04","v":240788.73}]},"egx_30":{"source":"Amwal Al Ghad (Egyptian market report)","points":[{"d":"2026-12-03","v":50909.88},{"d":"2026-12-07","v":51325.31}]},"nse_20":{"source":"Trading Economics (aggregator)","points":[{"d":"2026-11-30","v":4085.68},{"d":"2026-12-04","v":4078.02}]},"ttse_composite_index":{"source":"Central Bank of Trinidad and Tobago, Capital Market Monthly","points":[{"d":"2026-09-30","v":1018.2}]},"boj_policy_rate":{"source":"Bank of Jamaica (November 18, 2026 decision, raised 50 bps to 6.50%)","points":[{"d":"2026-11-18","v":6.5}]},"cbtt_repo_rate":{"source":"Central Bank of Trinidad and Tobago, repurchase rate","points":[{"d":"2026-06-26","v":3.5}]},"cbob_discount_rate":{"source":"Central Bank of The Bahamas discount rate","points":[{"d":"2026-02-01","v":4}]},"cbb_bank_rate":{"source":"Central Bank of Barbados bank rate","points":[{"d":"2026-08-01","v":2}]}}}</script>
 <script>
 (function(){
 "use strict";
 var D=JSON.parse(document.getElementById('mdx-data').textContent);
 var NS='http://www.w3.org/2000/svg';
 var PAL=['#8c6d4f','#c9a227','#e76f51','#2a9d8f','#7d8c3a','#4a6fa5','#c06c84','#6a4c93','#d1495b','#264653','#90be6d','#577590','#b5838d','#3d405b'];
-var TABS=[['Global',null],['Americas',['United States']],['Europe & Africa',['United Kingdom','South Africa','Nigeria','Egypt','Kenya']],['Asia-Pacific',['Japan','Hong Kong','China','India']],['Caribbean',['Jamaica','Trinidad and Tobago','Bahamas','Bermuda','Barbados','Eastern Caribbean']]];
+var TABS=[['Caribbean',['Jamaica','Trinidad and Tobago','Bahamas','Bermuda','Barbados','Eastern Caribbean']],['Americas',['United States']],['Europe & Africa',['United Kingdom','South Africa','Nigeria','Egypt','Kenya']],['Asia-Pacific',['Japan','Hong Kong','China','India']],['Global',null]];
 var DEFAULT={'Global':['sp_500','dow_jones','nikkei_225','hang_seng','ftse_100'],'Americas':['sp_500','dow_jones','nasdaq_composite'],'Europe & Africa':['ftse_100','ftse_jse_all_share','ngx_all_share','egx_30','nse_20'],'Asia-Pacific':['nikkei_225','hang_seng','shanghai_composite','bse_sensex'],'Caribbean':['jse_main_index','bisx_all_share_index']};
 var rows=D.rows||[], byKey={}, colorOf={};
-rows.forEach(function(r,i){byKey[r.key]=r; colorOf[r.key]=PAL[i%PAL.length];});
+rows.forEach(function(r,i){ byKey[r.key]=r; colorOf[r.key]=PAL[i%PAL.length]; });
 var store=D.store||{};
 var eqRows=rows.filter(function(r){return r.category==='equity_index' && r.key!=='ttse_composite_index';});
-var state={tab:'Global', chips:DEFAULT['Global'].slice(), q:''};
+var state={tab:'Caribbean', chips:DEFAULT['Caribbean'].slice(), q:''};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-function fmt(v,d){ if(v==null||isNaN(v)) return '—'; return Number(v).toLocaleString('en-US',{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d}); }
-function signed(v,d){ if(v==null||isNaN(v)) return '—'; return (v>0?'+':'')+fmt(v,d); }
+function fmt(v,d){ if(v==null||isNaN(v)) return 'n/a'; return Number(v).toLocaleString('en-US',{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d}); }
+function signed(v,d){ if(v==null||isNaN(v)) return 'n/a'; return (v>0?'+':'')+fmt(v,d); }
 function cls(v){ if(v==null||isNaN(v)||v===0) return 'flat'; return v>0?'up':'dn'; }
 function mon(iso){ var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||''); if(!m) return iso||''; var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return M[+m[2]-1]+' '+(+m[3]); }
+function monY(iso){ var m=/^(\d{4})-\d{2}-\d{2}$/.exec(iso||''); return m? mon(iso)+', '+m[1] : mon(iso); }
+function prevWeekday(iso){ var p=iso.split('-'); var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2])); do{ d.setUTCDate(d.getUTCDate()-1); }while(d.getUTCDay()===0||d.getUTCDay()===6); return d.toISOString().slice(0,10); }
 function pts(key){ var s=store[key]; return s&&s.points?s.points.filter(function(p){return /^\d{4}-\d{2}-\d{2}$/.test(p.d);}).slice().sort(function(a,b){return a.d<b.d?-1:1;}):[]; }
 function inRegion(r,tab){ var t=TABS.filter(function(x){return x[0]===tab;})[0]; return !t[1] || t[1].indexOf(r.market)>-1; }
 function svgEl(tag,attrs){ var e=document.createElementNS(NS,tag); for(var k in attrs) e.setAttribute(k,attrs[k]); return e; }
 function niceTicks(lo,hi,n){ var span=hi-lo||1, raw=span/n, p=Math.pow(10,Math.floor(Math.log10(raw))), st=[1,2,2.5,5,10].map(function(m){return m*p;}).filter(function(s){return s>=raw;})[0]; var a=Math.floor(lo/st)*st, out=[]; for(var v=a; v<=hi+st*0.5; v+=st){ out.push(+v.toFixed(10)); } return out; }
+function emptyNote(){ var d=document.createElement('div'); d.className='mdx-empty'; d.textContent='No sourced history for this selection yet. Charts fill as each daily feed is added.'; return d; }
+function clearHost(host){ host.querySelectorAll('svg,.mdx-empty').forEach(function(s){s.remove();}); }
 
-/* Line chart. series: [{name,color,vals:[number|null]}], axis: [labels], mode 'pct' (% from first value) or 'level'. */
+/* Line chart. series: [{name,color,vals:[number|null]}]. mode 'pct' = % from first value; 'level' = raw values. */
 var GRADS=0;
 function lineChart(host, tipEl, axis, series, mode, h){
-  host.querySelectorAll('svg').forEach(function(s){s.remove();});
-  host.querySelectorAll('.mdx-empty').forEach(function(s){s.remove();});
-  var W=Math.max(300, host.clientWidth-14), H=h||200, mL=4, mR=44, mT=10, mB=20;
+  clearHost(host);
+  var W=Math.max(300, host.clientWidth-10), H=h||230, mL=4, mR=44, mT=10, mB=20;
   var plotW=W-mL-mR, plotH=H-mT-mB;
   var ser=series.map(function(s){
     var base=null;
@@ -515,31 +617,48 @@ function lineChart(host, tipEl, axis, series, mode, h){
   var fmtT=function(t){ return mode==='pct'?(t>0?'+':'')+t.toFixed(1)+'%':fmt(t,hi-lo<1?4:(hi-lo<10?2:0)); };
   ticks.forEach(function(t){
     var zero=(mode==='pct'&&t===0);
-    svg.appendChild(svgEl('line',{x1:mL,x2:mL+plotW,y1:y(t),y2:y(t),stroke:zero?'var(--ink)':'var(--grid)','stroke-width':zero?0.8:0.6,opacity:zero?0.55:0.9}));
+    svg.appendChild(svgEl('line',{x1:mL,x2:mL+plotW,y1:y(t),y2:y(t),stroke:zero?'var(--ink)':'var(--grid)','stroke-width':zero?0.8:0.6,opacity:zero?0.6:0.9}));
     var lb=svgEl('text',{x:W-2,y:y(t)+3.5,fill:'var(--muted)','font-size':10.5,'text-anchor':'end'});
     lb.textContent=fmtT(t); svg.appendChild(lb);
   });
-  // x labels: first, last and up to two evenly spaced in between, never closer than 90px
   var picks=[0]; var last=axis.length-1;
-  if(last>0){ var mids=[Math.round(last/3),Math.round(2*last/3)]; mids.forEach(function(m){ if(m>0&&m<last&&x(m)-x(picks[picks.length-1])>90&&x(last)-x(m)>90) picks.push(m); }); if(x(last)-x(picks[picks.length-1])>70) picks.push(last); else picks[picks.length-1]=last; }
+  var anc=function(i){ return i===0?'start':(i===last?'end':'middle'); };
+  var edges=function(i){ var w=(axis[i]||'').length*6.2, cx=x(i); return anc(i)==='start'?[cx,cx+w]:(anc(i)==='end'?[cx-w,cx]:[cx-w/2,cx+w/2]); };
+  if(last>0){
+    [Math.round(last/3),Math.round(2*last/3)].forEach(function(m){ if(m>0&&m<last){ var pe=edges(picks[picks.length-1]), me=edges(m), le=edges(last); if(me[0]-pe[1]>12 && le[0]-me[1]>12) picks.push(m); } });
+    var pl=picks[picks.length-1];
+    if(pl!==last){ if(edges(last)[0]-edges(pl)[1]>12 || pl===0) picks.push(last); else picks[picks.length-1]=last; }
+  }
   picks.forEach(function(i){ var tx=svgEl('text',{x:x(i),y:H-4,fill:'var(--muted)','font-size':10.5,'text-anchor':i===0?'start':(i===last?'end':'middle')}); tx.textContent=axis[i]||''; svg.appendChild(tx); });
-  ser.forEach(function(s,si){
+  ser.forEach(function(s){
     var d='', started=false, pts2=[];
-    s.vals.forEach(function(v,i){ if(v==null){started=false;return;} var px=x(i), py=y(v); pts2.push([px,py]); d+=(started?' L':' M')+px.toFixed(1)+' '+py.toFixed(1); started=true; });
+    s.vals.forEach(function(v,i){ if(v==null) return; var px=x(i), py=y(v); pts2.push([px,py]); d+=(started?' L':' M')+px.toFixed(1)+' '+py.toFixed(1); started=true; });
     if(!d) return;
     if(s.area && pts2.length>1){
       var gid='mdxg'+(GRADS++);
       var g=svgEl('linearGradient',{id:gid,x1:0,y1:0,x2:0,y2:1});
-      g.appendChild(svgEl('stop',{offset:'0%','stop-color':s.color,'stop-opacity':0.22}));
+      g.appendChild(svgEl('stop',{offset:'0%','stop-color':s.color,'stop-opacity':0.2}));
       g.appendChild(svgEl('stop',{offset:'100%','stop-color':s.color,'stop-opacity':0}));
       defs.appendChild(g);
       svg.appendChild(svgEl('path',{d:d+' L'+pts2[pts2.length-1][0].toFixed(1)+' '+(mT+plotH)+' L'+pts2[0][0].toFixed(1)+' '+(mT+plotH)+' Z',fill:'url(#'+gid+')'}));
     }
     svg.appendChild(svgEl('path',{d:d,fill:'none',stroke:s.color,'stroke-width':1.6,'stroke-linejoin':'round','stroke-linecap':'round'}));
     if(pts2.length<=3 || pts2.length<n/3) pts2.forEach(function(p){ svg.appendChild(svgEl('circle',{cx:p[0],cy:p[1],r:2.2,fill:s.color})); });
-    // end-of-line marker for single-series charts
-    if(ser.length===1){ var lp=pts2[pts2.length-1]; svg.appendChild(svgEl('circle',{cx:lp[0],cy:lp[1],r:3.2,fill:s.color,stroke:'var(--card)','stroke-width':1.5})); }
+    var lp=pts2[pts2.length-1]; svg.appendChild(svgEl('circle',{cx:lp[0],cy:lp[1],r:3.2,fill:s.color,stroke:'var(--card)','stroke-width':1.5}));
   });
+  if(mode==='pct'){
+    var usedY=[];
+    ser.forEach(function(s){
+      var last=null, count=0;
+      s.vals.forEach(function(v,q){ if(v!=null){ count++; last=q; } });
+      if(last==null || count<2) return;
+      var ly=y(s.vals[last]), ty=ly-8; if(ty<mT+9) ty=ly+15;
+      for(var u=0;u<usedY.length;u++){ if(Math.abs(usedY[u]-ty)<12) return; }
+      usedY.push(ty);
+      var et=svgEl('text',{x:x(last)-2,y:ty,fill:s.color,'font-size':10.5,'font-weight':700,'text-anchor':'end'});
+      et.textContent=signed(s.vals[last],2)+'%'; svg.appendChild(et);
+    });
+  }
   var cur=svgEl('line',{x1:0,x2:0,y1:mT,y2:mT+plotH,stroke:'var(--muted)','stroke-width':0.8,'stroke-dasharray':'2 3',opacity:0}); svg.appendChild(cur);
   var dots=ser.map(function(s){ var c=svgEl('circle',{cx:0,cy:0,r:3.4,fill:s.color,stroke:'var(--card)','stroke-width':1.5,opacity:0}); svg.appendChild(c); return c; });
   host.insertBefore(svg, tipEl);
@@ -551,23 +670,31 @@ function lineChart(host, tipEl, axis, series, mode, h){
     var html='<div style="color:var(--muted);font-size:11px;margin-bottom:2px">'+esc(axis[best]||'')+'</div>';
     ser.forEach(function(s,si){ var v=s.raw[best]; var vv=s.vals[best];
       if(vv!=null){ dots[si].setAttribute('cx',cx); dots[si].setAttribute('cy',y(vv)); dots[si].setAttribute('opacity',1); } else dots[si].setAttribute('opacity',0);
-      html+='<div><span style="color:'+s.color+';font-weight:700">&#9679;</span> '+esc(s.name)+' <b style="margin-left:6px">'+(v==null?'—':(mode==='pct'?signed(vv,2)+'%':fmt(v,2)))+'</b></div>'; });
+      html+='<div><span style="color:'+s.color+';font-weight:700">&#9679;</span> '+esc(s.name)+' <b style="margin-left:6px">'+(v==null?'n/a':(mode==='pct'?signed(vv,2)+'%':fmt(v,2)))+'</b></div>'; });
     tip.innerHTML=html; tip.style.display='block';
     var left=(cx/W)*host.clientWidth+12; if(left>host.clientWidth-190) left-=212; tip.style.left=left+'px'; tip.style.top='8px';
   });
   svg.addEventListener('mouseleave',function(){ tip.style.display='none'; cur.setAttribute('opacity',0); dots.forEach(function(c){c.setAttribute('opacity',0);}); });
 }
-function emptyNote(){ var d=document.createElement('div'); d.className='mdx-empty'; d.textContent='No sourced history for this selection yet. Charts fill as each daily feed is added.'; return d; }
 
-/* Sparkline from stored history. Shown only with five or more dated points. */
-function spark(key){
+/* Sparkline from stored history. Shown only with five or more dated points; otherwise an honest note. */
+function spark(key,cls2){
   var p=pts(key); if(p.length<5) return '<span class="mdx-note">builds daily</span>';
   var vals=p.map(function(q){return q.v;}), lo=Math.min.apply(null,vals), hi=Math.max.apply(null,vals), W=110, H=34;
   var up=vals[vals.length-1]>=vals[0], col=up?'var(--up)':'var(--dn)';
   var d=vals.map(function(v,i){ var px=i/(vals.length-1)*(W-4)+2, py=H-3-((v-lo)/((hi-lo)||1))*(H-6); return (i?'L':'M')+px.toFixed(1)+' '+py.toFixed(1); }).join(' ');
-  return '<svg class="mdx-spark" viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="1.6"/></svg>';
+  return '<svg class="'+(cls2||'mdx-spark')+'" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true"><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="1.6"/></svg>';
 }
-function rangeCell(){ return '<span class="mdx-pend">52-week range pending</span>'; }
+
+/* Quick view: four headline indices from the feed */
+function drawQuick(){
+  var h='';
+  ['sp_500','dow_jones','ftse_100','nikkei_225'].forEach(function(k){
+    var r=byKey[k]; if(!r) return; var c=cls(r.change_pct);
+    h+='<div class="mdx-qcard"><div class="mdx-qname">'+esc(r.label)+'</div><div class="mdx-qval">'+fmt(r.value,2)+'</div><div class="mdx-qchg '+c+'">'+signed(r.change_abs,2)+' ('+signed(r.change_pct,2)+'%)</div>'+spark(k,'mdx-qspark')+'</div>';
+  });
+  document.getElementById('mdx-quick').innerHTML=h;
+}
 
 /* Equity indices */
 function drawTabs(){
@@ -579,22 +706,28 @@ function drawChips(){
   state.chips.forEach(function(k){ var r=byKey[k]; if(!r) return; var s=document.createElement('span'); s.className='mdx-chip'; s.style.setProperty('--c',colorOf[k]);
     s.innerHTML=esc(r.label)+' <button aria-label="Remove '+esc(r.label)+'">×</button>'; s.querySelector('button').onclick=function(){ state.chips=state.chips.filter(function(x){return x!==k;}); drawEquity(); }; c.appendChild(s); });
   var rest=eqRows.filter(function(r){ return inRegion(r,state.tab) && state.chips.indexOf(r.key)<0; });
-  if(rest.length){ var sel=document.createElement('select'); sel.className='mdx-add'; sel.innerHTML='<option value="">+ Add index</option>'+rest.map(function(r){return '<option value="'+esc(r.key)+'">'+esc(r.label)+'</option>';}).join(''); sel.onchange=function(){ if(sel.value){ state.chips.push(sel.value); drawEquity(); } }; c.appendChild(sel); }
+  if(rest.length){ var sel=document.createElement('select'); sel.className='mdx-add'; sel.setAttribute('aria-label','Add index'); sel.innerHTML='<option value="">+ Add index</option>'+rest.map(function(r){return '<option value="'+esc(r.key)+'">'+esc(r.label)+'</option>';}).join(''); sel.onchange=function(){ if(sel.value){ state.chips.push(sel.value); drawEquity(); } }; c.appendChild(sel); }
 }
 function drawEquity(){
   drawTabs(); drawChips();
   var keys=state.chips.filter(function(k){return byKey[k];});
-  var storeKeys=keys.filter(function(k){return pts(k).length>=2;});
-  var axis, series;
-  if(storeKeys.length===keys.length && keys.length){
-    var dates={}; keys.forEach(function(k){ pts(k).forEach(function(p){dates[p.d]=1;}); });
-    axis=Object.keys(dates).sort();
-    series=keys.map(function(k){ var m={}; pts(k).forEach(function(p){m[p.d]=p.v;}); return {name:byKey[k].label,color:colorOf[k],vals:axis.map(function(d){return m[d]==null?null:m[d];})}; });
-  } else {
-    axis=['Prior close','Latest close'];
-    series=keys.map(function(k){ var r=byKey[k]; var prior=(r.value!=null&&r.change_abs!=null)?r.value-r.change_abs:null; return {name:r.label,color:colorOf[k],vals:[prior,r.value]}; });
-  }
-  lineChart(document.getElementById('mdx-eq-chart'), document.getElementById('mdx-eq-tip'), axis, series, 'pct', 236);
+  var dates={}; keys.forEach(function(k){ pts(k).forEach(function(p){dates[p.d]=1;}); });
+  var iso=Object.keys(dates).sort();
+  var needPrior=keys.some(function(k){return pts(k).length<2;});
+  var asOf=''; keys.forEach(function(k){ var a=byKey[k].as_of||''; if(/^\d{4}-\d{2}-\d{2}$/.test(a) && a>asOf) asOf=a; });
+  if(!iso.length && asOf) iso=[asOf];
+  var off=needPrior?1:0;
+  var priorIso='';
+  keys.forEach(function(k){ var r=byKey[k]; if(pts(k).length<2 && r.value!=null && r.change_abs!=null){ var bd=pts(k).length?pts(k)[0].d:r.as_of; if(/^\d{4}-\d{2}-\d{2}$/.test(bd||'')){ var pd=prevWeekday(bd); if(!priorIso||pd<priorIso) priorIso=pd; } } });
+  var axis=(needPrior?[priorIso?'Prior close · '+monY(priorIso):'Prior close']:[]).concat(iso.map(function(d){return monY(d);}));
+  var series=keys.map(function(k){
+    var r=byKey[k], m={}; pts(k).forEach(function(p){m[p.d]=p.v;});
+    var vals=(needPrior?[null]:[]).concat(iso.map(function(d){return m[d]==null?null:m[d];}));
+    if(needPrior && pts(k).length<2 && r.value!=null && r.change_abs!=null) vals[0]=r.value-r.change_abs;
+    if(!pts(k).length && r.value!=null){ var ai=iso.indexOf(r.as_of); if(ai<0) ai=iso.length-1; if(ai>=0) vals[off+ai]=r.value; }
+    return {name:r.label,color:colorOf[k],vals:vals};
+  });
+  lineChart(document.getElementById('mdx-eq-chart'), document.getElementById('mdx-eq-tip'), axis, series, 'pct', 250);
   var rs=eqRows.filter(function(r){return inRegion(r,state.tab) && (state.q===''||(r.label+' '+r.market).toLowerCase().indexOf(state.q)>-1);});
   var h='<tr><th>Name</th><th>Last</th><th>Today\'s change</th><th class="mdx-col-m">52-week range</th><th class="mdx-col-m">Session</th><th class="mdx-col-s">Trend</th></tr>';
   rs.forEach(function(r){ h+=rowEquity(r); });
@@ -603,70 +736,82 @@ function drawEquity(){
 function rowEquity(r){
   var c=(r.change_pct===0||r.change_pct==null)?'flat':cls(r.change_pct);
   var sess=r.as_of?'Closed · '+mon(r.as_of):'';
-  return '<tr><td><a class="mdx-name" style="--c:'+colorOf[r.key]+'" href="#" onclick="return false">'+esc(r.label)+'<small>'+esc(r.market)+'</small></a></td>'
+  return '<tr><td><span class="mdx-name" style="--c:'+colorOf[r.key]+'">'+esc(r.label)+'<small>'+esc(r.market)+'</small></span></td>'
     +'<td>'+fmt(r.value,2)+'</td>'
     +'<td class="'+c+'">'+signed(r.change_abs,2)+'<br><span class="'+c+'">'+signed(r.change_pct,2)+'%</span></td>'
-    +'<td class="mdx-col-m">'+rangeCell()+'</td>'
+    +'<td class="mdx-col-m"><span class="mdx-pend">52-week range pending</span></td>'
     +'<td class="mdx-col-m">'+esc(sess)+'</td>'
     +'<td class="mdx-col-s">'+spark(r.key)+'</td></tr>';
 }
 
-/* Caribbean exchanges: table plus one chart of stored sessions */
+/* Caribbean exchanges: one chart of stored sessions plus the table */
 function drawCaribbean(){
-  var keys=['jse_main_index','bisx_all_share_index','bsx_index'];
+  var keys=['jse_main_index','bisx_all_share_index','bsx_index'].filter(function(k){return byKey[k] && pts(k).length>=2;});
   var dates={}; keys.forEach(function(k){ pts(k).forEach(function(p){dates[p.d]=1;}); });
-  var axis=Object.keys(dates).sort();
-  var series=keys.map(function(k){ var m={}; pts(k).forEach(function(p){m[p.d]=p.v;}); return {name:byKey[k].label,color:colorOf[k],vals:axis.map(function(d){return m[d]==null?null:m[d];})}; });
-  var hasAny=axis.length>=2;
+  var iso=Object.keys(dates).sort();
+  var axis=iso.map(function(d){return mon(d);});
+  var series=keys.map(function(k){ var m={}; pts(k).forEach(function(p){m[p.d]=p.v;}); return {name:byKey[k].label,color:colorOf[k],vals:iso.map(function(d){return m[d]==null?null:m[d];})}; });
   var host=document.getElementById('mdx-cb-chart');
-  if(hasAny) lineChart(host, document.getElementById('mdx-cb-tip'), axis, series, 'pct', 190);
-  else { host.querySelectorAll('svg,.mdx-empty').forEach(function(s){s.remove();}); host.insertBefore(emptyNote(), document.getElementById('mdx-cb-tip')); }
-  var h='<tr><th>Name</th><th>Last</th><th>Today\'s change</th><th>As of</th><th>Source</th></tr>';
+  if(iso.length>=2 && keys.length) lineChart(host, document.getElementById('mdx-cb-tip'), axis, series, 'pct', 200);
+  else { clearHost(host); host.insertBefore(emptyNote(), document.getElementById('mdx-cb-tip')); }
+  var h='<tr><th>Name</th><th>Last</th><th>Today\'s change</th><th>As of</th><th class="mdx-col-m">Source</th></tr>';
   ['jse_main_index','bisx_all_share_index','bsx_index','ttse_composite_index'].forEach(function(k){
     var r=byKey[k]; if(!r) return; var c=cls(r.change_pct);
     var chg=r.change_pct==null?'<span class="mdx-note">monthly, no daily change</span>':'<span class="'+c+'">'+signed(r.change_abs,2)+' ('+signed(r.change_pct,2)+'%)</span>';
-    h+='<tr><td><a class="mdx-name" style="--c:'+colorOf[k]+'" href="#" onclick="return false">'+esc(r.label)+'<small>'+esc(r.market)+'</small></a></td><td>'+fmt(r.value,2)+'</td><td>'+chg+'</td><td>'+esc(r.as_of)+'</td><td class="mdx-note">'+esc(r.source)+'</td></tr>';
+    h+='<tr><td><span class="mdx-name" style="--c:'+colorOf[k]+'">'+esc(r.label)+'<small>'+esc(r.market)+'</small></span></td><td>'+fmt(r.value,2)+'</td><td>'+chg+'</td><td>'+esc(r.as_of)+'</td><td class="mdx-col-m mdx-note mdx-src">'+esc(r.source)+'</td></tr>';
   });
   document.getElementById('mdx-cb-tbl').innerHTML=h;
 }
 
-/* FX */
+/* Currencies */
 function drawFx(){
   ['usd_jmd','usd_ttd'].forEach(function(k,i){
-    var rr=byKey[k]; if(rr){ var vEl=document.getElementById(i?'mdx-ttd-val':'mdx-jmd-val'); var c0=cls(rr.change_pct); vEl.innerHTML=fmt(rr.value,4)+' <span class="mdx-delta '+c0+'">'+(rr.change_pct==null?'':signed(rr.change_pct,2)+'%')+'</span>'; }
+    var rr=byKey[k];
+    if(rr){ var vEl=document.getElementById(i?'mdx-ttd-val':'mdx-jmd-val'); vEl.innerHTML=fmt(rr.value,4)+' <span class="mdx-delta '+cls(rr.change_pct)+'">'+(rr.change_pct==null?'':signed(rr.change_pct,2)+'%')+'</span>'; }
     var p=pts(k), host=document.getElementById(i?'mdx-ttd-chart':'mdx-jmd-chart'), tip=document.getElementById(i?'mdx-ttd-tip':'mdx-jmd-tip');
-    var r=byKey[k];
-    if(p.length>=2) lineChart(host, tip, p.map(function(q){return mon(q.d);}), [{name:r?r.label:k,color:i?'#2a9d8f':'#c9a227',vals:p.map(function(q){return q.v;}),area:true}], 'level', 132);
-    else { host.querySelectorAll('svg,.mdx-empty').forEach(function(s){s.remove();}); host.insertBefore(emptyNote(), tip); }
+    if(p.length>=2) lineChart(host, tip, p.map(function(q){return mon(q.d);}), [{name:rr?rr.label:k,color:i?'#2a9d8f':'#c9a227',vals:p.map(function(q){return q.v;}),area:true}], 'level', 150);
+    else { clearHost(host); host.insertBefore(emptyNote(), tip); }
   });
-  var h='<tr><th>Pair</th><th>Rate</th><th>Today\'s change</th><th>As of</th><th>Source</th></tr>';
+  var h='<tr><th>Pair</th><th>Rate</th><th>Today\'s change</th><th>As of</th><th class="mdx-col-m">Source</th></tr>';
   rows.filter(function(r){return r.category==='fx_reference'||r.category==='fx_peg';}).forEach(function(r){
     if(state.q && (r.label+' '+r.market).toLowerCase().indexOf(state.q)<0) return;
-    var c=cls(r.change_pct); var chg=r.change_pct==null?'—':(r.category==='fx_peg'?'<span class="flat">Fixed peg</span>':'<span class="'+c+'">'+signed(r.change_pct,2)+'%</span>');
-    h+='<tr><td><a class="mdx-name" style="--c:'+colorOf[r.key]+'" href="#" onclick="return false">'+esc(r.label)+'<small>'+esc(r.market)+'</small></a></td><td>'+fmt(r.value,r.category==='fx_peg'?2:4)+'</td><td>'+chg+'</td><td>'+esc(r.as_of)+'</td><td class="mdx-note">'+esc(r.source)+'</td></tr>';
+    var c=cls(r.change_pct); var chg=r.change_pct==null?'n/a':(r.category==='fx_peg'?'<span class="flat">Fixed peg</span>':'<span class="'+c+'">'+signed(r.change_pct,2)+'%</span>');
+    h+='<tr><td><span class="mdx-name" style="--c:'+colorOf[r.key]+'">'+esc(r.label)+'<small>'+esc(r.market)+'</small></span></td><td>'+fmt(r.value,r.category==='fx_peg'?2:4)+'</td><td>'+chg+'</td><td>'+esc(r.as_of)+'</td><td class="mdx-col-m mdx-note mdx-src">'+esc(r.source)+'</td></tr>';
   });
   document.getElementById('mdx-fx-tbl').innerHTML=h;
 }
+
 /* Policy rates */
 function drawPolicy(){
-  var h='<tr><th>Rate</th><th>Level</th><th>Change</th><th>As of</th><th>Source</th></tr>';
+  var h='<tr><th>Rate</th><th>Level</th><th>Change</th><th>As of</th><th class="mdx-col-m">Source</th></tr>';
   rows.filter(function(r){return r.category==='policy_rate';}).forEach(function(r){
     if(state.q && (r.label+' '+r.market).toLowerCase().indexOf(state.q)<0) return;
-    h+='<tr><td><a class="mdx-name" style="--c:'+colorOf[r.key]+'" href="#" onclick="return false">'+esc(r.label)+'<small>'+esc(r.market)+'</small></a></td><td>'+fmt(r.value,2)+'%</td><td class="flat">Standing</td><td>'+esc(r.as_of)+'</td><td class="mdx-note">'+esc(r.source)+'</td></tr>';
+    h+='<tr><td><span class="mdx-name" style="--c:'+colorOf[r.key]+'">'+esc(r.label)+'<small>'+esc(r.market)+'</small></span></td><td>'+fmt(r.value,2)+'%</td><td class="flat">Standing</td><td>'+esc(r.as_of)+'</td><td class="mdx-col-m mdx-note mdx-src">'+esc(r.source)+'</td></tr>';
   });
   document.getElementById('mdx-pr-tbl').innerHTML=h;
 }
 
 function drawHeader(){
   var m=D.meta||{};
-  document.getElementById('mdx-sub').textContent='Caribbean Ledger · Powered by SJMM · Feed drawn '+(m.drawn||'')+' · '+(m.market_status?'Latest completed sessions':'');
-  var f=document.getElementById('mdx-foot');
-  f.innerHTML='Every figure carries a named source and an as-of date. Pending means no sourced figure is available yet, and nothing is estimated. Global and Caribbean index values, and USD/JMD and USD/TTD, are aggregator readings, not official exchange closes. USD/JMD is not the official Bank of Jamaica weighted-average selling rate. Charts fill one point per daily feed. Figures are for information, not investment advice.';
+  document.getElementById('mdx-sub').textContent='Feed drawn '+(m.drawn||'')+(m.market_status?' · Latest completed sessions':'');
+  document.getElementById('mdx-foot').innerHTML='Every figure carries a named source and an as-of date. Pending means no sourced figure is available yet, and nothing is estimated. Global and Caribbean index values, and USD/JMD and USD/TTD, are aggregator readings, not official exchange closes. USD/JMD is not the official Bank of Jamaica weighted-average selling rate. Charts add one point per daily feed. Figures are for information, not investment advice.';
 }
+
+/* Growth calculator: monthly compounding, contributions at each month end */
+function calc(){
+  var P=Math.max(0,+document.getElementById('c-p').value||0), M=Math.max(0,+document.getElementById('c-m').value||0);
+  var R=Math.max(0,+document.getElementById('c-r').value||0)/100/12, N=Math.round(Math.min(60,Math.max(0,+document.getElementById('c-y').value||0))*12);
+  var g=Math.pow(1+R,N), fv=R===0?P+M*N:P*g+M*((g-1)/R);
+  var tc=P+M*N;
+  document.getElementById('c-fv').textContent='$'+fmt(fv,0);
+  document.getElementById('c-tc').textContent='$'+fmt(tc,0);
+  document.getElementById('c-g').textContent='$'+fmt(fv-tc,0);
+}
+['c-p','c-m','c-r','c-y'].forEach(function(id){ document.getElementById(id).addEventListener('input',calc); });
 
 document.getElementById('mdx-q').addEventListener('input',function(e){ state.q=e.target.value.trim().toLowerCase(); drawEquity(); drawFx(); drawPolicy(); });
 var rz=null; window.addEventListener('resize',function(){ clearTimeout(rz); rz=setTimeout(function(){ drawEquity(); drawCaribbean(); drawFx(); },150); });
-drawHeader(); drawEquity(); drawCaribbean(); drawFx(); drawPolicy();
+drawHeader(); drawQuick(); drawEquity(); drawCaribbean(); drawFx(); drawPolicy(); calc();
 })();
 </script>
 <style id="ct-top-css">#ct-top{position:fixed;left:22px;bottom:26px;width:48px;height:48px;border-radius:50%;border:1px solid #B89849;background:#1b1a17;color:#FBF6E9;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s;z-index:9000}#ct-top.ct-on{opacity:1;visibility:visible;transform:none}#ct-top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#ct-top:focus-visible{outline:3px solid #B89849;outline-offset:2px}@media(max-width:640px){#ct-top{left:14px;bottom:18px;width:44px;height:44px}}</style><button id="ct-top" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14l8-8 8 8"/></svg></button><script>(function(){var b=document.getElementById('ct-top');if(!b)return;function u(){var y=window.pageYOffset||document.documentElement.scrollTop||0;b.classList.toggle('ct-on',y>400);}window.addEventListener('scroll',u,{passive:true});b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});u();})();</script></body>

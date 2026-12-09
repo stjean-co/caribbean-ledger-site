@@ -6355,7 +6355,8 @@ function scInits(n){var w=(n||'').replace(/[^A-Za-z& ]/g,' ').split(/\s+/).filte
 }
 
 const LAND={
- business:{t:'Business',d:'The money story of the region, in one place: markets, the economy, companies and finance across the Caribbean.',subs:[]}, news:{t:'News',d:'What happened across the region, and what it changes for the institutions that must respond to it.',subs:[]}, economy:{t:'Economy',d:'The money story of the region in one place: the macro picture, the central banks, the companies and the finance that move the Caribbean.',subs:[]}, companies:{t:'Companies',d:'Transactions, earnings, ownership, and the regional corporate map.',subs:['Deals','Earnings','Ownership']}, finance:{t:'Finance',d:'Banking, investing, wealth, real estate, and the regulation that governs all of it.',subs:['Banking','Personal Finance','Investing','Real Estate','Wealth','Regulation and Compliance']}, politics:{t:'Politics',d:'Power in the region\'s capitals. Elections, governments, and the decisions that set the direction of Caribbean states.',subs:[]}, policy:{t:'Policy & Politics',d:'Regulation, legislation and power at home and abroad. The rules made in the capitals and in Brussels, Washington and London that reach Caribbean balance sheets, and the elections and governments that set them.',subs:[]}, opinion:{t:'Opinion',d:'Signed argument. Opinion carries a named human byline and a position.',subs:[]}, global:{t:'Global Lens',d:'The world as it reaches the Caribbean: global markets, the world economy, the major sporting leagues seen through a Caribbean lens, and opinion from beyond the region.',subs:['World','Markets','Economy','Sports','Opinion']}, africa:{t:'Africa',d:'Africa and the Caribbean: the continent that is also our neighbour in trade, finance and sport. Development finance, trade, aviation and the stories that connect the two regions.',subs:['Economy','Business','Politics','Sport','Opinion']}, sport:{t:'Sports',d:'Live Caribbean scores across football, cricket and athletics, with the inter-island and school leagues joining at launch. Covered as culture and as economy.',subs:[]}, university:{t:'Ledger University',d:'Financial education built for the Caribbean.',subs:[]}, climate:{t:'Climate',d:'Climate as a macroeconomic variable. Exposure, resilience financing, insurance, and the energy transition.',subs:[]}, lifestyle:{t:'Lifestyle',d:'Carnival, culture, music, food, arts, heritage and diaspora, covered as economy as well as culture.',subs:[]}, investigations:{t:'Ledger Investigations',d:'Reported investigations into public money, public contracts and the public record across the Caribbean. Reports, not articles: each one sets out its documents, its sources and what remains unproven.',subs:[]}, work:{t:'Work and Careers',d:'Labor markets, skills, migration, and the professions building the region.',subs:[]}, myledger:{t:'myLedger',d:'Your saved reports, followed topics, newsletter settings, and subscription. Opens with the platform on November 20, 2026.',subs:[]}, about:{t:'About Us',d:'An independent publication of record for Caribbean business, policy and lifestyle, and for the leaders and diaspora shaping the region.',subs:[]}, careers:{t:'Careers',d:'Help build the region\'s publication of record. We are hiring a Chief Editor, staff writers, and correspondents across the Caribbean and its diaspora.',subs:[]}, leadership:{t:'Leadership',d:'The people who lead The Caribbean Ledger and the team building the region\'s publication of record.',subs:[]}, standards:{t:'Standards and Independence',d:'How the Ledger reports on the record, corrects openly, and keeps a firm wall between its journalism and any interest.',subs:[]}, aboutco:{t:'The Newsroom',d:'What the Ledger covers, the region it serves, and how the newsroom works.',subs:[]}, subscribe:{t:'Subscribe',d:'Free for everyone, and always will be. A little more for members, and for the institutions that trade on the region.',subs:[]}
+ business:{t:'Business',d:'The money story of the region, in one place: markets, the economy, companies and finance across the Caribbean.',subs:[]}, news:{t:'News',d:'What happened across the region, and what it changes for the institutions that must respond to it.',subs:[]}, markets:{t:'Markets',d:'Caribbean exchanges, listed companies, currencies and the money that moves them, from The Caribbean Ledger.',subs:[]},
+  economy:{t:'Economy',d:'The money story of the region in one place: the macro picture, the central banks, the companies and the finance that move the Caribbean.',subs:[]}, companies:{t:'Companies',d:'Transactions, earnings, ownership, and the regional corporate map.',subs:['Deals','Earnings','Ownership']}, finance:{t:'Finance',d:'Banking, investing, wealth, real estate, and the regulation that governs all of it.',subs:['Banking','Personal Finance','Investing','Real Estate','Wealth','Regulation and Compliance']}, politics:{t:'Politics',d:'Power in the region\'s capitals. Elections, governments, and the decisions that set the direction of Caribbean states.',subs:[]}, policy:{t:'Policy & Politics',d:'Regulation, legislation and power at home and abroad. The rules made in the capitals and in Brussels, Washington and London that reach Caribbean balance sheets, and the elections and governments that set them.',subs:[]}, opinion:{t:'Opinion',d:'Signed argument. Opinion carries a named human byline and a position.',subs:[]}, global:{t:'Global Lens',d:'The world as it reaches the Caribbean: global markets, the world economy, the major sporting leagues seen through a Caribbean lens, and opinion from beyond the region.',subs:['World','Markets','Economy','Sports','Opinion']}, africa:{t:'Africa',d:'Africa and the Caribbean: the continent that is also our neighbour in trade, finance and sport. Development finance, trade, aviation and the stories that connect the two regions.',subs:['Economy','Business','Politics','Sport','Opinion']}, sport:{t:'Sports',d:'Live Caribbean scores across football, cricket and athletics, with the inter-island and school leagues joining at launch. Covered as culture and as economy.',subs:[]}, university:{t:'Ledger University',d:'Financial education built for the Caribbean.',subs:[]}, climate:{t:'Climate',d:'Climate as a macroeconomic variable. Exposure, resilience financing, insurance, and the energy transition.',subs:[]}, lifestyle:{t:'Lifestyle',d:'Carnival, culture, music, food, arts, heritage and diaspora, covered as economy as well as culture.',subs:[]}, investigations:{t:'Ledger Investigations',d:'Reported investigations into public money, public contracts and the public record across the Caribbean. Reports, not articles: each one sets out its documents, its sources and what remains unproven.',subs:[]}, work:{t:'Work and Careers',d:'Labor markets, skills, migration, and the professions building the region.',subs:[]}, myledger:{t:'myLedger',d:'Your saved reports, followed topics, newsletter settings, and subscription. Opens with the platform on November 20, 2026.',subs:[]}, about:{t:'About Us',d:'An independent publication of record for Caribbean business, policy and lifestyle, and for the leaders and diaspora shaping the region.',subs:[]}, careers:{t:'Careers',d:'Help build the region\'s publication of record. We are hiring a Chief Editor, staff writers, and correspondents across the Caribbean and its diaspora.',subs:[]}, leadership:{t:'Leadership',d:'The people who lead The Caribbean Ledger and the team building the region\'s publication of record.',subs:[]}, standards:{t:'Standards and Independence',d:'How the Ledger reports on the record, corrects openly, and keeps a firm wall between its journalism and any interest.',subs:[]}, aboutco:{t:'The Newsroom',d:'What the Ledger covers, the region it serves, and how the newsroom works.',subs:[]}, subscribe:{t:'Subscribe',d:'Free for everyone, and always will be. A little more for members, and for the institutions that trade on the region.',subs:[]}
 };
 
 function crossRail(excludeIds){
@@ -8594,6 +8595,10 @@ var PILLARS={
    pl_soc:{title:'Society',blurb:'Food, health, education and the public workforce, the policy that touches daily life.',match:/food security|civil service|health|education|social|housing|labou?r|welfare|pension|energy|water|nutrition/i,watch:['Food and nutrition security','Health and education','The civil service and public pay','Social protection']}
   }}
 };
+function marketsTwoTabs(){
+  var tabs=[['markets','Markets'],['mk_terminal','Markets Data']];
+  return '<div class="lifetabs">'+tabs.map(function(t){return '<a class="'+(t[0]==='markets'?'on':'')+'" onclick="go(&#39;'+t[0]+'&#39;)">'+esc(t[1])+'</a>';}).join('')+'</div>';
+}
 function economyTabs(active){
   var tabs=[['economy','Economy'],['ec_banks','Central Banks'],['ec_companies','Companies'],['ec_finance','Finance'],['ec_debt','Debt & Fiscal']];
   return '<div class="lifetabs">'+tabs.map(function(t){return '<a class="'+(active===t[0]?'on':'')+'" onclick="go(&#39;'+t[0]+'&#39;)">'+esc(t[1])+'</a>';}).join('')+'</div>';
@@ -8694,7 +8699,7 @@ function mkSubNav(k){
 }
 var LIST_TABS={mk_articles:1,mk_equities:1,mk_bonds:1,mk_currencies:1,mk_central:1};
 /* ===== Pillar layout: Economy, Policy & Politics, Global Lens (same thumbnail system as the Markets sub-pillars) ===== */
-var PL_RAIL={economy:'Most Read',policy:'Most Read in Policy',global:'Around the World'};
+var PL_RAIL={markets:'Most Read',economy:'Most Read',policy:'Most Read in Policy',global:'Around the World'};
 function plDateFmt(s){
   var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');
@@ -11260,6 +11265,7 @@ function landView(key,subSel){
   else if(key==='finance') items=bySec('Finance');
   else if(key==='economy') items=bySec('Economy');
   else if(key==='companies') items=bySec('Companies');
+  else if(key==='markets') items=[].concat(bySec('Markets'),bySec('Market'),bySec('Companies'),bySec('Finance'),bySec('Economy'));
   if(items&&items.length) items=conveyor(byRecency(items)); /* newest first, then the conveyor rotates older stories by the day */
 
   /* sub-tab filter: match on sub, section, or eyebrow, case-insensitive */
@@ -11291,16 +11297,16 @@ function landView(key,subSel){
   else if(subSel&&!items.length) body=`<div class="empty"><b>No ${esc(subSel)} stories in ${esc(L.t)} yet.</b><br>This strand opens with the platform on November 20, 2026.</div>`;
   else if(!items.length) body=`<div class="empty"><b>This section opens with the platform on November 20, 2026.</b><br>
     ${key==='opinion'?'Opinion always carries a named human byline.':'Correspondent recruitment is underway.'}</div>`;
-  else if(['economy','policy','global'].indexOf(key)>=0) body=pillarMkLayout(key,items,L);
+  else if(['economy','policy','global','markets'].indexOf(key)>=0) body=pillarMkLayout(key,items,L);
   else if(items.length===1) body=`<div class="g3">${cardHTML(items[0],true)}</div>`;
   else if(key==='opinion') body=opinionView(items);
   else if(key==='lifestyle') body=lifestyleView(items);
   else if(key==='economy'||key==='policy') body=pillarColumnsBody(key,items,L);
   else body=ftSectionBody(items,L);
 
-  const rail=['about','careers','leadership','standards','aboutco','myledger','subscribe','economy','policy','global'].includes(key)?'':crossRail(items.map(a=>a.id));
+  const rail=['about','careers','leadership','standards','aboutco','myledger','subscribe','economy','policy','global','markets'].includes(key)?'':crossRail(items.map(a=>a.id));
   const corr=(key==='global')?sectionCorrespondent():'';
-  const _gtabs=(key==='global')?globalTabs('global'):(L.subs.length?`<div class="subnav"><span onclick="renderLandSub('${key}','')" style="cursor:pointer;${!subSel?'color:var(--gold-d);border-color:var(--gold-d);font-weight:800':''}">All</span>${L.subs.map(s=>`<span onclick="renderLandSub('${key}','${s}')" style="cursor:pointer;${subSel===s?'color:var(--gold-d);border-color:var(--gold-d);font-weight:800':''}">${s}</span>`).join('')}</div>`:'');
+  const _gtabs=(key==='markets')?marketsTwoTabs():(key==='global')?globalTabs('global'):(L.subs.length?`<div class="subnav"><span onclick="renderLandSub('${key}','')" style="cursor:pointer;${!subSel?'color:var(--gold-d);border-color:var(--gold-d);font-weight:800':''}">All</span>${L.subs.map(s=>`<span onclick="renderLandSub('${key}','${s}')" style="cursor:pointer;${subSel===s?'color:var(--gold-d);border-color:var(--gold-d);font-weight:800':''}">${s}</span>`).join('')}</div>`:'');
   const hd=(key==='sport')?'':`<div class="land-hd">${hdt('<h1>'+L.t+'</h1>',_gtabs)}</div>`;
   return `<div class="wrap">
     ${key==='sport'?'':`<div style="margin:2px 0 3px"><a class="all" onclick="go('home')" style="cursor:pointer">&larr; Back to the front page</a></div>`}${hd}
@@ -17943,6 +17949,7 @@ function setHeaderAd(key){}
 var MK_NAV_KEYS={markets:1,mk_terminal:1,mk_articles:1,mk_equities:1,mk_bonds:1,mk_currencies:1,mk_central:1,mk_commodities:1};
 var MK_TOP=[['mk_equities','Equities'],['mk_bonds','Bonds and Debt'],['mk_currencies','Currencies'],['mk_central','Central Banks']];
 function mkTopNav(key){
+  return; // Markets uses the same header as Economy
   var nav=document.querySelector('header.ft-hd nav.nav-row');
   if(!nav) return;
   if(!document.getElementById('mkTopCss')){
@@ -17986,7 +17993,7 @@ function go(key){
   else if(key==='results'){v.innerHTML=searchResultsView();try{window.scrollTo(0,0);}catch(e){}}
   else if(['economy','finance','companies','global','africa','climate','policy','politics','news'].indexOf(key)>=0){v.innerHTML=landView(key);}
   else if(key==='plan360'){__go('terminal.html');return;}
-  else if(key==='markets'){v.innerHTML=economyView('mk_home');}
+  else if(key==='markets'){v.innerHTML=landView('markets');}
   else if(key==='mk_articles'||key==='mk_bonds'||key==='mk_central') v.innerHTML=marketsView(key);
   else if(key==='mk_equities') v.innerHTML=marketsView('mk_equities');
   else if(key==='mk_currencies') v.innerHTML=marketsView('mk_currencies');
