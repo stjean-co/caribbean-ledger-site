@@ -109,7 +109,7 @@ archive = json.load(open(os.path.join(ROOT, "content", "archive.json"), encoding
 # Dec 8 stories are held in content/articles-dec8.json until they can be written into articles.json.
 # Their ids replace any copy in articles.json. If one of them is the Big Read, it is the only Big Read.
 _EXTRA_PATH = os.path.join(ROOT, "content", "articles-dec8.json")
-_EXTRA_PATHS = [_EXTRA_PATH, os.path.join(ROOT, "content", "articles-dec9.json")]
+_EXTRA_PATHS = [_EXTRA_PATH, os.path.join(ROOT, "content", "articles-dec9.json"), os.path.join(ROOT, "content", "articles-barbados.json")]
 _extra = []
 for _ep_path in _EXTRA_PATHS:
     if os.path.exists(_ep_path):
@@ -159,9 +159,9 @@ else:
 # Dec 9 homepage placements (temporary until app/index.html can be updated directly).
 # Each pair must match app/index.html exactly once; a pair already applied is skipped.
 _DEC8_PLACEMENTS = [
- ("var _epArt = ART.filter(function(a){return a&&a.id==='20261207-policy-antigua-throne-speech';", "var _epArt = ART.filter(function(a){return a&&a.id==='20261209-sports-glenmuir-issa-finals-week';"),
+ ("var _epArt = ART.filter(function(a){return a&&a.id==='20261207-policy-antigua-throne-speech';", "var _epArt = ART.filter(function(a){return a&&a.id==='20261209-business-barbados-60th-brussels-miami';"),
  ("var _photoFirst = ART.filter(function(a){return a&&a.id==='20261207-lifestyle-kingston-festival'", "var _photoFirst = ART.filter(function(a){return a&&a.id==='20261209-economy-cdb-emtn-programme'"),
- ("var _tvLeftPlaced=allArticles().filter(function(a){return a&&a.id==='20261203-politics-caricom-arrest-warrant-treaty';});", "var _tvLeftPlaced=['20261209-globallens-eu-mercosur-sugar','20261209-business-mastercard-coronation-market','20261209-economy-dr-inflation-target'].map(function(id){return allArticles().filter(function(a){return a&&a.id===id;})[0];}).filter(Boolean);"),
+ ("var _tvLeftPlaced=allArticles().filter(function(a){return a&&a.id==='20261203-politics-caricom-arrest-warrant-treaty';});", "var _tvLeftPlaced=['20261209-business-barbados-60th-brussels-miami','20261209-globallens-eu-mercosur-sugar','20261209-business-mastercard-coronation-market','20261209-economy-dr-inflation-target'].map(function(id){return allArticles().filter(function(a){return a&&a.id===id;})[0];}).filter(Boolean);"),
  ("var _tvPlaced=['20261202-sport-stephan-pascal-feature','20261130-jm-pioj-q3-gdp']", "var _tvPlaced=['20261209-politics-dominica-election-final-stretch','20261209-lifestyle-kingston-international-festival']"),
  ("_cadenceOut.push('20261203-sports-reggae-girlz-final-world-cup-olympics');", "_cadenceOut.push('20261209-economy-cdb-emtn-programme');"),
  ("_cadenceOut.push('20261202-sport-stephan-pascal-feature');", "_cadenceOut.push('20261202-sport-stephan-pascal-feature','20261209-sports-glenmuir-issa-finals-week','20261209-globallens-eu-mercosur-sugar','20261209-business-mastercard-coronation-market','20261209-economy-dr-inflation-target','20261209-politics-dominica-election-final-stretch','20261209-lifestyle-kingston-international-festival');"),
@@ -180,7 +180,7 @@ _LATEST_OLD = "var left=_tvLeftPlaced.concat(_kept2.slice(0,TV_LEFT_N-_tvLeftPla
 _LATEST_NEW = ("var _lrow=function(a){return '<div class=\"mrow tvb-row\" onclick=\"open_(\\''+esc(a.id)+'\\')\"><div class=\"bd\">'"
                "+'<div class=\"tvb-th\"><img src=\"'+esc(a.img||'')+'\" alt=\"\" style=\"position:absolute;inset:0;width:100%;height:100%;object-fit:cover\"></div>'"
                "+'<div class=\"e\">'+esc(a.sec||'')+'</div><h4>'+esc(a.headline||'')+'</h4></div></div>';};"
-               " var _lIds=_tvLeftPlaced.map(function(p){return p.id;}); var left=_tvLeftPlaced.map(_lrow).concat(_kept2.filter(function(a){return _lIds.indexOf(a.id)<0;}).slice(0,TV_LEFT_N-_tvLeftPlaced.length).map(row)).join('');")
+               " var _lIds=_tvLeftPlaced.map(function(p){return p.id;}); var left=_tvLeftPlaced.map(_lrow).concat(_kept2.filter(function(a){return _lIds.indexOf(a.id)<0 && a.id!=='20261209-economy-cdb-emtn-programme';}).slice(0,TV_LEFT_N-_tvLeftPlaced.length).map(row)).join('');")
 # The Latest column is drawn inside the Ledger TV srcdoc frame, which has its own CSS.
 # Stretching rule is replaced there, so the stories stack from the top instead of spreading out.
 _SRCDOC_STRETCH_OLD = "'.tvb-l .tvb-row{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}'"
