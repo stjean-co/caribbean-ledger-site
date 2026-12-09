@@ -9221,7 +9221,8 @@ function mdpPage(){
 }
 
 function marketsView(tabKey){
-  if(tabKey==='markets'||tabKey==='mk_terminal'){ location.href='markets-data/'; return ''; }
+  if(tabKey==='markets'){ location.href='markets/'; return ''; }
+  if(tabKey==='mk_terminal'){ location.href='markets-data/'; return ''; }
   if(tabKey==='markets'||tabKey==='mk_terminal') return mdpPage();
   var cfg=MK_CFG[tabKey]||MK_CFG.markets;
   var SP=byRecency(ART.filter(function(a){if(!a||!a.headline)return false;if(cfg.secs.indexOf(a.sec)<0)return false;if(cfg.match&&(cfg.strict||a.sec!=='Markets')&&!cfg.match.test((a.headline||'')+' '+(a.stand||'')+' '+(a.eyebrow||'')+' '+(a.sub||'')))return false;return true;}));

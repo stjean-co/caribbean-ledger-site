@@ -15,6 +15,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Helvetica Neue"
 .tcl-brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:Georgia,"Times New Roman",serif;font-size:18px}
 .tcl-brand img{width:38px;height:38px;display:block}
 .tcl-sect{margin-left:auto;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tcl-pillars{max-width:1240px;margin:0 auto;padding:0 16px;display:flex;gap:22px;flex-wrap:wrap;border-top:1px solid var(--grid)}
+.tcl-pillars a{font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:var(--ink);padding:11px 0 10px;border-bottom:3px solid transparent}
+.tcl-pillars a[aria-current='page']{border-bottom-color:var(--ink)}
+.tcl-pillars a:hover{text-decoration:underline}
+.mdx-backrow{max-width:1240px;margin:0 auto;padding:14px 16px 0;display:flex;gap:18px;flex-wrap:wrap}
+.mdx-back{font:700 12px/1 Inter,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.mdx-back:hover{text-decoration:underline}
 .mdx{max-width:1240px;margin:0 auto;padding:20px 16px 48px;overflow-x:hidden}
 .mdx-title{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
 .mdx h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:32px;line-height:1.1;margin:0}
@@ -93,10 +100,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Helvetica Neue"
 <body>
 <header class="tcl-mast">
   <div class="tcl-mast-in">
-    <a class="tcl-brand" href="../"><img src="../assets/tcl-seal-compact.svg" alt="The Caribbean Ledger seal" width="38" height="38">The Caribbean Ledger</a>
+    <a class="tcl-brand" href="../"><img src="tcl-seal-compact.svg" alt="The Caribbean Ledger seal" width="38" height="38">The Caribbean Ledger</a>
     <span class="tcl-sect">Markets Data</span>
   </div>
+  <nav class="tcl-pillars" aria-label="Pillars">
+    <a href="../">Home</a><a href="../markets/">Markets</a><a href="../#economy">Economy</a><a href="../#policy">Policy &amp; Politics</a><a href="../#global">Global Lens</a><a href="../#sport">Sport</a><a href="../#lifestyle">Life &amp; Arts</a><a href="../#myledger">My Ledger 360</a>
+  </nav>
 </header>
+<div class="mdx-backrow"><a class="mdx-back" href="../">&larr; Back to the front page</a><a class="mdx-back" href="../markets/">&larr; Back to Markets</a></div>
 
 <div class="mdx" id="mdx-root">
   <div class="mdx-title">
@@ -204,13 +215,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Helvetica Neue"
 var D=JSON.parse(document.getElementById('mdx-data').textContent);
 var NS='http://www.w3.org/2000/svg';
 var PAL=['#8c6d4f','#c9a227','#e76f51','#2a9d8f','#7d8c3a','#4a6fa5','#c06c84','#6a4c93','#d1495b','#264653','#90be6d','#577590','#b5838d','#3d405b'];
-var TABS=[['Global',null],['Americas',['United States']],['Europe & Africa',['United Kingdom','South Africa','Nigeria','Egypt','Kenya']],['Asia-Pacific',['Japan','Hong Kong','China','India']],['Caribbean',['Jamaica','Trinidad and Tobago','Bahamas','Bermuda','Barbados','Eastern Caribbean']]];
+var TABS=[['Caribbean',['Jamaica','Trinidad and Tobago','Bahamas','Bermuda','Barbados','Eastern Caribbean']],['Americas',['United States']],['Europe & Africa',['United Kingdom','South Africa','Nigeria','Egypt','Kenya']],['Asia-Pacific',['Japan','Hong Kong','China','India']],['Global',null]];
 var DEFAULT={'Global':['sp_500','dow_jones','nikkei_225','hang_seng','ftse_100'],'Americas':['sp_500','dow_jones','nasdaq_composite'],'Europe & Africa':['ftse_100','ftse_jse_all_share','ngx_all_share','egx_30','nse_20'],'Asia-Pacific':['nikkei_225','hang_seng','shanghai_composite','bse_sensex'],'Caribbean':['jse_main_index','bisx_all_share_index']};
 var rows=D.rows||[], byKey={}, colorOf={};
 rows.forEach(function(r,i){ byKey[r.key]=r; colorOf[r.key]=PAL[i%PAL.length]; });
 var store=D.store||{};
 var eqRows=rows.filter(function(r){return r.category==='equity_index' && r.key!=='ttse_composite_index';});
-var state={tab:'Global', chips:DEFAULT['Global'].slice(), q:''};
+var state={tab:'Caribbean', chips:DEFAULT['Caribbean'].slice(), q:''};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function fmt(v,d){ if(v==null||isNaN(v)) return 'n/a'; return Number(v).toLocaleString('en-US',{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d}); }
 function signed(v,d){ if(v==null||isNaN(v)) return 'n/a'; return (v>0?'+':'')+fmt(v,d); }
