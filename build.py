@@ -109,7 +109,7 @@ archive = json.load(open(os.path.join(ROOT, "content", "archive.json"), encoding
 # Dec 8 stories are held in content/articles-dec8.json until they can be written into articles.json.
 # Their ids replace any copy in articles.json. If one of them is the Big Read, it is the only Big Read.
 _EXTRA_PATH = os.path.join(ROOT, "content", "articles-dec8.json")
-_EXTRA_PATHS = [_EXTRA_PATH, os.path.join(ROOT, "content", "articles-dec9.json"), os.path.join(ROOT, "content", "articles-barbados.json")]
+_EXTRA_PATHS = [_EXTRA_PATH, os.path.join(ROOT, "content", "articles-dec9.json"), os.path.join(ROOT, "content", "articles-barbados.json"), os.path.join(ROOT, "content", "articles-fed-caribbean.json")]
 _extra = []
 for _ep_path in _EXTRA_PATHS:
     if os.path.exists(_ep_path):
@@ -160,7 +160,7 @@ else:
 # Each pair must match app/index.html exactly once; a pair already applied is skipped.
 _DEC8_PLACEMENTS = [
  ("var _epArt = ART.filter(function(a){return a&&a.id==='20261207-policy-antigua-throne-speech';", "var _epArt = ART.filter(function(a){return a&&a.id==='20261209-business-barbados-60th-brussels-miami';"),
- ("var _photoFirst = ART.filter(function(a){return a&&a.id==='20261207-lifestyle-kingston-festival'", "var _photoFirst = ART.filter(function(a){return a&&a.id==='20261209-economy-cdb-emtn-programme'"),
+ ("var _photoFirst = ART.filter(function(a){return a&&a.id==='20261207-lifestyle-kingston-festival'", "var _photoFirst = ART.filter(function(a){return a&&a.id==='20261209-economy-fed-raises-rates-caribbean'"),
  ("var _tvLeftPlaced=allArticles().filter(function(a){return a&&a.id==='20261203-politics-caricom-arrest-warrant-treaty';});", "var _tvLeftPlaced=['20261209-business-barbados-60th-brussels-miami','20261209-globallens-eu-mercosur-sugar','20261209-business-mastercard-coronation-market','20261209-economy-dr-inflation-target'].map(function(id){return allArticles().filter(function(a){return a&&a.id===id;})[0];}).filter(Boolean);"),
  ("var _tvPlaced=['20261202-sport-stephan-pascal-feature','20261130-jm-pioj-q3-gdp']", "var _tvPlaced=['20261209-politics-dominica-election-final-stretch','20261209-lifestyle-kingston-international-festival']"),
  ("_cadenceOut.push('20261203-sports-reggae-girlz-final-world-cup-olympics');", "_cadenceOut.push('20261209-economy-cdb-emtn-programme');"),
