@@ -197,9 +197,21 @@ else:
 # Ledger TV Latest column: rows sit at the top instead of being centred in stretched space,
 # so the first story lines up with the Most Read photo and the middle story fits above the rest.
 _front = _front.replace("</head>", '<style id="tv-latest-top">.tvb-row{flex:0 0 auto!important;justify-content:flex-start!important}.tvb-row:first-child{padding-top:0}.tvb-row>.bd{justify-content:flex-start!important;align-content:flex-start!important;padding-top:0!important;margin-top:0!important}.tvb-row .tvb-th{margin-top:0!important;align-self:flex-start!important}</style></head>', 1)
-# Lead photos (the middle picture on the front, Economy, Market and Policy pages): show the whole picture.
+# Lead photos (the middle picture on the front and on the pillar pages: Economy, Market, Policy): show the whole picture.
 # Many cover photos carry their headline and tag inside the image, and the default cover crop cut those words off.
-_front = _front.replace("</head>", '<style id="lead-cover-fit">.lead-vis .cov-img{object-fit:contain!important;background:#1b1a17}</style></head>', 1)
+_front = _front.replace("</head>", '<style id="lead-cover-fit">.lead-vis .cov-img,.pl-lead-img img,.pl-mimg img,.pl-img img{object-fit:contain!important;background:#1b1a17}.pl-lead-img>*,.pl-mimg>*{object-fit:contain!important;background:#1b1a17}</style></head>', 1)
+# Sport scoreboard: content/scores.json (asof + scores) replaces the SCORES list in app/index.html at build time.
+_scores_path = os.path.join(ROOT, "content", "scores.json")
+if os.path.exists(_scores_path):
+    _scd = json.load(open(_scores_path, encoding="utf-8"))
+    _sc_lines = _front.split("\n")
+    _ai = [k for k, ln in enumerate(_sc_lines) if ln.startswith("var SCORES_ASOF='")]
+    _si = [k for k, ln in enumerate(_sc_lines) if ln.startswith("var SCORES=[")]
+    if len(_ai) != 1 or len(_si) != 1:
+        raise SystemExit("BUILD REFUSED: SCORES lines not found exactly once in app/index.html")
+    _sc_lines[_ai[0]] = "var SCORES_ASOF='%s';" % _scd["asof"]
+    _sc_lines[_si[0]] = "var SCORES=" + json.dumps(_scd["scores"], ensure_ascii=False) + ";"
+    _front = "\n".join(_sc_lines)
 # Breaking News (mid-day): content/breaking.json feeds the strip under the front-page masthead
 # and the Breaking page. It is separate from articles.json, so the morning-edition QC is unaffected.
 _brk_path = os.path.join(ROOT, "content", "breaking.json")
