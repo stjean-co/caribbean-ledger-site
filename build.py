@@ -109,7 +109,7 @@ archive = json.load(open(os.path.join(ROOT, "content", "archive.json"), encoding
 # Dec 8 stories are held in content/articles-dec8.json until they can be written into articles.json.
 # Their ids replace any copy in articles.json. If one of them is the Big Read, it is the only Big Read.
 _EXTRA_PATH = os.path.join(ROOT, "content", "articles-dec8.json")
-_EXTRA_PATHS = [_EXTRA_PATH, os.path.join(ROOT, "content", "articles-dec9.json"), os.path.join(ROOT, "content", "articles-barbados.json"), os.path.join(ROOT, "content", "articles-fed-caribbean.json")]
+_EXTRA_PATHS = [_EXTRA_PATH, os.path.join(ROOT, "content", "articles-dec9.json"), os.path.join(ROOT, "content", "articles-barbados.json"), os.path.join(ROOT, "content", "articles-fed-caribbean.json"), os.path.join(ROOT, "content", "articles-dec10.json")]
 _extra = []
 for _ep_path in _EXTRA_PATHS:
     if os.path.exists(_ep_path):
@@ -142,7 +142,7 @@ if len(_big) > 1:
     raise SystemExit("BUILD REFUSED: %d stories are marked bigRead in content/articles.json (exactly one allowed): %s" % (len(_big), ", ".join(_big)))
 _front = sync_art(_front, arts, archive)
 # Editor's pick (homepage top-right column). Change EDITORS_PICK_ID to move the slot to another story.
-EDITORS_PICK_ID = "20261116-economy-chicos-caribbean-hotel-lenders"
+EDITORS_PICK_ID = "cl-2026-12-10-08"
 _ep_old = "var _epArt = ART.filter(function(a){return a&&a.id==='20261113-ht-feature';})[0] || null;"
 _ep_new = "var _epArt = ART.filter(function(a){return a&&a.id==='%s';})[0] || null;" % EDITORS_PICK_ID
 if _front.count(_ep_old) == 1:
@@ -161,7 +161,7 @@ else:
 _DEC8_PLACEMENTS = [
  ("var _epArt = ART.filter(function(a){return a&&a.id==='20261207-policy-antigua-throne-speech';", "var _epArt = ART.filter(function(a){return a&&a.id==='20261209-business-barbados-60th-brussels-miami';"),
  ("var _photoFirst = ART.filter(function(a){return a&&a.id==='20261207-lifestyle-kingston-festival'", "var _photoFirst = ART.filter(function(a){return a&&a.id==='20261209-economy-fed-raises-rates-caribbean'"),
- ("var _tvLeftPlaced=allArticles().filter(function(a){return a&&a.id==='20261203-politics-caricom-arrest-warrant-treaty';});", "var _tvLeftPlaced=['20261209-business-barbados-60th-brussels-miami','20261209-globallens-eu-mercosur-sugar','20261209-business-mastercard-coronation-market','20261209-economy-dr-inflation-target'].map(function(id){return allArticles().filter(function(a){return a&&a.id===id;})[0];}).filter(Boolean);"),
+ ("var _tvLeftPlaced=allArticles().filter(function(a){return a&&a.id==='20261203-politics-caricom-arrest-warrant-treaty';});", "var _tvLeftPlaced=['cl-2026-12-10-04','20261209-globallens-eu-mercosur-sugar','20261209-business-mastercard-coronation-market','20261209-economy-dr-inflation-target'].map(function(id){return allArticles().filter(function(a){return a&&a.id===id;})[0];}).filter(Boolean);"),
  ("var _tvPlaced=['20261202-sport-stephan-pascal-feature','20261130-jm-pioj-q3-gdp']", "var _tvPlaced=['20261209-politics-dominica-election-final-stretch','20261209-lifestyle-kingston-international-festival']"),
  ("_cadenceOut.push('20261203-sports-reggae-girlz-final-world-cup-olympics');", "_cadenceOut.push('20261209-economy-cdb-emtn-programme');"),
  ("_cadenceOut.push('20261202-sport-stephan-pascal-feature');", "_cadenceOut.push('20261202-sport-stephan-pascal-feature','20261209-sports-glenmuir-issa-finals-week','20261209-globallens-eu-mercosur-sugar','20261209-business-mastercard-coronation-market','20261209-economy-dr-inflation-target','20261209-politics-dominica-election-final-stretch','20261209-lifestyle-kingston-international-festival');"),
