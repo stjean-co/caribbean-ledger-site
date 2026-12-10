@@ -159,7 +159,7 @@ else:
 # Dec 9 homepage placements (temporary until app/index.html can be updated directly).
 # Each pair must match app/index.html exactly once; a pair already applied is skipped.
 _DEC8_PLACEMENTS = [
- ("var _epArt = ART.filter(function(a){return a&&a.id==='20261207-policy-antigua-throne-speech';", "var _epArt = ART.filter(function(a){return a&&a.id==='20261209-business-barbados-60th-brussels-miami';"),
+ ("var _epArt = ART.filter(function(a){return a&&a.id==='20261207-policy-antigua-throne-speech';", "var _epArt = ART.filter(function(a){return a&&a.id==='cl-2026-12-10-08';"),
  ("var _photoFirst = ART.filter(function(a){return a&&a.id==='20261207-lifestyle-kingston-festival'", "var _photoFirst = ART.filter(function(a){return a&&a.id==='20261209-economy-fed-raises-rates-caribbean'"),
  ("var _tvLeftPlaced=allArticles().filter(function(a){return a&&a.id==='20261203-politics-caricom-arrest-warrant-treaty';});", "var _tvLeftPlaced=['cl-2026-12-10-04','20261209-globallens-eu-mercosur-sugar','20261209-business-mastercard-coronation-market','20261209-economy-dr-inflation-target'].map(function(id){return allArticles().filter(function(a){return a&&a.id===id;})[0];}).filter(Boolean);"),
  ("var _tvPlaced=['20261202-sport-stephan-pascal-feature','20261130-jm-pioj-q3-gdp']", "var _tvPlaced=['20261209-politics-dominica-election-final-stretch','20261209-lifestyle-kingston-international-festival']"),
