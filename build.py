@@ -197,6 +197,9 @@ else:
 # Ledger TV Latest column: rows sit at the top instead of being centred in stretched space,
 # so the first story lines up with the Most Read photo and the middle story fits above the rest.
 _front = _front.replace("</head>", '<style id="tv-latest-top">.tvb-row{flex:0 0 auto!important;justify-content:flex-start!important}.tvb-row:first-child{padding-top:0}.tvb-row>.bd{justify-content:flex-start!important;align-content:flex-start!important;padding-top:0!important;margin-top:0!important}.tvb-row .tvb-th{margin-top:0!important;align-self:flex-start!important}</style></head>', 1)
+# Lead photos (the middle picture on the front, Economy, Market and Policy pages): show the whole picture.
+# Many cover photos carry their headline and tag inside the image, and the default cover crop cut those words off.
+_front = _front.replace("</head>", '<style id="lead-cover-fit">.lead-vis .cov-img{object-fit:contain!important;background:#1b1a17}</style></head>', 1)
 # Breaking News (mid-day): content/breaking.json feeds the strip under the front-page masthead
 # and the Breaking page. It is separate from articles.json, so the morning-edition QC is unaffected.
 _brk_path = os.path.join(ROOT, "content", "breaking.json")

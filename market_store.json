@@ -342,6 +342,10 @@
     {
      "d": "2026-12-04",
      "v": 157.864
+    },
+    {
+     "d": "2026-12-09",
+     "v": 158.561
     }
    ]
   },
@@ -691,6 +695,10 @@
     {
      "d": "2026-12-07",
      "v": 6.7779
+    },
+    {
+     "d": "2026-12-09",
+     "v": 6.7792
     }
    ]
   },
@@ -784,6 +792,10 @@
     {
      "d": "2026-12-04",
      "v": 396193.7
+    },
+    {
+     "d": "2026-12-08",
+     "v": 399796.06
     }
    ]
   },
@@ -809,7 +821,7 @@
    ]
   },
   "bisx_all_share_index": {
-   "source": "Bahamas International Securities Exchange, index-information page (primary)",
+   "source": "Bahamas International Securities Exchange (primary)",
    "points": [
     {
      "d": "2026-10-26",
@@ -842,38 +854,54 @@
     {
      "d": "2026-12-07",
      "v": 3376.43
+    },
+    {
+     "d": "2026-12-08",
+     "v": 3373.79
     }
    ]
   },
   "dow_jones": {
-   "source": "Trading Economics (aggregator)",
+   "source": "ceoeconomy.com NYSE market close report (corroborated across US recaps)",
    "points": [
     {
      "d": "2026-12-04",
      "v": 50760.79
+    },
+    {
+     "d": "2026-12-08",
+     "v": 50738.8
     }
    ]
   },
   "sp_500": {
-   "source": "Trading Economics (US 500 CFD, aggregator)",
+   "source": "ceoeconomy.com NYSE market close report",
    "points": [
     {
      "d": "2026-12-04",
      "v": 7297.07
+    },
+    {
+     "d": "2026-12-08",
+     "v": 7257.08
     }
    ]
   },
   "nasdaq_composite": {
-   "source": "investing.com (aggregator, IXIC)",
+   "source": "ceoeconomy.com NYSE market close report",
    "points": [
     {
      "d": "2026-12-04",
      "v": 24186.78
+    },
+    {
+     "d": "2026-12-08",
+     "v": 24026.11
     }
    ]
   },
   "ftse_100": {
-   "source": "ad-hoc-news.de (London market report)",
+   "source": "britbrief.co.uk / Euronext London close report",
    "points": [
     {
      "d": "2026-12-04",
@@ -882,11 +910,15 @@
     {
      "d": "2026-12-07",
      "v": 10976.93
+    },
+    {
+     "d": "2026-12-08",
+     "v": 10951.74
     }
    ]
   },
   "nikkei_225": {
-   "source": "ad-hoc-news.de (Tokyo market report)",
+   "source": "ad-hoc-news.de (market report)",
    "points": [
     {
      "d": "2026-12-04",
@@ -895,11 +927,15 @@
     {
      "d": "2026-12-07",
      "v": 59623.36
+    },
+    {
+     "d": "2026-12-09",
+     "v": 59354.99
     }
    ]
   },
   "hang_seng": {
-   "source": "ad-hoc-news.de (Hong Kong market report)",
+   "source": "ad-hoc-news.de (market report)",
    "points": [
     {
      "d": "2026-12-04",
@@ -908,11 +944,15 @@
     {
      "d": "2026-12-07",
      "v": 22351.86
+    },
+    {
+     "d": "2026-12-09",
+     "v": 22443.29
     }
    ]
   },
   "shanghai_composite": {
-   "source": "ad-hoc-news.de (Shanghai market report)",
+   "source": "ad-hoc-news.de (market report)",
    "points": [
     {
      "d": "2026-12-04",
@@ -921,11 +961,15 @@
     {
      "d": "2026-12-07",
      "v": 3600.62
+    },
+    {
+     "d": "2026-12-09",
+     "v": 3635.07
     }
    ]
   },
   "bse_sensex": {
-   "source": "Univest (India market report)",
+   "source": "upstox.com (India market wrap)",
    "points": [
     {
      "d": "2026-12-04",
@@ -934,24 +978,36 @@
     {
      "d": "2026-12-07",
      "v": 84478.13
+    },
+    {
+     "d": "2026-12-09",
+     "v": 84512.45
     }
    ]
   },
   "ftse_jse_all_share": {
-   "source": "Trading Economics (aggregator)",
+   "source": "mansamarkets.com (aggregator)",
    "points": [
     {
      "d": "2026-12-04",
      "v": 109827.36
+    },
+    {
+     "d": "2026-12-09",
+     "v": 110493.49
     }
    ]
   },
   "ngx_all_share": {
-   "source": "Trading Economics (aggregator)",
+   "source": "mansamarkets.com (aggregator)",
    "points": [
     {
      "d": "2026-12-04",
      "v": 240788.73
+    },
+    {
+     "d": "2026-12-09",
+     "v": 232861.31
     }
    ]
   },
@@ -965,6 +1021,10 @@
     {
      "d": "2026-12-07",
      "v": 51325.31
+    },
+    {
+     "d": "2026-12-08",
+     "v": 51230.14
     }
    ]
   },
@@ -991,7 +1051,7 @@
    ]
   },
   "boj_policy_rate": {
-   "source": "Bank of Jamaica (November 18, 2026 decision, raised 50 bps to 6.50%)",
+   "source": "Bank of Jamaica",
    "points": [
     {
      "d": "2026-11-18",
@@ -1000,7 +1060,7 @@
    ]
   },
   "cbtt_repo_rate": {
-   "source": "Central Bank of Trinidad and Tobago, repurchase rate",
+   "source": "Central Bank of Trinidad and Tobago",
    "points": [
     {
      "d": "2026-06-26",
@@ -1009,7 +1069,7 @@
    ]
   },
   "cbob_discount_rate": {
-   "source": "Central Bank of The Bahamas discount rate",
+   "source": "Central Bank of The Bahamas",
    "points": [
     {
      "d": "2026-02-01",
@@ -1018,7 +1078,7 @@
    ]
   },
   "cbb_bank_rate": {
-   "source": "Central Bank of Barbados bank rate",
+   "source": "Central Bank of Barbados",
    "points": [
     {
      "d": "2026-08-01",
