@@ -109,7 +109,7 @@ archive = json.load(open(os.path.join(ROOT, "content", "archive.json"), encoding
 # Dec 8 stories are held in content/articles-dec8.json until they can be written into articles.json.
 # Their ids replace any copy in articles.json. If one of them is the Big Read, it is the only Big Read.
 _EXTRA_PATH = os.path.join(ROOT, "content", "articles-dec8.json")
-_EXTRA_PATHS = [_EXTRA_PATH, os.path.join(ROOT, "content", "articles-dec9.json"), os.path.join(ROOT, "content", "articles-barbados.json"), os.path.join(ROOT, "content", "articles-fed-caribbean.json"), os.path.join(ROOT, "content", "articles-dec10.json"), os.path.join(ROOT, "content", "articles-dec11.json")]
+_EXTRA_PATHS = [_EXTRA_PATH, os.path.join(ROOT, "content", "articles-dec9.json"), os.path.join(ROOT, "content", "articles-barbados.json"), os.path.join(ROOT, "content", "articles-fed-caribbean.json"), os.path.join(ROOT, "content", "articles-dec10.json"), os.path.join(ROOT, "content", "articles-dec11.json"), os.path.join(ROOT, "content", "articles-dec11-edition.json")]
 _extra = []
 for _ep_path in _EXTRA_PATHS:
     if os.path.exists(_ep_path):
@@ -121,6 +121,33 @@ if _extra:
         for x in arts:
             x["bigRead"] = False
     arts = _extra + arts
+
+# FRONT ORDER: a story keeps its front-page spot only for FRONT_DAYS days after it is filed.
+# Older stories lose the front flag, so the home page and section rows show the newest stories
+# first and older ones go to the back of the line. Nothing is deleted; the story pages stay.
+FRONT_DAYS = 7
+def _filed_on(a):
+    s = str(a.get("filed") or "").strip()
+    for fmt in ("%B %d, %Y", "%b %d, %Y", "%Y-%m-%d"):
+        try:
+            return datetime.datetime.strptime(s, fmt).date()
+        except ValueError:
+            pass
+    m = re.search(r"(\d{4})-(\d{2})-(\d{2})", str(a.get("id") or "")) or re.match(r"^(\d{4})(\d{2})(\d{2})", str(a.get("id") or ""))
+    if m:
+        try:
+            return datetime.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        except ValueError:
+            pass
+    return None
+_today_front = datetime.date.today()
+_moved_back = []
+for _a in arts:
+    _d = _filed_on(_a)
+    if _a.get("front") and _d and (_today_front - _d).days > FRONT_DAYS:
+        _a["front"] = False
+        _moved_back.append(_a.get("id"))
+print("FRONT ORDER: %d older stories moved to the back of the line (older than %d days)" % (len(_moved_back), FRONT_DAYS))
 
 check_manifest(arts, archive, os.path.join(ROOT, "content", "manifest.json"))
 # SINGLE SOURCE GUARD: content/articles.json is the only place a story or the Big Read is set.
@@ -141,38 +168,79 @@ _big = [a.get("id") for a in arts if a.get("bigRead")]
 if len(_big) > 1:
     raise SystemExit("BUILD REFUSED: %d stories are marked bigRead in content/articles.json (exactly one allowed): %s" % (len(_big), ", ".join(_big)))
 _front = sync_art(_front, arts, archive)
-# Editor's pick (homepage top-right column). Change EDITORS_PICK_ID to move the slot to another story.
-EDITORS_PICK_ID = "cl-2026-12-10-08"
-_ep_old = "var _epArt = ART.filter(function(a){return a&&a.id==='20261113-ht-feature';})[0] || null;"
-_ep_new = "var _epArt = ART.filter(function(a){return a&&a.id==='%s';})[0] || null;" % EDITORS_PICK_ID
-if _front.count(_ep_old) == 1:
-    _front = _front.replace(_ep_old, _ep_new, 1)
-else:
-    print("EDITORS PICK: slot line not found once; top-right pick left unchanged")
-# Top-left home page story (the _photoFirst slot). Change HOME_TOPLEFT_ID to move the slot.
-HOME_TOPLEFT_ID = "20261206-gonzalez-returns-caracas"
-_tl_old = "20261203-sports-reggae-girlz-final-world-cup-olympics"
-if _front.count(_tl_old) >= 1:
-    _front = _front.replace(_tl_old, HOME_TOPLEFT_ID)
-else:
-    print("TOP-LEFT: slot id found %d times, expected 2; top-left left unchanged" % _front.count(_tl_old))
-# Dec 9 homepage placements (temporary until app/index.html can be updated directly).
-# Each pair must match app/index.html exactly once; a pair already applied is skipped.
-_DEC8_PLACEMENTS = [
- ("var _epArt = ART.filter(function(a){return a&&a.id==='20261207-policy-antigua-throne-speech';", "var _epArt = ART.filter(function(a){return a&&a.id==='cl-2026-12-10-08';"),
- ("var _photoFirst = ART.filter(function(a){return a&&a.id==='20261207-lifestyle-kingston-festival'", "var _photoFirst = ART.filter(function(a){return a&&a.id==='20261209-economy-fed-raises-rates-caribbean'"),
- ("var _tvLeftPlaced=allArticles().filter(function(a){return a&&a.id==='20261203-politics-caricom-arrest-warrant-treaty';});", "var _tvLeftPlaced=['cl-2026-12-10-04','20261209-globallens-eu-mercosur-sugar','20261209-business-mastercard-coronation-market','20261209-economy-dr-inflation-target'].map(function(id){return allArticles().filter(function(a){return a&&a.id===id;})[0];}).filter(Boolean);"),
- ("var _tvPlaced=['20261202-sport-stephan-pascal-feature','20261130-jm-pioj-q3-gdp']", "var _tvPlaced=['20261209-politics-dominica-election-final-stretch','20261209-lifestyle-kingston-international-festival']"),
- ("_cadenceOut.push('20261203-sports-reggae-girlz-final-world-cup-olympics');", "_cadenceOut.push('20261209-economy-cdb-emtn-programme');"),
- ("_cadenceOut.push('20261202-sport-stephan-pascal-feature');", "_cadenceOut.push('20261202-sport-stephan-pascal-feature','20261209-sports-glenmuir-issa-finals-week','20261209-globallens-eu-mercosur-sugar','20261209-business-mastercard-coronation-market','20261209-economy-dr-inflation-target','20261209-politics-dominica-election-final-stretch','20261209-lifestyle-kingston-international-festival');"),
-]
-for _old, _new in _DEC8_PLACEMENTS:
-    if _front.count(_old) == 1:
-        _front = _front.replace(_old, _new, 1)
-    elif _front.count(_new) == 1:
-        pass
+# HOMEPAGE SPOTS fill themselves from the newest eligible stories on every build, so new stories
+# show up without anyone editing this file. content/home.json can pin any spot to a story id
+# (leave a spot empty or missing to let it fill automatically). Pinned ids go first; the rest
+# of the spots take the newest desk stories filed inside FRONT_DAYS, in date order.
+#   editorsPick  = top-right Editor's pick
+#   topLeft      = top-left lead photo story
+#   tvLeft       = Ledger TV left column (4 stories)
+#   tvPlaced     = Ledger TV placed stories (2 stories)
+_home_cfg = {}
+_home_path = os.path.join(ROOT, "content", "home.json")
+if os.path.exists(_home_path):
+    _home_cfg = json.load(open(_home_path, encoding="utf-8"))
+_oldest = datetime.date(1900, 1, 1)
+_by_id = {a.get("id"): a for a in arts if a.get("headline")}
+_pool = [a for a in arts if a.get("headline") and a.get("kind") == "desk" and not a.get("bigRead")
+         and a.get("sec") != "Global Lens" and _filed_on(a) and (_today_front - _filed_on(a)).days <= FRONT_DAYS]
+_pool.sort(key=lambda a: _filed_on(a) or _oldest, reverse=True)
+_taken = set()
+def _pin_one(key):
+    v = (_home_cfg.get(key) or "").strip()
+    if v and v in _by_id:
+        _taken.add(v)
+        return v
+    return None
+def _pin_list(key, n):
+    out = [v for v in (_home_cfg.get(key) or []) if v in _by_id and v not in _taken][:n]
+    _taken.update(out)
+    return out
+def _fill(n, need_img=False):
+    out = []
+    for a in _pool:
+        if len(out) >= n:
+            break
+        i = a.get("id")
+        if i in _taken or (need_img and not a.get("img")):
+            continue
+        out.append(i)
+        _taken.add(i)
+    return out
+SPOT_EP = _pin_one("editorsPick")
+SPOT_TL = _pin_one("topLeft")
+SPOT_TVL = _pin_list("tvLeft", 4)
+SPOT_TVP = _pin_list("tvPlaced", 2)
+SPOT_EP = SPOT_EP or (_fill(1) or [None])[0]
+SPOT_TL = SPOT_TL or (_fill(1, need_img=True) or [None])[0]
+SPOT_TVL += _fill(4 - len(SPOT_TVL))
+SPOT_TVP += _fill(2 - len(SPOT_TVP))
+print("HOME SPOTS: editor's pick=%s, top-left=%s, Ledger TV left=%d, Ledger TV placed=%d, pool=%d" % (SPOT_EP, SPOT_TL, len(SPOT_TVL), len(SPOT_TVP), len(_pool)))
+_spot_ids = [x for x in [SPOT_EP, SPOT_TL] + SPOT_TVL + SPOT_TVP if x]
+def _sub_one(pattern, repl):
+    global _front
+    _new_front, _n = re.subn(pattern, lambda m: repl, _front, count=2)
+    if _n == 1:
+        _front = _new_front
     else:
-        print("DEC8 placement not found once; left unchanged:", _old[:70])
+        print("HOME SPOT: pattern matched %d times, left unchanged: %s" % (_n, pattern[:50]))
+if SPOT_EP:
+    _sub_one(r"var _epArt = ART\.filter\(function\(a\)\{return a&&a\.id==='[^']*';\}\)",
+             "var _epArt = ART.filter(function(a){return a&&a.id==='%s';})" % SPOT_EP)
+if SPOT_TL:
+    _sub_one(r"var _photoFirst = ART\.filter\(function\(a\)\{return a&&a\.id==='[^']*'&&a\.headline;\}\)",
+             "var _photoFirst = ART.filter(function(a){return a&&a.id==='%s'&&a.headline;})" % SPOT_TL)
+if SPOT_TVL:
+    _tvl = "[" + ",".join("'%s'" % x for x in SPOT_TVL) + "]"
+    _sub_one(r"var _tvLeftPlaced=allArticles\(\)\.filter\(function\(a\)\{return a&&a\.id==='[^']*';\}\);",
+             "var _tvLeftPlaced=" + _tvl + ".map(function(id){return allArticles().filter(function(a){return a&&a.id===id;})[0];}).filter(Boolean);")
+if SPOT_TVP:
+    _tvp = "[" + ",".join("'%s'" % x for x in SPOT_TVP) + "]"
+    _sub_one(r"var _tvPlaced=\[[^\]]*\]\.map",
+             "var _tvPlaced=" + _tvp + ".map")
+# Spots already on the home page are kept out of the cadence list so they are not shown twice.
+if _spot_ids:
+    _sub_one(r"var _cadenceOut=\[", "var _cadenceOut=[" + ",".join("'%s'" % x for x in _spot_ids) + ",")
 
 # Ledger TV Latest column: the three placed stories use a plain row (their own photo, section and headline),
 # so each one renders the same way. Other stories keep the existing row.
