@@ -109,7 +109,7 @@ archive = json.load(open(os.path.join(ROOT, "content", "archive.json"), encoding
 # Dec 8 stories are held in content/articles-dec8.json until they can be written into articles.json.
 # Their ids replace any copy in articles.json. If one of them is the Big Read, it is the only Big Read.
 _EXTRA_PATH = os.path.join(ROOT, "content", "articles-dec8.json")
-_EXTRA_PATHS = [_EXTRA_PATH, os.path.join(ROOT, "content", "articles-dec9.json"), os.path.join(ROOT, "content", "articles-barbados.json"), os.path.join(ROOT, "content", "articles-fed-caribbean.json"), os.path.join(ROOT, "content", "articles-dec10.json"), os.path.join(ROOT, "content", "articles-dec11.json"), os.path.join(ROOT, "content", "articles-dec11-edition.json"), os.path.join(ROOT, "content", "articles-dec12-edition.json")]
+_EXTRA_PATHS = [_EXTRA_PATH, os.path.join(ROOT, "content", "articles-dec9.json"), os.path.join(ROOT, "content", "articles-barbados.json"), os.path.join(ROOT, "content", "articles-fed-caribbean.json"), os.path.join(ROOT, "content", "articles-dec10.json"), os.path.join(ROOT, "content", "articles-dec11.json"), os.path.join(ROOT, "content", "articles-dec11-edition.json"), os.path.join(ROOT, "content", "articles-dec12-edition.json"), os.path.join(ROOT, "content", "articles-dec12-joshua.json")]
 _extra = []
 for _ep_path in _EXTRA_PATHS:
     if os.path.exists(_ep_path):
@@ -280,6 +280,12 @@ if os.path.exists(_scores_path):
     _sc_lines[_ai[0]] = "var SCORES_ASOF='%s';" % _scd["asof"]
     _sc_lines[_si[0]] = "var SCORES=" + json.dumps(_scd["scores"], ensure_ascii=False) + ";"
     _front = "\n".join(_sc_lines)
+# The scoreboard's "Updated" line shows the as-of date from scores.json, not the date of the first entry.
+_old_upd = "var upd=wd.length?new Date(wd[0].t).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):'';"
+_new_upd = "var upd=(typeof SCORES_ASOF!=='undefined'&&SCORES_ASOF)?SCORES_ASOF:'';"
+if _front.count(_old_upd) != 1:
+    raise SystemExit("BUILD REFUSED: scoreboard Updated line not found exactly once in app/index.html")
+_front = _front.replace(_old_upd, _new_upd)
 # Breaking News (mid-day): content/breaking.json feeds the strip under the front-page masthead
 # and the Breaking page. It is separate from articles.json, so the morning-edition QC is unaffected.
 _brk_path = os.path.join(ROOT, "content", "breaking.json")
