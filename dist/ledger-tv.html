@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ledger TV · The Caribbean Ledger</title>
+<link rel="canonical" href="https://www.caribbeanledger.com/ledger-tv.html">
+<meta property="og:title" content="Ledger TV · The Caribbean Ledger">
+<meta property="og:description" content="Watch Ledger TV: the Caribbean's business, policy and markets channel. Every island. One Caribbean.">
+<meta property="og:url" content="https://www.caribbeanledger.com/ledger-tv.html">
+<meta property="og:image" content="https://www.caribbeanledger.com/ledger-share.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Ledger TV: the Caribbean's business, policy and markets channel from The Caribbean Ledger. Every island. One Caribbean.">
 <style>
   :root{
@@ -93,11 +99,19 @@
   @keyframes rule{0%{width:0}30%{width:180px}80%{width:180px}100%{width:0}}
 
   /* control bar */
-  .controls{position:absolute;left:0;right:0;bottom:52px;height:44px;display:flex;align-items:center;gap:6px;
-    padding:0 14px;background:linear-gradient(180deg,rgba(11,20,32,0),rgba(11,20,32,.85));z-index:5;opacity:0;transition:opacity .4s}
+  .controls{position:absolute;left:0;right:0;bottom:52px;height:58px;display:flex;align-items:center;gap:8px;
+    padding:0 14px;background:linear-gradient(180deg,rgba(11,20,32,0),rgba(11,20,32,.92));z-index:5;opacity:1}
   .controls.show{opacity:1}
+  .ctrl.big{font-size:14px;padding:10px 16px;font-weight:900}
+  .ctrl.sound.muted{background:var(--gold);color:#0b1420;border-color:var(--gold);animation:soundpulse 1.8s infinite}
+  @keyframes soundpulse{0%{box-shadow:0 0 0 0 rgba(232,207,136,.7)}70%{box-shadow:0 0 0 9px rgba(232,207,136,0)}100%{box-shadow:0 0 0 0 rgba(232,207,136,0)}}
+  .toast{position:absolute;left:50%;bottom:124px;transform:translateX(-50%);z-index:12;background:var(--gold);color:#0b1420;font-family:'Courier New',monospace;font-weight:900;letter-spacing:.1em;font-size:13px;padding:10px 16px;border-radius:4px;opacity:0;transition:opacity .3s;pointer-events:none}
+  .toast.show{opacity:1}
+  .howto{color:var(--gold);font-size:13px;line-height:1.6;border:1px solid var(--gold2);border-radius:4px;padding:12px;margin-bottom:14px;background:rgba(200,168,90,.06)}
+  .howto b{display:block;font-family:'Courier New',monospace;letter-spacing:.14em;font-size:11px;margin-bottom:6px;color:var(--gold)}
   .ctrl{background:rgba(16,28,48,.8);border:1px solid var(--line);color:var(--ink);border-radius:3px;
     padding:6px 12px;font-family:'Courier New',monospace;font-size:12px;letter-spacing:.08em;cursor:pointer}
+  .ctrl{white-space:nowrap}
   .ctrl:hover{border-color:var(--gold2);color:var(--gold)}
   .ctrl.on{background:var(--gold);color:#0b1420;border-color:var(--gold)}
   .cspacer{flex:1}
@@ -147,6 +161,7 @@
   .rail-note b{color:var(--gold)}.rail-story{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:4px;padding:12px;margin-bottom:16px}.rail-story .rs-k{font-family:'Courier New',monospace;color:var(--gold);font-size:11px;letter-spacing:.14em;font-weight:700}.rail-story .rs-h{font-size:14.5px;font-weight:700;line-height:1.25;margin-top:6px}.rail-story .rs-s{color:var(--muted);font-size:12px;line-height:1.45;margin-top:6px}
 
   @media(max-width:900px){.wrap{grid-template-columns:1fr}aside{display:none}.lt-name{font-size:22px}.bump-word{font-size:52px}}
+  @media(max-width:600px){.zones,.clock{display:none}.brand{font-size:15px;white-space:nowrap}.brand small{display:none}.controls{height:auto;min-height:58px;flex-wrap:wrap;padding:8px 10px;gap:6px;bottom:52px}.ctrl{font-size:12px;padding:8px 10px}.ctrl.big{font-size:13px}#vol{display:none}.nowsrc{display:none}.cspacer{display:none}.brandbug{display:none}}
 </style>
 <script>(function(){
  var GA='G-K8WVQGYV3W';
@@ -171,7 +186,7 @@
    document.getElementById('clj-no').onclick=function(){ save('no'); b.remove(); };
  }
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',banner); else banner();
-})();</script><meta name="ledger-build" content="20261209173832"><script src="/ledger-live.js" defer></script></head>
+})();</script><meta name="ledger-build" content="20261213190210"><script src="/ledger-live.js" defer></script></head>
 <body>
 <header>
   <div class="seal">TCL</div>
@@ -221,13 +236,15 @@
     </div>
 
     <div class="controls show" id="controls">
-      <button class="ctrl" id="prevBtn">◀ PREV</button>
-      <button class="ctrl" id="nextBtn">NEXT ▶</button>
-      <button class="ctrl on" id="muteBtn">🔊 SOUND ON</button>
-      <input type="range" id="vol" min="0" max="1" step="0.05" value="1" title="Volume" style="width:110px;accent-color:#E8CF88">
+      <button class="ctrl big sound" id="muteBtn" aria-label="Sound on or off" title="Sound on or off (M)">🔊 SOUND ON</button>
+      <input type="range" id="vol" min="0" max="1" step="0.05" value="1" title="Volume" aria-label="Volume" style="width:96px;accent-color:#E8CF88">
+      <button class="ctrl" id="prevBtn" aria-label="Previous item">◀ PREV</button>
+      <button class="ctrl" id="nextBtn" aria-label="Next item">NEXT ▶</button>
       <div class="cspacer"></div>
       <div class="nowsrc" id="nowSrc">SOURCE: Ledger graphics</div>
-      <button class="ctrl" id="fsBtn">⛶ EXPAND</button>
+      <button class="ctrl" id="shareBtn" title="Copy a link to this channel">🔗 SHARE</button>
+      <button class="ctrl big" id="fsBtn" title="Fill your screen (F)">⛶ FULL SCREEN</button>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </div>
 
     <div class="ticker">
@@ -238,10 +255,12 @@
     <div class="soundnote" id="soundNote">
       <button class="sn-btn" id="soundBtn">🔊 TURN SOUND ON</button>
       <div class="sn-txt">Your browser started the channel muted. Click to hear it.</div>
+      <div style="margin-top:14px"><button class="sn-btn" id="snFull" style="background:#0b1420;color:#E8CF88;border:1px solid #C6A24A">⛶ WATCH FULL SCREEN</button></div>
     </div>
   </div>
 
   <aside>
+    <div class="howto"><b>HOW TO WATCH</b>Press <b style="display:inline;font-family:inherit;letter-spacing:0;font-size:13px">SOUND</b> to hear the channel. Press <b style="display:inline;font-family:inherit;letter-spacing:0;font-size:13px">FULL SCREEN</b> to fill your screen. Press <b style="display:inline;font-family:inherit;letter-spacing:0;font-size:13px">SHARE</b> to copy a link you can send to a friend.</div>
     <div class="rail-h">COMING UP</div>
     <div id="schedule"></div>
     <div class="rail-note">
@@ -364,6 +383,7 @@ function playBumper(word,cb){
 
 function startItem(){
   clearTimeout(phTimer);
+  if(LIST[idx]) setUrlForItem(LIST[idx]);
   document.getElementById('bugSub').style.display='none';
   const p=LIST[idx];
   if(p.kind==='card'){
@@ -395,7 +415,8 @@ function startItem(){
     }
   });
 }
-function syncSound(){ muteBtn.classList.toggle('on',soundOn); muteBtn.textContent=soundOn?'🔊 SOUND ON':'🔇 MUTED'; vid.muted=!soundOn; }
+function setSoundLabel(){ muteBtn.classList.toggle('on',soundOn); muteBtn.classList.toggle('muted',!soundOn); muteBtn.textContent=soundOn?'🔊 SOUND ON':'🔇 SOUND OFF: TAP TO HEAR'; }
+function syncSound(){ setSoundLabel(); vid.muted=!soundOn; }
 function playVid(){
   vid.volume=+volEl.value; vid.muted=!soundOn;
   const pr=vid.play();
@@ -408,6 +429,16 @@ function playVid(){
 }
 soundBtn.onclick=()=>{ soundOn=true; syncSound(); soundNote.classList.remove('show'); vid.muted=false; vid.play().catch(()=>{}); };
 volEl.oninput=()=>{ vid.volume=+volEl.value; if(+volEl.value>0 && !soundOn){ soundOn=true; syncSound(); soundNote.classList.remove('show'); } };
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),2200); }
+function slugOf(p){ return p===INTERVIEW?'brantley':(p.seg||'live').toLowerCase().replace(/\s+/g,'-'); }
+function shareUrl(){ return 'https://www.caribbeanledger.com/ledger-tv.html?show='+slugOf(LIST[idx]||CARD); }
+function setUrlForItem(p){ try{ history.replaceState(null,'','?show='+slugOf(p)); }catch(e){} }
+document.getElementById('shareBtn').onclick=()=>{
+  const url=shareUrl();
+  if(navigator.share){ navigator.share({title:'Ledger TV · The Caribbean Ledger', text:'Watch Ledger TV', url:url}).catch(()=>{}); return; }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(()=>toast('LINK COPIED: '+url.replace('https://',''))).catch(()=>toast(url)); }
+  else { toast(url); }
+};
 function next(){idx=(idx+1)%LIST.length;startItem();}
 function prev(){idx=(idx-1+LIST.length)%LIST.length;startItem();}
 vid.addEventListener('ended',next);
@@ -419,21 +450,28 @@ vid.addEventListener('error',()=>{
 
 document.getElementById('nextBtn').onclick=next;
 document.getElementById('prevBtn').onclick=prev;
-document.getElementById('fsBtn').onclick=()=>{const w=document.querySelector('.stagewrap');(w.requestFullscreen||w.webkitRequestFullscreen).call(w);};
-fsBtn.style.display=(mode==='interview'||mode==='interview2')?'':'none';
+function toggleFull(){
+  const w=document.querySelector('.stagewrap');
+  try{
+    if(document.fullscreenElement||document.webkitFullscreenElement){ (document.exitFullscreen||document.webkitExitFullscreen).call(document); }
+    else { (w.requestFullscreen||w.webkitRequestFullscreen).call(w); }
+  }catch(e){ toast('FULL SCREEN NOT AVAILABLE HERE'); }
+}
+document.getElementById('fsBtn').onclick=toggleFull;
+document.getElementById('snFull').onclick=()=>{ soundOn=true; syncSound(); soundNote.classList.remove('show'); vid.muted=false; vid.play().catch(()=>{}); toggleFull(); };
 function applyMode(force){
   const m=channelMode(Date.now());
   if(m===mode && !force) return;
   mode=m; LIST=listFor(m); idx=0;
-  fsBtn.style.display=(m==='interview'||m==='interview2')?'':'none';
   if(started) startItem(); else buildRail(0);
 }
 setInterval(()=>applyMode(false),15000);
 muteBtn.onclick=()=>{
   soundOn=!soundOn;
-  muteBtn.classList.toggle('on',soundOn);
-  muteBtn.textContent=soundOn?'🔊 SOUND ON':'🔇 MUTED';
+  setSoundLabel();
+  if(soundOn){ soundNote.classList.remove('show'); vid.play().catch(()=>{}); }
   vid.muted=!soundOn;
+  toast(soundOn?'SOUND ON':'SOUND OFF');
 };
 
 /* Bloomberg-style zone clocks: DST-aware via Intl (Caribbean stays on AST year round) */
@@ -448,7 +486,20 @@ function wakeControls(){ ctrlBar.classList.add('show'); clearTimeout(ctrlT); ctr
 document.querySelector('.stagewrap').addEventListener('mousemove',wakeControls);
 
 /* Start on load: autoplay with sound when the browser allows it; otherwise playVid() starts it muted with a Turn sound on button. */
+(function(){
+  const want=(new URLSearchParams(location.search).get('show')||'').toLowerCase();
+  if(!want) return;
+  const i=LIST.findIndex(p=>slugOf(p)===want);
+  if(i>=0) idx=i;
+})();
 started=true; startItem();
+/* Keyboard: M sound, F full screen, Space play or pause. */
+document.addEventListener('keydown',e=>{
+  if(e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if(e.key==='m'||e.key==='M'){ muteBtn.click(); }
+  else if(e.key==='f'||e.key==='F'){ toggleFull(); }
+  else if(e.key===' '){ e.preventDefault(); if(vid.paused) vid.play().catch(()=>{}); else vid.pause(); }
+});
 </script>
 <style id="ct-top-css">#ct-top{position:fixed;left:22px;bottom:26px;width:48px;height:48px;border-radius:50%;border:1px solid #B89849;background:#1b1a17;color:#FBF6E9;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s;z-index:9000}#ct-top.ct-on{opacity:1;visibility:visible;transform:none}#ct-top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#ct-top:focus-visible{outline:3px solid #B89849;outline-offset:2px}@media(max-width:640px){#ct-top{left:14px;bottom:18px;width:44px;height:44px}}</style><button id="ct-top" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14l8-8 8 8"/></svg></button><script>(function(){var b=document.getElementById('ct-top');if(!b)return;function u(){var y=window.pageYOffset||document.documentElement.scrollTop||0;b.classList.toggle('ct-on',y>400);}window.addEventListener('scroll',u,{passive:true});b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});u();})();</script></body>
 </html>
