@@ -88,6 +88,9 @@ for _static in ("img", "media"):
     if os.path.isdir(_sp):
         shutil.copytree(_sp, os.path.join(OUT, _static), dirs_exist_ok=True)
 _front = open(os.path.join(ROOT, "app", "index.html"), encoding="utf-8", errors="ignore").read()
+# Homepage Ledger TV loader: point it at the root copy of ledger-tv.html (written later in this build)
+# with a fresh cache-buster on every build, so visitors never get an old player.
+_front = _front.replace("/news-img/ledger-tv.html?v=20261205a", "/ledger-tv.html?v=" + __import__("datetime").datetime.utcnow().strftime("%Y%m%d%H%M%S"))
 # Homepage band and ticker: market_band.json is written by build_market_page.mjs each day and placed into the SJMM_FEED line.
 _mband = os.path.join(ROOT, "market_band.json")
 if os.path.isfile(_mband):

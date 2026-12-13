@@ -102,7 +102,10 @@
   .controls{position:absolute;left:0;right:0;bottom:52px;height:58px;display:flex;align-items:center;gap:8px;
     padding:0 14px;background:linear-gradient(180deg,rgba(11,20,32,0),rgba(11,20,32,.92));z-index:5;opacity:1}
   .controls.show{opacity:1}
-  .ctrl.big{font-size:14px;padding:10px 16px;font-weight:900}
+  .ctrl.big{font-size:16px;padding:10px 16px;font-weight:900}
+  .ctrl.sound{font-size:15px;padding:11px 16px;min-height:44px;letter-spacing:.05em}
+  .corner-snd{position:absolute;right:16px;top:84px;z-index:7;background:#0b1420;color:#E8CF88;border:2px solid #E8CF88;border-radius:6px;padding:12px 18px;font:900 16px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.06em;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+  .corner-snd.muted{background:#E8CF88;color:#0b1420;border-color:#E8CF88;animation:soundpulse 1.8s infinite}
   .ctrl.sound.muted{background:var(--gold);color:#0b1420;border-color:var(--gold);animation:soundpulse 1.8s infinite}
   @keyframes soundpulse{0%{box-shadow:0 0 0 0 rgba(232,207,136,.7)}70%{box-shadow:0 0 0 9px rgba(232,207,136,0)}100%{box-shadow:0 0 0 0 rgba(232,207,136,0)}}
   .toast{position:absolute;left:50%;bottom:124px;transform:translateX(-50%);z-index:12;background:var(--gold);color:#0b1420;font-family:'Courier New',monospace;font-weight:900;letter-spacing:.1em;font-size:13px;padding:10px 16px;border-radius:4px;opacity:0;transition:opacity .3s;pointer-events:none}
@@ -186,7 +189,7 @@
    document.getElementById('clj-no').onclick=function(){ save('no'); b.remove(); };
  }
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',banner); else banner();
-})();</script><meta name="ledger-build" content="20261213190210"><script src="/ledger-live.js" defer></script></head>
+})();</script><meta name="ledger-build" content="20261213193234"><script src="/ledger-live.js" defer></script></head>
 <body>
 <header>
   <div class="seal">TCL</div>
@@ -234,6 +237,8 @@
         <div class="bump-rule"></div>
       </div>
     </div>
+
+    <button class="corner-snd" id="cornerSnd" aria-label="Sound on or off">🔊 SOUND ON</button>
 
     <div class="controls show" id="controls">
       <button class="ctrl big sound" id="muteBtn" aria-label="Sound on or off" title="Sound on or off (M)">🔊 SOUND ON</button>
@@ -415,7 +420,8 @@ function startItem(){
     }
   });
 }
-function setSoundLabel(){ muteBtn.classList.toggle('on',soundOn); muteBtn.classList.toggle('muted',!soundOn); muteBtn.textContent=soundOn?'🔊 SOUND ON':'🔇 SOUND OFF: TAP TO HEAR'; }
+function setSoundLabel(){ muteBtn.classList.toggle('on',soundOn); muteBtn.classList.toggle('muted',!soundOn); muteBtn.textContent=soundOn?'🔊 SOUND ON':'🔇 SOUND OFF: TAP TO HEAR';
+  const cs=document.getElementById('cornerSnd'); if(cs){ cs.textContent=soundOn?'🔊 SOUND ON · TAP TO MUTE':'🔇 TAP FOR SOUND'; cs.classList.toggle('muted',!soundOn); } }
 function syncSound(){ setSoundLabel(); vid.muted=!soundOn; }
 function playVid(){
   vid.volume=+volEl.value; vid.muted=!soundOn;
@@ -466,6 +472,7 @@ function applyMode(force){
   if(started) startItem(); else buildRail(0);
 }
 setInterval(()=>applyMode(false),15000);
+document.getElementById('cornerSnd').onclick=()=>muteBtn.click();
 muteBtn.onclick=()=>{
   soundOn=!soundOn;
   setSoundLabel();

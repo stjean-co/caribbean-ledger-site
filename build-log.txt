@@ -1,3 +1,5 @@
+C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\build.py:93: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  _front = _front.replace("/news-img/ledger-tv.html?v=20261205a", "/ledger-tv.html?v=" + __import__("datetime").datetime.utcnow().strftime("%Y%m%d%H%M%S"))
 QC: 561 stories, newest edition December 07, 2026, 4 stories in it, Big Read = ['20261207-lead-guyana-forex']
 WARN cover not embedded as data URI: 20261025-gd-election
 WARN cover not embedded as data URI: 20261025-gy-oil
@@ -16,7 +18,7 @@ WARN cover not embedded as data URI: ed1018_a3
 WARN cover not embedded as data URI: ed1018_a4
 WARN ... 980 more legacy warnings (older stories, not blocking)
 QC PASSED: wording, photos, Big Read, cadence and lead checks.
-C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\build.py:1306: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\build.py:1309: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   BUILD_ID = _dt.datetime.utcnow().strftime("%Y%m%d%H%M%S")
 WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\digest\2026-12-06 (Windows is holding it). Build continues.
 WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\digest\2026-12-07 (Windows is holding it). Build continues.
@@ -73,7 +75,7 @@ TCL seal added to 699 pages
 sport middle format added to 1 pages
 life and arts page added to 0 pages
 templates updated: 1 files; 1 sport templates; 0 life and arts templates
-live update added to 679 pages, build 20261213190210
+live update added to 679 pages, build 20261213193234
 back-to-top: added to 705 pages; home frame script on 1 page
 topic pages: 32 | topics skipped (too few stories): 0
 BUILD OK | pages: 611 images: 430 news-sitemap: 23 rss: 40 domain: www.caribbeanledger.com analytics: G-K8WVQGYV3W pages tagged: 656
