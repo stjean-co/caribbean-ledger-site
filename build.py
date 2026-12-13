@@ -412,7 +412,15 @@ if os.path.exists(_tvsrc):
 # Ledger TV channel page (app/ledger-tv.html), its self-hosted media, and the schedule card.
 _ltv = os.path.join(ROOT, "app", "ledger-tv.html")
 if os.path.exists(_ltv):
-    shutil.copyfile(_ltv, os.path.join(OUT, "ledger-tv.html"))
+    _ltv_txt = open(_ltv, encoding="utf-8").read()
+    # Market strip: inject the daily snapshot (market_band.json) into the page; the page hides the strip when no data is present.
+    _ltv_tok = "null/*__MARKET_DATA__*/"
+    if _ltv_txt.count(_ltv_tok) == 1 and os.path.isfile(os.path.join(ROOT, "market_band.json")):
+        _mkt_json = open(os.path.join(ROOT, "market_band.json"), encoding="utf-8").read().strip()
+        _ltv_txt = _ltv_txt.replace(_ltv_tok, _mkt_json)
+        print("ledger-tv: market snapshot injected")
+    with open(os.path.join(OUT, "ledger-tv.html"), "w", encoding="utf-8") as _f:
+        _f.write(_ltv_txt)
     print("ledger-tv: published ledger-tv.html")
 _ltv_media = os.path.join(ROOT, "app", "ledger-tv-media")
 if os.path.isdir(_ltv_media):

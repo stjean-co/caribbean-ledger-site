@@ -12,159 +12,172 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Ledger TV: the Caribbean's business, policy and markets channel from The Caribbean Ledger. Every island. One Caribbean.">
 <style>
-  :root{
-    --navy:#fbf6e9; --panel:#f3ecdc; --panel2:#f3ecdc;
-    --gold:#1b1a17; --gold2:#8a8270; --dim:#6b6456;
-    --ink:#1b1a17; --muted:#6b6456; --line:rgba(27,26,23,.14);
-    --live:#b5262c;
-  }
+  :root{ --bg:#000; --panel:#070d17; --panel2:#0b1424; --ink:#ffffff; --muted:#9aa6b8; --line:rgba(255,255,255,.14);
+    --live:#e5201a; --up:#2fbf71; --dn:#ff5a4e; }
   *{box-sizing:border-box;margin:0}
-  html,body{height:100%}
-  body{background:var(--navy);color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow:hidden}
+  html,body{background:#000;color:var(--ink);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  body{min-height:100%;overflow-x:hidden}
   .mono{font-family:'Courier New',monospace}
+  button{font:inherit}
 
-  header{height:52px;display:flex;align-items:center;gap:18px;padding:0 18px;
-    border-bottom:1px solid var(--line);background:linear-gradient(180deg,#f3ecdc,#fbf6e9)}
-  .seal{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--gold2);color:var(--gold);
-    display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px}
-  .brand{font-weight:900;font-size:18px;letter-spacing:.02em}
-  .brand small{color:var(--gold);font-weight:900;letter-spacing:.22em;font-size:12px}
+  /* header */
+  .tvhead{height:56px;display:flex;align-items:center;gap:16px;padding:0 20px;background:#000;border-bottom:1px solid var(--line)}
+  .seal{width:30px;height:30px;border-radius:50%;border:1.5px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:11px;font-family:Georgia,serif}
+  .brand{font-weight:700;font-size:17px;letter-spacing:.01em;font-family:Georgia,serif}
+  .brand small{color:var(--muted);font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;letter-spacing:.16em;margin-left:8px;font-weight:700}
   .navsp{flex:1}
-  .clock{font-size:13px;color:var(--muted);letter-spacing:.06em}
-  .zones{display:flex;gap:16px;font-size:11px;letter-spacing:.12em;color:var(--muted)}
-  .zones b{display:block;color:var(--gold);font-size:12px;letter-spacing:.08em;font-weight:700}
+  .livepill{display:flex;align-items:center;gap:7px;font-size:12px;letter-spacing:.14em;font-weight:700;color:#fff}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--live);display:inline-block;animation:pulse 1.6s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(229,32,26,.6)}70%{box-shadow:0 0 0 9px rgba(229,32,26,0)}100%{box-shadow:0 0 0 0 rgba(229,32,26,0)}}
+  .zones{display:flex;gap:14px;font-size:11px;color:var(--muted);letter-spacing:.08em}
+  .zones b{display:block;color:#fff;font-size:12px;font-weight:700}
   .zones span{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15}
-  .livepill{display:flex;align-items:center;gap:7px;font-family:'Courier New',monospace;font-size:12px;
-    letter-spacing:.18em;color:#b5262c;font-weight:700}
-  .dot{width:9px;height:9px;border-radius:50%;background:var(--live);animation:pulse 1.6s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(224,67,58,.6)}70%{box-shadow:0 0 0 10px rgba(224,67,58,0)}100%{box-shadow:0 0 0 0 rgba(224,67,58,0)}}
+  .clock{font-size:12px;color:var(--muted);letter-spacing:.06em;min-width:74px;text-align:right}
 
-  .wrap{display:grid;grid-template-columns:1fr 320px;height:calc(100vh - 52px)}
-  .stagewrap{position:relative;background:#fbf6e9;overflow:hidden}
+  /* layout: player left, schedule right, streaming row below */
+  .tvwrap{max-width:1240px;margin:0 auto;padding:18px 20px 28px}
+  .tvtop{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+  .tvplayer{min-width:0}
+  .stagewrap{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;border-radius:2px}
   .stage{position:absolute;inset:0}
-  video,.placeholder{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fbf6e9}
-  video{object-fit:contain;background:#fbf6e9}
+  video,.placeholder{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+  video{object-fit:contain}
+  .placeholder{display:none;align-items:center;justify-content:center;background:radial-gradient(900px 500px at 70% -10%,#13203a 0%,#000 65%),#000}
+  .ph-inner{text-align:center}
+  .ph-tag{font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:700}
+  .ph-big{font-size:58px;font-weight:700;margin:12px 0 6px;letter-spacing:-.5px;font-family:Georgia,serif}
+  .ph-sub{color:var(--muted);font-size:15px;max-width:560px;margin:0 auto}
+  .ph-bars{display:flex;gap:6px;justify-content:center;margin-top:22px}
+  .ph-bars i{display:block;width:14px;height:22px;background:#fff;opacity:.25;animation:eq 1.1s infinite ease-in-out}
+  .ph-bars i:nth-child(2){animation-delay:.15s}.ph-bars i:nth-child(3){animation-delay:.3s}.ph-bars i:nth-child(4){animation-delay:.45s}.ph-bars i:nth-child(5){animation-delay:.6s}
+  @keyframes eq{0%,100%{transform:scaleY(.5);opacity:.2}50%{transform:scaleY(1.5);opacity:.7}}
 
-  .placeholder{display:none;align-items:center;justify-content:center;
-    background:radial-gradient(1200px 700px at 78% -10%,#f3ecdc 0%,#fbf6e9 60%),#fbf6e9}
-  .ph-inner{text-align:center;transform:translateY(-16px)}
-  .ph-tag{font-family:'Courier New',monospace;color:var(--gold);letter-spacing:.28em;font-size:14px;font-weight:700}
-  .ph-big{font-size:64px;font-weight:900;color:var(--gold);margin:14px 0 6px;letter-spacing:-1px}
-  .ph-sub{color:var(--muted);font-size:16px;max-width:640px;margin:0 auto}
-  .ph-bars{display:flex;gap:6px;justify-content:center;margin-top:26px}
-  .ph-bars i{display:block;width:18px;height:26px;background:var(--gold2);opacity:.35;animation:eq 1.1s infinite ease-in-out}
-  .ph-bars i:nth-child(2){animation-delay:.15s}.ph-bars i:nth-child(3){animation-delay:.3s}
-  .ph-bars i:nth-child(4){animation-delay:.45s}.ph-bars i:nth-child(5){animation-delay:.6s}
-  @keyframes eq{0%,100%{transform:scaleY(.5);opacity:.3}50%{transform:scaleY(1.6);opacity:.8}}
+  .bug{position:absolute;top:14px;left:14px;z-index:4;display:flex;align-items:center;gap:7px;background:var(--live);color:#fff;padding:5px 10px;border-radius:3px;font-size:12px;font-weight:700;letter-spacing:.12em}
+  .bug .dot{background:#fff;animation:none;box-shadow:none}
+  .bugsub{position:absolute;top:50px;left:14px;z-index:4;display:none;background:rgba(0,0,0,.6);color:#fff;padding:4px 9px;font-size:11px;letter-spacing:.14em;font-weight:700}
+  .brandbug{position:absolute;top:14px;right:14px;z-index:9;display:flex;align-items:center;gap:9px;background:rgba(0,0,0,.6);padding:6px 11px 6px 7px;border-radius:4px;pointer-events:none}
+  .brandbug .bseal{width:30px;height:30px;border-radius:50%;border:1.5px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:10px;font-family:Georgia,serif}
+  .brandbug .btxt{line-height:1.1}
+  .brandbug .btxt b{display:block;font-size:12px;letter-spacing:.08em}
+  .brandbug .btxt span{display:block;color:var(--muted);font-size:9px;letter-spacing:.16em;margin-top:2px}
+  .crumb{position:absolute;left:14px;bottom:110px;z-index:8;pointer-events:none;display:none;font-size:10px;color:var(--muted)}
 
-  .bug{position:absolute;top:16px;left:16px;display:flex;align-items:center;gap:8px;z-index:4;
-    background:rgba(251,246,233,.55);padding:6px 12px;border:1px solid var(--line);border-radius:3px;
-    font-family:'Courier New',monospace;font-size:12px;letter-spacing:.16em;font-weight:700;color:#b5262c}
-  .brandbug{position:absolute;top:14px;right:16px;z-index:9;display:flex;align-items:center;gap:10px;
-    background:rgba(251,246,233,.58);border:1px solid var(--line);border-radius:6px;padding:6px 13px 6px 8px;pointer-events:none;
-    box-shadow:0 4px 18px rgba(0,0,0,.35)}
-  .brandbug .bseal{width:34px;height:34px;border-radius:50%;border:2px solid var(--gold2);color:var(--gold);
-    display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;background:rgba(251,246,233,.65)}
-  .brandbug .btxt{line-height:1}
-  .brandbug .btxt b{display:block;font-family:'Courier New',monospace;color:var(--gold);letter-spacing:.14em;font-size:13px;font-weight:700}
-  .brandbug .btxt span{display:block;color:var(--muted);font-family:'Courier New',monospace;font-size:9px;letter-spacing:.22em;margin-top:3px}
-
-  .lower{position:absolute;left:0;right:0;bottom:96px;opacity:0;transform:translateY(12px);
-    transition:opacity .5s,transform .5s;z-index:4}
+  /* lower third (program name) */
+  .lower{position:absolute;left:0;right:0;bottom:104px;opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s;z-index:4}
   .lower.show{opacity:1;transform:none}
-  .lt-band{display:inline-flex;flex-direction:column;background:linear-gradient(90deg,rgba(251,246,233,.94),rgba(251,246,233,.86));
-    border-left:5px solid var(--gold);padding:12px 26px 14px 20px;margin-left:22px;max-width:70%}
-  .lt-topic{font-family:'Courier New',monospace;color:var(--gold);letter-spacing:.22em;font-size:12px;font-weight:700;margin-bottom:4px}
-  .lt-name{font-size:30px;font-weight:900;letter-spacing:-.3px;line-height:1.05}
-  .lt-sub{color:var(--muted);font-size:15px;margin-top:2px}
-  .lt-credit{color:var(--dim);font-family:'Courier New',monospace;font-size:11px;letter-spacing:.06em;margin-top:6px;display:none}
+  .lt-band{display:inline-flex;flex-direction:column;background:rgba(0,0,0,.78);border-left:4px solid var(--live);padding:10px 18px 12px 16px;margin-left:16px;max-width:70%}
+  .lt-topic{font-size:11px;letter-spacing:.2em;color:var(--muted);font-weight:700;margin-bottom:4px}
+  .lt-name{font-size:24px;font-weight:700;letter-spacing:-.2px;line-height:1.1}
+  .lt-sub{color:var(--muted);font-size:14px;margin-top:3px}
+  .lt-credit{color:var(--muted);font-size:11px;margin-top:6px;display:none}
   .lt-credit.show{display:block}
-  .bugsub{position:absolute;top:54px;left:16px;z-index:4;display:none;font-family:'Courier New',monospace;font-size:11px;letter-spacing:.22em;font-weight:700;color:var(--gold);background:rgba(251,246,233,.55);padding:4px 10px;border:1px solid var(--line);border-radius:3px}
-  .crumb{position:absolute;left:22px;bottom:62px;z-index:8;pointer-events:none;display:none;
-    font-family:'Courier New',monospace;font-size:9px;letter-spacing:.12em;color:rgba(159,176,199,.5)}
 
-  #cardFull{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fbf6e9;display:none;z-index:3}
-  .bumper{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--navy);z-index:6;opacity:0;pointer-events:none}
+  /* intro bumper */
+  .bumper{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000;z-index:6;opacity:0;pointer-events:none}
   .bumper.run{animation:bumpshow 2.6s forwards}
   @keyframes bumpshow{0%{opacity:0}8%{opacity:1}82%{opacity:1}100%{opacity:0}}
   .bump-inner{text-align:center;position:relative}
-  .bump-kicker{font-family:'Courier New',monospace;color:var(--muted);letter-spacing:.4em;font-size:14px;margin-bottom:18px}
-  .bump-word{font-size:82px;font-weight:900;color:#1b1a17;letter-spacing:-1px;line-height:1;text-transform:uppercase}
-  .bump-word b{color:var(--gold)}
-  .sweep{position:absolute;top:-30px;bottom:-30px;width:60%;background:linear-gradient(90deg,transparent,rgba(27,26,23,.16),transparent);transform:skewX(-18deg);left:-70%}
-  .bumper.run .sweep{animation:sweep 2.6s ease-in-out forwards}
-  @keyframes sweep{0%{left:-70%}55%{left:120%}100%{left:120%}}
-  .bump-rule{width:0;height:3px;background:var(--gold2);margin:22px auto 0}
+  .bump-kicker{font-size:12px;letter-spacing:.34em;color:var(--muted);margin-bottom:14px;font-weight:700}
+  .bump-word{font-size:64px;font-weight:700;color:#fff;letter-spacing:-.5px;line-height:1;font-family:Georgia,serif}
+  .bump-word b{font-weight:700}
+  .sweep{display:none}
+  .bump-rule{width:0;height:2px;background:#fff;margin:18px auto 0}
   .bumper.run .bump-rule{animation:rule 2.6s forwards}
-  @keyframes rule{0%{width:0}30%{width:180px}80%{width:180px}100%{width:0}}
+  @keyframes rule{0%{width:0}30%{width:160px}80%{width:160px}100%{width:0}}
 
-  /* control bar */
-  .controls{position:absolute;left:0;right:0;bottom:52px;height:58px;display:flex;align-items:center;gap:8px;
-    padding:0 14px;background:linear-gradient(180deg,rgba(251,246,233,0),rgba(251,246,233,.92));z-index:5;opacity:1}
-  .controls.show{opacity:1}
-  .ctrl.big{font-size:16px;padding:10px 16px;font-weight:900}
-  .ctrl.sound{font-size:15px;padding:11px 16px;min-height:44px;letter-spacing:.05em}
-  .corner-snd{position:absolute;right:16px;top:84px;z-index:7;background:#fbf6e9;color:#1b1a17;border:2px solid #1b1a17;border-radius:6px;padding:12px 18px;font:900 16px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.06em;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45)}
-  .corner-snd.muted{background:#1b1a17;color:#fbf6e9;border-color:#1b1a17;}
-  .ctrl.sound.muted{background:var(--gold);color:#fbf6e9;border-color:var(--gold);}
-  @keyframes soundpulse{0%{box-shadow:0 0 0 0 rgba(27,26,23,.7)}70%{box-shadow:0 0 0 9px rgba(27,26,23,0)}100%{box-shadow:0 0 0 0 rgba(27,26,23,0)}}
-  .toast{position:absolute;left:50%;bottom:124px;transform:translateX(-50%);z-index:12;background:var(--gold);color:#fbf6e9;font-family:'Courier New',monospace;font-weight:900;letter-spacing:.1em;font-size:13px;padding:10px 16px;border-radius:4px;opacity:0;transition:opacity .3s;pointer-events:none}
-  .toast.show{opacity:1}
-  .howto{color:var(--gold);font-size:13px;line-height:1.6;border:1px solid var(--gold2);border-radius:4px;padding:12px;margin-bottom:14px;background:rgba(27,26,23,.06)}
-  .howto b{display:block;font-family:'Courier New',monospace;letter-spacing:.14em;font-size:11px;margin-bottom:6px;color:var(--gold)}
-  .ctrl{background:#fffdf6;border:1px solid rgba(27,26,23,.35);color:#1b1a17;border-radius:3px;
-    padding:6px 12px;font-family:'Courier New',monospace;font-size:12px;letter-spacing:.08em;cursor:pointer}
-  .ctrl{white-space:nowrap}
-  .ctrl:hover{border-color:var(--gold);color:var(--gold)}
-  .ctrl.on{background:var(--gold);color:#fbf6e9;border-color:var(--gold)}
+  /* market strip on the player (daily snapshot) */
+  .mkt{position:absolute;left:0;right:0;bottom:0;height:106px;z-index:8;background:linear-gradient(180deg,rgba(0,0,0,.0),rgba(0,0,0,.88) 30%);display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 4px}
+  .mkt.off{display:none}
+  .mkt-tag{font-size:10px;letter-spacing:.18em;color:var(--muted);font-weight:700;padding:0 14px 6px}
+  .mkt-row{display:flex;gap:1px;overflow:hidden;border-top:1px solid var(--line)}
+  .mk{flex:1 1 0;min-width:0;padding:6px 12px 4px;background:rgba(7,13,23,.92);border-right:1px solid var(--line)}
+  .mk b{display:block;font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mk span{display:block;font-size:17px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+  .mk i{font-style:normal;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+  .mk i.up{color:var(--up)}.mk i.dn{color:var(--dn)}
+  .mkt-row.rolling{animation:roll .6s ease-out}
+  @keyframes roll{0%{transform:translateY(16px);opacity:0}100%{transform:none;opacity:1}}
+
+  /* control bar under the player */
+  .controls{display:flex;align-items:center;gap:8px;padding:10px 2px 0;flex-wrap:wrap}
+  .ctrl{background:#111a2a;border:1px solid var(--line);color:#fff;border-radius:3px;padding:9px 12px;font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer;white-space:nowrap}
+  .ctrl:hover{border-color:#fff}
+  .ctrl.big{font-size:13px;padding:10px 14px}
+  .ctrl.sound{background:#fff;color:#000;border-color:#fff;font-size:13px;padding:10px 16px;min-height:42px}
+  .ctrl.sound.muted{background:#fff;color:#000}
+  .ctrl.sound:hover{background:#e6e6e6}
   .cspacer{flex:1}
-  .nowsrc{font-family:'Courier New',monospace;font-size:11px;color:#6b6456;letter-spacing:.08em;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-  .ticker{position:absolute;left:0;right:0;bottom:0;height:52px;display:flex;align-items:stretch;
-    background:linear-gradient(180deg,#f3ecdc,#fbf6e9);border-top:1px solid var(--line);z-index:7}
-  .tk-label{display:flex;align-items:center;padding:0 16px;background:var(--gold);color:#fbf6e9;
-    font-family:'Courier New',monospace;font-weight:900;letter-spacing:.14em;font-size:13px;white-space:nowrap}
-  .tk-track{overflow:hidden;flex:1;position:relative}
-  .tk-move{position:absolute;white-space:nowrap;top:50%;transform:translateY(-50%);animation:crawl 42s linear infinite;font-size:15px}
-  .tk-move span{margin:0 30px;color:var(--ink)}
-  .tk-move b{color:var(--gold)}
-  .up{color:#57d38c}.down{color:#ff7a6e}
-  @keyframes crawl{0%{left:100%}100%{left:-160%}}
-
-  /* start gate (browsers require a click before audio) */
-  .gate{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    background:radial-gradient(1200px 700px at 50% 30%,#f3ecdc 0%,#fbf6e9 65%),#fbf6e9;cursor:pointer}
-  .gate .g-seal{width:66px;height:66px;border-radius:50%;border:2px solid var(--gold2);color:var(--gold);
-    display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;margin-bottom:20px}
-  .gate .g-brand{font-family:'Courier New',monospace;color:var(--gold);letter-spacing:.34em;font-size:14px}
-  .gate .g-title{font-size:44px;font-weight:900;margin:10px 0 4px;letter-spacing:-.5px}
-  .gate .g-sub{color:var(--muted);font-size:15px}
-  .gate .g-btn{margin-top:26px;background:var(--gold);color:#fbf6e9;font-family:'Courier New',monospace;
-    font-weight:900;letter-spacing:.14em;padding:14px 30px;border-radius:4px;font-size:15px;border:0}
-  .gate .g-note{margin-top:16px;color:var(--dim);font-size:12px;font-family:'Courier New',monospace;letter-spacing:.06em}
-
+  #vol{width:90px;accent-color:#fff}
+  .nowsrc{display:none}
+  .corner-snd{position:absolute;right:14px;top:58px;z-index:7;background:#fff;color:#000;border:0;border-radius:3px;padding:9px 13px;font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+  .toast{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);z-index:12;background:#fff;color:#000;font-size:12px;font-weight:700;padding:9px 14px;border-radius:3px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+  .toast.show{opacity:1}
   .soundnote{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:12;display:none;text-align:center}
   .soundnote.show{display:block}
-  .sn-btn{background:var(--gold);color:#fbf6e9;font-family:'Courier New',monospace;font-weight:900;letter-spacing:.14em;padding:14px 28px;border-radius:4px;font-size:15px;border:0;cursor:pointer}
-  .sn-txt{margin-top:12px;color:var(--dim);font-size:12px;font-family:'Courier New',monospace;letter-spacing:.06em}
-  aside{background:linear-gradient(180deg,#f3ecdc,#fbf6e9);border-left:1px solid var(--line);padding:16px 16px 18px;overflow:auto}
-  .rail-h{font-family:'Courier New',monospace;color:var(--gold);letter-spacing:.2em;font-size:12px;font-weight:700;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
-  .up-item{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid rgba(27,26,23,.12);cursor:pointer}
-  .up-thumb{width:66px;height:40px;flex:none;object-fit:cover;border-radius:3px;background:#0c1830;border:1px solid rgba(27,26,23,.25)}
-  .up-thumb-ph{display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:'Courier New',monospace;font-size:11px;letter-spacing:.06em}
-  .up-meta{min-width:0}
-  .up-item:hover{background:rgba(27,26,23,.05)}
-  .up-item.active{background:rgba(27,26,23,.09)}
-  .up-time{font-family:'Courier New',monospace;color:var(--dim);font-size:12px;min-width:42px;padding-top:2px}
-  .up-topic{font-family:'Courier New',monospace;color:var(--gold);font-size:10.5px;letter-spacing:.14em;margin-bottom:2px}
-  .up-kind{display:inline-block;font-family:'Courier New',monospace;font-size:9px;letter-spacing:.1em;padding:1px 5px;border:1px solid var(--line);border-radius:2px;color:var(--muted);margin-left:6px;vertical-align:middle}
-  .up-title{font-size:14.5px;font-weight:700;line-height:1.2}
-  .up-sub{color:var(--muted);font-size:12px;margin-top:2px}
-  .rail-note{margin-top:16px;color:var(--muted);font-size:12px;line-height:1.5;border:1px solid var(--line);border-radius:4px;padding:12px}
-  .rail-note b{color:var(--gold)}.rail-story{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:4px;padding:12px;margin-bottom:16px}.rail-story .rs-k{font-family:'Courier New',monospace;color:var(--gold);font-size:11px;letter-spacing:.14em;font-weight:700}.rail-story .rs-h{font-size:14.5px;font-weight:700;line-height:1.25;margin-top:6px}.rail-story .rs-s{color:var(--muted);font-size:12px;line-height:1.45;margin-top:6px}
+  .sn-btn{background:#fff;color:#000;font-weight:700;letter-spacing:.04em;padding:13px 24px;border-radius:3px;font-size:15px;border:0;cursor:pointer;display:block;margin:0 auto}
+  .sn-btn + .sn-btn{margin-top:10px;background:#000;color:#fff;border:1px solid #fff}
+  .sn-txt{margin-top:12px;color:#d8dde6;font-size:13px}
 
-  @media(max-width:900px){.wrap{grid-template-columns:1fr}aside{display:none}.lt-name{font-size:22px}.bump-word{font-size:52px}}
-  @media(max-width:600px){.zones,.clock{display:none}.brand{font-size:15px;white-space:nowrap}.brand small{display:none}.controls{height:auto;min-height:58px;flex-wrap:wrap;padding:8px 10px;gap:6px;bottom:52px}.ctrl{font-size:12px;padding:8px 10px}.ctrl.big{font-size:13px}#vol{display:none}.nowsrc{display:none}.cspacer{display:none}.brandbug{display:none}}
+  /* TV schedule (right column) */
+  .tvsched{background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:14px 14px 10px}
+  .sched-h{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 12px;border-bottom:1px solid var(--line);margin-bottom:6px}
+  .sched-h span:first-child{font-size:17px;font-weight:700}
+  .pill{font-size:11px;font-weight:700;letter-spacing:.06em;border:1px solid var(--line);border-radius:20px;padding:6px 11px;color:#fff}
+  #schedule{display:flex;flex-direction:column}
+  .up-item{display:flex;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+  .up-item:last-child{border-bottom:0}
+  .up-item:hover{background:rgba(255,255,255,.04)}
+  .up-item.active{background:rgba(255,255,255,.06)}
+  .up-time{font-size:12px;color:var(--muted);min-width:52px;padding-top:2px;font-variant-numeric:tabular-nums}
+  .up-thumb{width:70px;height:40px;flex:none;object-fit:cover;border-radius:2px;background:#101a2c}
+  .up-thumb-ph{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.06em}
+  .up-meta{min-width:0;flex:1}
+  .up-topic{font-size:10px;letter-spacing:.12em;color:var(--muted);font-weight:700;margin-bottom:3px}
+  .up-kind{display:inline-block;font-size:9px;letter-spacing:.08em;padding:1px 4px;border:1px solid var(--line);border-radius:2px;color:var(--muted);margin-left:6px;vertical-align:middle}
+  .up-title{font-size:14px;font-weight:700;line-height:1.25}
+  .up-sub{color:var(--muted);font-size:12px;margin-top:3px;line-height:1.35}
+  .full-sched{display:block;margin:12px 2px 4px;text-align:center;border:1px solid #fff;color:#fff;text-decoration:none;padding:11px;border-radius:3px;font-size:14px;font-weight:700}
+  .full-sched:hover{background:#fff;color:#000}
+
+  /* streaming now */
+  .tvstream{margin-top:30px;border-top:1px solid var(--line);padding-top:22px}
+  .s-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .s-h span{font-size:20px;font-weight:700}
+  .s-h a{color:#fff;text-decoration:none;font-size:13px;font-weight:700;border:1px solid var(--line);padding:8px 14px;border-radius:3px}
+  .s-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:170px;border:1px solid var(--line);border-radius:2px;background:linear-gradient(160deg,#16243d 0%,#050a14 100%);color:#fff;text-decoration:none;text-align:left;padding:14px;cursor:pointer}
+  .tile:hover{border-color:#fff}
+  .tile .live{position:absolute;top:12px;left:12px;background:var(--live);font-size:11px;font-weight:700;letter-spacing:.06em;padding:4px 8px;border-radius:2px}
+  .tile .t-name{font-size:18px;font-weight:700}
+  .tile .t-sub{font-size:12px;color:var(--muted);margin-top:3px}
+
+  .ticker{display:none !important}
+  aside{min-width:0}
+
+  @media(max-width:980px){
+    .tvtop{grid-template-columns:1fr}
+    .tvsched{max-width:none}
+    .s-row{grid-template-columns:1fr}
+    .tile{min-height:120px}
+  }
+  @media(max-width:600px){
+    .mkt{height:84px}.mkt-tag{display:none}.mk{padding:4px 8px 3px}.mk:nth-child(n+4){display:none}.mk span{font-size:14px}.mk i{font-size:11px}.mk b{font-size:10px}
+    .zones{display:none}
+    .brand{font-size:15px}
+    .brand small{display:none}
+    .tvwrap{padding:12px 12px 22px}
+    .ph-big{font-size:36px}
+    .bump-word{font-size:40px}
+    .lt-name{font-size:18px}
+    .lt-band{max-width:90%}
+    .mk span{font-size:14px}
+    .mk{padding:6px 8px}
+    .mk b{font-size:10px}
+    #vol{display:none}
+    .nowsrc{display:none}
+    .cspacer{display:none}
+    .corner-snd{top:auto;bottom:118px;right:10px}
+  }
 </style>
 <script>(function(){
  var GA='G-K8WVQGYV3W';
@@ -189,90 +202,110 @@
    document.getElementById('clj-no').onclick=function(){ save('no'); b.remove(); };
  }
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',banner); else banner();
-})();</script><meta name="ledger-build" content="20261213203337"><script src="/ledger-live.js" defer></script></head>
+})();</script><meta name="ledger-build" content="20261213211434"><script src="/ledger-live.js" defer></script></head>
 <body>
-<header>
+<header class="tvhead">
   <div class="seal">TCL</div>
-  <div class="brand">The Caribbean Ledger <small>· LEDGER TV</small></div>
+  <div class="brand">The Caribbean Ledger <small>LEDGER TV</small></div>
   <div class="navsp"></div>
   <div class="livepill"><span class="dot"></span> ON AIR</div>
   <div class="zones mono" id="zones"></div>
   <div class="clock mono" id="clock">--:--:--</div>
 </header>
 
-<div class="wrap">
-  <div class="stagewrap">
-    <div class="stage">
-      <video id="vid" playsinline></video>
-      <div class="placeholder" id="ph">
-        <div class="ph-inner">
-          <div class="ph-tag" id="phTag">THE CARIBBEAN LEDGER</div>
-          <div class="ph-big" id="phBig">LEDGER TV</div>
-          <div class="ph-sub" id="phSub">Segment graphics play here. Cleared footage drops into this stage.</div>
-          <div class="ph-bars"><i></i><i></i><i></i><i></i><i></i></div>
+<main class="tvwrap">
+  <section class="tvtop">
+    <div class="tvplayer">
+      <div class="stagewrap">
+        <div class="stage">
+          <video id="vid" playsinline></video>
+          <div class="placeholder" id="ph">
+            <div class="ph-inner">
+              <div class="ph-tag" id="phTag">THE CARIBBEAN LEDGER</div>
+              <div class="ph-big" id="phBig">Ledger TV</div>
+              <div class="ph-sub" id="phSub">Every island. One Caribbean.</div>
+              <div class="ph-bars"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
         </div>
+
+        <img id="cardFull" alt="Premier Brantley interview schedule" src="img/premier-brantley-schedule-card.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:none;z-index:3">
+        <div class="bug"><span class="dot"></span> LIVE</div>
+        <div class="bugsub" id="bugSub">IN THE CHAIR</div>
+        <div class="brandbug"><div class="bseal">TCL</div><div class="btxt"><b>CARIBBEAN LEDGER TV</b><span>THE CARIBBEAN LEDGER</span></div></div>
+        <div class="crumb" id="crumb"></div>
+
+        <div class="lower" id="lower">
+          <div class="lt-band">
+            <div class="lt-topic" id="ltTopic">CARIBBEAN MARKETS</div>
+            <div class="lt-name" id="ltName">Ledger TV</div>
+            <div class="lt-sub" id="ltSub">The business and policy channel for the Caribbean.</div>
+            <div class="lt-credit" id="ltCredit"></div>
+          </div>
+        </div>
+
+        <div class="bumper" id="bumper">
+          <div class="bump-inner">
+            <div class="bump-kicker">THE CARIBBEAN LEDGER</div>
+            <div class="bump-word" id="bumpWord">Caribbean <b>Markets</b></div>
+            <div class="bump-rule"></div>
+          </div>
+        </div>
+
+        <div class="mkt" id="mkt" aria-label="Market data">
+          <div class="mkt-tag">MARKETS <span id="mktAsOf"></span></div>
+          <div class="mkt-row" id="mktRow"></div>
+        </div>
+
+        <button class="corner-snd" id="cornerSnd" aria-label="Sound on or off">SOUND ON</button>
+        <div class="soundnote" id="soundNote">
+          <button class="sn-btn" id="soundBtn">Turn sound on</button>
+          <div class="sn-txt">Your browser started the channel muted. Click to hear it.</div>
+          <button class="sn-btn" id="snFull">Watch full screen</button>
+        </div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="controls show" id="controls">
+        <button class="ctrl big sound" id="muteBtn" aria-label="Sound on or off" title="Sound on or off (M)">SOUND ON</button>
+        <input type="range" id="vol" min="0" max="1" step="0.05" value="1" title="Volume" aria-label="Volume">
+        <button class="ctrl" id="prevBtn" aria-label="Previous item">◀ PREV</button>
+        <button class="ctrl" id="nextBtn" aria-label="Next item">NEXT ▶</button>
+        <div class="cspacer"></div>
+        <div class="nowsrc" id="nowSrc">Ledger graphics</div>
+        <button class="ctrl" id="shareBtn" title="Copy a link to this channel">SHARE</button>
+        <button class="ctrl big" id="fsBtn" title="Fill your screen (F)">FULL SCREEN</button>
       </div>
     </div>
 
-    <img id="cardFull" alt="Premier Brantley interview moves to tomorrow, Monday, December 7, 2026 at 7:00 PM" src="img/premier-brantley-schedule-card.png">
-    <div class="bug"><span class="dot"></span> LIVE</div>
-    <div class="bugsub" id="bugSub">IN THE CHAIR</div>
-    <div class="brandbug"><div class="bseal">TCL</div><div class="btxt"><b>CARIBBEAN LEDGER TV</b><span>THE CARIBBEAN LEDGER</span></div></div>
-    <div class="crumb" id="crumb"></div>
+    <aside class="tvsched">
+      <div class="sched-h"><span>TV Schedule</span><span class="pill">CARIBBEAN BTV+</span></div>
+      <div id="schedule"></div>
+      <a class="full-sched" href="#schedule">Full schedule &rarr;</a>
+    </aside>
+  </section>
 
-    <div class="lower" id="lower">
-      <div class="lt-band">
-        <div class="lt-topic" id="ltTopic">CARIBBEAN MARKETS</div>
-        <div class="lt-name" id="ltName">Ledger TV</div>
-        <div class="lt-sub" id="ltSub">The business and policy channel for the Caribbean.</div>
-        <div class="lt-credit" id="ltCredit"></div>
-      </div>
+  <section class="tvstream">
+    <div class="s-h"><span>Streaming Now</span><a href="/markets-data/">Explore more &rarr;</a></div>
+    <div class="s-row">
+      <button class="tile" id="tileLive" type="button">
+        <span class="live">&#9679; Live</span>
+        <span class="t-name">Ledger TV</span>
+        <span class="t-sub">Every island. One Caribbean.</span>
+      </button>
+      <button class="tile" id="tileChair" type="button">
+        <span class="t-name">In The Chair</span>
+        <span class="t-sub">Premier Brantley on the Destiny Project</span>
+      </button>
+      <a class="tile" href="/markets-data/">
+        <span class="t-name">Markets Data</span>
+        <span class="t-sub">Exchanges, indices and currencies</span>
+      </a>
     </div>
+  </section>
 
-    <div class="bumper" id="bumper">
-      <div class="bump-inner">
-        <div class="sweep"></div>
-        <div class="bump-kicker">THE CARIBBEAN LEDGER</div>
-        <div class="bump-word" id="bumpWord">CARIBBEAN <b>MARKETS</b></div>
-        <div class="bump-rule"></div>
-      </div>
-    </div>
-
-    <button class="corner-snd" id="cornerSnd" aria-label="Sound on or off">🔊 SOUND ON</button>
-
-    <div class="controls show" id="controls">
-      <button class="ctrl big sound" id="muteBtn" aria-label="Sound on or off" title="Sound on or off (M)">🔊 SOUND ON</button>
-      <input type="range" id="vol" min="0" max="1" step="0.05" value="1" title="Volume" aria-label="Volume" style="width:96px;accent-color:#1b1a17">
-      <button class="ctrl" id="prevBtn" aria-label="Previous item">◀ PREV</button>
-      <button class="ctrl" id="nextBtn" aria-label="Next item">NEXT ▶</button>
-      <div class="cspacer"></div>
-      <div class="nowsrc" id="nowSrc">SOURCE: Ledger graphics</div>
-      <button class="ctrl" id="shareBtn" title="Copy a link to this channel">🔗 SHARE</button>
-      <button class="ctrl big" id="fsBtn" title="Fill your screen (F)">⛶ FULL SCREEN</button>
-      <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    </div>
-
-    <div class="ticker">
-      <div class="tk-label">LEDGER TAPE</div>
-      <div class="tk-track"><div class="tk-move" id="tape"></div></div>
-    </div>
-
-    <div class="soundnote" id="soundNote">
-      <button class="sn-btn" id="soundBtn">🔊 TURN SOUND ON</button>
-      <div class="sn-txt">Your browser started the channel muted. Click to hear it.</div>
-      <div style="margin-top:14px"><button class="sn-btn" id="snFull" style="background:#fbf6e9;color:#1b1a17;border:1px solid #8a8270">⛶ WATCH FULL SCREEN</button></div>
-    </div>
-  </div>
-
-  <aside>
-    <div class="howto"><b>HOW TO WATCH</b>Press <b style="display:inline;font-family:inherit;letter-spacing:0;font-size:13px">SOUND</b> to hear the channel. Press <b style="display:inline;font-family:inherit;letter-spacing:0;font-size:13px">FULL SCREEN</b> to fill your screen. Press <b style="display:inline;font-family:inherit;letter-spacing:0;font-size:13px">SHARE</b> to copy a link you can send to a friend.</div>
-    <div class="rail-h">COMING UP</div>
-    <div id="schedule"></div>
-    <div class="rail-note">
-      <b>Sourcing.</b> Footage loads from cleared lanes only: official government and CARICOM feeds, UN Web TV, Creative Commons licensed video, licensed newswire, and Ledger-produced segments. Self-hosted clips play with no call to YouTube.
-    </div>
-  </aside>
-</div>
+  <div class="ticker"><div class="tk-label">LEDGER TAPE</div><div class="tk-track"><div class="tk-move" id="tape"></div></div></div>
+</main>
 
 <script>
 /* ---------------- PLAYLIST ----------------
@@ -507,6 +540,37 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='f'||e.key==='F'){ toggleFull(); }
   else if(e.key===' '){ e.preventDefault(); if(vid.paused) vid.play().catch(()=>{}); else vid.pause(); }
 });
+
+/* ---- Caribbean market strip (daily snapshot, filled in by build.py) ---- */
+window.MARKET_DATA = {"drawn":"2026-12-09T17:00:00-04:00","global":[{"key":"dow_jones","label":"Dow Jones Industrial Average","market":"United States","category":"equity_index","value":50738.8,"change_pct":0.63,"change_abs":318.19,"unit":"index","as_of":"2026-12-08","source":"ceoeconomy.com NYSE market close report (corroborated across US recaps)","status":"confirmed","note":"Completed Tuesday December 8 session, carried; the US December 9 session was still open at the draw. Close 50,738.80, up 318.19 points (+0.63%)."},{"key":"sp_500","label":"S&P 500","market":"United States","category":"equity_index","value":7257.08,"change_pct":0.48,"change_abs":34.54,"unit":"index","as_of":"2026-12-08","source":"ceoeconomy.com NYSE market close report","status":"confirmed","note":"Completed Tuesday December 8 session, carried. Close 7,257.08, up 34.54 points (+0.48%), previous close 7,222.54. US December 9 session still open at the draw."},{"key":"nasdaq_composite","label":"Nasdaq Composite","market":"United States","category":"equity_index","value":24026.11,"change_pct":0.84,"change_abs":200.07,"unit":"index","as_of":"2026-12-08","source":"ceoeconomy.com NYSE market close report","status":"confirmed","note":"Completed Tuesday December 8 session, carried. Close 24,026.11, up 200.07 points (+0.84%), previous close 23,826.04. US December 9 session still open at the draw."},{"key":"ftse_100","label":"FTSE 100","market":"United Kingdom","category":"equity_index","value":10951.74,"change_pct":-0.23,"change_abs":-25.19,"unit":"index","as_of":"2026-12-08","source":"britbrief.co.uk / Euronext London close report","status":"confirmed","note":"Completed Tuesday December 8 close 10,951.74, down 25.19 points (-0.23%). December 9 traded near record territory (around 10,974 intraday, touching 11,020) but no completed December 9 London close was reached, so the December 8 close is carried and held off the moving tape."},{"key":"nikkei_225","label":"Nikkei 225","market":"Japan","category":"equity_index","value":59354.99,"change_pct":-1.1,"change_abs":-657.34,"unit":"index","as_of":"2026-12-09","source":"ad-hoc-news.de (market report)","status":"confirmed","note":"Completed Wednesday December 9 session; close 59,354.99, down 657.34 points (-1.10%), previous close 60,012.33, on chip-share weakness ahead of the Fed."},{"key":"hang_seng","label":"Hang Seng","market":"Hong Kong","category":"equity_index","value":22443.29,"change_pct":-0.49,"change_abs":-109.49,"unit":"index","as_of":"2026-12-09","source":"ad-hoc-news.de (market report)","status":"confirmed","note":"Completed Wednesday December 9 session; close 22,443.29, down 109.49 points (-0.49%), previous close 22,552.78, on tech and property weakness."},{"key":"shanghai_composite","label":"Shanghai Composite","market":"China","category":"equity_index","value":3635.07,"change_pct":-0.12,"change_abs":-4.52,"unit":"index","as_of":"2026-12-09","source":"ad-hoc-news.de (market report)","status":"confirmed","note":"Completed Wednesday December 9 session; close 3,635.07, down 4.52 points (-0.12%), previous close 3,639.59, as inflation data cooled."},{"key":"bse_sensex","label":"BSE Sensex","market":"India","category":"equity_index","value":84512.45,"change_pct":0.13,"change_abs":105.51,"unit":"index","as_of":"2026-12-09","source":"upstox.com (India market wrap)","status":"confirmed","note":"Completed Wednesday December 9 session; close 84,512.45, up 105.51 points (+0.13%), implied previous close about 84,406.94, a choppy session ahead of the Fed."},{"key":"ftse_jse_all_share","label":"FTSE/JSE All Share","market":"South Africa","category":"equity_index","value":110493.49,"change_pct":0.3,"change_abs":330.49,"unit":"index","as_of":"2026-12-09","source":"mansamarkets.com (aggregator)","status":"confirmed_aggregator","note":"Completed Wednesday December 9 session; J203 close 110,493.49, up 0.30%. Point change +330.49 derived from the reported level and percent; source gave level and percent only."},{"key":"ngx_all_share","label":"NGX All-Share","market":"Nigeria","category":"equity_index","value":232861.31,"change_pct":-1.06,"change_abs":-2486.18,"unit":"index","as_of":"2026-12-09","source":"mansamarkets.com (aggregator)","status":"confirmed_aggregator","note":"Completed Wednesday December 9 session; All-Share Index close 232,861.31, down 1.06%, a continued profit-taking slide. Point change -2,486.18 derived from the prior confirmed December 8 close of 235,347.49."},{"key":"egx_30","label":"EGX 30","market":"Egypt","category":"equity_index","value":51230.14,"change_pct":-0.19,"change_abs":-95.17,"unit":"index","as_of":"2026-12-08","source":"Amwal Al Ghad (Egyptian market report)","status":"confirmed","note":"EGX trades Sunday to Thursday, so December 9 was a session, but no reliable fresh December 9 close was reached: the aggregator's December 9 summary body duplicated the December 8 value (51,230.1). The confirmed December 8 close (51,230.14, -0.19%, -95.17) is carried and held off the moving tape."},{"key":"nse_20","label":"NSE 20","market":"Kenya","category":"equity_index","value":4078.02,"change_pct":0.34,"change_abs":13.69,"unit":"index","as_of":"2026-12-04","source":"Trading Economics (aggregator)","status":"confirmed_aggregator","note":"December 9 session not reached fresh this run (no reachable dated NSE 20 close; the aggregator page carried NASI only, to December 8); last confirmed December 4 session carried and held off the moving tape."}],"carib":[{"key":"jse_main_index","label":"JSE Main Index","market":"Jamaica","category":"equity_index","value":399796.06,"change_pct":0.93,"change_abs":3685.18,"unit":"index","as_of":"2026-12-08","source":"Trading Economics (aggregator CFD tracking the JSE Main Index)","status":"confirmed_aggregator","note":"TE Jamaica page answered fresh and posted a completed December 8 session 399,796.06, up 3,685.18 points (+0.93%), previous close 396,110.88, back near but below 400,000. Carried as the latest posted close; no December 9 session posted at the Wednesday draw. Aggregator reading, not an official exchange close."},{"key":"ttse_composite_index","label":"TTSE Composite Index","market":"Trinidad and Tobago","category":"equity_index","value":1018.2,"change_pct":null,"change_abs":null,"unit":"index","as_of":"2026-09-30","source":"Central Bank of Trinidad and Tobago, Capital Market Monthly","status":"confirmed","note":"Monthly figure, no daily change; no daily TTSE print reached. Static, off the tape."},{"key":"usd_jmd","label":"USD/JMD","market":"Jamaica","category":"fx_reference","value":158.561,"change_pct":-0.03,"change_abs":-0.049,"unit":"JMD per USD","as_of":"2026-12-09","source":"Trading Economics (aggregator spot)","status":"confirmed_aggregator","note":"Fresh completed December 9 session 158.5610, down 0.03% (-0.0490), previous 158.6100; first same-day session from the page in several runs. Aggregator spot, not the official Bank of Jamaica weighted-average selling rate."},{"key":"usd_ttd","label":"USD/TTD","market":"Trinidad and Tobago","category":"fx_reference","value":6.7792,"change_pct":0,"change_abs":0.00011,"unit":"TTD per USD","as_of":"2026-12-09","source":"fxfeed.io (aggregator market reference)","status":"confirmed_aggregator","note":"Completed Wednesday December 9 reading 6.77915784 (6.7792), marginally above 6.77904528 on December 8 per the source daily table, essentially flat (about +0.00%). Weekend non-session rows not used. Not the official Central Bank of Trinidad and Tobago reference rate. Flat, off the tape."},{"key":"eccb_xcd_usd_peg","label":"EC$/USD peg","market":"Eastern Caribbean","category":"fx_peg","value":2.7,"change_pct":0,"change_abs":0,"unit":"XCD per USD","as_of":"Standing","source":"Eastern Caribbean Central Bank","status":"confirmed_standing","note":"Fixed peg. Static, off the tape."},{"key":"usd_bbd_peg","label":"USD/BBD peg","market":"Barbados","category":"fx_peg","value":2,"change_pct":0,"change_abs":0,"unit":"BBD per USD","as_of":"Standing","source":"Central Bank of Barbados","status":"confirmed_standing","note":"Fixed peg. Static, off the tape."},{"key":"usd_bsd_peg","label":"USD/BSD peg","market":"Bahamas","category":"fx_peg","value":1,"change_pct":0,"change_abs":0,"unit":"BSD per USD","as_of":"Standing","source":"Central Bank of The Bahamas","status":"confirmed_standing","note":"Fixed peg. Static, off the tape."},{"key":"boj_policy_rate","label":"BOJ policy rate","market":"Jamaica","category":"policy_rate","value":6.5,"change_pct":0,"change_abs":0,"unit":"%","as_of":"2026-11-18","source":"Bank of Jamaica","status":"confirmed_standing","note":"Holds at 6.50% after the November 18, 2026 increase of 50 bps; 11-year high; next scheduled decision December 18, 2026. Static, off the tape."},{"key":"cbtt_repo_rate","label":"CBTT repo rate","market":"Trinidad and Tobago","category":"policy_rate","value":3.5,"change_pct":0,"change_abs":0,"unit":"%","as_of":"2026-06-26","source":"Central Bank of Trinidad and Tobago","status":"confirmed_standing","note":"Last confirmed decision. Static, off the tape."},{"key":"cbob_discount_rate","label":"Central Bank of The Bahamas discount rate","market":"Bahamas","category":"policy_rate","value":4,"change_pct":0,"change_abs":0,"unit":"%","as_of":"2026-02-01","source":"Central Bank of The Bahamas","status":"confirmed_standing","note":"Standing policy rate. Static, off the tape."},{"key":"cbb_bank_rate","label":"Central Bank of Barbados Bank Rate","market":"Barbados","category":"policy_rate","value":2,"change_pct":0,"change_abs":0,"unit":"%","as_of":"2026-08-01","source":"Central Bank of Barbados","status":"confirmed_standing","note":"Standing policy rate. Static, off the tape."},{"key":"bsx_index","label":"BSX Index","market":"Bermuda","category":"equity_index","value":3451.13,"change_pct":0,"change_abs":0,"unit":"index","as_of":"2026-12-04","source":"Trading Economics (aggregator tracking the BSX Index)","status":"confirmed_aggregator","note":"TE Bermuda page not reached this run; last confirmed completed session December 4 at 3,451.13, flat. Carried, off the tape."},{"key":"bisx_all_share_index","label":"BISX All Share Index","market":"Bahamas","category":"equity_index","value":3373.79,"change_pct":-0.08,"change_abs":-2.58,"unit":"index","as_of":"2026-12-08","source":"Bahamas International Securities Exchange (primary)","status":"confirmed","note":"Primary print: the index-information page read fresh December 9 09:03 AM shows the All Share Index at 3,373.79, the completed December 8 close carried into the December 9 open, down about 0.08% (-2.58) from the December 7 close 3,376.37. The December 9 session had not completed at the draw. Essentially flat, off the tape."}],"jse":[{"d":"2026-09-25","v":370983.97},{"d":"2026-10-26","v":383393},{"d":"2026-10-28","v":382879.56},{"d":"2026-10-29","v":384404.53},{"d":"2026-10-30","v":385199.03},{"d":"2026-11-05","v":386800.12},{"d":"2026-11-06","v":387081.2},{"d":"2026-11-09","v":385479.62},{"d":"2026-11-11","v":387663.94},{"d":"2026-11-13","v":387955.94},{"d":"2026-11-17","v":398111.1},{"d":"2026-11-19","v":397319.44},{"d":"2026-11-20","v":401631.06},{"d":"2026-11-23","v":405260.34},{"d":"2026-11-24","v":398956.88},{"d":"2026-11-25","v":401239.8},{"d":"2026-11-26","v":399424},{"d":"2026-11-27","v":397069.72},{"d":"2026-11-30","v":397825.34},{"d":"2026-12-01","v":395237.06},{"d":"2026-12-03","v":397703.72},{"d":"2026-12-04","v":396193.7},{"d":"2026-12-08","v":399796.06}]};
+(function(){
+  const mkt=document.getElementById('mkt'), row=document.getElementById('mktRow'), asOf=document.getElementById('mktAsOf');
+  const fmt=v=>(typeof v==='number')?v.toLocaleString('en-US',{maximumFractionDigits:2}):(v||'');
+  function renderMkt(){
+    const D=window.MARKET_DATA;
+    if(!D){ mkt.classList.add('off'); return; }
+    const pick=[...(D.global||[]).slice(0,3),...(D.carib||[]).slice(0,3)].filter(x=>x && x.label);
+    if(!pick.length){ mkt.classList.add('off'); return; }
+    row.innerHTML=pick.map(x=>{
+      const c=Number(x.change_pct)||0, up=c>=0;
+      return `<div class="mk"><b>${x.label}</b><span>${fmt(x.value)}</span><i class="${up?'up':'dn'}">${up?'▲':'▼'} ${Math.abs(c).toFixed(2)}%</i></div>`;
+    }).join('');
+    const d=(D.drawn||'').slice(0,10);
+    asOf.textContent=d?('· DAILY SNAPSHOT '+d):'· DAILY SNAPSHOT';
+    row.classList.remove('rolling'); void row.offsetWidth; row.classList.add('rolling');
+  }
+  function updateMkt(){
+    const p=(typeof LIST!=='undefined' && LIST && LIST[idx]) || null;
+    const interview=!!p && /brantley|in the chair|interview/i.test([p.name,p.topic,p.seg].join(' '));
+    if(interview || !window.MARKET_DATA){ mkt.classList.add('off'); return; }
+    mkt.classList.remove('off'); renderMkt();
+  }
+  const __start=startItem;
+  startItem=function(){ __start(); updateMkt(); };
+  document.getElementById('tileLive').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+  document.getElementById('tileChair').onclick=()=>{ window.location.search='?show=brantley'; };
+  updateMkt();
+})();
 </script>
 <style id="ct-top-css">#ct-top{position:fixed;left:22px;bottom:26px;width:48px;height:48px;border-radius:50%;border:1px solid #B89849;background:#1b1a17;color:#FBF6E9;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s;z-index:9000}#ct-top.ct-on{opacity:1;visibility:visible;transform:none}#ct-top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#ct-top:focus-visible{outline:3px solid #B89849;outline-offset:2px}@media(max-width:640px){#ct-top{left:14px;bottom:18px;width:44px;height:44px}}</style><button id="ct-top" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14l8-8 8 8"/></svg></button><script>(function(){var b=document.getElementById('ct-top');if(!b)return;function u(){var y=window.pageYOffset||document.documentElement.scrollTop||0;b.classList.toggle('ct-on',y>400);}window.addEventListener('scroll',u,{passive:true});b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});u();})();</script></body>
 </html>
