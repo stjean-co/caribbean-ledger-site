@@ -1,1123 +1,145 @@
 {
- "asof": "December 13, 2026",
+ "asof": "December 14, 2026",
  "scores": [
   {
-   "sport": "Cricket",
-   "comp": "Pakistan Women tour of the West Indies, 3rd T20I (series decider)",
-   "main": "West Indies Women vs Pakistan Women",
-   "note": "Series level 1-1; the winner takes the series. Windsor Park, Roseau, Dominica.",
-   "date": "Dec 13, 2026",
-   "team": "Global",
+   "sport": "Schoolboy football",
+   "comp": "Schoolboy football, Olivier Shield (all-island final)",
+   "main": "St. Andrew Technical (Manning Cup champions) v Glenmuir High (daCosta Cup champions)",
+   "note": "Inter-Secondary Schools Sports Association (ISSA)",
    "cls": "next",
    "status": "Upcoming",
-   "rows": [
-    [
-     "West Indies Women",
-     "",
-     "WIW"
-    ],
-    [
-     "Pakistan Women",
-     "",
-     "PW"
-    ]
-   ],
-   "winIdx": -1,
-   "g": {
-    "st": "Upcoming",
-    "when": "Dec 13",
-    "t": [
-     {
-      "n": "West Indies Women",
-      "ab": "WIW",
-      "code": "",
-      "s": "",
-      "w": null
-     },
-     {
-      "n": "Pakistan Women",
-      "ab": "PW",
-      "code": "",
-      "s": "",
-      "w": null
-     }
-    ]
-   }
-  },
-  {
-   "sport": "Football (ISSA schoolboy)",
-   "comp": "Olivier Shield (all-island final)",
-   "main": "Glenmuir High vs Corporate Area champion",
-   "note": "Rural daCosta Cup champion Glenmuir High, Jamaica. Opponent is the Manning Cup champion, to be decided.",
-   "date": "Dec 16, 2026",
-   "team": "Global",
-   "cls": "next",
-   "status": "Upcoming",
-   "rows": [
-    [
-     "Glenmuir High",
-     "",
-     "GLN"
-    ],
-    [
-     "Manning Cup champion (TBD)",
-     "",
-     "TBD"
-    ]
-   ],
-   "winIdx": -1,
-   "g": {
-    "st": "Upcoming",
-    "when": "Dec 16",
-    "t": [
-     {
-      "n": "Glenmuir High",
-      "ab": "GLN",
-      "code": "",
-      "s": "",
-      "w": null
-     },
-     {
-      "n": "Manning Cup champion (TBD)",
-      "ab": "TBD",
-      "code": "",
-      "s": "",
-      "w": null
-     }
-    ]
-   }
-  },
-  {
-   "sport": "Football (ISSA schoolboy)",
-   "comp": "Manning Cup final",
-   "main": "STATHS vs Eltham High",
-   "note": "Result to be confirmed. National Stadium, Kingston.",
-   "date": "Dec 12, 2026",
-   "team": "Global",
-   "cls": "next",
-   "status": "Upcoming",
-   "rows": [
-    [
-     "St. Andrew Technical (STATHS)",
-     "",
-     "STA"
-    ],
-    [
-     "Eltham High",
-     "",
-     "ELT"
-    ]
-   ],
-   "winIdx": -1,
-   "g": {
-    "st": "Upcoming",
-    "when": "Dec 12",
-    "t": [
-     {
-      "n": "St. Andrew Technical (STATHS)",
-      "ab": "STA",
-      "code": "",
-      "s": "",
-      "w": null
-     },
-     {
-      "n": "Eltham High",
-      "ab": "ELT",
-      "code": "",
-      "s": "",
-      "w": null
-     }
-    ]
-   }
+   "date": "December 16, 2026",
+   "team": "Caribbean"
   },
   {
    "sport": "Cricket",
-   "comp": "Pakistan Women tour of the West Indies, 2nd T20I",
-   "main": "Pakistan Women vs West Indies Women",
-   "note": "Pakistan won by 3 runs. Series levelled 1-1. Roseau, Dominica.",
-   "date": "Dec 11, 2026",
-   "team": "Global",
-   "cls": "win",
-   "status": "Final",
-   "rows": [
-    [
-     "Pakistan Women",
-     "176/8",
-     "PW"
-    ],
-    [
-     "West Indies Women",
-     "173",
-     "WIW"
-    ]
-   ],
-   "winIdx": 0,
-   "g": {
-    "st": "Final",
-    "when": "Dec 11",
-    "t": [
-     {
-      "n": "Pakistan Women",
-      "ab": "PW",
-      "code": "",
-      "s": "176/8",
-      "w": 1
-     },
-     {
-      "n": "West Indies Women",
-      "ab": "WIW",
-      "code": "",
-      "s": "173",
-      "w": 0
-     }
-    ]
-   }
+   "comp": "Cricket, West Indies Women v Pakistan, 3rd T20I (series decider)",
+   "main": "Windsor Park, Roseau, Dominica. Series level 1-1.",
+   "note": "Cricket West Indies",
+   "cls": "next",
+   "status": "Upcoming",
+   "date": "December 13, 2026",
+   "team": "Caribbean"
   },
   {
-   "sport": "Football (ISSA schoolboy)",
-   "comp": "daCosta Cup final",
-   "main": "Glenmuir High vs Lacovia High",
-   "note": "Glenmuir win the daCosta Cup. STETHS Sports Complex, St. Elizabeth, Jamaica.",
-   "date": "Dec 11, 2026",
-   "team": "Global",
-   "cls": "win",
+   "sport": "NFL",
+   "comp": "NFL, Week 14",
+   "main": "Pittsburgh Steelers at Jacksonville Jaguars",
+   "note": "National Football League",
+   "cls": "next",
+   "status": "Upcoming",
+   "date": "December 14, 2026",
+   "team": "Global"
+  },
+  {
+   "sport": "Schoolboy football",
+   "comp": "Schoolboy football, Manning Cup final",
+   "main": "St. Andrew Technical (STATHS) 3, Eltham High 2 (National Stadium, Kingston). STATHS first title since 1987.",
+   "note": "The Caribbean Ledger (Ledger confirmed)",
+   "cls": "result",
    "status": "Final",
-   "rows": [
-    [
-     "Glenmuir High",
-     "2",
-     "GLN"
-    ],
-    [
-     "Lacovia High",
-     "0",
-     "LAC"
-    ]
-   ],
-   "winIdx": 0,
-   "g": {
-    "st": "Final",
-    "when": "Dec 11",
-    "t": [
-     {
-      "n": "Glenmuir High",
-      "ab": "GLN",
-      "code": "",
-      "s": "2",
-      "w": 1
-     },
-     {
-      "n": "Lacovia High",
-      "ab": "LAC",
-      "code": "",
-      "s": "0",
-      "w": 0
-     }
-    ]
-   }
+   "date": "December 12, 2026",
+   "team": "Caribbean"
+  },
+  {
+   "sport": "Schoolboy football",
+   "comp": "Schoolboy football, daCosta Cup final",
+   "main": "Glenmuir High 2, Lacovia High 0 (STETHS Sports Complex, St. Elizabeth).",
+   "note": "The Caribbean Ledger (Ledger confirmed)",
+   "cls": "result",
+   "status": "Final",
+   "date": "December 11, 2026",
+   "team": "Caribbean"
   },
   {
    "sport": "Cricket",
-   "comp": "Pakistan Women tour of the West Indies, 1st T20I",
-   "main": "West Indies Women vs Pakistan Women",
-   "note": "West Indies won by 6 wickets. Roseau, Dominica.",
-   "date": "Dec 9, 2026",
-   "team": "Global",
-   "cls": "win",
+   "comp": "Cricket, West Indies Women v Pakistan, 2nd T20I",
+   "main": "Pakistan 176/8; West Indies 173. Pakistan won by 3 runs. Series level 1-1. (Windsor Park, Dominica.)",
+   "note": "Cricket West Indies",
+   "cls": "result",
    "status": "Final",
-   "rows": [
-    [
-     "West Indies Women",
-     "136/4",
-     "WIW"
-    ],
-    [
-     "Pakistan Women",
-     "135/7",
-     "PW"
-    ]
-   ],
-   "winIdx": 0,
-   "g": {
-    "st": "Final",
-    "when": "Dec 9",
-    "t": [
-     {
-      "n": "West Indies Women",
-      "ab": "WIW",
-      "code": "",
-      "s": "136/4",
-      "w": 1
-     },
-     {
-      "n": "Pakistan Women",
-      "ab": "PW",
-      "code": "",
-      "s": "135/7",
-      "w": 0
-     }
-    ]
-   }
+   "date": "December 10, 2026",
+   "team": "Caribbean"
+  },
+  {
+   "sport": "Cricket",
+   "comp": "Cricket, West Indies Women v Pakistan, 1st T20I",
+   "main": "Pakistan 135/7; West Indies 136/4. West Indies won by 6 wickets. Jahzara Claxton 64. (Windsor Park, Dominica.)",
+   "note": "Cricket West Indies",
+   "cls": "result",
+   "status": "Final",
+   "date": "December 8, 2026",
+   "team": "Caribbean"
+  },
+  {
+   "sport": "Netball",
+   "comp": "Netball, Horizon Series",
+   "main": "Jamaica Sunshine Girls 44, England 39 (National Indoor Sports Centre, Kingston). Jamaica took the series 3-1 and the Rhone-Hornsby Trophy.",
+   "note": "Netball Jamaica",
+   "cls": "result",
+   "status": "Final",
+   "date": "December 7, 2026",
+   "team": "Caribbean"
+  },
+  {
+   "sport": "Football",
+   "comp": "Football, Jamaica Premier League (rescheduled)",
+   "main": "Portmore United 2, Mount Pleasant FA 1 (St. Ann).",
+   "note": "Jamaica Premier League",
+   "cls": "result",
+   "status": "Final",
+   "date": "December 9, 2026",
+   "team": "Caribbean"
   },
   {
    "sport": "NFL",
-   "comp": "Week 14",
-   "main": "Minnesota Vikings vs New England Patriots",
-   "note": "Final score.",
-   "date": "Dec 10, 2026",
-   "team": "Global",
-   "cls": "win",
+   "comp": "NFL, Week 14 (Thursday)",
+   "main": "Minnesota Vikings 10, New England Patriots 9.",
+   "note": "National Football League",
+   "cls": "result",
    "status": "Final",
-   "rows": [
-    [
-     "Minnesota Vikings",
-     "10",
-     "MIN"
-    ],
-    [
-     "New England Patriots",
-     "9",
-     "NE"
-    ]
-   ],
-   "winIdx": 0,
-   "g": {
-    "st": "Final",
-    "when": "Dec 10",
-    "t": [
-     {
-      "n": "Minnesota Vikings",
-      "ab": "MIN",
-      "code": "",
-      "s": "10",
-      "w": 1
-     },
-     {
-      "n": "New England Patriots",
-      "ab": "NE",
-      "code": "",
-      "s": "9",
-      "w": 0
-     }
-    ]
-   }
+   "date": "December 10, 2026",
+   "team": "Global"
+  },
+  {
+   "sport": "NFL",
+   "comp": "NFL, Week 13 (Monday)",
+   "main": "Seattle Seahawks 36, Dallas Cowboys 10.",
+   "note": "National Football League",
+   "cls": "result",
+   "status": "Final",
+   "date": "December 7, 2026",
+   "team": "Global"
   },
   {
    "sport": "NBA",
-   "comp": "Regular season",
-   "main": "Oklahoma City Thunder vs Phoenix Suns",
-   "note": "Final score.",
-   "date": "Dec 10, 2026",
-   "team": "Global",
-   "cls": "win",
+   "comp": "NBA",
+   "main": "Golden State Warriors 116, Cleveland Cavaliers 106; Miami Heat 104, New York Knicks 98; Denver Nuggets 137, Utah Jazz 123; Memphis Grizzlies 136, Milwaukee Bucks 103.",
+   "note": "National Basketball Association",
+   "cls": "result",
    "status": "Final",
-   "rows": [
-    [
-     "Oklahoma City Thunder",
-     "123",
-     "OKC"
-    ],
-    [
-     "Phoenix Suns",
-     "104",
-     "PHX"
-    ]
-   ],
-   "winIdx": 0,
-   "g": {
-    "st": "Final",
-    "when": "Dec 10",
-    "t": [
-     {
-      "n": "Oklahoma City Thunder",
-      "ab": "OKC",
-      "code": "",
-      "s": "123",
-      "w": 1
-     },
-     {
-      "n": "Phoenix Suns",
-      "ab": "PHX",
-      "code": "",
-      "s": "104",
-      "w": 0
-     }
-    ]
-   }
-  },
-  {
-   "sport": "NBA",
-   "comp": "Regular season",
-   "main": "Golden State Warriors vs Denver Nuggets",
-   "note": "Final score.",
-   "date": "Dec 10, 2026",
-   "team": "Global",
-   "cls": "win",
-   "status": "Final",
-   "rows": [
-    [
-     "Golden State Warriors",
-     "142",
-     "GSW"
-    ],
-    [
-     "Denver Nuggets",
-     "117",
-     "DEN"
-    ]
-   ],
-   "winIdx": 0,
-   "g": {
-    "st": "Final",
-    "when": "Dec 10",
-    "t": [
-     {
-      "n": "Golden State Warriors",
-      "ab": "GSW",
-      "code": "",
-      "s": "142",
-      "w": 1
-     },
-     {
-      "n": "Denver Nuggets",
-      "ab": "DEN",
-      "code": "",
-      "s": "117",
-      "w": 0
-     }
-    ]
-   }
-  },
-  {
-   "sport": "NBA",
-   "comp": "Regular season",
-   "main": "New York Knicks vs Charlotte Hornets",
-   "note": "Final score.",
-   "date": "Dec 10, 2026",
-   "team": "Global",
-   "cls": "win",
-   "status": "Final",
-   "rows": [
-    [
-     "New York Knicks",
-     "114",
-     "NYK"
-    ],
-    [
-     "Charlotte Hornets",
-     "103",
-     "CHA"
-    ]
-   ],
-   "winIdx": 0,
-   "g": {
-    "st": "Final",
-    "when": "Dec 10",
-    "t": [
-     {
-      "n": "New York Knicks",
-      "ab": "NYK",
-      "code": "",
-      "s": "114",
-      "w": 1
-     },
-     {
-      "n": "Charlotte Hornets",
-      "ab": "CHA",
-      "code": "",
-      "s": "103",
-      "w": 0
-     }
-    ]
-   }
-  },
-  {
-   "sport": "NBA",
-   "comp": "Regular season",
-   "main": "Utah Jazz vs Los Angeles Lakers",
-   "note": "Final score.",
-   "date": "Dec 10, 2026",
-   "team": "Global",
-   "cls": "win",
-   "status": "Final",
-   "rows": [
-    [
-     "Utah Jazz",
-     "120",
-     "UTA"
-    ],
-    [
-     "Los Angeles Lakers",
-     "119",
-     "LAL"
-    ]
-   ],
-   "winIdx": 0,
-   "g": {
-    "st": "Final",
-    "when": "Dec 10",
-    "t": [
-     {
-      "n": "Utah Jazz",
-      "ab": "UTA",
-      "code": "",
-      "s": "120",
-      "w": 1
-     },
-     {
-      "n": "Los Angeles Lakers",
-      "ab": "LAL",
-      "code": "",
-      "s": "119",
-      "w": 0
-     }
-    ]
-   }
+   "date": "December 12, 2026",
+   "team": "Global"
   },
   {
    "sport": "NHL",
-   "comp": "Regular season",
-   "main": "Florida Panthers vs Pittsburgh Penguins",
-   "note": "Final score.",
-   "date": "Dec 10, 2026",
-   "team": "Global",
-   "cls": "win",
+   "comp": "NHL",
+   "main": "New Jersey Devils 5, Boston Bruins 3; Montreal Canadiens 5, Columbus Blue Jackets 2; Washington Capitals 2, Colorado Avalanche 0; Toronto Maple Leafs 4, Vegas Golden Knights 3 (OT).",
+   "note": "National Hockey League",
+   "cls": "result",
    "status": "Final",
-   "rows": [
-    [
-     "Florida Panthers",
-     "2",
-     "FLA"
-    ],
-    [
-     "Pittsburgh Penguins",
-     "0",
-     "PIT"
-    ]
-   ],
-   "winIdx": 0,
-   "g": {
-    "st": "Final",
-    "when": "Dec 10",
-    "t": [
-     {
-      "n": "Florida Panthers",
-      "ab": "FLA",
-      "code": "",
-      "s": "2",
-      "w": 1
-     },
-     {
-      "n": "Pittsburgh Penguins",
-      "ab": "PIT",
-      "code": "",
-      "s": "0",
-      "w": 0
-     }
-    ]
-   }
-  },
-  {
-   "sport": "NHL",
-   "comp": "Regular season",
-   "main": "Edmonton Oilers vs Buffalo Sabres",
-   "note": "Final score.",
-   "date": "Dec 10, 2026",
-   "team": "Global",
-   "cls": "win",
-   "status": "Final",
-   "rows": [
-    [
-     "Edmonton Oilers",
-     "3",
-     "EDM"
-    ],
-    [
-     "Buffalo Sabres",
-     "1",
-     "BUF"
-    ]
-   ],
-   "winIdx": 0,
-   "g": {
-    "st": "Final",
-    "when": "Dec 10",
-    "t": [
-     {
-      "n": "Edmonton Oilers",
-      "ab": "EDM",
-      "code": "",
-      "s": "3",
-      "w": 1
-     },
-     {
-      "n": "Buffalo Sabres",
-      "ab": "BUF",
-      "code": "",
-      "s": "1",
-      "w": 0
-     }
-    ]
-   }
-  },
-  {
-   "sport": "NHL",
-   "comp": "Regular season",
-   "main": "Boston Bruins vs Tampa Bay Lightning",
-   "note": "Final score.",
-   "date": "Dec 10, 2026",
-   "team": "Global",
-   "cls": "win",
-   "status": "Final",
-   "rows": [
-    [
-     "Boston Bruins",
-     "5",
-     "BOS"
-    ],
-    [
-     "Tampa Bay Lightning",
-     "1",
-     "TBL"
-    ]
-   ],
-   "winIdx": 0,
-   "g": {
-    "st": "Final",
-    "when": "Dec 10",
-    "t": [
-     {
-      "n": "Boston Bruins",
-      "ab": "BOS",
-      "code": "",
-      "s": "5",
-      "w": 1
-     },
-     {
-      "n": "Tampa Bay Lightning",
-      "ab": "TBL",
-      "code": "",
-      "s": "1",
-      "w": 0
-     }
-    ]
-   }
-  },
-  {
-   "sport": "NHL",
-   "comp": "Regular season",
-   "main": "Washington Capitals vs Seattle Kraken",
-   "note": "Final score.",
-   "date": "Dec 10, 2026",
-   "team": "Global",
-   "cls": "win",
-   "status": "Final",
-   "rows": [
-    [
-     "Washington Capitals",
-     "6",
-     "WSH"
-    ],
-    [
-     "Seattle Kraken",
-     "3",
-     "SEA"
-    ]
-   ],
-   "winIdx": 0,
-   "g": {
-    "st": "Final",
-    "when": "Dec 10",
-    "t": [
-     {
-      "n": "Washington Capitals",
-      "ab": "WSH",
-      "code": "",
-      "s": "6",
-      "w": 1
-     },
-     {
-      "n": "Seattle Kraken",
-      "ab": "SEA",
-      "code": "",
-      "s": "3",
-      "w": 0
-     }
-    ]
-   }
+   "date": "December 12, 2026",
+   "team": "Global"
   },
   {
    "sport": "English Premier League",
-   "comp": "Matchweek results",
-   "main": "Tottenham Hotspur vs Arsenal",
-   "note": "Final score.",
-   "date": "Dec 6, 2026",
-   "team": "Global",
-   "cls": "draw",
+   "comp": "English Premier League",
+   "main": "Manchester City 3, Chelsea 3; Newcastle United 3, Ipswich Town 0; Brentford 2, Fulham 0; Liverpool 0, Leeds United 0.",
+   "note": "Premier League",
+   "cls": "result",
    "status": "Final",
-   "rows": [
-    [
-     "Tottenham Hotspur",
-     "1",
-     "TOT"
-    ],
-    [
-     "Arsenal",
-     "1",
-     "ARS"
-    ]
-   ],
-   "winIdx": -1,
-   "g": {
-    "st": "Final",
-    "when": "Dec 6",
-    "t": [
-     {
-      "n": "Tottenham Hotspur",
-      "ab": "TOT",
-      "code": "",
-      "s": "1",
-      "w": null
-     },
-     {
-      "n": "Arsenal",
-      "ab": "ARS",
-      "code": "",
-      "s": "1",
-      "w": null
-     }
-    ]
-   }
-  },
-  {
-   "sport": "English Premier League",
-   "comp": "Matchweek results",
-   "main": "Sunderland vs Newcastle United",
-   "note": "Final score.",
-   "date": "Dec 6, 2026",
-   "team": "Global",
-   "cls": "win",
-   "status": "Final",
-   "rows": [
-    [
-     "Sunderland",
-     "1",
-     "SUN"
-    ],
-    [
-     "Newcastle United",
-     "0",
-     "NEW"
-    ]
-   ],
-   "winIdx": 0,
-   "g": {
-    "st": "Final",
-    "when": "Dec 6",
-    "t": [
-     {
-      "n": "Sunderland",
-      "ab": "SUN",
-      "code": "",
-      "s": "1",
-      "w": 1
-     },
-     {
-      "n": "Newcastle United",
-      "ab": "NEW",
-      "code": "",
-      "s": "0",
-      "w": 0
-     }
-    ]
-   }
-  },
-  {
-   "sport": "English Premier League",
-   "comp": "Matchweek results",
-   "main": "Everton vs Fulham",
-   "note": "Final score.",
-   "date": "Dec 6, 2026",
-   "team": "Global",
-   "cls": "draw",
-   "status": "Final",
-   "rows": [
-    [
-     "Everton",
-     "2",
-     "EVE"
-    ],
-    [
-     "Fulham",
-     "2",
-     "FUL"
-    ]
-   ],
-   "winIdx": -1,
-   "g": {
-    "st": "Final",
-    "when": "Dec 6",
-    "t": [
-     {
-      "n": "Everton",
-      "ab": "EVE",
-      "code": "",
-      "s": "2",
-      "w": null
-     },
-     {
-      "n": "Fulham",
-      "ab": "FUL",
-      "code": "",
-      "s": "2",
-      "w": null
-     }
-    ]
-   }
-  },
-  {
-   "sport": "NFL",
-   "comp": "Week 15",
-   "main": "Kansas City Chiefs vs Cincinnati Bengals",
-   "note": "Upcoming.",
-   "date": "Dec 13, 2026",
-   "team": "Global",
-   "cls": "next",
-   "status": "Upcoming",
-   "rows": [
-    [
-     "Kansas City Chiefs",
-     "",
-     "KC"
-    ],
-    [
-     "Cincinnati Bengals",
-     "",
-     "CIN"
-    ]
-   ],
-   "winIdx": -1,
-   "g": {
-    "st": "Upcoming",
-    "when": "Dec 13",
-    "t": [
-     {
-      "n": "Kansas City Chiefs",
-      "ab": "KC",
-      "code": "",
-      "s": "",
-      "w": null
-     },
-     {
-      "n": "Cincinnati Bengals",
-      "ab": "CIN",
-      "code": "",
-      "s": "",
-      "w": null
-     }
-    ]
-   }
-  },
-  {
-   "sport": "NFL",
-   "comp": "Week 15",
-   "main": "Buffalo Bills vs Green Bay Packers",
-   "note": "Upcoming.",
-   "date": "Dec 13, 2026",
-   "team": "Global",
-   "cls": "next",
-   "status": "Upcoming",
-   "rows": [
-    [
-     "Buffalo Bills",
-     "",
-     "BUF"
-    ],
-    [
-     "Green Bay Packers",
-     "",
-     "GB"
-    ]
-   ],
-   "winIdx": -1,
-   "g": {
-    "st": "Upcoming",
-    "when": "Dec 13",
-    "t": [
-     {
-      "n": "Buffalo Bills",
-      "ab": "BUF",
-      "code": "",
-      "s": "",
-      "w": null
-     },
-     {
-      "n": "Green Bay Packers",
-      "ab": "GB",
-      "code": "",
-      "s": "",
-      "w": null
-     }
-    ]
-   }
-  },
-  {
-   "sport": "NFL",
-   "comp": "Week 15",
-   "main": "Los Angeles Rams vs San Francisco 49ers",
-   "note": "Upcoming.",
-   "date": "Dec 13, 2026",
-   "team": "Global",
-   "cls": "next",
-   "status": "Upcoming",
-   "rows": [
-    [
-     "Los Angeles Rams",
-     "",
-     "LAR"
-    ],
-    [
-     "San Francisco 49ers",
-     "",
-     "SF"
-    ]
-   ],
-   "winIdx": -1,
-   "g": {
-    "st": "Upcoming",
-    "when": "Dec 13",
-    "t": [
-     {
-      "n": "Los Angeles Rams",
-      "ab": "LAR",
-      "code": "",
-      "s": "",
-      "w": null
-     },
-     {
-      "n": "San Francisco 49ers",
-      "ab": "SF",
-      "code": "",
-      "s": "",
-      "w": null
-     }
-    ]
-   }
-  },
-  {
-   "sport": "NFL",
-   "comp": "Week 15",
-   "main": "Pittsburgh Steelers vs Jacksonville Jaguars",
-   "note": "Upcoming.",
-   "date": "Dec 14, 2026",
-   "team": "Global",
-   "cls": "next",
-   "status": "Upcoming",
-   "rows": [
-    [
-     "Pittsburgh Steelers",
-     "",
-     "PIT"
-    ],
-    [
-     "Jacksonville Jaguars",
-     "",
-     "JAX"
-    ]
-   ],
-   "winIdx": -1,
-   "g": {
-    "st": "Upcoming",
-    "when": "Dec 14",
-    "t": [
-     {
-      "n": "Pittsburgh Steelers",
-      "ab": "PIT",
-      "code": "",
-      "s": "",
-      "w": null
-     },
-     {
-      "n": "Jacksonville Jaguars",
-      "ab": "JAX",
-      "code": "",
-      "s": "",
-      "w": null
-     }
-    ]
-   }
-  },
-  {
-   "sport": "NCAAF",
-   "comp": "College Football Playoff, first round",
-   "main": "Indiana vs BYU",
-   "note": "Upcoming.",
-   "date": "Dec 18, 2026",
-   "team": "Global",
-   "cls": "next",
-   "status": "Upcoming",
-   "rows": [
-    [
-     "Indiana",
-     "",
-     "IND"
-    ],
-    [
-     "BYU",
-     "",
-     "BYU"
-    ]
-   ],
-   "winIdx": -1,
-   "g": {
-    "st": "Upcoming",
-    "when": "Dec 18",
-    "t": [
-     {
-      "n": "Indiana",
-      "ab": "IND",
-      "code": "",
-      "s": "",
-      "w": null
-     },
-     {
-      "n": "BYU",
-      "ab": "BYU",
-      "code": "",
-      "s": "",
-      "w": null
-     }
-    ]
-   }
-  },
-  {
-   "sport": "NCAAF",
-   "comp": "College Football Playoff, first round",
-   "main": "Iowa vs Tennessee",
-   "note": "Upcoming.",
-   "date": "Dec 19, 2026",
-   "team": "Global",
-   "cls": "next",
-   "status": "Upcoming",
-   "rows": [
-    [
-     "Iowa",
-     "",
-     "IOW"
-    ],
-    [
-     "Tennessee",
-     "",
-     "TENN"
-    ]
-   ],
-   "winIdx": -1,
-   "g": {
-    "st": "Upcoming",
-    "when": "Dec 19",
-    "t": [
-     {
-      "n": "Iowa",
-      "ab": "IOW",
-      "code": "",
-      "s": "",
-      "w": null
-     },
-     {
-      "n": "Tennessee",
-      "ab": "TENN",
-      "code": "",
-      "s": "",
-      "w": null
-     }
-    ]
-   }
-  },
-  {
-   "sport": "NCAAF",
-   "comp": "College Football Playoff, first round",
-   "main": "Boise State vs Texas",
-   "note": "Upcoming.",
-   "date": "Dec 19, 2026",
-   "team": "Global",
-   "cls": "next",
-   "status": "Upcoming",
-   "rows": [
-    [
-     "Boise State",
-     "",
-     "BSU"
-    ],
-    [
-     "Texas",
-     "",
-     "TEX"
-    ]
-   ],
-   "winIdx": -1,
-   "g": {
-    "st": "Upcoming",
-    "when": "Dec 19",
-    "t": [
-     {
-      "n": "Boise State",
-      "ab": "BSU",
-      "code": "",
-      "s": "",
-      "w": null
-     },
-     {
-      "n": "Texas",
-      "ab": "TEX",
-      "code": "",
-      "s": "",
-      "w": null
-     }
-    ]
-   }
-  },
-  {
-   "sport": "NCAAF",
-   "comp": "College Football Playoff, first round",
-   "main": "Texas Tech vs Miami",
-   "note": "Upcoming.",
-   "date": "Dec 19, 2026",
-   "team": "Global",
-   "cls": "next",
-   "status": "Upcoming",
-   "rows": [
-    [
-     "Texas Tech",
-     "",
-     "TTU"
-    ],
-    [
-     "Miami",
-     "",
-     "MIA"
-    ]
-   ],
-   "winIdx": -1,
-   "g": {
-    "st": "Upcoming",
-    "when": "Dec 19",
-    "t": [
-     {
-      "n": "Texas Tech",
-      "ab": "TTU",
-      "code": "",
-      "s": "",
-      "w": null
-     },
-     {
-      "n": "Miami",
-      "ab": "MIA",
-      "code": "",
-      "s": "",
-      "w": null
-     }
-    ]
-   }
+   "date": "December 12, 2026",
+   "team": "Global"
   }
  ]
 }

@@ -1,4 +1,4 @@
-C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\build.py:93: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\build.py:116: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   _front = _front.replace("/news-img/ledger-tv.html?v=20261205a", "/ledger-tv.html?v=" + __import__("datetime").datetime.utcnow().strftime("%Y%m%d%H%M%S"))
 QC: 561 stories, newest edition December 07, 2026, 4 stories in it, Big Read = ['20261207-lead-guyana-forex']
 WARN cover not embedded as data URI: 20261025-gd-election
@@ -18,6 +18,8 @@ WARN cover not embedded as data URI: ed1018_a3
 WARN cover not embedded as data URI: ed1018_a4
 WARN ... 980 more legacy warnings (older stories, not blocking)
 QC PASSED: wording, photos, Big Read, cadence and lead checks.
+C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\build.py:1365: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  BUILD_ID = _dt.datetime.utcnow().strftime("%Y%m%d%H%M%S")
 WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\digest\2026-12-06 (Windows is holding it). Build continues.
 WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\digest\2026-12-07 (Windows is holding it). Build continues.
 WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\digest\2026-12-08 (Windows is holding it). Build continues.
@@ -25,6 +27,7 @@ WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledg
 WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\digest\2026-12-11 (Windows is holding it). Build continues.
 WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\digest\2026-12-12 (Windows is holding it). Build continues.
 WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\digest\2026-12-13 (Windows is holding it). Build continues.
+WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\digest\2026-12-14 (Windows is holding it). Build continues.
 WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\digest\img (Windows is holding it). Build continues.
 WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\flip\ledger-top-10-photos (Windows is holding it). Build continues.
 WARNING: could not clear C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\dist\img\big-read-saint-lucia (Windows is holding it). Build continues.
@@ -60,12 +63,13 @@ homepage: sponsor strip removed
 homepage: top nav Markets Data (1)
 homepage: drawer Markets Data (2)
 homepage: banner: third slide kept, fourth removed (2)
+homepage: rotation: NAGICO home creative removed (1)
 homepage: banner CSS (1)
 FRONT ORDER: 228 older stories moved to the back of the line (older than 7 days)
-HOME SPOTS: editor's pick=eco-imf-jamaica-2026-12-13, top-left=spt-dacosta-2026-12-13, Ledger TV left=4, Ledger TV placed=2, pool=45
+HOME SPOTS: editor's pick=economy-antigua-chogm-2026-12-14, top-left=sports-staths-manning-2026-12-14, Ledger TV left=4, Ledger TV placed=2, pool=50
 Latest column stretch rule replaced in TV frame
-story-address: 611 story links wired
-front-door: 132.0MB -> 8.79MB  (photos 825, audio 0, video 0 externalized)
+story-address: 617 story links wired
+front-door: 134.1MB -> 8.82MB  (photos 836, audio 0, video 0 externalized)
 ledger-tv: market snapshot injected
 ledger-tv: published ledger-tv.html
 ledger-tv: copied ledger-tv-media
@@ -75,8 +79,11 @@ lifestyle and arts: 87 photographs (18 in the hero rotation); Life & Arts sectio
 digest: 6 island briefs
 QC PASSED: old design absent, overlap fix in place, story rules met.
 consent notice added to 24 pages
-Traceback (most recent call last):
-  File "C:\Users\fletc\OneDrive\Documents\GitHub\caribbean-ledger-site\build.py", line 1249, in <module>
-    open(_path, "w", encoding="utf-8").write(_s)
-    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-PermissionError: [Errno 13] Permission denied: 'C:\\Users\\fletc\\OneDrive\\Documents\\GitHub\\caribbean-ledger-site\\dist\\index.html'
+TCL seal added to 705 pages
+sport middle format added to 1 pages
+life and arts page added to 0 pages
+templates updated: 1 files; 1 sport templates; 0 life and arts templates
+live update added to 685 pages, build 20261214102323
+back-to-top: added to 711 pages; home frame script on 1 page
+topic pages: 32 | topics skipped (too few stories): 0
+BUILD OK | pages: 617 images: 436 news-sitemap: 21 rss: 40 domain: www.caribbeanledger.com analytics: G-K8WVQGYV3W pages tagged: 662

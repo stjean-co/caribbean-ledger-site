@@ -1,6 +1,29 @@
 #!/usr/bin/env python3
 # The Caribbean Ledger | site build. Cloudflare Pages runs: python3 build.py  (output dir: dist)
 import json, re, os, base64, html, datetime, shutil, hashlib
+import time as _rt_time
+
+def _rt_read(_path):
+    # Windows / OneDrive can hold a file for a moment; retry instead of stopping the build.
+    for _i in range(12):
+        try:
+            with open(_path, encoding="utf-8", errors="ignore") as _f:
+                return _f.read()
+        except PermissionError:
+            if _i == 11:
+                raise
+            _rt_time.sleep(2.5)
+
+def _rt_write(_path, _text):
+    for _i in range(12):
+        try:
+            with open(_path, "w", encoding="utf-8") as _f:
+                _f.write(_text)
+            return
+        except PermissionError:
+            if _i == 11:
+                raise
+            _rt_time.sleep(2.5)
 
 BASE = os.environ.get("SITE_BASE", "https://www.caribbeanledger.com")
 # Google Analytics 4: put your Measurement ID here (looks like G-XXXXXXXXXX). Empty = analytics off.
@@ -114,6 +137,7 @@ _nav_mk = '<div class="nav-i"><a href="ledger-home.html#markets" onclick="if(win
 _front = _hp_rep(_front, _nav_mk, _nav_mk + '<div class="nav-i"><a href="markets-data/">Markets Data</a></div>', "top nav Markets Data")
 _front = _hp_rep(_front, "<a onclick=\"nav('markets')\">Markets</a>", "<a onclick=\"nav('markets')\">Markets</a><a href=\"markets-data/\">Markets Data</a>", "drawer Markets Data")
 _front = _hp_rep(_front, '<div class="line">Put your brand in front of a region on the move.</div>', "", "banner: third slide kept, fourth removed")
+_front = _hp_rep(_front, "{src:'news-img/ad-nagico-home.jpg',alt:'Advertisement: NAGICO',href:'https://www.nagico.com/'},\n", "", "rotation: NAGICO home creative removed")
 _front = _hp_rep(_front, '</style></head><body>\n<div class="ledad">', '<style>' + _hp_css + '</style></head><body>\n<div class="ledad">', "banner CSS")
 # Homepage band and ticker: market_band.json is written by build_market_page.mjs each day and placed into the SJMM_FEED line.
 _mband = os.path.join(ROOT, "market_band.json")
@@ -136,7 +160,7 @@ archive = json.load(open(os.path.join(ROOT, "content", "archive.json"), encoding
 # Dec 8 stories are held in content/articles-dec8.json until they can be written into articles.json.
 # Their ids replace any copy in articles.json. If one of them is the Big Read, it is the only Big Read.
 _EXTRA_PATH = os.path.join(ROOT, "content", "articles-dec8.json")
-_EXTRA_PATHS = [_EXTRA_PATH, os.path.join(ROOT, "content", "articles-dec9.json"), os.path.join(ROOT, "content", "articles-barbados.json"), os.path.join(ROOT, "content", "articles-fed-caribbean.json"), os.path.join(ROOT, "content", "articles-dec10.json"), os.path.join(ROOT, "content", "articles-dec11.json"), os.path.join(ROOT, "content", "articles-dec11-edition.json"), os.path.join(ROOT, "content", "articles-dec12-edition.json"), os.path.join(ROOT, "content", "articles-dec12-joshua.json"), os.path.join(ROOT, "content", "articles-dec13-edition.json")]
+_EXTRA_PATHS = [_EXTRA_PATH, os.path.join(ROOT, "content", "articles-dec9.json"), os.path.join(ROOT, "content", "articles-barbados.json"), os.path.join(ROOT, "content", "articles-fed-caribbean.json"), os.path.join(ROOT, "content", "articles-dec10.json"), os.path.join(ROOT, "content", "articles-dec11.json"), os.path.join(ROOT, "content", "articles-dec11-edition.json"), os.path.join(ROOT, "content", "articles-dec14-edition.json"), os.path.join(ROOT, "content", "articles-dec12-edition.json"), os.path.join(ROOT, "content", "articles-dec12-joshua.json"), os.path.join(ROOT, "content", "articles-dec13-edition.json")]
 _extra = []
 for _ep_path in _EXTRA_PATHS:
     if os.path.exists(_ep_path):
@@ -428,7 +452,7 @@ shutil.copyfile(os.path.join(ROOT, "assets", "og-card.png"), os.path.join(OUT, "
 # the front door. Served from the live https host, its YouTube segments play (a local file cannot).
 _tvsrc = os.path.join(ROOT, "app", "tv.html")
 if os.path.exists(_tvsrc):
-    _tv = open(_tvsrc, encoding="utf-8", errors="ignore").read()
+    _tv = _rt_read(_tvsrc)
     _tv = re.sub(r"data:(image|audio|video)/([a-z0-9.+-]+);base64,([A-Za-z0-9+/=]+)", _externalize, _tv)
     _tv = _tv.replace("https://caribbeanledger.com/", "https://www.caribbeanledger.com/")
     open(os.path.join(OUT, "tv.html"), "w", encoding="utf-8").write(_tv)
@@ -991,7 +1015,7 @@ open(f"{OUT}/breaking.html", "w", encoding="utf-8").write(
 # so crawlers can read real content and reach each static story page and topic hub.
 try:
     _hp_path = os.path.join(OUT, "index.html")
-    _hp = open(_hp_path, encoding="utf-8", errors="ignore").read()
+    _hp = _rt_read(_hp_path)
     if "ledger-headlines" not in _hp:
         _items = "".join(
             f'<li><a href="{u}">{esc(h)}</a></li>' for h, u, _se, _fi in idx[:40])
@@ -1005,7 +1029,7 @@ try:
             f'<p>Sections: {_hubs} &middot; <a href="/stories/">All stories</a></p>'
             '</section></noscript>')
         _hp = _hp.replace("</body>", _block + "</body>", 1)
-        open(_hp_path, "w", encoding="utf-8").write(_hp)
+        _rt_write(_hp_path, _hp)
         print("seo: crawlable homepage index injected (%d headlines, %d sections)"
               % (min(40, len(idx)), len(hub_nav)))
 except Exception as _e:
@@ -1019,7 +1043,7 @@ if GA_ID:
         for _fn in _files:
             if _fn.endswith(".html"):
                 _p = os.path.join(_root, _fn)
-                _s = open(_p, encoding="utf-8", errors="ignore").read()
+                _s = _rt_read(_p)
                 _changed = False
                 # activate any pre-placed GA tag that still holds the placeholder id
                 if "G-XXXXXXXXXX" in _s:
@@ -1028,7 +1052,7 @@ if GA_ID:
                 if "gtag/js?id=" not in _s and "</head>" in _s:
                     _s = _s.replace("</head>", tag + "</head>", 1); _changed = True
                 if _changed:
-                    open(_p, "w", encoding="utf-8").write(_s); ga_injected += 1
+                    _rt_write(_p, _s); ga_injected += 1
 
 # Ledger Table page: approved build, copied as-is into dist/la/
 # Lifestyle & Arts pages (pages/lifestyle-arts-*.html) and their pictures are published under dist/la/.
@@ -1195,10 +1219,10 @@ if GA_ID:
         for _fn in _files:
             if _fn.endswith(".html"):
                 _p = os.path.join(_root, _fn)
-                _s = open(_p, encoding="utf-8", errors="ignore").read()
+                _s = _rt_read(_p)
                 if "consent','default'" not in _s and "</head>" in _s:
                     _s = _s.replace("</head>", _tag + "</head>", 1)
-                    open(_p, "w", encoding="utf-8").write(_s); _n += 1
+                    _rt_write(_p, _s); _n += 1
     print("consent notice added to", _n, "pages")
 
 # Redirect the default Cloudflare address to the main domain.
@@ -1241,12 +1265,12 @@ for _root, _dirs, _files in os.walk(OUT):
         if not _f.endswith(".html"):
             continue
         _path = os.path.join(_root, _f)
-        _s = open(_path, encoding="utf-8", errors="ignore").read()
+        _s = _rt_read(_path)
         _o = _s
         for _rx, _fn in _SEAL_PATS:
             _s = _rx.sub(_fn, _s)
         if _s != _o:
-            open(_path, "w", encoding="utf-8").write(_s)
+            _rt_write(_path, _s)
             _seal_pages += 1
 print("TCL seal added to", _seal_pages, "pages")
 
@@ -1261,10 +1285,10 @@ for _root, _dirs, _files in os.walk(OUT):
         if not _f.endswith(".html"):
             continue
         _p = os.path.join(_root, _f)
-        _s = open(_p, encoding="utf-8", errors="ignore").read()
+        _s = _rt_read(_p)
         if "sp-page" in _s and 'id="sport-middle-css"' not in _s and "</head>" in _s:
             _s = _s.replace("</head>", '<style id="sport-middle-css">' + _sport_css + '</style></head>', 1)
-            open(_p, "w", encoding="utf-8").write(_s); _sport_pages += 1
+            _rt_write(_p, _s); _sport_pages += 1
 print("sport middle format added to", _sport_pages, "pages")
 
 LIFESTYLE_OVERLAY_LIVE = False  # replaced by lifestyle_pages.py (static pages)
@@ -1279,11 +1303,11 @@ for _root, _dirs, _files in os.walk(OUT):
         if not _f.endswith(".html"):
             continue
         _p = os.path.join(_root, _f)
-        _s = open(_p, encoding="utf-8", errors="ignore").read()
+        _s = _rt_read(_p)
         if LIFESTYLE_OVERLAY_LIVE and "function pillarHero" in _s and 'id="lifestyle-page-css"' not in _s and "</head>" in _s and "</body>" in _s:
             _s = _s.replace("</head>", '<style id="lifestyle-page-css">' + _la_css + '</style></head>', 1)
             _s = _s.replace("</body>", '<script id="lifestyle-page-js">' + _la_js + '</script></body>', 1)
-            open(_p, "w", encoding="utf-8").write(_s); _la_pages += 1
+            _rt_write(_p, _s); _la_pages += 1
 print("life and arts page added to", _la_pages, "pages")
 
 # The site draws its pages inside the #stage frame from <script type="text/html" id="pg::...">
@@ -1325,12 +1349,12 @@ for _root, _dirs, _files in os.walk(OUT):
         if not _f.endswith(".html"):
             continue
         _p = os.path.join(_root, _f)
-        _s = open(_p, encoding="utf-8", errors="ignore").read()
+        _s = _rt_read(_p)
         if 'type="text/html" id="pg::' not in _s:
             continue
         _s2, _ns, _nl = _inject_templates(_s)
         if _ns or _nl:
-            open(_p, "w", encoding="utf-8").write(_s2)
+            _rt_write(_p, _s2)
             _tpl_pages += 1
             _tpl_sport += _ns
             _tpl_la += _nl
@@ -1350,10 +1374,10 @@ for _root, _dirs, _files in os.walk(OUT):
     for _fn in _files:
         if _fn.endswith(".html"):
             _p = os.path.join(_root, _fn)
-            _s = open(_p, encoding="utf-8", errors="ignore").read()
+            _s = _rt_read(_p)
             if 'name="ledger-build"' not in _s and "</head>" in _s:
                 _s = _s.replace("</head>", _LIVE_TAG + "</head>", 1)
-                open(_p, "w", encoding="utf-8").write(_s); _live_pages += 1
+                _rt_write(_p, _s); _live_pages += 1
 print("live update added to", _live_pages, "pages, build", BUILD_ID)
 # Back-to-top button, written fresh for the current site. A round ink button with a bronze ring,
 # placed bottom-left so it never sits on the chat bubble. It appears once a reader has scrolled
@@ -1403,7 +1427,7 @@ for _root, _dirs, _files in os.walk(OUT):
         if not _f.endswith(".html"):
             continue
         _path = os.path.join(_root, _f)
-        _s = open(_path, encoding="utf-8", errors="ignore").read()
+        _s = _rt_read(_path)
         if "</body>" not in _s:
             continue
         if _CT_OLD_HIDE in _s:
@@ -1416,7 +1440,7 @@ for _root, _dirs, _files in os.walk(OUT):
             _s = _s.replace("</body>", '<style id="ct-top-css">' + _CT_CSS + '</style>' + _CT_BUTTON
                 + "<script>" + _CT_STATIC_JS + "</script></body>", 1)
             _ct_pages += 1
-        open(_path, "w", encoding="utf-8").write(_s)
+        _rt_write(_path, _s)
 print("back-to-top: added to", _ct_pages, "pages; home frame script on", _ct_frame, "page")
 # Flip editions (flip/*.html): self-contained flip viewers embedded in the homepage and Global Lens slots.
 # Copied last, after every page-wide injection (consent notice, seal, live update), so each flip stays clean.
