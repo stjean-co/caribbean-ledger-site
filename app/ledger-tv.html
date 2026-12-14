@@ -36,7 +36,7 @@
 
   /* layout: player left, schedule right, streaming row below */
   .tvwrap{max-width:1240px;margin:0 auto;padding:18px 20px 28px}
-  .tvtop{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+  .tvtop{display:block}
   .tvplayer{min-width:0}
   .stagewrap{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;border-radius:2px}
   .stage{position:absolute;inset:0}
@@ -152,6 +152,11 @@
   .tile .t-sub{font-size:12px;color:var(--muted);margin-top:3px}
   .tile .t-tag{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
 
+  .tile-video{padding:0;overflow:hidden;cursor:pointer}
+  .tile-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#050a14}
+  .tile-cap{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding:14px;background:linear-gradient(0deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.25) 55%,rgba(0,0,0,0) 100%)}
+  .tile-cap .t-tag,.tile-cap .t-name,.tile-cap .t-sub{display:block}
+
   .ticker{display:none !important}
   aside{min-width:0}
 
@@ -160,6 +165,19 @@
     .tvsched{max-width:none}
     .s-row{grid-template-columns:1fr}
     .tile{min-height:120px}
+  }
+  @media(min-width:981px){
+    html,body{height:100%;overflow:hidden}
+    body{display:flex;flex-direction:column}
+    .tvwrap{flex:1 1 auto;min-height:0;max-width:none;width:100%;display:flex;flex-direction:column;padding:12px 20px}
+    .tvtop{flex:0 0 auto;display:flex;justify-content:center}
+    .tvplayer{display:flex;flex-direction:column;width:auto}
+    .stagewrap{flex:0 0 auto;height:calc(100vh - 350px);width:calc((100vh - 350px) * 16 / 9);max-width:calc(100vw - 40px);aspect-ratio:auto}
+    .controls{flex:0 0 auto}
+    .tvstream{flex:0 0 auto;margin-top:12px;padding-top:12px}
+    .s-h{margin-bottom:10px}
+    .s-h span{font-size:17px}
+    .tile{min-height:0;height:132px}
   }
   @media(max-width:600px){
     .mkt{height:84px}.mkt-tag{display:none}.mk{padding:4px 8px 3px}.mk:nth-child(n+4){display:none}.mk span{font-size:14px}.mk i{font-size:11px}.mk b{font-size:10px}
@@ -256,20 +274,18 @@
       </div>
     </div>
 
-    <aside class="tvsched">
-      <div class="sched-h"><span>TV Schedule</span><span class="pill">CARIBBEAN BTV+</span></div>
-      <div id="schedule"></div>
-      <a class="full-sched" href="#schedule">Full schedule &rarr;</a>
-    </aside>
   </section>
 
   <section class="tvstream">
     <div class="s-h"><span>Streaming Now</span><a href="/markets-data/">Explore more &rarr;</a></div>
     <div class="s-row">
-      <div class="tile">
-        <span class="t-tag">In The Chair &middot; Up next</span>
-        <span class="t-name">The Hon Sir Dennis Byron</span>
-        <span class="t-sub">Sunday, January 31, 2027 &middot; 5:00 PM AST</span>
+      <div class="tile tile-video" id="trailerTile" title="Tap for sound">
+        <video class="tile-vid" id="trailerVid" src="ledger-tv-media/in-the-chair-trailer.mp4" muted loop playsinline autoplay preload="auto"></video>
+        <div class="tile-cap">
+          <span class="t-tag">In The Chair &middot; Up next</span>
+          <span class="t-name">The Hon Sir Dennis Byron</span>
+          <span class="t-sub">Sunday, January 31, 2027 &middot; 5:00 PM AST</span>
+        </div>
       </div>
       <div class="tile">
         <span class="t-tag">In The Chair &middot; Coming</span>
@@ -368,6 +384,7 @@ setInterval(()=>{document.getElementById('clock').textContent=new Date().toLocal
 
 function fmt(d){return d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});}
 function buildRail(active){
+  if(!schedule) return;
   const now=new Date();
   schedule.innerHTML=LIST.map((p,i)=>{
     const t=new Date(now.getTime()+i*4*60000);
@@ -548,6 +565,12 @@ window.MARKET_DATA = null/*__MARKET_DATA__*/;
   const __start=startItem;
   startItem=function(){ __start(); updateMkt(); };
   updateMkt();
+})();
+/* Sir Dennis trailer tile: muted loop; tap for sound */
+(function(){
+  var t=document.getElementById('trailerTile'), v=document.getElementById('trailerVid');
+  if(!t||!v) return;
+  t.addEventListener('click',function(){ v.muted=!v.muted; t.title=v.muted?'Tap for sound':'Tap to mute'; v.play().catch(function(){}); });
 })();
 </script>
 </body>
