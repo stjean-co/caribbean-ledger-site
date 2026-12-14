@@ -379,7 +379,30 @@ body{background:var(--paper)}
  body .drop.mega .mg-ledger{margin-top:12px;padding-top:10px}
 }
 </style>
-<style id="tv-latest-top">.tvb-row{flex:0 0 auto!important;justify-content:flex-start!important}.tvb-row:first-child{padding-top:0}.tvb-row>.bd{justify-content:flex-start!important;align-content:flex-start!important;padding-top:0!important;margin-top:0!important}.tvb-row .tvb-th{margin-top:0!important;align-self:flex-start!important}</style><style id="lead-cover-fit">.lead-vis .cov-img,.pl-lead-img img,.pl-mimg img,.pl-img img{object-fit:contain!important;background:#1b1a17}.pl-lead-img>*,.pl-mimg>*{object-fit:contain!important;background:#1b1a17}</style></head><body>
+<style id="tv-latest-top">.tvb-row{flex:0 0 auto!important;justify-content:flex-start!important}.tvb-row:first-child{padding-top:0}.tvb-row>.bd{justify-content:flex-start!important;align-content:flex-start!important;padding-top:0!important;margin-top:0!important}.tvb-row .tvb-th{margin-top:0!important;align-self:flex-start!important}</style><style id="lead-cover-fit">.lead-vis .cov-img,.pl-lead-img img,.pl-mimg img,.pl-img img{object-fit:contain!important;background:#1b1a17}.pl-lead-img>*,.pl-mimg>*{object-fit:contain!important;background:#1b1a17}</style><script>(function(){
+ var GA='G-K8WVQGYV3W';
+ window.dataLayer=window.dataLayer||[];
+ window.gtag=function(){dataLayer.push(arguments);};
+ gtag('consent','default',{analytics_storage:'denied'});
+ window.cljLoadAnalytics=function(){
+   if(window.__cljGA) return; window.__cljGA=1;
+   var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+GA; document.head.appendChild(s);
+   gtag('js',new Date()); gtag('config',GA,{anonymize_ip:true});
+ };
+ function get(){ try{ return localStorage.getItem('clj_consent'); }catch(e){ return null; } }
+ function save(v){ try{ localStorage.setItem('clj_consent',v); }catch(e){} }
+ if(get()==='yes') window.cljLoadAnalytics();
+ function banner(){
+   if(get()) return;
+   var b=document.createElement('div'); b.id='clj-consent'; b.setAttribute('role','dialog'); b.setAttribute('aria-label','Cookie choices');
+   b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#FFFFFF;color:#1b1a17;border-top:3px solid #1b1a17;padding:18px 20px;font:15px/1.5 Georgia,"Times New Roman",serif;box-shadow:none';
+   b.innerHTML='<div style="max-width:1100px;margin:0 auto;display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:space-between"><div style="flex:1 1 460px"><p style="margin:0 0 12px">At The Caribbean Ledger, we use cookies to make sure our website works properly, including keeping you signed in. With your permission, we also use cookies to understand how you use our website, so we can improve it and personalize your experience.</p><p style="margin:0 0 12px">You can accept all cookies by clicking on "Accept All Cookies", or reject the optional ones by clicking on "Reject All Cookies". You can change your choice at any time.</p><p style="margin:0;font-size:13px;color:#4A4436">For more information about the cookies on our website and how we use them, please see our <a href="ledger-home.html#privacy" style="color:#1b1a17;text-decoration:underline">Privacy Notice</a>.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button id="clj-no" style="background:#1b1a17;color:#FBF6E9;border:1px solid #1b1a17;border-radius:0;padding:12px 20px;font:600 14px system-ui,Arial,sans-serif;cursor:pointer">Reject All Cookies</button><button id="clj-yes" style="background:#FBF6E9;color:#1b1a17;border:1px solid #1b1a17;border-radius:0;padding:12px 20px;font:600 14px system-ui,Arial,sans-serif;cursor:pointer">Accept All Cookies</button></div></div>';
+   document.body.appendChild(b);
+   document.getElementById('clj-yes').onclick=function(){ save('yes'); window.cljLoadAnalytics(); b.remove(); };
+   document.getElementById('clj-no').onclick=function(){ save('no'); b.remove(); };
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',banner); else banner();
+})();</script></head><body>
 <script>window.addEventListener("message",function(e){var d=e.data;if(!d||typeof d.__ledgerNav!=="string")return;var h=d.__ledgerNav;if(/^la\/[a-z0-9-]+\.html$/.test(h)){window.location.href=new URL(h,window.location.href).href;}});</script>
 <div id="boot" style="display: none;">The Caribbean Ledger</div>
 <button id="homebtn" title="Home . The Caribbean Ledger front page" onclick="load(&#39;ledger-home.html&#39;)" style="display:none;position:fixed;top:14px;left:14px;z-index:50;background:#1b1a17;color:#F9F4E8;border:1px solid #1b1a17;border-radius:999px;padding:8px 15px 8px 13px;font-family:-apple-system,Segoe UI,Roboto,sans-serif;font-size:12px;font-weight:700;letter-spacing:.03em;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25);display:none;align-items:center;gap:7px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5l9-8 9 8"></path><path d="M5 10v10h5v-6h4v6h5V10"></path></svg>The Caribbean Ledger</button>
@@ -4158,7 +4181,7 @@ var _tvText=null, _tvLoading=null;
 function tvLoadText(){
   if(_tvText!==null)return Promise.resolve(_tvText);
   if(!_tvLoading){
-    _tvLoading=fetch('/ledger-tv.html?v=20261214063345')
+    _tvLoading=fetch('/ledger-tv.html?v=20261214064923')
       .then(function(r){return r.ok?r.text():'';})
       .catch(function(){return '';})
       .then(function(t){_tvText=t;return t;});
@@ -4209,7 +4232,7 @@ function tvHomeBand(){
   var _mostArr=_tvPlaced.concat(_kept2.slice(TV_LEFT_N-_tvLeftPlaced.length));
   var most=_mostArr.slice(0,TV_MOST_N).map(mrRow).join('');
   var watch=TV_WATCH.map(function(w){return '<div class="tvb-wrow" onclick="tvOpenFull()"><div class="tvb-thumb"><span class="tvb-play">&#9654;</span></div><div class="tvb-ey">'+esc(w.sub)+'</div><div class="tvb-wt">'+esc(w.name)+'</div></div>';}).join('');
-  return hpMarketPanel()+'<section class="tvb">'+
+  return '<section class="tvb">'+
     '<style>'+
       '.tvb{max-width:var(--w);margin:22px auto 0;padding:0 16px 26px;box-sizing:border-box;border-bottom:1px solid var(--rule)}'+
       '.tvb-hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:2px solid var(--ink)}'+
@@ -4254,18 +4277,6 @@ function tvHomeBand(){
       '<div class="tvb-col tvb-r"><div class="tvb-lab">Most read</div><div class="mread">'+most+'</div></div>'+
     '</div>'+
   '</section>';
-}
-function hpMarketPanel(){
-  try{
-    var rows=((SJMM_FEED.global||[]).slice(0,3)).concat((SJMM_FEED.carib||[]).slice(0,3));
-    if(!rows.length) return '';
-    var fmtv=function(v){return (typeof v==='number')?v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):esc(String(v));};
-    var tiles=rows.map(function(r){var p=Number(r.change_pct)||0;return '<div class="hpm-t"><b>'+esc(r.label)+'</b><span>'+fmtv(r.value)+'</span><i class="'+(p>=0?'up':'dn')+'">'+(p>=0?'&#9650; ':'&#9660; ')+Math.abs(p).toFixed(2)+'%</i></div>';}).join('');
-    var mo=['January','February','March','April','May','June','July','August','September','October','November','December'];
-    var dm=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(SJMM_FEED.drawn||''));
-    var asof=dm?(mo[parseInt(dm[2],10)-1]+' '+parseInt(dm[3],10)+', '+dm[1]):esc(String(SJMM_FEED.drawn||''));
-    return '<section class="hpm" aria-label="Market data"><div class="hpm-h"><span>Markets &middot; Daily snapshot '+asof+'</span><a href="markets-data/">Markets Data &rarr;</a></div><div class="hpm-row">'+tiles+'</div></section>';
-  }catch(e){return '';}
 }
 function tvBalance(){
   try{
@@ -17985,7 +17996,7 @@ function mkTopNav(key){
     nav.querySelectorAll('.nav-i').forEach(function(n){n.classList.toggle('on',n.getAttribute('data-nav')===act);});
   }
 }
-function go(key){
+function go(key){if(key==='lifestyle'){top.location.href='/la/index.html';return;}
   try{mylTrackVisit(key);}catch(e){}
   try{if(typeof closeLb==='function')closeLb();}catch(e){}
   try{window.__curKey=key;}catch(e){}

@@ -115,8 +115,6 @@ _front = _hp_rep(_front, _nav_mk, _nav_mk + '<div class="nav-i"><a href="markets
 _front = _hp_rep(_front, "<a onclick=\"nav('markets')\">Markets</a>", "<a onclick=\"nav('markets')\">Markets</a><a href=\"markets-data/\">Markets Data</a>", "drawer Markets Data")
 _front = _hp_rep(_front, '<div class="line">Put your brand in front of a region on the move.</div>', "", "banner: third slide kept, fourth removed")
 _front = _hp_rep(_front, '</style></head><body>\n<div class="ledad">', '<style>' + _hp_css + '</style></head><body>\n<div class="ledad">', "banner CSS")
-_front = _hp_rep(_front, "  return '<section class=\"tvb\">'+", "  return hpMarketPanel()+'<section class=\"tvb\">'+", "market panel above the TV band")
-_front = _hp_rep(_front, "    '</div>'+\n  '</section>';\n}\nfunction tvBalance(){", "    '</div>'+\n  '</section>';\n}\n" + _hp_panel_js + "\nfunction tvBalance(){", "market panel function")
 # Homepage band and ticker: market_band.json is written by build_market_page.mjs each day and placed into the SJMM_FEED line.
 _mband = os.path.join(ROOT, "market_band.json")
 if os.path.isfile(_mband):
