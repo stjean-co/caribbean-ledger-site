@@ -66,10 +66,10 @@ homepage: banner: third slide kept, fourth removed (2)
 homepage: rotation: NAGICO home creative removed (1)
 homepage: banner CSS (1)
 FRONT ORDER: 228 older stories moved to the back of the line (older than 7 days)
-HOME SPOTS: editor's pick=economy-antigua-chogm-2026-12-14, top-left=sports-staths-manning-2026-12-14, Ledger TV left=4, Ledger TV placed=2, pool=50
+HOME SPOTS: editor's pick=economy-antigua-chogm-2026-12-14, top-left=sports-staths-manning-2026-12-14, Ledger TV left=4, Ledger TV placed=2, pool=51
 Latest column stretch rule replaced in TV frame
-story-address: 617 story links wired
-front-door: 134.1MB -> 8.82MB  (photos 836, audio 0, video 0 externalized)
+story-address: 618 story links wired
+front-door: 134.7MB -> 8.83MB  (photos 840, audio 0, video 0 externalized)
 ledger-tv: market snapshot injected
 ledger-tv: published ledger-tv.html
 ledger-tv: copied ledger-tv-media
@@ -79,11 +79,11 @@ lifestyle and arts: 87 photographs (18 in the hero rotation); Life & Arts sectio
 digest: 6 island briefs
 QC PASSED: old design absent, overlap fix in place, story rules met.
 consent notice added to 24 pages
-TCL seal added to 705 pages
+TCL seal added to 706 pages
 sport middle format added to 1 pages
 life and arts page added to 0 pages
 templates updated: 1 files; 1 sport templates; 0 life and arts templates
-live update added to 685 pages, build 20261214133006
-back-to-top: added to 711 pages; home frame script on 1 page
+live update added to 686 pages, build 20261214151923
+back-to-top: added to 712 pages; home frame script on 1 page
 topic pages: 32 | topics skipped (too few stories): 0
-BUILD OK | pages: 617 images: 436 news-sitemap: 21 rss: 40 domain: www.caribbeanledger.com analytics: G-K8WVQGYV3W pages tagged: 662
+BUILD OK | pages: 618 images: 437 news-sitemap: 22 rss: 40 domain: www.caribbeanledger.com analytics: G-K8WVQGYV3W pages tagged: 663
