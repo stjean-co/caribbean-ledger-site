@@ -156,6 +156,42 @@
   .tile-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#050a14}
   .tile-cap{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding:14px;background:linear-gradient(0deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.25) 55%,rgba(0,0,0,0) 100%)}
   .tile-cap .t-tag,.tile-cap .t-name,.tile-cap .t-sub{display:block}
+  .tile-cap .t-name{font-size:19px}
+  .tile-vid{object-position:center 0%}
+  .tile-pill{position:absolute;top:12px;left:12px;z-index:2;background:#fff;color:#000;font-size:11px;font-weight:700;letter-spacing:.08em;padding:4px 8px;border-radius:2px}
+  .tile-play{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border:2px solid rgba(255,255,255,.9);border-radius:50%;background:rgba(0,0,0,.35);pointer-events:none}
+  .tile-play::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-40%,-50%);border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent #fff}
+
+  /* markets rail beside the picture (Bloomberg-style rolling boards) */
+  .rail{display:none;position:absolute;top:0;right:0;bottom:0;width:34%;z-index:5;background:#05090f;border-left:1px solid var(--line);flex-direction:column;overflow:hidden}
+  .stagewrap.rail-on .rail{display:flex}
+  .rail-h{padding:12px 14px 10px;border-bottom:1px solid var(--line)}
+  .rail-k{font-size:10px;letter-spacing:.2em;color:var(--muted);font-weight:700}
+  .rail-ts{font-size:10px;letter-spacing:.12em;color:var(--muted);margin-top:3px}
+  .rail-t{font-size:15px;font-weight:700;font-family:Georgia,serif;margin-top:9px}
+  .rail-dots{display:flex;gap:4px;margin-top:8px}
+  .rail-dots i{display:block;width:16px;height:3px;background:rgba(255,255,255,.22);transition:background .3s}
+  .rail-dots i.on{background:#fff}
+  .rail-pg{position:relative;flex:1 1 auto;min-height:0;overflow:hidden}
+  .rail-page{position:absolute;left:14px;right:14px;top:6px;opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+  .rail-page.on{opacity:1;transform:none}
+  .rl{padding:7px 0 8px;border-bottom:1px solid var(--line)}
+  .rl b{display:block;font-size:11px;font-weight:700;color:#e6ebf2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rl .vr{display:flex;justify-content:space-between;align-items:baseline;margin-top:2px}
+  .rl .v{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+  .rl .c{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+  .rl .bar{height:3px;background:rgba(255,255,255,.08);position:relative;margin-top:5px}
+  .rl .bar i{position:absolute;left:0;top:0;height:100%}
+  .rl .bar i.up{background:var(--up)}
+  .rl .bar i.dn{background:var(--dn)}
+  .up{color:var(--up)}
+  .dn{color:var(--dn)}
+  .rail-mv{padding:10px 14px 12px;border-top:1px solid var(--line)}
+  .rail-mv .rail-k{margin-bottom:4px}
+  .mv{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;padding:5px 0;border-bottom:1px solid var(--line)}
+  .mv:last-child{border-bottom:0}
+  .mv b{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mv span{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 
   .ticker{display:none !important}
   aside{min-width:0}
@@ -172,12 +208,12 @@
     .tvwrap{flex:1 1 auto;min-height:0;max-width:none;width:100%;display:flex;flex-direction:column;padding:12px 20px}
     .tvtop{flex:0 0 auto;display:flex;justify-content:center}
     .tvplayer{display:flex;flex-direction:column;width:auto}
-    .stagewrap{flex:0 0 auto;height:calc(100vh - 350px);width:calc((100vh - 350px) * 16 / 9);max-width:calc(100vw - 40px);aspect-ratio:auto}
+    .stagewrap{flex:0 0 auto;height:calc(100vh - 360px);width:calc((100vh - 360px) * 16 / 9);max-width:calc(100vw - 40px);aspect-ratio:auto}
     .controls{flex:0 0 auto}
     .tvstream{flex:0 0 auto;margin-top:12px;padding-top:12px}
     .s-h{margin-bottom:10px}
     .s-h span{font-size:17px}
-    .tile{min-height:0;height:132px}
+    .tile{min-height:0;height:160px}
   }
   @media(max-width:600px){
     .mkt{height:84px}.mkt-tag{display:none}.mk{padding:4px 8px 3px}.mk:nth-child(n+4){display:none}.mk span{font-size:14px}.mk i{font-size:11px}.mk b{font-size:10px}
@@ -196,6 +232,19 @@
     .nowsrc{display:none}
     .cspacer{display:none}
     .corner-snd{top:auto;bottom:118px;right:10px}
+  }
+  @media(min-width:601px){
+    .mkt{display:none}
+    .stagewrap.rail-on .stage,.stagewrap.rail-on .lower{right:34%}
+    .stagewrap.rail-on .brandbug{display:none}
+    .stagewrap.rail-on .corner-snd{top:58px;left:14px;right:auto}
+  }
+  @media(max-width:600px){
+    .rail{display:none !important}
+    .stagewrap.rail-on .stage,.stagewrap.rail-on .lower{right:0}
+  }
+  @media(max-width:980px){
+    .tile-video{height:auto;aspect-ratio:16/9}
   }
 </style>
 </head>
@@ -253,6 +302,17 @@
           <div class="mkt-row" id="mktRow"></div>
         </div>
 
+        <aside class="rail" aria-label="Caribbean markets">
+          <div class="rail-h">
+            <div class="rail-k">CARIBBEAN MARKETS</div>
+            <div class="rail-ts" id="railTs">DAILY SNAPSHOT</div>
+            <div class="rail-t" id="railTitle">Global indices</div>
+            <div class="rail-dots" id="railDots"></div>
+          </div>
+          <div class="rail-pg" id="railPages"></div>
+          <div class="rail-mv"><div class="rail-k">BIGGEST MOVES</div><div id="railMovers"></div></div>
+        </aside>
+
         <button class="corner-snd" id="cornerSnd" aria-label="Sound on or off">SOUND ON</button>
         <div class="soundnote" id="soundNote">
           <button class="sn-btn" id="soundBtn">Turn sound on</button>
@@ -277,12 +337,15 @@
   </section>
 
   <section class="tvstream">
-    <div class="s-h"><span>Streaming Now</span><a href="/markets-data/">Explore more &rarr;</a></div>
+    <!-- Explore more stays hidden until there are more videos to browse. Remove the hidden attribute and set its link then. -->
+    <div class="s-h"><span>Streaming Now</span><a href="#" hidden>Explore more &rarr;</a></div>
     <div class="s-row">
       <div class="tile tile-video" id="trailerTile" title="Tap for sound">
         <video class="tile-vid" id="trailerVid" src="ledger-tv-media/in-the-chair-trailer.mp4" muted loop playsinline autoplay preload="auto"></video>
+        <span class="tile-pill">UP NEXT</span>
+        <span class="tile-play" aria-hidden="true"></span>
         <div class="tile-cap">
-          <span class="t-tag">In The Chair &middot; Up next</span>
+          <span class="t-tag">In The Chair</span>
           <span class="t-name">The Hon Sir Dennis Byron</span>
           <span class="t-sub">Sunday, January 31, 2027 &middot; 5:00 PM AST</span>
         </div>
@@ -556,11 +619,51 @@ window.MARKET_DATA = null/*__MARKET_DATA__*/;
     asOf.textContent=d?('· DAILY SNAPSHOT '+d):'· DAILY SNAPSHOT';
     row.classList.remove('rolling'); void row.offsetWidth; row.classList.add('rolling');
   }
+  /* Rail: rolling boards (global, Caribbean indices, rates and FX) plus biggest moves. Shown beside the picture, hidden during the interview. */
+  const stageEl=document.querySelector('.stagewrap');
+  let railBuilt=false, railPages=[], railPg=0, railTimer=null;
+  const isEq=x=>x.category?x.category==='equity_index':x.unit==='index';
+  const sgn=c=>(c>=0?'▲ ':'▼ ')+Math.abs(c).toFixed(2)+'%';
+  function dateLong(d){ try{ return new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}); }catch(e){ return d||''; } }
+  function rowHTML(x){
+    const eq=isEq(x), c=(typeof x.change_pct==='number')?x.change_pct:null, cls=c===null?'':(c>=0?'up':'dn');
+    const v=(typeof x.value==='number')?x.value.toLocaleString('en-US',{maximumFractionDigits:2})+(x.unit==='%'?'%':''):'—';
+    const bar=(eq&&c!==null)?'<div class="bar"><i class="'+cls+'" style="width:'+Math.min(Math.abs(c)/2*100,100).toFixed(1)+'%"></i></div>':'';
+    return '<div class="rl"><b>'+x.label+'</b><div class="vr"><span class="v">'+v+'</span><span class="c '+cls+'">'+((eq&&c!==null)?sgn(c):'')+'</span></div>'+bar+'</div>';
+  }
+  function buildRail(D){
+    const g=(D.global||[]).filter(x=>x&&x.label), cb=(D.carib||[]).filter(x=>x&&x.label);
+    const groups=[['Global indices',g],['Caribbean indices',cb.filter(isEq)],['Caribbean rates and FX',cb.filter(x=>!isEq(x))]];
+    railPages=[];
+    groups.forEach(([title,items])=>{ for(let i=0;i<items.length;i+=4) railPages.push({title:title, rows:items.slice(i,i+4)}); });
+    document.getElementById('railPages').innerHTML=railPages.map(p=>'<div class="rail-page">'+p.rows.map(rowHTML).join('')+'</div>').join('');
+    document.getElementById('railDots').innerHTML=railPages.map(()=>'<i></i>').join('');
+    document.getElementById('railTs').textContent=D.drawn?('AS OF '+dateLong(D.drawn).toUpperCase()):'DAILY SNAPSHOT';
+    const mv=[...g,...cb].filter(x=>isEq(x)&&typeof x.change_pct==='number').sort((a,b)=>Math.abs(b.change_pct)-Math.abs(a.change_pct)).slice(0,3);
+    document.getElementById('railMovers').innerHTML=mv.map(x=>'<div class="mv"><b>'+x.label+'</b><span class="'+(x.change_pct>=0?'up':'dn')+'">'+sgn(x.change_pct)+'</span></div>').join('');
+    railBuilt=true;
+  }
+  function showRailPage(i){
+    railPg=i;
+    document.querySelectorAll('#railPages .rail-page').forEach((el,k)=>el.classList.toggle('on',k===i));
+    document.querySelectorAll('#railDots i').forEach((el,k)=>el.classList.toggle('on',k===i));
+    document.getElementById('railTitle').textContent=railPages[i]?railPages[i].title:'';
+  }
+  function startRailCycle(){
+    if(railTimer) return;
+    railTimer=setInterval(()=>{ if(railPages.length>1) showRailPage((railPg+1)%railPages.length); },5000);
+  }
   function updateMkt(){
     const p=(typeof LIST!=='undefined' && LIST && LIST[idx]) || null;
     const interview=!!p && /brantley|in the chair|interview/i.test([p.name,p.topic,p.seg].join(' '));
-    if(interview || !window.MARKET_DATA){ mkt.classList.add('off'); return; }
-    mkt.classList.remove('off'); renderMkt();
+    const D=window.MARKET_DATA;
+    const hasData=!!D && (((D.global||[]).length)||((D.carib||[]).length));
+    const on=!interview && !!hasData;
+    mkt.classList.toggle('off',!on);
+    stageEl.classList.toggle('rail-on',on);
+    if(!on) return;
+    renderMkt();
+    if(!railBuilt){ buildRail(D); showRailPage(0); startRailCycle(); }
   }
   const __start=startItem;
   startItem=function(){ __start(); updateMkt(); };

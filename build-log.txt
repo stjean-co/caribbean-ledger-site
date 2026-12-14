@@ -83,7 +83,7 @@ TCL seal added to 705 pages
 sport middle format added to 1 pages
 life and arts page added to 0 pages
 templates updated: 1 files; 1 sport templates; 0 life and arts templates
-live update added to 685 pages, build 20261214102323
+live update added to 685 pages, build 20261214133006
 back-to-top: added to 711 pages; home frame script on 1 page
 topic pages: 32 | topics skipped (too few stories): 0
 BUILD OK | pages: 617 images: 436 news-sitemap: 21 rss: 40 domain: www.caribbeanledger.com analytics: G-K8WVQGYV3W pages tagged: 662
