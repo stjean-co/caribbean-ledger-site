@@ -4,102 +4,455 @@
   {
    "sport": "Cricket (women)",
    "comp": "West Indies Women v Pakistan, 3rd ODI (decider)",
-   "main": "West Indies Women v Pakistan, 3rd ODI (decider)",
+   "main": "Windsor Park, Roseau. Series level 1-1.",
    "note": "Cricket West Indies",
    "cls": "next",
-   "status": "Upcoming",
    "date": "December 20, 2026",
-   "team": "Caribbean"
+   "team": "Caribbean",
+   "g": {
+    "st": "Upcoming",
+    "when": "Dec 20",
+    "t": [
+     {
+      "n": "West Indies Women",
+      "ab": "WI",
+      "code": "",
+      "s": "",
+      "w": null
+     },
+     {
+      "n": "Pakistan Women",
+      "ab": "PAK",
+      "code": "",
+      "s": "",
+      "w": null
+     }
+    ]
+   }
   },
   {
    "sport": "American football",
    "comp": "NFL, Week 15",
-   "main": "NFL, Week 15",
+   "main": "Continues December 20 to 21, 2026.",
    "note": "NFL",
    "cls": "next",
-   "status": "Upcoming",
-   "date": "December 18, 2026",
+   "date": "December 20, 2026",
    "team": "World"
   },
   {
    "sport": "College football",
    "comp": "College Football Playoff, first round",
-   "main": "College Football Playoff, first round",
+   "main": "First-round games later in December 2026.",
    "note": "NCAA",
    "cls": "next",
-   "status": "Upcoming",
    "date": "December 18, 2026",
    "team": "World"
   },
   {
    "sport": "Cricket (women)",
    "comp": "West Indies Women v Pakistan, 2nd ODI",
-   "main": "West Indies Women beat Pakistan Women by 39 runs",
-   "note": "Cricket West Indies | December 17, 2026, Windsor Park, Roseau. West Indies 295/7 (Chinelle Henry 110, Shemaine Campbelle 97); Pakistan 256/9 (Afy Fletcher 3/51). Series level 1-1.",
+   "main": "West Indies Women beat Pakistan Women by 39 runs. West Indies 295/7 (Chinelle Henry 110, Shemaine Campbelle 97); Pakistan 256/9. Series level 1-1.",
+   "note": "Cricket West Indies",
    "cls": "result",
-   "status": "Final",
    "date": "December 17, 2026",
-   "team": "Caribbean"
+   "team": "Caribbean",
+   "g": {
+    "st": "Final",
+    "when": "Dec 17",
+    "t": [
+     {
+      "n": "West Indies Women",
+      "ab": "WI",
+      "code": "",
+      "s": "295/7",
+      "w": 1
+     },
+     {
+      "n": "Pakistan Women",
+      "ab": "PAK",
+      "code": "",
+      "s": "256/9",
+      "w": 0
+     }
+    ]
+   }
   },
   {
    "sport": "Cricket (women)",
    "comp": "West Indies Women v Pakistan, 1st ODI",
-   "main": "Pakistan Women won by 5 wickets",
-   "note": "Cricket West Indies | December 15, 2026, Windsor Park, Roseau.",
+   "main": "Pakistan Women won by 5 wickets. Windsor Park, Roseau.",
+   "note": "Cricket West Indies",
    "cls": "result",
-   "status": "Final",
    "date": "December 15, 2026",
-   "team": "Caribbean"
+   "team": "Caribbean",
+   "g": {
+    "st": "Final",
+    "when": "Dec 15",
+    "t": [
+     {
+      "n": "West Indies Women",
+      "ab": "WI",
+      "code": "",
+      "s": "",
+      "w": 0
+     },
+     {
+      "n": "Pakistan Women",
+      "ab": "PAK",
+      "code": "",
+      "s": "",
+      "w": 1
+     }
+    ]
+   }
   },
   {
    "sport": "Football (schoolboy)",
    "comp": "ISSA Olivier Shield final",
-   "main": "Glenmuir High 3, St Andrew Technical 2",
-   "note": "Ledger confirmed | December 16, 2026, Clarendon. Glenmuir finish unbeaten and complete a clean sweep of all four senior titles (daCosta Cup, Ben Francis Cup, ISSA Champions Cup, Olivier Shield), matching Rusea's High (1985).",
+   "main": "Glenmuir High 3, St Andrew Technical 2. Glenmuir finish unbeaten and complete a clean sweep of all four senior titles.",
+   "note": "Ledger confirmed",
    "cls": "result",
-   "status": "Final",
    "date": "December 16, 2026",
-   "team": "Caribbean"
+   "team": "Caribbean",
+   "g": {
+    "st": "Final",
+    "when": "Dec 16",
+    "t": [
+     {
+      "n": "Glenmuir High",
+      "ab": "GLH",
+      "code": "",
+      "s": "3",
+      "w": 1
+     },
+     {
+      "n": "St Andrew Technical",
+      "ab": "STATHS",
+      "code": "",
+      "s": "2",
+      "w": 0
+     }
+    ]
+   }
   },
   {
    "sport": "American football (NFL)",
-   "comp": "NFL, Week 15, December 17, 2026",
-   "main": "San Francisco 49ers 31, Los Angeles Chargers 21",
-   "note": "NFL | December 17, 2026. The 49ers improve to 13-1.",
+   "comp": "NFL, Week 15",
+   "main": "San Francisco 49ers 31, Los Angeles Chargers 21. The 49ers improve to 13-1.",
+   "note": "NFL",
    "cls": "result",
-   "status": "Final",
    "date": "December 17, 2026",
-   "team": "World"
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "Dec 17",
+    "t": [
+     {
+      "n": "San Francisco 49ers",
+      "ab": "SF",
+      "code": "",
+      "s": "31",
+      "w": 1
+     },
+     {
+      "n": "Los Angeles Chargers",
+      "ab": "LAC",
+      "code": "",
+      "s": "21",
+      "w": 0
+     }
+    ]
+   }
   },
   {
    "sport": "Basketball (NBA)",
    "comp": "NBA, December 16, 2026",
-   "main": "Boston Celtics 119, Washington Wizards 114; Los Angeles Lakers 121, Minnesota Timberwolves 118; Cleveland Cavaliers 130, Orlando Magic 112; Oklahoma City Thunder 113, Sacramento Kings 102",
-   "note": "NBA | December 16, 2026.",
+   "main": "Boston Celtics 119, Washington Wizards 114.",
+   "note": "NBA",
    "cls": "result",
-   "status": "Final",
    "date": "December 16, 2026",
-   "team": "World"
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "Dec 16",
+    "t": [
+     {
+      "n": "Boston Celtics",
+      "ab": "",
+      "code": "",
+      "s": "119",
+      "w": 1
+     },
+     {
+      "n": "Washington Wizards",
+      "ab": "",
+      "code": "",
+      "s": "114",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Basketball (NBA)",
+   "comp": "NBA, December 16, 2026",
+   "main": "Los Angeles Lakers 121, Minnesota Timberwolves 118.",
+   "note": "NBA",
+   "cls": "result",
+   "date": "December 16, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "Dec 16",
+    "t": [
+     {
+      "n": "Los Angeles Lakers",
+      "ab": "",
+      "code": "",
+      "s": "121",
+      "w": 1
+     },
+     {
+      "n": "Minnesota Timberwolves",
+      "ab": "",
+      "code": "",
+      "s": "118",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Basketball (NBA)",
+   "comp": "NBA, December 16, 2026",
+   "main": "Cleveland Cavaliers 130, Orlando Magic 112.",
+   "note": "NBA",
+   "cls": "result",
+   "date": "December 16, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "Dec 16",
+    "t": [
+     {
+      "n": "Cleveland Cavaliers",
+      "ab": "",
+      "code": "",
+      "s": "130",
+      "w": 1
+     },
+     {
+      "n": "Orlando Magic",
+      "ab": "",
+      "code": "",
+      "s": "112",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Basketball (NBA)",
+   "comp": "NBA, December 16, 2026",
+   "main": "Oklahoma City Thunder 113, Sacramento Kings 102.",
+   "note": "NBA",
+   "cls": "result",
+   "date": "December 16, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "Dec 16",
+    "t": [
+     {
+      "n": "Oklahoma City Thunder",
+      "ab": "",
+      "code": "",
+      "s": "113",
+      "w": 1
+     },
+     {
+      "n": "Sacramento Kings",
+      "ab": "",
+      "code": "",
+      "s": "102",
+      "w": 0
+     }
+    ]
+   }
   },
   {
    "sport": "Ice hockey (NHL)",
    "comp": "NHL, December 16, 2026",
-   "main": "Colorado Avalanche 5, New York Islanders 3; Anaheim Ducks 4, Vancouver Canucks 2; San Jose Sharks 4, Vegas Golden Knights 3",
-   "note": "NHL | December 16, 2026.",
+   "main": "Colorado Avalanche 5, New York Islanders 3.",
+   "note": "NHL",
    "cls": "result",
-   "status": "Final",
    "date": "December 16, 2026",
-   "team": "World"
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "Dec 16",
+    "t": [
+     {
+      "n": "Colorado Avalanche",
+      "ab": "",
+      "code": "",
+      "s": "5",
+      "w": 1
+     },
+     {
+      "n": "New York Islanders",
+      "ab": "",
+      "code": "",
+      "s": "3",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Ice hockey (NHL)",
+   "comp": "NHL, December 16, 2026",
+   "main": "Anaheim Ducks 4, Vancouver Canucks 2.",
+   "note": "NHL",
+   "cls": "result",
+   "date": "December 16, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "Dec 16",
+    "t": [
+     {
+      "n": "Anaheim Ducks",
+      "ab": "",
+      "code": "",
+      "s": "4",
+      "w": 1
+     },
+     {
+      "n": "Vancouver Canucks",
+      "ab": "",
+      "code": "",
+      "s": "2",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Ice hockey (NHL)",
+   "comp": "NHL, December 16, 2026",
+   "main": "San Jose Sharks 4, Vegas Golden Knights 3.",
+   "note": "NHL",
+   "cls": "result",
+   "date": "December 16, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "Dec 16",
+    "t": [
+     {
+      "n": "San Jose Sharks",
+      "ab": "",
+      "code": "",
+      "s": "4",
+      "w": 1
+     },
+     {
+      "n": "Vegas Golden Knights",
+      "ab": "",
+      "code": "",
+      "s": "3",
+      "w": 0
+     }
+    ]
+   }
   },
   {
    "sport": "Football (EPL)",
    "comp": "English Premier League, December 13, 2026",
-   "main": "Arsenal 4, Bournemouth 1; Crystal Palace 2, Manchester United 1; Brighton and Hove Albion 2, Everton 1",
-   "note": "Premier League | December 13, 2026.",
+   "main": "Arsenal 4, Bournemouth 1.",
+   "note": "Premier League",
    "cls": "result",
-   "status": "Final",
    "date": "December 13, 2026",
-   "team": "World"
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "Dec 13",
+    "t": [
+     {
+      "n": "Arsenal",
+      "ab": "",
+      "code": "",
+      "s": "4",
+      "w": 1
+     },
+     {
+      "n": "Bournemouth",
+      "ab": "",
+      "code": "",
+      "s": "1",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Football (EPL)",
+   "comp": "English Premier League, December 13, 2026",
+   "main": "Crystal Palace 2, Manchester United 1.",
+   "note": "Premier League",
+   "cls": "result",
+   "date": "December 13, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "Dec 13",
+    "t": [
+     {
+      "n": "Crystal Palace",
+      "ab": "",
+      "code": "",
+      "s": "2",
+      "w": 1
+     },
+     {
+      "n": "Manchester United",
+      "ab": "",
+      "code": "",
+      "s": "1",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Football (EPL)",
+   "comp": "English Premier League, December 13, 2026",
+   "main": "Brighton and Hove Albion 2, Everton 1.",
+   "note": "Premier League",
+   "cls": "result",
+   "date": "December 13, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "Dec 13",
+    "t": [
+     {
+      "n": "Brighton and Hove Albion",
+      "ab": "",
+      "code": "",
+      "s": "2",
+      "w": 1
+     },
+     {
+      "n": "Everton",
+      "ab": "",
+      "code": "",
+      "s": "1",
+      "w": 0
+     }
+    ]
+   }
   }
  ]
 }
