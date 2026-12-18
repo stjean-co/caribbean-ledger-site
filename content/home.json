@@ -1,11 +1,13 @@
 {
   "_note": "Homepage spots. Leave a value empty (\"\" or []) and the build fills it automatically with the newest desk stories filed in the last 7 days. Put a story id here to pin that spot. editorsPick = top-right Editor's pick; topLeft = top-left lead photo story; tvLeft = Ledger TV left column (up to 4 ids); tvPlaced = Ledger TV placed stories (up to 2 ids).",
-  "editorsPick": "economy-antigua-chogm-2026-12-14",
-  "topLeft": "sports-staths-manning-2026-12-14",
+  "editorsPick": "20261218-boj-rate-hike",
+  "topLeft": "20261218-chronicle-dominica-election",
   "tvLeft": [
-    "global-venezuela-talks-2026-12-14",
-    "business-bahamas-idb-housing-2026-12-14",
-    "lifestyle-badbunny-time-2026-12-14"
+    "20261218-oecs-citizenship-wind-down",
+    "20261218-gold-dollar-caribbean",
+    "20261218-wiwomen-2nd-odi"
   ],
-  "tvPlaced": []
+  "tvPlaced": [
+    "20261218-chronicle-eu-us-clouds"
+  ]
 }
