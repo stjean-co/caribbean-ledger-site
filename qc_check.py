@@ -8,14 +8,15 @@ def fail(msg): fails.append(msg)
 
 # 1. Load stories and homepage data
 arts = json.load(open(os.path.join(ROOT, "content", "articles.json"), encoding="utf-8"))
-_dec18 = os.path.join(ROOT, "content", "articles-dec18-edition.json")
-if os.path.exists(_dec18):
-    _x = json.load(open(_dec18, encoding="utf-8")); _xid = {a.get("id") for a in _x}
-    arts = [a for a in arts if a.get("id") not in _xid] + _x
-    if any(x.get("bigRead") for x in _x):
-        for a in arts:
-            if a.get("id") not in _xid:
-                a["bigRead"] = False
+for _ef in ("articles-dec18-edition.json", "articles-dec19-edition.json"):
+    _epath = os.path.join(ROOT, "content", _ef)
+    if os.path.exists(_epath):
+        _x = json.load(open(_epath, encoding="utf-8")); _xid = {a.get("id") for a in _x}
+        arts = [a for a in arts if a.get("id") not in _xid] + _x
+        if any(x.get("bigRead") for x in _x):
+            for a in arts:
+                if a.get("id") not in _xid:
+                    a["bigRead"] = False
 html = open(os.path.join(ROOT, "app", "index.html"), encoding="utf-8").read()
 ids = [a.get("id") for a in arts]
 for i in {x for x in ids if ids.count(x) > 1}: fail(f"duplicate story id in articles.json: {i}")
