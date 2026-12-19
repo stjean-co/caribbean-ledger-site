@@ -31,35 +31,6 @@
       }
     },
     {
-      "sport": "Cricket (women)",
-      "comp": "West Indies Women v Pakistan, 1st ODI",
-      "main": "Windsor Park, Roseau. Pakistan won by 5 wickets. Pakistan lead 1-0.",
-      "note": "Cricket West Indies",
-      "cls": "result",
-      "date": "December 15, 2026",
-      "team": "Caribbean",
-      "g": {
-        "st": "Final",
-        "when": "Dec 15",
-        "t": [
-          {
-            "n": "West Indies Women",
-            "ab": "WI",
-            "code": "",
-            "s": "",
-            "w": 0
-          },
-          {
-            "n": "Pakistan Women",
-            "ab": "PAK",
-            "code": "",
-            "s": "",
-            "w": 1
-          }
-        ]
-      }
-    },
-    {
       "sport": "Football (schoolboy)",
       "comp": "ISSA Olivier Shield final",
       "main": "Clarendon. Glenmuir finish unbeaten and complete a clean sweep of the four senior titles they contested.",
@@ -232,33 +203,6 @@
           }
         ]
       }
-    },
-    {
-      "sport": "American football (NFL)",
-      "comp": "NFL, Week 15",
-      "main": "Continues December 19 to 21, 2026.",
-      "note": "NFL",
-      "cls": "next",
-      "date": "December 19, 2026",
-      "team": "World"
-    },
-    {
-      "sport": "College football",
-      "comp": "College Football Playoff, first round",
-      "main": "Iowa at Tennessee, Boise State at Texas and Texas Tech at Miami (December 19, 2026).",
-      "note": "College Football Playoff",
-      "cls": "next",
-      "date": "December 19, 2026",
-      "team": "World"
-    },
-    {
-      "sport": "Football (EPL)",
-      "comp": "English Premier League, Matchweek 16",
-      "main": "December 19 to 21, 2026.",
-      "note": "Premier League",
-      "cls": "next",
-      "date": "December 19, 2026",
-      "team": "World"
     }
   ]
 }
