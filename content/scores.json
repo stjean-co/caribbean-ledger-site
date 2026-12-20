@@ -1,10 +1,39 @@
 {
-  "asof": "December 19, 2026",
+  "asof": "December 20, 2026",
   "scores": [
     {
       "sport": "Cricket (women)",
+      "comp": "West Indies Women v Pakistan, 3rd ODI (decider)",
+      "main": "Windsor Park, Roseau. Series level 1-1.",
+      "note": "Cricket West Indies",
+      "cls": "next",
+      "date": "December 20, 2026",
+      "team": "Caribbean",
+      "g": {
+        "st": "Upcoming",
+        "when": "Dec 20",
+        "t": [
+          {
+            "n": "West Indies Women",
+            "ab": "WI",
+            "code": "",
+            "s": "",
+            "w": null
+          },
+          {
+            "n": "Pakistan Women",
+            "ab": "PAK",
+            "code": "",
+            "s": "",
+            "w": null
+          }
+        ]
+      }
+    },
+    {
+      "sport": "Cricket (women)",
       "comp": "West Indies Women v Pakistan, 2nd ODI",
-      "main": "Windsor Park, Roseau. West Indies won by 39 runs. Series level 1-1.",
+      "main": "Windsor Park, Roseau. West Indies won by 39 runs.",
       "note": "Cricket West Indies",
       "cls": "result",
       "date": "December 17, 2026",
@@ -31,10 +60,39 @@
       }
     },
     {
+      "sport": "Cricket (women)",
+      "comp": "West Indies Women v Pakistan, 1st ODI",
+      "main": "Windsor Park, Roseau. Pakistan won by five wickets.",
+      "note": "Cricket West Indies",
+      "cls": "result",
+      "date": "December 15, 2026",
+      "team": "Caribbean",
+      "g": {
+        "st": "Final",
+        "when": "Dec 15",
+        "t": [
+          {
+            "n": "West Indies Women",
+            "ab": "WI",
+            "code": "",
+            "s": "241/9",
+            "w": 0
+          },
+          {
+            "n": "Pakistan Women",
+            "ab": "PAK",
+            "code": "",
+            "s": "244/5",
+            "w": 1
+          }
+        ]
+      }
+    },
+    {
       "sport": "Football (schoolboy)",
       "comp": "ISSA Olivier Shield final",
-      "main": "Clarendon. Glenmuir finish unbeaten and complete a clean sweep of the four senior titles they contested.",
-      "note": "ISSA",
+      "main": "Clarendon. Glenmuir finish the senior season unbeaten.",
+      "note": "Ledger confirmed",
       "cls": "result",
       "date": "December 16, 2026",
       "team": "Caribbean",
@@ -60,9 +118,38 @@
       }
     },
     {
+      "sport": "Football (schoolboy)",
+      "comp": "ISSA/Burger King Under-16 final",
+      "main": "Stadium East, Kingston.",
+      "note": "Ledger confirmed",
+      "cls": "result",
+      "date": "December 15, 2026",
+      "team": "Caribbean",
+      "g": {
+        "st": "Final",
+        "when": "Dec 15",
+        "t": [
+          {
+            "n": "Jamaica College",
+            "ab": "JC",
+            "code": "",
+            "s": "3",
+            "w": 1
+          },
+          {
+            "n": "Excelsior",
+            "ab": "EXC",
+            "code": "",
+            "s": "2",
+            "w": 0
+          }
+        ]
+      }
+    },
+    {
       "sport": "American football (NFL)",
       "comp": "NFL, Week 15",
-      "main": "San Francisco 49ers 31, Los Angeles Chargers 21. The 49ers improve to 13-1.",
+      "main": "The 49ers improve to 13-1.",
       "note": "NFL",
       "cls": "result",
       "date": "December 17, 2026",
@@ -90,28 +177,57 @@
     },
     {
       "sport": "Basketball (NBA)",
-      "comp": "NBA",
-      "main": "Philadelphia 76ers 111, Dallas Mavericks 108.",
+      "comp": "Los Angeles Lakers v Minnesota Timberwolves",
+      "main": "Lakers win 131 to 116.",
       "note": "NBA",
       "cls": "result",
-      "date": "December 17, 2026",
+      "date": "December 18, 2026",
       "team": "World",
       "g": {
         "st": "Final",
-        "when": "Dec 17",
+        "when": "Dec 18",
         "t": [
           {
-            "n": "Philadelphia 76ers",
-            "ab": "PHI",
+            "n": "Los Angeles Lakers",
+            "ab": "LAL",
             "code": "",
-            "s": "111",
+            "s": "131",
             "w": 1
           },
           {
-            "n": "Dallas Mavericks",
-            "ab": "DAL",
+            "n": "Minnesota Timberwolves",
+            "ab": "MIN",
             "code": "",
-            "s": "108",
+            "s": "116",
+            "w": 0
+          }
+        ]
+      }
+    },
+    {
+      "sport": "Basketball (NBA)",
+      "comp": "Boston Celtics v Utah Jazz",
+      "main": "Celtics win 144 to 129.",
+      "note": "NBA",
+      "cls": "result",
+      "date": "December 18, 2026",
+      "team": "World",
+      "g": {
+        "st": "Final",
+        "when": "Dec 18",
+        "t": [
+          {
+            "n": "Boston Celtics",
+            "ab": "BOS",
+            "code": "",
+            "s": "144",
+            "w": 1
+          },
+          {
+            "n": "Utah Jazz",
+            "ab": "UTA",
+            "code": "",
+            "s": "129",
             "w": 0
           }
         ]
@@ -119,28 +235,57 @@
     },
     {
       "sport": "Ice hockey (NHL)",
-      "comp": "NHL",
-      "main": "Los Angeles Kings 3, Pittsburgh Penguins 2 (overtime).",
+      "comp": "Buffalo Sabres v Montreal Canadiens",
+      "main": "Buffalo won in overtime.",
       "note": "NHL",
       "cls": "result",
-      "date": "December 17, 2026",
+      "date": "December 18, 2026",
       "team": "World",
       "g": {
         "st": "Final",
-        "when": "Dec 17",
+        "when": "Dec 18",
         "t": [
           {
-            "n": "Los Angeles Kings",
-            "ab": "LAK",
+            "n": "Buffalo Sabres",
+            "ab": "BUF",
             "code": "",
-            "s": "3",
+            "s": "4",
             "w": 1
           },
           {
-            "n": "Pittsburgh Penguins",
-            "ab": "PIT",
+            "n": "Montreal Canadiens",
+            "ab": "MTL",
             "code": "",
-            "s": "2",
+            "s": "3",
+            "w": 0
+          }
+        ]
+      }
+    },
+    {
+      "sport": "Ice hockey (NHL)",
+      "comp": "Carolina Hurricanes v Colorado Avalanche",
+      "main": "Carolina won in overtime.",
+      "note": "NHL",
+      "cls": "result",
+      "date": "December 18, 2026",
+      "team": "World",
+      "g": {
+        "st": "Final",
+        "when": "Dec 18",
+        "t": [
+          {
+            "n": "Carolina Hurricanes",
+            "ab": "CAR",
+            "code": "",
+            "s": "4",
+            "w": 1
+          },
+          {
+            "n": "Colorado Avalanche",
+            "ab": "COL",
+            "code": "",
+            "s": "3",
             "w": 0
           }
         ]
@@ -148,8 +293,8 @@
     },
     {
       "sport": "Football (EPL)",
-      "comp": "English Premier League",
-      "main": "Arsenal 4, Bournemouth 1. Arsenal move six points clear at the top.",
+      "comp": "English Premier League: Arsenal v Bournemouth",
+      "main": "Arsenal sit six points clear at the top.",
       "note": "Premier League",
       "cls": "result",
       "date": "December 13, 2026",
@@ -171,35 +316,6 @@
             "code": "",
             "s": "1",
             "w": 0
-          }
-        ]
-      }
-    },
-    {
-      "sport": "Cricket (women)",
-      "comp": "West Indies Women v Pakistan, 3rd ODI (decider)",
-      "main": "Windsor Park, Roseau. Series level 1-1.",
-      "note": "Cricket West Indies",
-      "cls": "next",
-      "date": "December 20, 2026",
-      "team": "Caribbean",
-      "g": {
-        "st": "Upcoming",
-        "when": "Dec 20",
-        "t": [
-          {
-            "n": "West Indies Women",
-            "ab": "WI",
-            "code": "",
-            "s": "",
-            "w": null
-          },
-          {
-            "n": "Pakistan Women",
-            "ab": "PAK",
-            "code": "",
-            "s": "",
-            "w": null
           }
         ]
       }
