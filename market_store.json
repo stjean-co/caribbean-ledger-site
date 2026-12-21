@@ -346,11 +346,15 @@
     {
      "d": "2026-12-09",
      "v": 158.561
+    },
+    {
+     "d": "2026-12-18",
+     "v": "158.9170"
     }
    ]
   },
   "usd_ttd": {
-   "source": "fxfeed.io (aggregator market reference)",
+   "source": "Trading Economics (aggregator spot)",
    "points": [
     {
      "d": "2026-09-06",
@@ -699,6 +703,10 @@
     {
      "d": "2026-12-09",
      "v": 6.7792
+    },
+    {
+     "d": "2026-12-17",
+     "v": "6.7888"
     }
    ]
   },
@@ -796,11 +804,15 @@
     {
      "d": "2026-12-08",
      "v": 399796.06
+    },
+    {
+     "d": "2026-12-16",
+     "v": "392360.30"
     }
    ]
   },
   "bsx_index": {
-   "source": "Trading Economics (aggregator tracking the BSX Index)",
+   "source": "Bermuda Stock Exchange report (primary) via Bernews",
    "points": [
     {
      "d": "2026-10-26",
@@ -817,6 +829,10 @@
     {
      "d": "2026-12-04",
      "v": 3451.13
+    },
+    {
+     "d": "2026-12-16",
+     "v": "3506.93"
     }
    ]
   },
@@ -858,11 +874,15 @@
     {
      "d": "2026-12-08",
      "v": 3373.79
+    },
+    {
+     "d": "2026-12-17",
+     "v": "3373.56"
     }
    ]
   },
   "dow_jones": {
-   "source": "ceoeconomy.com NYSE market close report (corroborated across US recaps)",
+   "source": "Trading Economics (aggregator CFD, US30); close reconfirmed via La Nacion US index tally",
    "points": [
     {
      "d": "2026-12-04",
@@ -871,11 +891,15 @@
     {
      "d": "2026-12-08",
      "v": 50738.8
+    },
+    {
+     "d": "2026-12-18",
+     "v": "49574.63"
     }
    ]
   },
   "sp_500": {
-   "source": "ceoeconomy.com NYSE market close report",
+   "source": "Trading Economics (aggregator CFD, US500); close reconfirmed via La Nacion US index tally",
    "points": [
     {
      "d": "2026-12-04",
@@ -884,11 +908,15 @@
     {
      "d": "2026-12-08",
      "v": 7257.08
+    },
+    {
+     "d": "2026-12-18",
+     "v": "7301.33"
     }
    ]
   },
   "nasdaq_composite": {
-   "source": "ceoeconomy.com NYSE market close report",
+   "source": "La Nacion US index tally (reported US close); investing.com not reached this run",
    "points": [
     {
      "d": "2026-12-04",
@@ -897,11 +925,15 @@
     {
      "d": "2026-12-08",
      "v": 24026.11
+    },
+    {
+     "d": "2026-12-18",
+     "v": "24888.18"
     }
    ]
   },
   "ftse_100": {
-   "source": "britbrief.co.uk / Euronext London close report",
+   "source": "Trading Economics (aggregator, GB100)",
    "points": [
     {
      "d": "2026-12-04",
@@ -914,11 +946,15 @@
     {
      "d": "2026-12-08",
      "v": 10951.74
+    },
+    {
+     "d": "2026-12-18",
+     "v": "10684.84"
     }
    ]
   },
   "nikkei_225": {
-   "source": "ad-hoc-news.de (market report)",
+   "source": "Trading Economics (aggregator)",
    "points": [
     {
      "d": "2026-12-04",
@@ -931,11 +967,15 @@
     {
      "d": "2026-12-09",
      "v": 59354.99
+    },
+    {
+     "d": "2026-12-18",
+     "v": "60482.35"
     }
    ]
   },
   "hang_seng": {
-   "source": "ad-hoc-news.de (market report)",
+   "source": "Trading Economics (aggregator, HK50)",
    "points": [
     {
      "d": "2026-12-04",
@@ -948,11 +988,15 @@
     {
      "d": "2026-12-09",
      "v": 22443.29
+    },
+    {
+     "d": "2026-12-18",
+     "v": "22006.64"
     }
    ]
   },
   "shanghai_composite": {
-   "source": "ad-hoc-news.de (market report)",
+   "source": "Trading Economics (aggregator)",
    "points": [
     {
      "d": "2026-12-04",
@@ -965,11 +1009,15 @@
     {
      "d": "2026-12-09",
      "v": 3635.07
+    },
+    {
+     "d": "2026-12-18",
+     "v": "3619.74"
     }
    ]
   },
   "bse_sensex": {
-   "source": "upstox.com (India market wrap)",
+   "source": "Trading Economics (aggregator)",
    "points": [
     {
      "d": "2026-12-04",
@@ -982,6 +1030,10 @@
     {
      "d": "2026-12-09",
      "v": 84512.45
+    },
+    {
+     "d": "2026-12-18",
+     "v": "83654.40"
     }
    ]
   },
@@ -999,7 +1051,7 @@
    ]
   },
   "ngx_all_share": {
-   "source": "mansamarkets.com (aggregator)",
+   "source": "Trading Economics (aggregator)",
    "points": [
     {
      "d": "2026-12-04",
@@ -1008,11 +1060,15 @@
     {
      "d": "2026-12-09",
      "v": 232861.31
+    },
+    {
+     "d": "2026-12-18",
+     "v": "225814.94"
     }
    ]
   },
   "egx_30": {
-   "source": "Amwal Al Ghad (Egyptian market report)",
+   "source": "Trading Economics (aggregator)",
    "points": [
     {
      "d": "2026-12-03",
@@ -1025,6 +1081,10 @@
     {
      "d": "2026-12-08",
      "v": 51230.14
+    },
+    {
+     "d": "2026-12-17",
+     "v": "50029.36"
     }
    ]
   },
@@ -1038,6 +1098,10 @@
     {
      "d": "2026-12-04",
      "v": 4078.02
+    },
+    {
+     "d": "2026-12-18",
+     "v": "4057.94"
     }
    ]
   },
@@ -1051,11 +1115,15 @@
    ]
   },
   "boj_policy_rate": {
-   "source": "Bank of Jamaica",
+   "source": "Bank of Jamaica, December 18 2026 MPC decision (reported via Newsquawk market wire)",
    "points": [
     {
      "d": "2026-11-18",
      "v": 6.5
+    },
+    {
+     "d": "2026-12-18",
+     "v": "6.50"
     }
    ]
   },
@@ -1064,7 +1132,7 @@
    "points": [
     {
      "d": "2026-06-26",
-     "v": 3.5
+     "v": "3.50"
     }
    ]
   },
@@ -1073,7 +1141,7 @@
    "points": [
     {
      "d": "2026-02-01",
-     "v": 4
+     "v": "4.00"
     }
    ]
   },
@@ -1082,7 +1150,52 @@
    "points": [
     {
      "d": "2026-08-01",
-     "v": 2
+     "v": "2.00"
+    }
+   ]
+  },
+  "jse_all_share_za": {
+   "source": "Trading Economics (aggregator)",
+   "points": [
+    {
+     "d": "2026-12-18",
+     "v": "108239.90"
+    }
+   ]
+  },
+  "ttse_composite": {
+   "source": "CBTT Capital Market Monthly",
+   "points": [
+    {
+     "d": "2026-09-30",
+     "v": "1018.20"
+    }
+   ]
+  },
+  "eccb_xcd_usd_peg": {
+   "source": "Eastern Caribbean Central Bank",
+   "points": [
+    {
+     "d": "2026-12-20",
+     "v": "2.70"
+    }
+   ]
+  },
+  "usd_bbd_peg": {
+   "source": "Central Bank of Barbados",
+   "points": [
+    {
+     "d": "2026-12-20",
+     "v": "2.00"
+    }
+   ]
+  },
+  "usd_bsd_peg": {
+   "source": "Central Bank of The Bahamas",
+   "points": [
+    {
+     "d": "2026-12-20",
+     "v": "1.00"
     }
    ]
   }
