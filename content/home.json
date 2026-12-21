@@ -1,13 +1,13 @@
 {
-  "_note": "Homepage spots. Leave a value empty (\"\" or []) and the build fills it automatically with the newest desk stories filed in the last 7 days. Put a story id here to pin that spot. editorsPick = top-right Editor's pick; topLeft = top-left lead photo story; tvLeft = Ledger TV left column (up to 4 ids); tvPlaced = Ledger TV placed stories (up to 2 ids).",
-  "editorsPick": "nobu-barbuda-20261220",
-  "topLeft": "antigua-lovelink-20261220",
-  "tvLeft": [
-    "ecb-hike-energy-20261219",
-    "citi-veb-sanctions-20261219",
-    "wiwomen-odi-decider-20261219"
-  ],
-  "tvPlaced": [
-    "haiti-ohchr-carrefour-20261219"
-  ]
+ "_note": "Homepage spots. Leave a value empty (\"\" or []) and the build fills it automatically with the newest desk stories filed in the last 7 days. Put a story id here to pin that spot. editorsPick = top-right Editor's pick; topLeft = top-left lead photo story; tvLeft = Ledger TV left column (up to 4 ids); tvPlaced = Ledger TV placed stories (up to 2 ids).",
+ "editorsPick": "ex-gratia-feature",
+ "topLeft": "dominica-skerrit-sworn-in",
+ "tvLeft": [
+  "oil-four-month-low-caribbean",
+  "antigua-2027-budget"
+ ],
+ "tvPlaced": [
+  "guyana-afreximbank-bill",
+  "shenseea-urban-music-awards"
+ ]
 }
