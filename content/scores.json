@@ -1,324 +1,585 @@
 {
-  "asof": "December 20, 2026",
-  "scores": [
-    {
-      "sport": "Cricket (women)",
-      "comp": "West Indies Women v Pakistan, 3rd ODI (decider)",
-      "main": "Windsor Park, Roseau. Series level 1-1.",
-      "note": "Cricket West Indies",
-      "cls": "next",
-      "date": "December 20, 2026",
-      "team": "Caribbean",
-      "g": {
-        "st": "Upcoming",
-        "when": "Dec 20",
-        "t": [
-          {
-            "n": "West Indies Women",
-            "ab": "WI",
-            "code": "",
-            "s": "",
-            "w": null
-          },
-          {
-            "n": "Pakistan Women",
-            "ab": "PAK",
-            "code": "",
-            "s": "",
-            "w": null
-          }
-        ]
-      }
-    },
-    {
-      "sport": "Cricket (women)",
-      "comp": "West Indies Women v Pakistan, 2nd ODI",
-      "main": "Windsor Park, Roseau. West Indies won by 39 runs.",
-      "note": "Cricket West Indies",
-      "cls": "result",
-      "date": "December 17, 2026",
-      "team": "Caribbean",
-      "g": {
-        "st": "Final",
-        "when": "Dec 17",
-        "t": [
-          {
-            "n": "West Indies Women",
-            "ab": "WI",
-            "code": "",
-            "s": "295/7",
-            "w": 1
-          },
-          {
-            "n": "Pakistan Women",
-            "ab": "PAK",
-            "code": "",
-            "s": "256/9",
-            "w": 0
-          }
-        ]
-      }
-    },
-    {
-      "sport": "Cricket (women)",
-      "comp": "West Indies Women v Pakistan, 1st ODI",
-      "main": "Windsor Park, Roseau. Pakistan won by five wickets.",
-      "note": "Cricket West Indies",
-      "cls": "result",
-      "date": "December 15, 2026",
-      "team": "Caribbean",
-      "g": {
-        "st": "Final",
-        "when": "Dec 15",
-        "t": [
-          {
-            "n": "West Indies Women",
-            "ab": "WI",
-            "code": "",
-            "s": "241/9",
-            "w": 0
-          },
-          {
-            "n": "Pakistan Women",
-            "ab": "PAK",
-            "code": "",
-            "s": "244/5",
-            "w": 1
-          }
-        ]
-      }
-    },
-    {
-      "sport": "Football (schoolboy)",
-      "comp": "ISSA Olivier Shield final",
-      "main": "Clarendon. Glenmuir finish the senior season unbeaten.",
-      "note": "Ledger confirmed",
-      "cls": "result",
-      "date": "December 16, 2026",
-      "team": "Caribbean",
-      "g": {
-        "st": "Final",
-        "when": "Dec 16",
-        "t": [
-          {
-            "n": "Glenmuir High",
-            "ab": "GLH",
-            "code": "",
-            "s": "3",
-            "w": 1
-          },
-          {
-            "n": "St Andrew Technical",
-            "ab": "STATHS",
-            "code": "",
-            "s": "2",
-            "w": 0
-          }
-        ]
-      }
-    },
-    {
-      "sport": "Football (schoolboy)",
-      "comp": "ISSA/Burger King Under-16 final",
-      "main": "Stadium East, Kingston.",
-      "note": "Ledger confirmed",
-      "cls": "result",
-      "date": "December 15, 2026",
-      "team": "Caribbean",
-      "g": {
-        "st": "Final",
-        "when": "Dec 15",
-        "t": [
-          {
-            "n": "Jamaica College",
-            "ab": "JC",
-            "code": "",
-            "s": "3",
-            "w": 1
-          },
-          {
-            "n": "Excelsior",
-            "ab": "EXC",
-            "code": "",
-            "s": "2",
-            "w": 0
-          }
-        ]
-      }
-    },
-    {
-      "sport": "American football (NFL)",
-      "comp": "NFL, Week 15",
-      "main": "The 49ers improve to 13-1.",
-      "note": "NFL",
-      "cls": "result",
-      "date": "December 17, 2026",
-      "team": "World",
-      "g": {
-        "st": "Final",
-        "when": "Dec 17",
-        "t": [
-          {
-            "n": "San Francisco 49ers",
-            "ab": "SF",
-            "code": "",
-            "s": "31",
-            "w": 1
-          },
-          {
-            "n": "Los Angeles Chargers",
-            "ab": "LAC",
-            "code": "",
-            "s": "21",
-            "w": 0
-          }
-        ]
-      }
-    },
-    {
-      "sport": "Basketball (NBA)",
-      "comp": "Los Angeles Lakers v Minnesota Timberwolves",
-      "main": "Lakers win 131 to 116.",
-      "note": "NBA",
-      "cls": "result",
-      "date": "December 18, 2026",
-      "team": "World",
-      "g": {
-        "st": "Final",
-        "when": "Dec 18",
-        "t": [
-          {
-            "n": "Los Angeles Lakers",
-            "ab": "LAL",
-            "code": "",
-            "s": "131",
-            "w": 1
-          },
-          {
-            "n": "Minnesota Timberwolves",
-            "ab": "MIN",
-            "code": "",
-            "s": "116",
-            "w": 0
-          }
-        ]
-      }
-    },
-    {
-      "sport": "Basketball (NBA)",
-      "comp": "Boston Celtics v Utah Jazz",
-      "main": "Celtics win 144 to 129.",
-      "note": "NBA",
-      "cls": "result",
-      "date": "December 18, 2026",
-      "team": "World",
-      "g": {
-        "st": "Final",
-        "when": "Dec 18",
-        "t": [
-          {
-            "n": "Boston Celtics",
-            "ab": "BOS",
-            "code": "",
-            "s": "144",
-            "w": 1
-          },
-          {
-            "n": "Utah Jazz",
-            "ab": "UTA",
-            "code": "",
-            "s": "129",
-            "w": 0
-          }
-        ]
-      }
-    },
-    {
-      "sport": "Ice hockey (NHL)",
-      "comp": "Buffalo Sabres v Montreal Canadiens",
-      "main": "Buffalo won in overtime.",
-      "note": "NHL",
-      "cls": "result",
-      "date": "December 18, 2026",
-      "team": "World",
-      "g": {
-        "st": "Final",
-        "when": "Dec 18",
-        "t": [
-          {
-            "n": "Buffalo Sabres",
-            "ab": "BUF",
-            "code": "",
-            "s": "4",
-            "w": 1
-          },
-          {
-            "n": "Montreal Canadiens",
-            "ab": "MTL",
-            "code": "",
-            "s": "3",
-            "w": 0
-          }
-        ]
-      }
-    },
-    {
-      "sport": "Ice hockey (NHL)",
-      "comp": "Carolina Hurricanes v Colorado Avalanche",
-      "main": "Carolina won in overtime.",
-      "note": "NHL",
-      "cls": "result",
-      "date": "December 18, 2026",
-      "team": "World",
-      "g": {
-        "st": "Final",
-        "when": "Dec 18",
-        "t": [
-          {
-            "n": "Carolina Hurricanes",
-            "ab": "CAR",
-            "code": "",
-            "s": "4",
-            "w": 1
-          },
-          {
-            "n": "Colorado Avalanche",
-            "ab": "COL",
-            "code": "",
-            "s": "3",
-            "w": 0
-          }
-        ]
-      }
-    },
-    {
-      "sport": "Football (EPL)",
-      "comp": "English Premier League: Arsenal v Bournemouth",
-      "main": "Arsenal sit six points clear at the top.",
-      "note": "Premier League",
-      "cls": "result",
-      "date": "December 13, 2026",
-      "team": "World",
-      "g": {
-        "st": "Final",
-        "when": "Dec 13",
-        "t": [
-          {
-            "n": "Arsenal",
-            "ab": "ARS",
-            "code": "",
-            "s": "4",
-            "w": 1
-          },
-          {
-            "n": "Bournemouth",
-            "ab": "BOU",
-            "code": "",
-            "s": "1",
-            "w": 0
-          }
-        ]
-      }
-    }
-  ]
+ "asof": "December 21, 2026",
+ "scores": [
+  {
+   "sport": "Cricket (women)",
+   "comp": "Pakistan Women tour of West Indies, 3rd ODI (series decider)",
+   "main": "Windsor Park, Roseau, Dominica. Series level 1-1 going in (West Indies won the 2nd ODI by 39 runs on December 17).",
+   "note": "Cricket West Indies",
+   "cls": "next",
+   "date": "December 20, 2026",
+   "team": "Caribbean",
+   "g": {
+    "st": "Result pending",
+    "when": "Dec 20",
+    "t": [
+     {
+      "n": "West Indies Women",
+      "ab": "WI",
+      "code": "",
+      "s": "",
+      "w": null
+     },
+     {
+      "n": "Pakistan Women",
+      "ab": "PAK",
+      "code": "",
+      "s": "",
+      "w": null
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Cricket (women)",
+   "comp": "Pakistan Women tour of West Indies, 2nd ODI",
+   "main": "Roseau. West Indies Women 295/7 (Chinelle Henry 110, Shemaine Campbelle 97).",
+   "note": "Cricket West Indies",
+   "cls": "result",
+   "date": "December 17, 2026",
+   "team": "Caribbean",
+   "g": {
+    "st": "Final",
+    "when": "Dec 17",
+    "t": [
+     {
+      "n": "West Indies Women",
+      "ab": "WI",
+      "code": "",
+      "s": "295/7",
+      "w": 1
+     },
+     {
+      "n": "Pakistan Women",
+      "ab": "PAK",
+      "code": "",
+      "s": "256/9",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Football (EPL)",
+   "comp": "English Premier League",
+   "main": "Arsenal v Manchester United",
+   "note": "Premier League",
+   "cls": "result",
+   "date": "December 20, 2026",
+   "team": "World",
+   "g": {
+    "st": "FT",
+    "when": "Dec 20",
+    "t": [
+     {
+      "n": "Arsenal",
+      "ab": "ARS",
+      "code": "",
+      "s": "3",
+      "w": 1
+     },
+     {
+      "n": "Manchester United",
+      "ab": "MUN",
+      "code": "",
+      "s": "2",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Football (EPL)",
+   "comp": "English Premier League",
+   "main": "Brighton & Hove Albion v Ipswich Town",
+   "note": "Premier League",
+   "cls": "result",
+   "date": "December 20, 2026",
+   "team": "World",
+   "g": {
+    "st": "FT",
+    "when": "Dec 20",
+    "t": [
+     {
+      "n": "Brighton & Hove Albion",
+      "ab": "BHA",
+      "code": "",
+      "s": "4",
+      "w": 1
+     },
+     {
+      "n": "Ipswich Town",
+      "ab": "IPS",
+      "code": "",
+      "s": "0",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Football (EPL)",
+   "comp": "English Premier League",
+   "main": "Nottingham Forest v Everton",
+   "note": "Premier League",
+   "cls": "result",
+   "date": "December 20, 2026",
+   "team": "World",
+   "g": {
+    "st": "FT",
+    "when": "Dec 20",
+    "t": [
+     {
+      "n": "Nottingham Forest",
+      "ab": "NFO",
+      "code": "",
+      "s": "2",
+      "w": 1
+     },
+     {
+      "n": "Everton",
+      "ab": "EVE",
+      "code": "",
+      "s": "1",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Football (EPL)",
+   "comp": "English Premier League",
+   "main": "Sunderland v Crystal Palace",
+   "note": "Premier League",
+   "cls": "result",
+   "date": "December 20, 2026",
+   "team": "World",
+   "g": {
+    "st": "FT",
+    "when": "Dec 20",
+    "t": [
+     {
+      "n": "Sunderland",
+      "ab": "SUN",
+      "code": "",
+      "s": "2",
+      "w": 0
+     },
+     {
+      "n": "Crystal Palace",
+      "ab": "CRY",
+      "code": "",
+      "s": "2",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Football (EPL)",
+   "comp": "English Premier League",
+   "main": "Liverpool v Tottenham Hotspur",
+   "note": "Premier League",
+   "cls": "result",
+   "date": "December 19, 2026",
+   "team": "World",
+   "g": {
+    "st": "FT",
+    "when": "Dec 19",
+    "t": [
+     {
+      "n": "Liverpool",
+      "ab": "LIV",
+      "code": "",
+      "s": "2",
+      "w": 1
+     },
+     {
+      "n": "Tottenham Hotspur",
+      "ab": "TOT",
+      "code": "",
+      "s": "1",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Football (EPL)",
+   "comp": "English Premier League",
+   "main": "Leeds United v Fulham",
+   "note": "Premier League",
+   "cls": "result",
+   "date": "December 19, 2026",
+   "team": "World",
+   "g": {
+    "st": "FT",
+    "when": "Dec 19",
+    "t": [
+     {
+      "n": "Leeds United",
+      "ab": "LEE",
+      "code": "",
+      "s": "3",
+      "w": 1
+     },
+     {
+      "n": "Fulham",
+      "ab": "FUL",
+      "code": "",
+      "s": "0",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Football (EPL)",
+   "comp": "English Premier League",
+   "main": "Brentford v Newcastle United",
+   "note": "Premier League",
+   "cls": "result",
+   "date": "December 19, 2026",
+   "team": "World",
+   "g": {
+    "st": "FT",
+    "when": "Dec 19",
+    "t": [
+     {
+      "n": "Brentford",
+      "ab": "BRE",
+      "code": "",
+      "s": "1",
+      "w": 0
+     },
+     {
+      "n": "Newcastle United",
+      "ab": "NEW",
+      "code": "",
+      "s": "4",
+      "w": 1
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Football (EPL)",
+   "comp": "English Premier League",
+   "main": "Manchester City v Hull City",
+   "note": "Premier League",
+   "cls": "result",
+   "date": "December 19, 2026",
+   "team": "World",
+   "g": {
+    "st": "FT",
+    "when": "Dec 19",
+    "t": [
+     {
+      "n": "Manchester City",
+      "ab": "MCI",
+      "code": "",
+      "s": "2",
+      "w": 1
+     },
+     {
+      "n": "Hull City",
+      "ab": "HUL",
+      "code": "",
+      "s": "1",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Football (EPL)",
+   "comp": "English Premier League",
+   "main": "AFC Bournemouth v Coventry City",
+   "note": "Premier League",
+   "cls": "result",
+   "date": "December 19, 2026",
+   "team": "World",
+   "g": {
+    "st": "FT",
+    "when": "Dec 19",
+    "t": [
+     {
+      "n": "AFC Bournemouth",
+      "ab": "BOU",
+      "code": "",
+      "s": "1",
+      "w": 0
+     },
+     {
+      "n": "Coventry City",
+      "ab": "COV",
+      "code": "",
+      "s": "1",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Basketball (NBA)",
+   "comp": "NBA",
+   "main": "Atlanta Hawks v Denver Nuggets",
+   "note": "NBA",
+   "cls": "result",
+   "date": "December 17, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "Dec 17",
+    "t": [
+     {
+      "n": "Atlanta Hawks",
+      "ab": "ATL",
+      "code": "",
+      "s": "122",
+      "w": 1
+     },
+     {
+      "n": "Denver Nuggets",
+      "ab": "DEN",
+      "code": "",
+      "s": "115",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Basketball (NBA)",
+   "comp": "NBA",
+   "main": "Portland Trail Blazers v Indiana Pacers",
+   "note": "NBA",
+   "cls": "result",
+   "date": "December 17, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "Dec 17",
+    "t": [
+     {
+      "n": "Portland Trail Blazers",
+      "ab": "POR",
+      "code": "",
+      "s": "108",
+      "w": 1
+     },
+     {
+      "n": "Indiana Pacers",
+      "ab": "IND",
+      "code": "",
+      "s": "100",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Basketball (NBA)",
+   "comp": "NBA",
+   "main": "Philadelphia 76ers v Dallas Mavericks",
+   "note": "NBA",
+   "cls": "result",
+   "date": "December 17, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "Dec 17",
+    "t": [
+     {
+      "n": "Philadelphia 76ers",
+      "ab": "PHI",
+      "code": "",
+      "s": "111",
+      "w": 1
+     },
+     {
+      "n": "Dallas Mavericks",
+      "ab": "DAL",
+      "code": "",
+      "s": "108",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Ice hockey (NHL)",
+   "comp": "NHL",
+   "main": "New York Rangers v New Jersey Devils",
+   "note": "NHL",
+   "cls": "result",
+   "date": "December 15, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "Dec 15",
+    "t": [
+     {
+      "n": "New York Rangers",
+      "ab": "NYR",
+      "code": "",
+      "s": "3",
+      "w": 1
+     },
+     {
+      "n": "New Jersey Devils",
+      "ab": "NJD",
+      "code": "",
+      "s": "2",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Ice hockey (NHL)",
+   "comp": "NHL",
+   "main": "Boston Bruins v Florida Panthers",
+   "note": "NHL",
+   "cls": "result",
+   "date": "December 15, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final (OT)",
+    "when": "Dec 15",
+    "t": [
+     {
+      "n": "Boston Bruins",
+      "ab": "BOS",
+      "code": "",
+      "s": "4",
+      "w": 1
+     },
+     {
+      "n": "Florida Panthers",
+      "ab": "FLA",
+      "code": "",
+      "s": "3",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Ice hockey (NHL)",
+   "comp": "NHL",
+   "main": "Pittsburgh Penguins v Tampa Bay Lightning",
+   "note": "NHL",
+   "cls": "result",
+   "date": "December 15, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "Dec 15",
+    "t": [
+     {
+      "n": "Pittsburgh Penguins",
+      "ab": "PIT",
+      "code": "",
+      "s": "6",
+      "w": 1
+     },
+     {
+      "n": "Tampa Bay Lightning",
+      "ab": "TBL",
+      "code": "",
+      "s": "2",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Ice hockey (NHL)",
+   "comp": "NHL",
+   "main": "Carolina Hurricanes v Columbus Blue Jackets",
+   "note": "NHL",
+   "cls": "result",
+   "date": "December 15, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "Dec 15",
+    "t": [
+     {
+      "n": "Carolina Hurricanes",
+      "ab": "CAR",
+      "code": "",
+      "s": "8",
+      "w": 1
+     },
+     {
+      "n": "Columbus Blue Jackets",
+      "ab": "CBJ",
+      "code": "",
+      "s": "2",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Ice hockey (NHL)",
+   "comp": "NHL",
+   "main": "Winnipeg Jets v St. Louis Blues",
+   "note": "NHL",
+   "cls": "result",
+   "date": "December 15, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final (SO)",
+    "when": "Dec 15",
+    "t": [
+     {
+      "n": "Winnipeg Jets",
+      "ab": "WPG",
+      "code": "",
+      "s": "2",
+      "w": 1
+     },
+     {
+      "n": "St. Louis Blues",
+      "ab": "STL",
+      "code": "",
+      "s": "1",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Ice hockey (NHL)",
+   "comp": "NHL",
+   "main": "Washington Capitals v Dallas Stars",
+   "note": "NHL",
+   "cls": "result",
+   "date": "December 15, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "Dec 15",
+    "t": [
+     {
+      "n": "Washington Capitals",
+      "ab": "WSH",
+      "code": "",
+      "s": "3",
+      "w": 1
+     },
+     {
+      "n": "Dallas Stars",
+      "ab": "DAL",
+      "code": "",
+      "s": "1",
+      "w": 0
+     }
+    ]
+   }
+  }
+ ]
 }
