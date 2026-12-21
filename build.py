@@ -408,7 +408,7 @@ for _a in arts:
 # redirect those links into /stories/.
 if not re.search(r"<base\s", _front[:20000], re.I):
     _front = re.sub(r"(<head[^>]*>)", r'\1<base href="/">', _front, count=1)
-_story_js = ("<script>(function(){var P;try{P=window.parent;if(!P||P===window||!P.history)return;}catch(e){return;}"
+_story_js = ("<script>(function(){var P;try{P=window.parent;if(!P||!P.history)return;}catch(e){return;}"
     "var SL=" + json.dumps(_story_slugs, ensure_ascii=True) + ";var HT=P.document.title;"
     "function top_(p,t){try{if(P.location.pathname!==p)P.history.replaceState(P.history.state,'',p);P.document.title=t||HT;}catch(e){}}"
     "if(typeof open_==='function'){var o=open_;window.open_=function(id){var r=o.apply(this,arguments);"
