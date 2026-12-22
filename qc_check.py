@@ -8,7 +8,7 @@ def fail(msg): fails.append(msg)
 
 # 1. Load stories and homepage data
 arts = json.load(open(os.path.join(ROOT, "content", "articles.json"), encoding="utf-8"))
-for _ef in ("articles-dec18-edition.json", "articles-dec19-edition.json", "articles-dec20-edition.json", "articles-dec21-edition.json"):
+for _ef in ("articles-dec18-edition.json", "articles-dec19-edition.json", "articles-dec20-edition.json", "articles-dec21-edition.json", "articles-dec22-edition.json"):
     _epath = os.path.join(ROOT, "content", _ef)
     if os.path.exists(_epath):
         _x = json.load(open(_epath, encoding="utf-8")); _xid = {a.get("id") for a in _x}
