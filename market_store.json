@@ -808,6 +808,10 @@
     {
      "d": "2026-12-16",
      "v": 392360.3
+    },
+    {
+     "d": "2026-12-21",
+     "v": 397901.38
     }
    ]
   },
@@ -833,6 +837,10 @@
     {
      "d": "2026-12-16",
      "v": 3506.93
+    },
+    {
+     "d": "2026-12-21",
+     "v": 3337.1
     }
    ]
   },
@@ -882,7 +890,7 @@
    ]
   },
   "dow_jones": {
-   "source": "Trading Economics (aggregator CFD, US30); Friday close reconfirmed via La Nacion US index tally",
+   "source": "CEO Economy (reported US close, Dec 21 session)",
    "points": [
     {
      "d": "2026-12-04",
@@ -895,11 +903,15 @@
     {
      "d": "2026-12-18",
      "v": 49574.63
+    },
+    {
+     "d": "2026-12-21",
+     "v": 49799.83
     }
    ]
   },
   "sp_500": {
-   "source": "Trading Economics (aggregator CFD, US500); Friday close reconfirmed via La Nacion US index tally",
+   "source": "CEO Economy (reported US close, Dec 21 session)",
    "points": [
     {
      "d": "2026-12-04",
@@ -912,11 +924,15 @@
     {
      "d": "2026-12-18",
      "v": 7301.33
+    },
+    {
+     "d": "2026-12-21",
+     "v": 7349.16
     }
    ]
   },
   "nasdaq_composite": {
-   "source": "La Nacion US index tally (reported US close); investing.com not reached",
+   "source": "CEO Economy (reported US close, Dec 21 session); investing.com not reached",
    "points": [
     {
      "d": "2026-12-04",
@@ -929,11 +945,15 @@
     {
      "d": "2026-12-18",
      "v": 24888.18
+    },
+    {
+     "d": "2026-12-21",
+     "v": 25017.28
     }
    ]
   },
   "ftse_100": {
-   "source": "ad-hoc-news London market report (reported LSE close, GB100)",
+   "source": "Trading Economics (aggregator CFD, GB100)",
    "points": [
     {
      "d": "2026-12-04",
@@ -954,11 +974,15 @@
     {
      "d": "2026-12-21",
      "v": 10753.45
+    },
+    {
+     "d": "2026-12-22",
+     "v": 10802.32
     }
    ]
   },
   "nikkei_225": {
-   "source": "Armenpress Asian stocks tally (reported Tokyo close)",
+   "source": "Armenpress Asian stocks tally / vittarthi (reported Tokyo close)",
    "points": [
     {
      "d": "2026-12-04",
@@ -979,11 +1003,15 @@
     {
      "d": "2026-12-21",
      "v": 61438.76
+    },
+    {
+     "d": "2026-12-22",
+     "v": 61013.6
     }
    ]
   },
   "hang_seng": {
-   "source": "Armenpress Asian stocks tally (reported Hong Kong close, HK50)",
+   "source": "Armenpress Asian stocks tally / vittarthi (reported Hong Kong close)",
    "points": [
     {
      "d": "2026-12-04",
@@ -1004,11 +1032,15 @@
     {
      "d": "2026-12-21",
      "v": 22214.8
+    },
+    {
+     "d": "2026-12-22",
+     "v": 22230.68
     }
    ]
   },
   "shanghai_composite": {
-   "source": "Armenpress Asian stocks tally (reported Shanghai close)",
+   "source": "Armenpress Asian stocks tally / vittarthi (reported Shanghai close)",
    "points": [
     {
      "d": "2026-12-04",
@@ -1029,11 +1061,15 @@
     {
      "d": "2026-12-21",
      "v": 3624.26
+    },
+    {
+     "d": "2026-12-22",
+     "v": 3603.06
     }
    ]
   },
   "bse_sensex": {
-   "source": "Business Recorder (reported BSE close)",
+   "source": "bbntimes (reported BSE close)",
    "points": [
     {
      "d": "2026-12-04",
@@ -1054,6 +1090,10 @@
     {
      "d": "2026-12-21",
      "v": 83277.82
+    },
+    {
+     "d": "2026-12-22",
+     "v": 82831.56
     }
    ]
   },
@@ -1088,6 +1128,10 @@
     {
      "d": "2026-12-21",
      "v": 226299.47
+    },
+    {
+     "d": "2026-12-22",
+     "v": 226605.7
     }
    ]
   },
@@ -1113,6 +1157,10 @@
     {
      "d": "2026-12-21",
      "v": 50414.01
+    },
+    {
+     "d": "2026-12-22",
+     "v": 50609.29
     }
    ]
   },
@@ -1183,11 +1231,15 @@
    ]
   },
   "jse_all_share_za": {
-   "source": "Trading Economics (aggregator)",
+   "source": "Trading Economics (aggregator, SAALL)",
    "points": [
     {
      "d": "2026-12-18",
      "v": 108239.9
+    },
+    {
+     "d": "2026-12-22",
+     "v": 109810.7
     }
    ]
   },
@@ -1210,6 +1262,10 @@
     {
      "d": "2026-12-21",
      "v": 2.7
+    },
+    {
+     "d": "2026-12-22",
+     "v": 2.7
     }
    ]
   },
@@ -1222,6 +1278,10 @@
     },
     {
      "d": "2026-12-21",
+     "v": 2
+    },
+    {
+     "d": "2026-12-22",
      "v": 2
     }
    ]
@@ -1236,6 +1296,10 @@
     {
      "d": "2026-12-21",
      "v": 1
+    },
+    {
+     "d": "2026-12-22",
+     "v": 1
     }
    ]
   },
@@ -1245,6 +1309,10 @@
     {
      "d": "2026-12-17",
      "v": 3373.56
+    },
+    {
+     "d": "2026-12-21",
+     "v": 3401
     }
    ]
   }
