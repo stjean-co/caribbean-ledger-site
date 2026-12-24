@@ -1,10 +1,10 @@
 {
- "asof": "December 23, 2026",
+ "asof": "December 24, 2026",
  "scores": [
   {
    "sport": "Cricket (women)",
-   "comp": "ICC Women's Championship ODI series (Pakistan Women tour of West Indies)",
-   "main": "West Indies Women 295/7 beat Pakistan Women by 39 runs, 2nd ODI",
+   "comp": "ICC Women's Championship ODI series (Pakistan Women tour of West Indies), 2nd ODI",
+   "main": "West Indies Women 295/7 beat Pakistan Women by 39 runs",
    "note": "Cricket West Indies",
    "cls": "result",
    "date": "December 17, 2026",
@@ -17,8 +17,8 @@
   },
   {
    "sport": "Cricket (women)",
-   "comp": "ICC Women's Championship ODI series (series decider)",
-   "main": "Pakistan Women 209 beat West Indies Women 163 by 46 runs, 3rd ODI",
+   "comp": "ICC Women's Championship ODI series (series decider), 3rd ODI",
+   "main": "Pakistan Women 209 beat West Indies Women 163 by 46 runs",
    "note": "Cricket West Indies",
    "cls": "result",
    "date": "December 20, 2026",
@@ -30,29 +30,406 @@
    }
   },
   {
-   "sport": "Football (ISSA)",
-   "comp": "ISSA Olivier Shield (final, Jamaica schoolboy football)",
-   "main": "Clarendon. Glenmuir complete an unbeaten sweep of all four senior ISSA titles. Orel Miller 2, Christopher Rodney the winner.",
-   "note": "The Caribbean Ledger",
+   "sport": "Basketball (NBA)",
+   "comp": "NBA",
+   "main": "December 22 slate.",
+   "note": "NBA",
    "cls": "result",
-   "date": "December 16, 2026",
-   "team": "Caribbean",
+   "date": "December 22, 2026",
+   "team": "World",
    "g": {
     "st": "Final",
-    "when": "December 16",
+    "when": "December 22",
     "t": [
      {
-      "n": "Glenmuir High",
-      "ab": "GH",
+      "n": "Washington Wizards",
+      "ab": "WW",
+      "code": "",
+      "s": "109",
+      "w": 1
+     },
+     {
+      "n": "Toronto Raptors",
+      "ab": "TR",
+      "code": "",
+      "s": "102",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Basketball (NBA)",
+   "comp": "NBA",
+   "main": "December 22 slate.",
+   "note": "NBA",
+   "cls": "result",
+   "date": "December 22, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "December 22",
+    "t": [
+     {
+      "n": "Detroit Pistons",
+      "ab": "DP",
+      "code": "",
+      "s": "127",
+      "w": 1
+     },
+     {
+      "n": "Oklahoma City Thunder",
+      "ab": "OCT",
+      "code": "",
+      "s": "117",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Basketball (NBA)",
+   "comp": "NBA",
+   "main": "December 22 slate.",
+   "note": "NBA",
+   "cls": "result",
+   "date": "December 22, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "December 22",
+    "t": [
+     {
+      "n": "Dallas Mavericks",
+      "ab": "DM",
+      "code": "",
+      "s": "128",
+      "w": 1
+     },
+     {
+      "n": "Golden State Warriors",
+      "ab": "GSW",
+      "code": "",
+      "s": "118",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Ice hockey (NHL)",
+   "comp": "NHL",
+   "main": "December 22 slate, eleven games.",
+   "note": "NHL",
+   "cls": "result",
+   "date": "December 22, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "December 22",
+    "t": [
+     {
+      "n": "Los Angeles Kings",
+      "ab": "LAK",
+      "code": "",
+      "s": "9",
+      "w": 1
+     },
+     {
+      "n": "Minnesota Wild",
+      "ab": "MW",
+      "code": "",
+      "s": "3",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Ice hockey (NHL)",
+   "comp": "NHL",
+   "main": "December 22 slate, eleven games.",
+   "note": "NHL",
+   "cls": "result",
+   "date": "December 22, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "December 22",
+    "t": [
+     {
+      "n": "Detroit Red Wings",
+      "ab": "DRW",
+      "code": "",
+      "s": "6",
+      "w": 1
+     },
+     {
+      "n": "Toronto Maple Leafs",
+      "ab": "TML",
+      "code": "",
+      "s": "3",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Ice hockey (NHL)",
+   "comp": "NHL",
+   "main": "December 22 slate, eleven games.",
+   "note": "NHL",
+   "cls": "result",
+   "date": "December 22, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "December 22",
+    "t": [
+     {
+      "n": "New York Islanders",
+      "ab": "NYI",
+      "code": "",
+      "s": "5",
+      "w": 1
+     },
+     {
+      "n": "Boston Bruins",
+      "ab": "BB",
+      "code": "",
+      "s": "2",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Ice hockey (NHL)",
+   "comp": "NHL",
+   "main": "December 22 slate, eleven games.",
+   "note": "NHL",
+   "cls": "result",
+   "date": "December 22, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "December 22",
+    "t": [
+     {
+      "n": "San Jose Sharks",
+      "ab": "SJS",
+      "code": "",
+      "s": "5",
+      "w": 1
+     },
+     {
+      "n": "Seattle Kraken",
+      "ab": "SK",
+      "code": "",
+      "s": "2",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Ice hockey (NHL)",
+   "comp": "NHL",
+   "main": "December 22 slate, eleven games.",
+   "note": "NHL",
+   "cls": "result",
+   "date": "December 22, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "December 22",
+    "t": [
+     {
+      "n": "Dallas Stars",
+      "ab": "DS",
+      "code": "",
+      "s": "5",
+      "w": 1
+     },
+     {
+      "n": "Calgary Flames",
+      "ab": "CF",
+      "code": "",
+      "s": "2",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Ice hockey (NHL)",
+   "comp": "NHL",
+   "main": "December 22 slate, eleven games.",
+   "note": "NHL",
+   "cls": "result",
+   "date": "December 22, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final (OT)",
+    "when": "December 22",
+    "t": [
+     {
+      "n": "Columbus Blue Jackets",
+      "ab": "CBJ",
+      "code": "",
+      "s": "4",
+      "w": 1
+     },
+     {
+      "n": "Montreal Canadiens",
+      "ab": "MC",
+      "code": "",
+      "s": "3",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Ice hockey (NHL)",
+   "comp": "NHL",
+   "main": "December 22 slate, eleven games.",
+   "note": "NHL",
+   "cls": "result",
+   "date": "December 22, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "December 22",
+    "t": [
+     {
+      "n": "Buffalo Sabres",
+      "ab": "BS",
+      "code": "",
+      "s": "4",
+      "w": 1
+     },
+     {
+      "n": "Pittsburgh Penguins",
+      "ab": "PP",
+      "code": "",
+      "s": "3",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Ice hockey (NHL)",
+   "comp": "NHL",
+   "main": "December 22 slate, eleven games.",
+   "note": "NHL",
+   "cls": "result",
+   "date": "December 22, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "December 22",
+    "t": [
+     {
+      "n": "New York Rangers",
+      "ab": "NYR",
       "code": "",
       "s": "3",
       "w": 1
      },
      {
-      "n": "St. Andrew Technical",
-      "ab": "SAT",
+      "n": "New Jersey Devils",
+      "ab": "NJD",
       "code": "",
       "s": "2",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Ice hockey (NHL)",
+   "comp": "NHL",
+   "main": "December 22 slate, eleven games.",
+   "note": "NHL",
+   "cls": "result",
+   "date": "December 22, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "December 22",
+    "t": [
+     {
+      "n": "Anaheim Ducks",
+      "ab": "AD",
+      "code": "",
+      "s": "3",
+      "w": 1
+     },
+     {
+      "n": "Vegas Golden Knights",
+      "ab": "VGK",
+      "code": "",
+      "s": "1",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Ice hockey (NHL)",
+   "comp": "NHL",
+   "main": "December 22 slate, eleven games.",
+   "note": "NHL",
+   "cls": "result",
+   "date": "December 22, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "December 22",
+    "t": [
+     {
+      "n": "Winnipeg Jets",
+      "ab": "WJ",
+      "code": "",
+      "s": "3",
+      "w": 1
+     },
+     {
+      "n": "Nashville Predators",
+      "ab": "NP",
+      "code": "",
+      "s": "2",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Ice hockey (NHL)",
+   "comp": "NHL",
+   "main": "December 22 slate, eleven games.",
+   "note": "NHL",
+   "cls": "result",
+   "date": "December 22, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "December 22",
+    "t": [
+     {
+      "n": "St. Louis Blues",
+      "ab": "SLB",
+      "code": "",
+      "s": "2",
+      "w": 1
+     },
+     {
+      "n": "Tampa Bay Lightning",
+      "ab": "TBL",
+      "code": "",
+      "s": "1",
       "w": 0
      }
     ]
@@ -83,6 +460,470 @@
       "code": "",
       "s": "20",
       "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Football (EPL)",
+   "comp": "English Premier League",
+   "main": "Stamford Bridge. Villa finished with ten men.",
+   "note": "Premier League",
+   "cls": "result",
+   "date": "December 21, 2026",
+   "team": "World",
+   "g": {
+    "st": "FT",
+    "when": "December 21",
+    "t": [
+     {
+      "n": "Chelsea",
+      "ab": "CHE",
+      "code": "",
+      "s": "0",
+      "w": 0
+     },
+     {
+      "n": "Aston Villa",
+      "ab": "AV",
+      "code": "",
+      "s": "2",
+      "w": 1
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Basketball (NBA)",
+   "comp": "NBA",
+   "main": "December 21 slate.",
+   "note": "NBA",
+   "cls": "result",
+   "date": "December 21, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "December 21",
+    "t": [
+     {
+      "n": "Orlando Magic",
+      "ab": "OM",
+      "code": "",
+      "s": "136",
+      "w": 1
+     },
+     {
+      "n": "Sacramento Kings",
+      "ab": "SK",
+      "code": "",
+      "s": "103",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Basketball (NBA)",
+   "comp": "NBA",
+   "main": "December 21 slate.",
+   "note": "NBA",
+   "cls": "result",
+   "date": "December 21, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "December 21",
+    "t": [
+     {
+      "n": "Miami Heat",
+      "ab": "MH",
+      "code": "",
+      "s": "128",
+      "w": 1
+     },
+     {
+      "n": "Chicago Bulls",
+      "ab": "CB",
+      "code": "",
+      "s": "122",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Basketball (NBA)",
+   "comp": "NBA",
+   "main": "December 21 slate.",
+   "note": "NBA",
+   "cls": "result",
+   "date": "December 21, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "December 21",
+    "t": [
+     {
+      "n": "Denver Nuggets",
+      "ab": "DN",
+      "code": "",
+      "s": "126",
+      "w": 1
+     },
+     {
+      "n": "Los Angeles Clippers",
+      "ab": "LAC",
+      "code": "",
+      "s": "88",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Basketball (NBA)",
+   "comp": "NBA",
+   "main": "December 21 slate.",
+   "note": "NBA",
+   "cls": "result",
+   "date": "December 21, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "December 21",
+    "t": [
+     {
+      "n": "Cleveland Cavaliers",
+      "ab": "CC",
+      "code": "",
+      "s": "107",
+      "w": 1
+     },
+     {
+      "n": "New York Knicks",
+      "ab": "NYK",
+      "code": "",
+      "s": "100",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Basketball (NBA)",
+   "comp": "NBA",
+   "main": "December 21 slate.",
+   "note": "NBA",
+   "cls": "result",
+   "date": "December 21, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "December 21",
+    "t": [
+     {
+      "n": "Charlotte Hornets",
+      "ab": "CH",
+      "code": "",
+      "s": "107",
+      "w": 1
+     },
+     {
+      "n": "Philadelphia 76ers",
+      "ab": "P7",
+      "code": "",
+      "s": "96",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Basketball (NBA)",
+   "comp": "NBA",
+   "main": "December 21 slate.",
+   "note": "NBA",
+   "cls": "result",
+   "date": "December 21, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "December 21",
+    "t": [
+     {
+      "n": "Los Angeles Lakers",
+      "ab": "LAL",
+      "code": "",
+      "s": "109",
+      "w": 1
+     },
+     {
+      "n": "Indiana Pacers",
+      "ab": "IP",
+      "code": "",
+      "s": "108",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Ice hockey (NHL)",
+   "comp": "NHL",
+   "main": "December 21 slate.",
+   "note": "NHL",
+   "cls": "result",
+   "date": "December 21, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "December 21",
+    "t": [
+     {
+      "n": "St. Louis Blues",
+      "ab": "SLB",
+      "code": "",
+      "s": "7",
+      "w": 1
+     },
+     {
+      "n": "Florida Panthers",
+      "ab": "FP",
+      "code": "",
+      "s": "5",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Ice hockey (NHL)",
+   "comp": "NHL",
+   "main": "December 21 slate.",
+   "note": "NHL",
+   "cls": "result",
+   "date": "December 21, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "December 21",
+    "t": [
+     {
+      "n": "Vancouver Canucks",
+      "ab": "VC",
+      "code": "",
+      "s": "5",
+      "w": 1
+     },
+     {
+      "n": "Utah Mammoth",
+      "ab": "UM",
+      "code": "",
+      "s": "1",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Ice hockey (NHL)",
+   "comp": "NHL",
+   "main": "December 21 slate.",
+   "note": "NHL",
+   "cls": "result",
+   "date": "December 21, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "December 21",
+    "t": [
+     {
+      "n": "Vegas Golden Knights",
+      "ab": "VGK",
+      "code": "",
+      "s": "4",
+      "w": 1
+     },
+     {
+      "n": "Carolina Hurricanes",
+      "ab": "CH",
+      "code": "",
+      "s": "1",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Ice hockey (NHL)",
+   "comp": "NHL",
+   "main": "December 21 slate.",
+   "note": "NHL",
+   "cls": "result",
+   "date": "December 21, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final (OT)",
+    "when": "December 21",
+    "t": [
+     {
+      "n": "Columbus Blue Jackets",
+      "ab": "CBJ",
+      "code": "",
+      "s": "4",
+      "w": 1
+     },
+     {
+      "n": "Philadelphia Flyers",
+      "ab": "PF",
+      "code": "",
+      "s": "3",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Ice hockey (NHL)",
+   "comp": "NHL",
+   "main": "December 21 slate.",
+   "note": "NHL",
+   "cls": "result",
+   "date": "December 21, 2026",
+   "team": "World",
+   "g": {
+    "st": "Final",
+    "when": "December 21",
+    "t": [
+     {
+      "n": "Washington Capitals",
+      "ab": "WC",
+      "code": "",
+      "s": "3",
+      "w": 1
+     },
+     {
+      "n": "Toronto Maple Leafs",
+      "ab": "TML",
+      "code": "",
+      "s": "0",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Football (EPL)",
+   "comp": "English Premier League",
+   "main": "Sunday round.",
+   "note": "Premier League",
+   "cls": "result",
+   "date": "December 20, 2026",
+   "team": "World",
+   "g": {
+    "st": "FT",
+    "when": "December 20",
+    "t": [
+     {
+      "n": "Arsenal",
+      "ab": "ARS",
+      "code": "",
+      "s": "3",
+      "w": 1
+     },
+     {
+      "n": "Manchester United",
+      "ab": "MU",
+      "code": "",
+      "s": "2",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Football (EPL)",
+   "comp": "English Premier League",
+   "main": "Sunday round.",
+   "note": "Premier League",
+   "cls": "result",
+   "date": "December 20, 2026",
+   "team": "World",
+   "g": {
+    "st": "FT",
+    "when": "December 20",
+    "t": [
+     {
+      "n": "Brighton & Hove Albion",
+      "ab": "BHA",
+      "code": "",
+      "s": "4",
+      "w": 1
+     },
+     {
+      "n": "Ipswich Town",
+      "ab": "IPS",
+      "code": "",
+      "s": "0",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Football (EPL)",
+   "comp": "English Premier League",
+   "main": "Sunday round.",
+   "note": "Premier League",
+   "cls": "result",
+   "date": "December 20, 2026",
+   "team": "World",
+   "g": {
+    "st": "FT",
+    "when": "December 20",
+    "t": [
+     {
+      "n": "Nottingham Forest",
+      "ab": "NF",
+      "code": "",
+      "s": "2",
+      "w": 1
+     },
+     {
+      "n": "Everton",
+      "ab": "EVE",
+      "code": "",
+      "s": "1",
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Football (EPL)",
+   "comp": "English Premier League",
+   "main": "Sunday round.",
+   "note": "Premier League",
+   "cls": "result",
+   "date": "December 20, 2026",
+   "team": "World",
+   "g": {
+    "st": "FT",
+    "when": "December 20",
+    "t": [
+     {
+      "n": "Sunderland",
+      "ab": "SUN",
+      "code": "",
+      "s": "2",
+      "w": null
+     },
+     {
+      "n": "Crystal Palace",
+      "ab": "CP",
+      "code": "",
+      "s": "2",
+      "w": null
      }
     ]
    }
@@ -438,151 +1279,6 @@
   {
    "sport": "Football (EPL)",
    "comp": "English Premier League",
-   "main": "Stamford Bridge. Villa finished with ten men.",
-   "note": "Premier League",
-   "cls": "result",
-   "date": "December 21, 2026",
-   "team": "World",
-   "g": {
-    "st": "FT",
-    "when": "December 21",
-    "t": [
-     {
-      "n": "Chelsea",
-      "ab": "CHE",
-      "code": "",
-      "s": "0",
-      "w": 0
-     },
-     {
-      "n": "Aston Villa",
-      "ab": "AV",
-      "code": "",
-      "s": "2",
-      "w": 1
-     }
-    ]
-   }
-  },
-  {
-   "sport": "Football (EPL)",
-   "comp": "English Premier League",
-   "main": "Sunday round.",
-   "note": "Premier League",
-   "cls": "result",
-   "date": "December 20, 2026",
-   "team": "World",
-   "g": {
-    "st": "FT",
-    "when": "December 20",
-    "t": [
-     {
-      "n": "Arsenal",
-      "ab": "ARS",
-      "code": "",
-      "s": "3",
-      "w": 1
-     },
-     {
-      "n": "Manchester United",
-      "ab": "MU",
-      "code": "",
-      "s": "2",
-      "w": 0
-     }
-    ]
-   }
-  },
-  {
-   "sport": "Football (EPL)",
-   "comp": "English Premier League",
-   "main": "Sunday round.",
-   "note": "Premier League",
-   "cls": "result",
-   "date": "December 20, 2026",
-   "team": "World",
-   "g": {
-    "st": "FT",
-    "when": "December 20",
-    "t": [
-     {
-      "n": "Brighton & Hove Albion",
-      "ab": "BHA",
-      "code": "",
-      "s": "4",
-      "w": 1
-     },
-     {
-      "n": "Ipswich Town",
-      "ab": "IPS",
-      "code": "",
-      "s": "0",
-      "w": 0
-     }
-    ]
-   }
-  },
-  {
-   "sport": "Football (EPL)",
-   "comp": "English Premier League",
-   "main": "Sunday round.",
-   "note": "Premier League",
-   "cls": "result",
-   "date": "December 20, 2026",
-   "team": "World",
-   "g": {
-    "st": "FT",
-    "when": "December 20",
-    "t": [
-     {
-      "n": "Nottingham Forest",
-      "ab": "NF",
-      "code": "",
-      "s": "2",
-      "w": 1
-     },
-     {
-      "n": "Everton",
-      "ab": "EVE",
-      "code": "",
-      "s": "1",
-      "w": 0
-     }
-    ]
-   }
-  },
-  {
-   "sport": "Football (EPL)",
-   "comp": "English Premier League",
-   "main": "Sunday round.",
-   "note": "Premier League",
-   "cls": "result",
-   "date": "December 20, 2026",
-   "team": "World",
-   "g": {
-    "st": "FT",
-    "when": "December 20",
-    "t": [
-     {
-      "n": "Sunderland",
-      "ab": "SUN",
-      "code": "",
-      "s": "2",
-      "w": null
-     },
-     {
-      "n": "Crystal Palace",
-      "ab": "CP",
-      "code": "",
-      "s": "2",
-      "w": null
-     }
-    ]
-   }
-  },
-  {
-   "sport": "Football (EPL)",
-   "comp": "English Premier League",
    "main": "Saturday round.",
    "note": "Premier League",
    "cls": "result",
@@ -721,325 +1417,6 @@
       "code": "",
       "s": "1",
       "w": null
-     }
-    ]
-   }
-  },
-  {
-   "sport": "Basketball (NBA)",
-   "comp": "NBA",
-   "main": "December 21 slate.",
-   "note": "NBA",
-   "cls": "result",
-   "date": "December 21, 2026",
-   "team": "World",
-   "g": {
-    "st": "Final",
-    "when": "December 21",
-    "t": [
-     {
-      "n": "Denver Nuggets",
-      "ab": "DN",
-      "code": "",
-      "s": "126",
-      "w": 1
-     },
-     {
-      "n": "Los Angeles Clippers",
-      "ab": "LAC",
-      "code": "",
-      "s": "88",
-      "w": 0
-     }
-    ]
-   }
-  },
-  {
-   "sport": "Basketball (NBA)",
-   "comp": "NBA",
-   "main": "December 21 slate.",
-   "note": "NBA",
-   "cls": "result",
-   "date": "December 21, 2026",
-   "team": "World",
-   "g": {
-    "st": "Final",
-    "when": "December 21",
-    "t": [
-     {
-      "n": "Orlando Magic",
-      "ab": "OM",
-      "code": "",
-      "s": "136",
-      "w": 1
-     },
-     {
-      "n": "Sacramento Kings",
-      "ab": "SK",
-      "code": "",
-      "s": "103",
-      "w": 0
-     }
-    ]
-   }
-  },
-  {
-   "sport": "Basketball (NBA)",
-   "comp": "NBA",
-   "main": "December 21 slate.",
-   "note": "NBA",
-   "cls": "result",
-   "date": "December 21, 2026",
-   "team": "World",
-   "g": {
-    "st": "Final",
-    "when": "December 21",
-    "t": [
-     {
-      "n": "Miami Heat",
-      "ab": "MH",
-      "code": "",
-      "s": "128",
-      "w": 1
-     },
-     {
-      "n": "Chicago Bulls",
-      "ab": "CB",
-      "code": "",
-      "s": "122",
-      "w": 0
-     }
-    ]
-   }
-  },
-  {
-   "sport": "Basketball (NBA)",
-   "comp": "NBA",
-   "main": "December 21 slate.",
-   "note": "NBA",
-   "cls": "result",
-   "date": "December 21, 2026",
-   "team": "World",
-   "g": {
-    "st": "Final",
-    "when": "December 21",
-    "t": [
-     {
-      "n": "Cleveland Cavaliers",
-      "ab": "CC",
-      "code": "",
-      "s": "107",
-      "w": 1
-     },
-     {
-      "n": "New York Knicks",
-      "ab": "NYK",
-      "code": "",
-      "s": "100",
-      "w": 0
-     }
-    ]
-   }
-  },
-  {
-   "sport": "Basketball (NBA)",
-   "comp": "NBA",
-   "main": "December 21 slate.",
-   "note": "NBA",
-   "cls": "result",
-   "date": "December 21, 2026",
-   "team": "World",
-   "g": {
-    "st": "Final",
-    "when": "December 21",
-    "t": [
-     {
-      "n": "Charlotte Hornets",
-      "ab": "CH",
-      "code": "",
-      "s": "107",
-      "w": 1
-     },
-     {
-      "n": "Philadelphia 76ers",
-      "ab": "P7",
-      "code": "",
-      "s": "96",
-      "w": 0
-     }
-    ]
-   }
-  },
-  {
-   "sport": "Basketball (NBA)",
-   "comp": "NBA",
-   "main": "December 21 slate.",
-   "note": "NBA",
-   "cls": "result",
-   "date": "December 21, 2026",
-   "team": "World",
-   "g": {
-    "st": "Final",
-    "when": "December 21",
-    "t": [
-     {
-      "n": "Los Angeles Lakers",
-      "ab": "LAL",
-      "code": "",
-      "s": "109",
-      "w": 1
-     },
-     {
-      "n": "Indiana Pacers",
-      "ab": "IP",
-      "code": "",
-      "s": "108",
-      "w": 0
-     }
-    ]
-   }
-  },
-  {
-   "sport": "Ice hockey (NHL)",
-   "comp": "NHL",
-   "main": "December 21 slate.",
-   "note": "NHL",
-   "cls": "result",
-   "date": "December 21, 2026",
-   "team": "World",
-   "g": {
-    "st": "Final",
-    "when": "December 21",
-    "t": [
-     {
-      "n": "Washington Capitals",
-      "ab": "WC",
-      "code": "",
-      "s": "3",
-      "w": 1
-     },
-     {
-      "n": "Toronto Maple Leafs",
-      "ab": "TML",
-      "code": "",
-      "s": "0",
-      "w": 0
-     }
-    ]
-   }
-  },
-  {
-   "sport": "Ice hockey (NHL)",
-   "comp": "NHL",
-   "main": "December 21 slate.",
-   "note": "NHL",
-   "cls": "result",
-   "date": "December 21, 2026",
-   "team": "World",
-   "g": {
-    "st": "Final",
-    "when": "December 21",
-    "t": [
-     {
-      "n": "St. Louis Blues",
-      "ab": "SLB",
-      "code": "",
-      "s": "7",
-      "w": 1
-     },
-     {
-      "n": "Florida Panthers",
-      "ab": "FP",
-      "code": "",
-      "s": "5",
-      "w": 0
-     }
-    ]
-   }
-  },
-  {
-   "sport": "Ice hockey (NHL)",
-   "comp": "NHL",
-   "main": "December 21 slate.",
-   "note": "NHL",
-   "cls": "result",
-   "date": "December 21, 2026",
-   "team": "World",
-   "g": {
-    "st": "Final",
-    "when": "December 21",
-    "t": [
-     {
-      "n": "Vegas Golden Knights",
-      "ab": "VGK",
-      "code": "",
-      "s": "4",
-      "w": 1
-     },
-     {
-      "n": "Carolina Hurricanes",
-      "ab": "CH",
-      "code": "",
-      "s": "1",
-      "w": 0
-     }
-    ]
-   }
-  },
-  {
-   "sport": "Ice hockey (NHL)",
-   "comp": "NHL",
-   "main": "December 21 slate.",
-   "note": "NHL",
-   "cls": "result",
-   "date": "December 21, 2026",
-   "team": "World",
-   "g": {
-    "st": "Final",
-    "when": "December 21",
-    "t": [
-     {
-      "n": "Vancouver Canucks",
-      "ab": "VC",
-      "code": "",
-      "s": "5",
-      "w": 1
-     },
-     {
-      "n": "Utah Mammoth",
-      "ab": "UM",
-      "code": "",
-      "s": "1",
-      "w": 0
-     }
-    ]
-   }
-  },
-  {
-   "sport": "Ice hockey (NHL)",
-   "comp": "NHL",
-   "main": "December 21 slate.",
-   "note": "NHL",
-   "cls": "result",
-   "date": "December 21, 2026",
-   "team": "World",
-   "g": {
-    "st": "Final (OT)",
-    "when": "December 21",
-    "t": [
-     {
-      "n": "Columbus Blue Jackets",
-      "ab": "CBJ",
-      "code": "",
-      "s": "4",
-      "w": 1
-     },
-     {
-      "n": "Philadelphia Flyers",
-      "ab": "PF",
-      "code": "",
-      "s": "3",
-      "w": 0
      }
     ]
    }

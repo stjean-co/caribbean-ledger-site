@@ -890,7 +890,7 @@
    ]
   },
   "dow_jones": {
-   "source": "CEO Economy (reported US close, Dec 21 session)",
+   "source": "CEO Economy (reported US close, Dec 22 session)",
    "points": [
     {
      "d": "2026-12-04",
@@ -907,11 +907,15 @@
     {
      "d": "2026-12-21",
      "v": 49799.83
+    },
+    {
+     "d": "2026-12-22",
+     "v": 49781.23
     }
    ]
   },
   "sp_500": {
-   "source": "CEO Economy (reported US close, Dec 21 session)",
+   "source": "CEO Economy (reported US close, Dec 22 session)",
    "points": [
     {
      "d": "2026-12-04",
@@ -928,11 +932,15 @@
     {
      "d": "2026-12-21",
      "v": 7349.16
+    },
+    {
+     "d": "2026-12-22",
+     "v": 7318.07
     }
    ]
   },
   "nasdaq_composite": {
-   "source": "CEO Economy (reported US close, Dec 21 session); investing.com not reached",
+   "source": "CEO Economy (reported US close, Dec 22 session)",
    "points": [
     {
      "d": "2026-12-04",
@@ -949,11 +957,15 @@
     {
      "d": "2026-12-21",
      "v": 25017.28
+    },
+    {
+     "d": "2026-12-22",
+     "v": 24745.98
     }
    ]
   },
   "ftse_100": {
-   "source": "Trading Economics (aggregator CFD, GB100)",
+   "source": "ad-hoc-news (reported London close, GB100)",
    "points": [
     {
      "d": "2026-12-04",
@@ -978,11 +990,15 @@
     {
      "d": "2026-12-22",
      "v": 10802.32
+    },
+    {
+     "d": "2026-12-23",
+     "v": 10907.42
     }
    ]
   },
   "nikkei_225": {
-   "source": "Armenpress Asian stocks tally / vittarthi (reported Tokyo close)",
+   "source": "Armenpress Asian stocks tally (reported Tokyo close)",
    "points": [
     {
      "d": "2026-12-04",
@@ -1007,11 +1023,15 @@
     {
      "d": "2026-12-22",
      "v": 61013.6
+    },
+    {
+     "d": "2026-12-23",
+     "v": 60196.63
     }
    ]
   },
   "hang_seng": {
-   "source": "Armenpress Asian stocks tally / vittarthi (reported Hong Kong close)",
+   "source": "Armenpress Asian stocks tally (reported Hong Kong close)",
    "points": [
     {
      "d": "2026-12-04",
@@ -1036,11 +1056,15 @@
     {
      "d": "2026-12-22",
      "v": 22230.68
+    },
+    {
+     "d": "2026-12-23",
+     "v": 22593.49
     }
    ]
   },
   "shanghai_composite": {
-   "source": "Armenpress Asian stocks tally / vittarthi (reported Shanghai close)",
+   "source": "Armenpress Asian stocks tally (reported Shanghai close)",
    "points": [
     {
      "d": "2026-12-04",
@@ -1065,11 +1089,15 @@
     {
      "d": "2026-12-22",
      "v": 3603.06
+    },
+    {
+     "d": "2026-12-23",
+     "v": 3578.63
     }
    ]
   },
   "bse_sensex": {
-   "source": "bbntimes (reported BSE close)",
+   "source": "Kotak Neo closing bell (reported BSE close)",
    "points": [
     {
      "d": "2026-12-04",
@@ -1094,6 +1122,10 @@
     {
      "d": "2026-12-22",
      "v": 82831.56
+    },
+    {
+     "d": "2026-12-23",
+     "v": 82965.33
     }
    ]
   },
@@ -1132,6 +1164,10 @@
     {
      "d": "2026-12-22",
      "v": 226605.7
+    },
+    {
+     "d": "2026-12-23",
+     "v": 226831.47
     }
    ]
   },
@@ -1161,6 +1197,10 @@
     {
      "d": "2026-12-22",
      "v": 50609.29
+    },
+    {
+     "d": "2026-12-23",
+     "v": 50806.14
     }
    ]
   },
@@ -1266,6 +1306,10 @@
     {
      "d": "2026-12-22",
      "v": 2.7
+    },
+    {
+     "d": "2026-12-23",
+     "v": 2.7
     }
    ]
   },
@@ -1283,6 +1327,10 @@
     {
      "d": "2026-12-22",
      "v": 2
+    },
+    {
+     "d": "2026-12-23",
+     "v": 2
     }
    ]
   },
@@ -1299,6 +1347,10 @@
     },
     {
      "d": "2026-12-22",
+     "v": 1
+    },
+    {
+     "d": "2026-12-23",
      "v": 1
     }
    ]

@@ -4205,8 +4205,9 @@ function tvHomeBand(){
   var kept=pool.filter(function(a){return _cadenceOut.indexOf(a.id)<0 && _tvSkipL.indexOf(a.id)<0 && !/former state-company|Sint Maarten.s utility/i.test(a.headline||'') && !_tvSkipHL.some(function(re){return re.test(a.headline||'');});});
   var _tvLeftPlaced=allArticles().filter(function(a){return a&&a.id==='20261203-politics-caricom-arrest-warrant-treaty';});
   var _kept2=kept.filter(function(a){return a.id!=='20261203-politics-caricom-arrest-warrant-treaty';});
+  var _tvNoAuto=(_tvLeftPlaced.length+_tvPlaced.length)>0; /* pinned Ledger TV spots replace the older auto-filled stories */
   var left=_tvLeftPlaced.concat(_kept2.slice(0,TV_LEFT_N-_tvLeftPlaced.length)).map(row).join('');
-  var _mostArr=_tvPlaced.concat(_kept2.slice(TV_LEFT_N-_tvLeftPlaced.length));
+  var _mostArr=_tvPlaced.concat(_tvNoAuto?[]:_kept2.slice(TV_LEFT_N-_tvLeftPlaced.length));
   var most=_mostArr.slice(0,TV_MOST_N).map(mrRow).join('');
   var watch=TV_WATCH.map(function(w){return '<div class="tvb-wrow" onclick="tvOpenFull()"><div class="tvb-thumb"><span class="tvb-play">&#9654;</span></div><div class="tvb-ey">'+esc(w.sub)+'</div><div class="tvb-wt">'+esc(w.name)+'</div></div>';}).join('');
   return '<section class="tvb">'+
@@ -6138,7 +6139,7 @@ function homeView(scope){
 
   var pool = GS ? byRecency(bySec('Global Lens').filter(function(a){return a&&a.headline;})) : byRecency(allArticles().filter(function(a){return a&&a.headline&&!a.bigRead;}).filter(function(a){return !HOME_HOLD[a.id];}).filter(function(a){return a.id!=='20261203-politics-caricom-arrest-warrant-treaty';}));
   var lead = GS ? pool[0] : ((typeof pickFrontLead==='function' && pickFrontLead()) || pool[0]);
-  var used = {}; if(lead) used[lead.id]=1;
+  var used = {}; if(lead) used[lead.id]=1; ART.forEach(function(a){ if(a&&a.bigRead) used[a.id]=1; });
   var _epArt = ART.filter(function(a){return a&&a.id==='20261207-policy-antigua-throne-speech';})[0]||null; used['20261120-policy-brantley-eccu-transition']=1; if(_epArt) used[_epArt.id]=1;
   function take(list,n){var out=[];for(var j=0;j<list.length&&out.length<n;j++){var a=list[j];if(a&&!used[a.id]){used[a.id]=1;out.push(a);}}return out;}
   /* Politics row claims its four newest stories before the cover and other rows take them, so the row always shows the latest Politics stories. */
