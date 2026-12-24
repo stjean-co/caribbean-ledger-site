@@ -4187,7 +4187,7 @@ function tvHomeBand(){
   try{pool=byRecency(allArticles().filter(function(a){return a&&a.headline&&!a.bigRead;}));}catch(e){}
   function tvThumb(a){try{return '<div class="tvb-th">'+coverArt(a)+'</div>';}catch(e){return '';}}
   function row(a){return '<div class="mrow tvb-row" onclick="open_(\''+esc(a.id)+'\')"><div class="bd">'+tvThumb(a)+'<div class="e">'+esc(a.sec||'')+'</div><h4>'+esc(a.headline)+'</h4></div></div>';}
-  function mrRow(a,i){return '<div class="mrow"><div class="mrn">'+(i+1)+'</div><div class="bd">'+tvThumb(a)+'<div class="e">'+esc(a.eyebrow||a.sec||'')+'</div><h4 onclick="open_(\''+esc(a.id)+'\')">'+esc(a.headline)+'</h4></div></div>';}
+  function mrRow(a,i){return '<div class="mrow tvb-row" onclick="open_(\''+esc(a.id)+'\')"><div class="bd"><div class="tvb-th"><img src="'+esc(a.img||'')+'" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div><div class="e">'+esc(a.sec||'')+'</div><h4>'+esc(a.headline||'')+'</h4></div></div>';}
   /* Stories held off the Ledger TV band's Latest list (kept on their section pages). Removing them does not pull replacements in: the list is cut to the five rows first. */
   var _tvSkipL=['20261124-politics-guyana-essequibo-oil-ruling','20261106-policy-skn-step-permanent-path','20261109-ly-paraguay-ueno-investigation','20261120-policy-brantley-eccu-transition'];
   var _tvSkipHL=[/^Mia Mottley takes the debt-and-climate/i,/^A Milan court puts Revolut/i,/^Guyana stands weeks from a million/i,/^A year after Melissa/i,/^Glenmuir and Cornwall set the pace/i];
@@ -4207,7 +4207,7 @@ function tvHomeBand(){
   var _kept2=kept.filter(function(a){return a.id!=='20261203-politics-caricom-arrest-warrant-treaty';});
   var _tvNoAuto=(_tvLeftPlaced.length+_tvPlaced.length)>0; /* pinned Ledger TV spots replace the older auto-filled stories */
   var left=_tvLeftPlaced.concat(_kept2.slice(0,TV_LEFT_N-_tvLeftPlaced.length)).map(row).join('');
-  var _mostArr=_tvPlaced.concat(_tvNoAuto?[]:_kept2.slice(TV_LEFT_N-_tvLeftPlaced.length));
+  var _tvPinIds=_tvLeftPlaced.concat(_tvPlaced).map(function(a){return a.id;}); var _mostFill=_kept2.filter(function(a){return _tvPinIds.indexOf(a.id)<0 && !a.front;}).slice(0,Math.max(0,_tvLeftPlaced.length-_tvPlaced.length)); var _mostArr=_tvPlaced.concat(_tvNoAuto?_mostFill:_kept2.slice(TV_LEFT_N-_tvLeftPlaced.length));
   var most=_mostArr.slice(0,TV_MOST_N).map(mrRow).join('');
   var watch=TV_WATCH.map(function(w){return '<div class="tvb-wrow" onclick="tvOpenFull()"><div class="tvb-thumb"><span class="tvb-play">&#9654;</span></div><div class="tvb-ey">'+esc(w.sub)+'</div><div class="tvb-wt">'+esc(w.name)+'</div></div>';}).join('');
   return '<section class="tvb">'+

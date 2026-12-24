@@ -143,6 +143,15 @@
   .tvstream{margin-top:30px;border-top:1px solid var(--line);padding-top:22px}
   .s-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
   .s-h span{font-size:20px;font-weight:700}
+  .tvsearch{flex:1;max-width:420px;margin:0 16px}
+  .tvsearch input{width:100%;box-sizing:border-box;background:#0f1a2e;color:#fff;border:1px solid var(--line);border-radius:3px;padding:10px 12px;font:inherit;font-size:14px}
+  .tvresults{background:#0f1a2e;border:1px solid var(--line);border-radius:6px;margin:-4px 0 16px;padding:6px;max-height:320px;overflow:auto}
+  .tvr-item{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;background:transparent;border:0;color:#fff;padding:10px 12px;border-radius:4px;cursor:pointer;font:inherit}
+  .tvr-item:hover,.tvr-item:focus{background:rgba(255,255,255,.07);outline:none}
+  .tvr-topic{font-family:monospace;font-size:11px;letter-spacing:.12em;color:#E7B24A}
+  .tvr-name{font-weight:700;font-size:15px}
+  .tvr-sub{font-size:12px;opacity:.7}
+  .tvr-none{padding:10px 12px;font-size:14px;opacity:.8}
   .s-h a{color:#fff;text-decoration:none;font-size:13px;font-weight:700;border:1px solid var(--line);padding:8px 14px;border-radius:3px}
   .s-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
   .tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:170px;border:1px solid var(--line);border-radius:2px;background:linear-gradient(160deg,#16243d 0%,#050a14 100%);color:#fff;text-decoration:none;text-align:left;padding:14px;cursor:pointer}
@@ -338,7 +347,8 @@
 
   <section class="tvstream">
     <!-- Explore more stays hidden until there are more videos to browse. Remove the hidden attribute and set its link then. -->
-    <div class="s-h"><span>Streaming Now</span><a href="#" hidden>Explore more &rarr;</a></div>
+    <div class="s-h"><span>Streaming Now</span><div class="tvsearch"><input id="tvq" type="search" placeholder="Search clips, e.g. destiny interview" aria-label="Search Ledger TV clips" autocomplete="off"></div><a href="#" hidden>Explore more &rarr;</a></div>
+    <div class="tvresults" id="tvResults" style="display:none"></div>
     <div class="s-row">
       <div class="tile tile-video" id="trailerTile" title="Tap for sound">
         <video class="tile-vid" id="trailerVid" src="ledger-tv-media/in-the-chair-trailer.mp4" muted loop playsinline autoplay preload="auto"></video>
@@ -378,17 +388,7 @@
    Drop downloaded files into an app/media/ folder using the filename shown in each slot. */
 const OPEN_MP4="ledger-tv-media/m01.webm";
 const OPEN_WEBM="ledger-tv-media/m02.webm";
-const PLAYLIST = [
-  {seg:"OPEN", topic:"CHANNEL OPEN", name:"Ledger TV", sub:"Every island. One Caribbean.", kind:"open"},
-  {seg:"TOURISM", topic:"CARIBBEAN TOURISM", name:"Harbor and Bridge", kind:"mp4", src:"ledger-tv-media/m03.webm", dur:23,
-   sub:"Original Ledger footage"},
-  {seg:"ECONOMY", topic:"CARIBBEAN ECONOMY", name:"Guyana Doubles Its 2026 Oil Forecast", kind:"graphics", dur:8,
-   sub:"Ministry of Finance mid-year report",
-   phTag:"ECONOMY · ENERGY", phBig:"US$6.5B", phSub:"Guyana more than doubles its 2026 oil revenue forecast."},
-  {seg:"ECONOMY", topic:"CARIBBEAN ECONOMY", name:"Barbados Reserves Near US$3 Billion", kind:"graphics", dur:8,
-   sub:"Central Bank of Barbados",
-   phTag:"ECONOMY · PUBLIC FINANCE", phBig:"25.5 wks", phSub:"Import cover holds well above the three-month line."},
-];
+const PLAYLIST = [];
 
 /* ---------------- PROMO AND INTERVIEW WINDOWS ----------------
    Nevis keeps Atlantic Standard Time (UTC-4) all year, so the windows are fixed in UTC.
@@ -411,6 +411,8 @@ const HOLD_P1={seg:"IN THE CHAIR", topic:"IN THE CHAIR", name:"Part 2 airs Monda
   phTag:"IN THE CHAIR · PART 2", phBig:"7:00 PM", phSub:"Monday, December 7, 2026. Stay tuned to Ledger TV."};
 const HOLD_P2={seg:"IN THE CHAIR", topic:"IN THE CHAIR", name:"Part 2 is on the way", kind:"graphics", dur:99999, sub:"Premier Brantley on the Destiny Project",
   phTag:"IN THE CHAIR · PART 2", phBig:"PART 2", phSub:"Premier Brantley on the Destiny Project. Part 2 is on the way."};
+const SIR_DENNIS={seg:"IN THE CHAIR", topic:"IN THE CHAIR", name:"Sir Dennis in the Chair, promo", kind:"mp4",
+  src:"ledger-tv-media/in-the-chair-trailer.mp4", dur:58, sub:"In the Chair promo"};
 const CARD={seg:"SCHEDULE", topic:"SCHEDULE", name:"Premier Brantley interview on the Destiny Project", kind:"card", dur:99999, sub:"Monday, December 7, 2026, at 7:00 PM"};
 const WINDOW_START=Date.UTC(2026,11,7,23,0);  /* Monday, December 7, 2026, 7:00 PM AST: full interview airs */
 const WINDOW_END=Date.UTC(2026,11,19,4,0);    /* Saturday, December 19, 12:00 AM AST: interview loops until 11:59 PM Friday, December 18 */
@@ -421,7 +423,7 @@ function listFor(m){
   if(m==='promo') return [CARD];
   if(m==='interview') return [INTERVIEW];
   if(m==='interview2') return INTERVIEW2_SRC?[INTERVIEW2,HOLD_P2]:[HOLD_P2];
-  return [INTERVIEW].concat(PLAYLIST);
+  return [INTERVIEW,SIR_DENNIS].concat(PLAYLIST);
 }
 let mode=channelMode(Date.now()), LIST=listFor(mode), started=false;
 
@@ -538,8 +540,47 @@ document.getElementById('shareBtn').onclick=()=>{
   if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(()=>toast('LINK COPIED: '+url.replace('https://',''))).catch(()=>toast(url)); }
   else { toast(url); }
 };
-function next(){idx=(idx+1)%LIST.length;startItem();}
-function prev(){idx=(idx-1+LIST.length)%LIST.length;startItem();}
+/* ---------------- SEARCH ----------------
+   Finds films and interviews in the Ledger TV library. A pick plays once, then the channel
+   returns to its rotation. The "Streaming Now" row below is not changed by search. */
+let searchMode=false, searchHits=[];
+function searchLibrary(){
+  return [INTERVIEW,(INTERVIEW2_SRC?INTERVIEW2:null),SIR_DENNIS].filter(Boolean)
+    .concat(PLAYLIST.filter(function(p){return p.kind==='mp4';}));
+}
+function searchClips(q){
+  const terms=q.toLowerCase().split(/\s+/).filter(Boolean);
+  if(!terms.length) return [];
+  return searchLibrary().filter(function(p){
+    const hay=(p.name+' '+p.topic+' '+p.sub+' '+p.seg).toLowerCase();
+    return terms.every(function(t){return hay.indexOf(t)>-1;});
+  });
+}
+function renderSearch(){
+  const q=document.getElementById('tvq').value, box=document.getElementById('tvResults');
+  if(!q.trim()){ box.innerHTML=''; box.style.display='none'; searchHits=[]; return; }
+  searchHits=searchClips(q);
+  box.style.display='block';
+  box.innerHTML = searchHits.length
+    ? searchHits.map(function(p,i){return '<button class="tvr-item" data-i="'+i+'"><span class="tvr-topic">'+p.topic+'</span><span class="tvr-name">'+p.name+'</span><span class="tvr-sub">'+p.sub+'</span></button>';}).join('')
+    : '<div class="tvr-none">No clips match "'+q.replace(/[<>&"]/g,'')+'". Try a name or a topic.</div>';
+  box.querySelectorAll('.tvr-item').forEach(function(el){ el.onclick=function(){ playSearchClip(searchHits[+el.dataset.i]); }; });
+}
+function playSearchClip(p){
+  if(!p) return;
+  searchMode=true; LIST=[p]; idx=0;
+  document.getElementById('tvResults').style.display='none';
+  document.getElementById('tvq').value=''; searchHits=[];
+  startItem();
+}
+function endSearch(){ searchMode=false; LIST=listFor(mode); idx=0; startItem(); }
+document.getElementById('tvq').addEventListener('input',renderSearch);
+document.getElementById('tvq').addEventListener('keydown',function(e){
+  if(e.key==='Enter' && searchHits.length){ e.preventDefault(); playSearchClip(searchHits[0]); }
+  if(e.key==='Escape'){ this.value=''; renderSearch(); }
+});
+function next(){ if(searchMode){ endSearch(); return; } idx=(idx+1)%LIST.length;startItem();}
+function prev(){ if(searchMode){ endSearch(); return; } idx=(idx-1+LIST.length)%LIST.length;startItem();}
 vid.addEventListener('ended',next);
 vid.addEventListener('error',()=>{
   /* During the interview, resume at the same point after a network hiccup instead of skipping ahead. */

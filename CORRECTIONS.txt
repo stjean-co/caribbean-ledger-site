@@ -1,0 +1,17 @@
+Ledger TV corrections, December 24, 2026
+
+1. Right column of Ledger TV (Most read) now uses the same thumbnail row as the left column.
+   Changed: app/index.html (mrRow function) and dist/index.html (built).
+
+2. Ledger TV rotation (app/ledger-tv.html, dist/ledger-tv.html):
+   - Graphics cards removed (Guyana, Barbados).
+   - Home-made "Harbor and Bridge" and channel open bumper removed from the rotation.
+   - Bay Footage and Cruise Footage removed from the rotation and deleted from the source and built folders
+     (app/ledger-tv-media/m04.*, m05.*; dist/ledger-tv-media/m04.*, m05.*).
+   - Destiny: The Trailer removed from the search library.
+   - Rotation now: Premier Brantley Destiny interview, Sir Dennis in the Chair promo.
+
+3. Search on Ledger TV (Streaming Now bar): searches the interview and the promo.
+
+Not removed (still in the source folder, not in the rotation): app/ledger-tv-media/m03.* (Harbor and Bridge),
+app/ledger-tv-media/m01.* and m02.* (channel open bumper). Say the word and they are deleted too.
