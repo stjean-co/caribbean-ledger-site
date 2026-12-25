@@ -160,7 +160,7 @@ archive = json.load(open(os.path.join(ROOT, "content", "archive.json"), encoding
 # Dec 8 stories are held in content/articles-dec8.json until they can be written into articles.json.
 # Their ids replace any copy in articles.json. If one of them is the Big Read, it is the only Big Read.
 _EXTRA_PATH = os.path.join(ROOT, "content", "articles-dec8.json")
-_EXTRA_PATHS = [os.path.join(ROOT, "content", "articles-dec24-edition.json"), os.path.join(ROOT, "content", "articles-dec23-edition.json"), os.path.join(ROOT, "content", "articles-features-dec22.json"), os.path.join(ROOT, "content", "articles-dec22-edition.json"), os.path.join(ROOT, "content", "articles-dec21-edition.json"), os.path.join(ROOT, "content", "articles-dec20-edition.json"), os.path.join(ROOT, "content", "articles-dec19-edition.json"), os.path.join(ROOT, "content", "articles-dec18-edition.json"), _EXTRA_PATH, os.path.join(ROOT, "content", "articles-dec9.json"), os.path.join(ROOT, "content", "articles-barbados.json"), os.path.join(ROOT, "content", "articles-fed-caribbean.json"), os.path.join(ROOT, "content", "articles-dec10.json"), os.path.join(ROOT, "content", "articles-dec11.json"), os.path.join(ROOT, "content", "articles-dec11-edition.json"), os.path.join(ROOT, "content", "articles-dec14-edition.json"), os.path.join(ROOT, "content", "articles-dec12-edition.json"), os.path.join(ROOT, "content", "articles-dec12-joshua.json"), os.path.join(ROOT, "content", "articles-dec13-edition.json")]
+_EXTRA_PATHS = [os.path.join(ROOT, "content", "articles-dec25-edition.json"), os.path.join(ROOT, "content", "articles-dec24-edition.json"), os.path.join(ROOT, "content", "articles-dec23-edition.json"), os.path.join(ROOT, "content", "articles-features-dec22.json"), os.path.join(ROOT, "content", "articles-dec22-edition.json"), os.path.join(ROOT, "content", "articles-dec21-edition.json"), os.path.join(ROOT, "content", "articles-dec20-edition.json"), os.path.join(ROOT, "content", "articles-dec19-edition.json"), os.path.join(ROOT, "content", "articles-dec18-edition.json"), _EXTRA_PATH, os.path.join(ROOT, "content", "articles-dec9.json"), os.path.join(ROOT, "content", "articles-barbados.json"), os.path.join(ROOT, "content", "articles-fed-caribbean.json"), os.path.join(ROOT, "content", "articles-dec10.json"), os.path.join(ROOT, "content", "articles-dec11.json"), os.path.join(ROOT, "content", "articles-dec11-edition.json"), os.path.join(ROOT, "content", "articles-dec14-edition.json"), os.path.join(ROOT, "content", "articles-dec12-edition.json"), os.path.join(ROOT, "content", "articles-dec12-joshua.json"), os.path.join(ROOT, "content", "articles-dec13-edition.json")]
 _extra = []
 for _ep_path in _EXTRA_PATHS:
     if os.path.exists(_ep_path):
@@ -261,11 +261,11 @@ def _fill(n, need_img=False):
 SPOT_EP = _pin_one("editorsPick")
 SPOT_TL = _pin_one("topLeft")
 SPOT_TVL = _pin_list("tvLeft", 4)
-SPOT_TVP = _pin_list("tvPlaced", 2)
+SPOT_TVP = _pin_list("tvPlaced", 3)
 SPOT_EP = SPOT_EP or (_fill(1) or [None])[0]
 SPOT_TL = SPOT_TL or (_fill(1, need_img=True) or [None])[0]
-SPOT_TVL += _fill(4 - len(SPOT_TVL))
-SPOT_TVP += _fill(2 - len(SPOT_TVP))
+if not _home_cfg.get("tvLeft"): SPOT_TVL += _fill(4 - len(SPOT_TVL))  # pinned Ledger TV spots are used exactly as pinned
+if not _home_cfg.get("tvPlaced"): SPOT_TVP += _fill(2 - len(SPOT_TVP))
 print("HOME SPOTS: editor's pick=%s, top-left=%s, Ledger TV left=%d, Ledger TV placed=%d, pool=%d" % (SPOT_EP, SPOT_TL, len(SPOT_TVL), len(SPOT_TVP), len(_pool)))
 _spot_ids = [x for x in [SPOT_EP, SPOT_TL] + SPOT_TVL + SPOT_TVP if x]
 def _sub_one(pattern, repl):

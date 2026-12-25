@@ -1,20 +1,6 @@
 {
- "asof": "December 24, 2026",
+ "asof": "December 25, 2026",
  "scores": [
-  {
-   "sport": "Cricket (women)",
-   "comp": "ICC Women's Championship ODI series (Pakistan Women tour of West Indies), 2nd ODI",
-   "main": "West Indies Women 295/7 beat Pakistan Women by 39 runs",
-   "note": "Cricket West Indies",
-   "cls": "result",
-   "date": "December 17, 2026",
-   "team": "Caribbean",
-   "g": {
-    "st": "Final",
-    "when": "December 17, 2026",
-    "t": []
-   }
-  },
   {
    "sport": "Cricket (women)",
    "comp": "ICC Women's Championship ODI series (series decider), 3rd ODI",
@@ -25,7 +11,7 @@
    "team": "Caribbean",
    "g": {
     "st": "Final",
-    "when": "December 20, 2026",
+    "when": "December 20",
     "t": []
    }
   },
