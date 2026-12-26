@@ -11,9 +11,23 @@
    "team": "Global",
    "g": {
     "st": "Final",
-    "when": "December 25, 2026",
-    "home": "San Antonio Spurs",
-    "away": "New York Knicks"
+    "when": "Dec 25",
+    "t": [
+     {
+      "n": "San Antonio Spurs",
+      "ab": "SAS",
+      "code": "",
+      "s": 93,
+      "w": 1
+     },
+     {
+      "n": "New York Knicks",
+      "ab": "NYK",
+      "code": "",
+      "s": 91,
+      "w": 0
+     }
+    ]
    }
   },
   {
@@ -26,9 +40,23 @@
    "team": "Global",
    "g": {
     "st": "Final",
-    "when": "December 25, 2026",
-    "home": "Chicago Bears",
-    "away": "Green Bay Packers"
+    "when": "Dec 25",
+    "t": [
+     {
+      "n": "Chicago Bears",
+      "ab": "CHI",
+      "code": "",
+      "s": 21,
+      "w": 1
+     },
+     {
+      "n": "Green Bay Packers",
+      "ab": "GB",
+      "code": "",
+      "s": 19,
+      "w": 0
+     }
+    ]
    }
   },
   {
@@ -41,9 +69,23 @@
    "team": "Caribbean",
    "g": {
     "st": "Final",
-    "when": "December 20, 2026",
-    "home": "Pakistan Women",
-    "away": "West Indies Women"
+    "when": "Dec 20",
+    "t": [
+     {
+      "n": "Pakistan Women",
+      "ab": "PAK",
+      "code": "",
+      "s": 209,
+      "w": 1
+     },
+     {
+      "n": "West Indies Women",
+      "ab": "WI",
+      "code": "",
+      "s": 163,
+      "w": 0
+     }
+    ]
    }
   }
  ]
