@@ -711,7 +711,7 @@
    ]
   },
   "jse_main_index": {
-   "source": "Trading Economics (aggregator)",
+   "source": "Trading Economics (aggregator CFD tracking the JSE Main Index)",
    "points": [
     {
      "d": "2026-09-25",
@@ -816,6 +816,10 @@
     {
      "d": "2026-12-23",
      "v": 392365.66
+    },
+    {
+     "d": "2026-12-24",
+     "v": 394797.22
     }
    ]
   },
@@ -845,6 +849,10 @@
     {
      "d": "2026-12-21",
      "v": 3337.1
+    },
+    {
+     "d": "2026-12-24",
+     "v": 3310.77
     }
    ]
   },
@@ -890,11 +898,15 @@
     {
      "d": "2026-12-17",
      "v": "3373.56"
+    },
+    {
+     "d": "2026-12-21",
+     "v": 3401
     }
    ]
   },
   "dow_jones": {
-   "source": "gsmglobalnews (reported US close, Dec 24 half-day session)",
+   "source": "Trading Economics (aggregator, US30 CFD)",
    "points": [
     {
      "d": "2026-12-04",
@@ -919,11 +931,15 @@
     {
      "d": "2026-12-24",
      "v": 50539.15
+    },
+    {
+     "d": "2026-12-28",
+     "v": 50495.87
     }
    ]
   },
   "sp_500": {
-   "source": "gsmglobalnews (reported US close, Dec 24 half-day session)",
+   "source": "Trading Economics (aggregator, US500 CFD)",
    "points": [
     {
      "d": "2026-12-04",
@@ -948,11 +964,15 @@
     {
      "d": "2026-12-24",
      "v": 7430.93
+    },
+    {
+     "d": "2026-12-28",
+     "v": 7419.15
     }
    ]
   },
   "nasdaq_composite": {
-   "source": "gsmglobalnews (reported US close, Dec 24 half-day session)",
+   "source": "ad-hoc-news (reported, intraday 11:48am ET)",
    "points": [
     {
      "d": "2026-12-04",
@@ -977,11 +997,15 @@
     {
      "d": "2026-12-24",
      "v": 25187.15
+    },
+    {
+     "d": "2026-12-28",
+     "v": 25004.54
     }
    ]
   },
   "ftse_100": {
-   "source": "ad-hoc-news (reported London close, GB100)",
+   "source": "Trading Economics (aggregator, GB100)",
    "points": [
     {
      "d": "2026-12-04",
@@ -1013,12 +1037,12 @@
     },
     {
      "d": "2026-12-24",
-     "v": 10946.32
+     "v": 10938
     }
    ]
   },
   "nikkei_225": {
-   "source": "Armenpress Asian stocks tally (reported Tokyo close)",
+   "source": "Armenpress Asian stocks tally (reported Tokyo close), point change cross-confirmed by Trading Economics",
    "points": [
     {
      "d": "2026-12-04",
@@ -1051,11 +1075,15 @@
     {
      "d": "2026-12-24",
      "v": 60615.39
+    },
+    {
+     "d": "2026-12-28",
+     "v": 59947.27
     }
    ]
   },
   "hang_seng": {
-   "source": "Armenpress Asian stocks tally (reported Hong Kong close)",
+   "source": "Trading Economics (aggregator, HK50) and Armenpress, agreeing",
    "points": [
     {
      "d": "2026-12-04",
@@ -1088,11 +1116,15 @@
     {
      "d": "2026-12-24",
      "v": 22697.41
+    },
+    {
+     "d": "2026-12-28",
+     "v": 22383.55
     }
    ]
   },
   "shanghai_composite": {
-   "source": "Armenpress Asian stocks tally (reported Shanghai close)",
+   "source": "Trading Economics (aggregator, SHANGHAI) and Armenpress, agreeing",
    "points": [
     {
      "d": "2026-12-04",
@@ -1125,11 +1157,15 @@
     {
      "d": "2026-12-24",
      "v": 3583.72
+    },
+    {
+     "d": "2026-12-28",
+     "v": 3553.67
     }
    ]
   },
   "bse_sensex": {
-   "source": "NewsOrbiter (reported BSE close), cross-confirmed by NewsDrum and Kotak Neo",
+   "source": "Trading Economics (aggregator, SENSEX)",
    "points": [
     {
      "d": "2026-12-04",
@@ -1162,6 +1198,10 @@
     {
      "d": "2026-12-24",
      "v": 82179.2
+    },
+    {
+     "d": "2026-12-28",
+     "v": 82519.08
     }
    ]
   },
@@ -1179,7 +1219,7 @@
    ]
   },
   "ngx_all_share": {
-   "source": "Nairametrics (reported NGX close)",
+   "source": "Nairametrics (reported NGX close), last reached December 24",
    "points": [
     {
      "d": "2026-12-04",
@@ -1245,6 +1285,10 @@
     {
      "d": "2026-12-24",
      "v": 50760.76
+    },
+    {
+     "d": "2026-12-28",
+     "v": 50669.39
     }
    ]
   },
@@ -1266,7 +1310,7 @@
    ]
   },
   "ttse_composite_index": {
-   "source": "Central Bank of Trinidad and Tobago, Capital Market Monthly",
+   "source": "CBTT Capital Market Monthly",
    "points": [
     {
      "d": "2026-09-30",
@@ -1275,7 +1319,7 @@
    ]
   },
   "boj_policy_rate": {
-   "source": "Bank of Jamaica, December 18, 2026 MPC decision",
+   "source": "Bank of Jamaica MPC",
    "points": [
     {
      "d": "2026-11-18",
@@ -1315,7 +1359,7 @@
    ]
   },
   "jse_all_share_za": {
-   "source": "Trading Economics (aggregator, SAALL)",
+   "source": "Trading Economics (aggregator, SAALL), last reached December 24",
    "points": [
     {
      "d": "2026-12-18",
@@ -1328,6 +1372,10 @@
     {
      "d": "2026-12-23",
      "v": 110908.87
+    },
+    {
+     "d": "2026-12-24",
+     "v": 111711.46
     }
    ]
   },
@@ -1361,6 +1409,10 @@
     },
     {
      "d": "2026-12-24",
+     "v": 2.7
+    },
+    {
+     "d": "2026-12-28",
      "v": 2.7
     }
    ]
@@ -1425,6 +1477,51 @@
     {
      "d": "2026-12-21",
      "v": 3401
+    }
+   ]
+  },
+  "nse_20_ke": {
+   "source": "Trading Economics (aggregator), last reached December 18",
+   "points": [
+    {
+     "d": "2026-12-18",
+     "v": 4057.94
+    }
+   ]
+  },
+  "fx_usd_jmd": {
+   "source": "Trading Economics (aggregator spot)",
+   "points": [
+    {
+     "d": "2026-12-25",
+     "v": 158.795
+    }
+   ]
+  },
+  "fx_usd_ttd": {
+   "source": "Trading Economics (aggregator spot)",
+   "points": [
+    {
+     "d": "2026-12-17",
+     "v": 6.7888
+    }
+   ]
+  },
+  "bbd_usd_peg": {
+   "source": "Central Bank of Barbados",
+   "points": [
+    {
+     "d": "2026-12-28",
+     "v": 2
+    }
+   ]
+  },
+  "bsd_usd_peg": {
+   "source": "Central Bank of The Bahamas",
+   "points": [
+    {
+     "d": "2026-12-28",
+     "v": 1
     }
    ]
   }
