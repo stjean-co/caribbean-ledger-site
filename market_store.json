@@ -354,6 +354,10 @@
     {
      "d": "2026-12-25",
      "v": 158.795
+    },
+    {
+     "d": "2026-12-29",
+     "v": 158.808
     }
    ]
   },
@@ -951,6 +955,10 @@
     {
      "d": "2026-12-29",
      "v": 50474.58
+    },
+    {
+     "d": "2026-12-30",
+     "v": 49977.29
     }
    ]
   },
@@ -988,11 +996,15 @@
     {
      "d": "2026-12-29",
      "v": 7392.11
+    },
+    {
+     "d": "2026-12-30",
+     "v": 7329.14
     }
    ]
   },
   "nasdaq_composite": {
-   "source": "Yahoo Finance live (reported, intraday 2:11pm ET)",
+   "source": "Yahoo Finance (reported close, 4:00pm EST)",
    "points": [
     {
      "d": "2026-12-04",
@@ -1025,6 +1037,10 @@
     {
      "d": "2026-12-29",
      "v": 24917.86
+    },
+    {
+     "d": "2026-12-30",
+     "v": 24729.82
     }
    ]
   },
@@ -1066,11 +1082,15 @@
     {
      "d": "2026-12-29",
      "v": 10942.62
+    },
+    {
+     "d": "2026-12-30",
+     "v": 10948.63
     }
    ]
   },
   "nikkei_225": {
-   "source": "Armenpress Asian stocks tally (reported Tokyo close)",
+   "source": "Trading Economics (aggregator, JP225 CFD)",
    "points": [
     {
      "d": "2026-12-04",
@@ -1111,6 +1131,10 @@
     {
      "d": "2026-12-29",
      "v": 60755.81
+    },
+    {
+     "d": "2026-12-30",
+     "v": 61060.46
     }
    ]
   },
@@ -1156,11 +1180,15 @@
     {
      "d": "2026-12-29",
      "v": 22416
+    },
+    {
+     "d": "2026-12-30",
+     "v": 22723.81
     }
    ]
   },
   "shanghai_composite": {
-   "source": "Trading Economics (aggregator, SHANGHAI) and Armenpress",
+   "source": "Trading Economics (aggregator, SHANGHAI)",
    "points": [
     {
      "d": "2026-12-04",
@@ -1201,11 +1229,15 @@
     {
      "d": "2026-12-29",
      "v": 3562.5
+    },
+    {
+     "d": "2026-12-30",
+     "v": 3583.57
     }
    ]
   },
   "bse_sensex": {
-   "source": "HDFC Sky market close report (reported BSE close)",
+   "source": "Trading Economics (aggregator)",
    "points": [
     {
      "d": "2026-12-04",
@@ -1246,6 +1278,10 @@
     {
      "d": "2026-12-29",
      "v": 82181.98
+    },
+    {
+     "d": "2026-12-30",
+     "v": 81546.42
     }
    ]
   },
@@ -1263,7 +1299,7 @@
    ]
   },
   "ngx_all_share": {
-   "source": "TheWill (reported NGX close)",
+   "source": "Trading Economics (aggregator, NGSEINDX)",
    "points": [
     {
      "d": "2026-12-04",
@@ -1295,12 +1331,12 @@
     },
     {
      "d": "2026-12-29",
-     "v": 236073.18
+     "v": 236073.19
     }
    ]
   },
   "egx_30": {
-   "source": "The Rio Times (reported EGX close)",
+   "source": "Trading Economics (aggregator, EGX30 CFD)",
    "points": [
     {
      "d": "2026-12-03",
@@ -1341,11 +1377,15 @@
     {
      "d": "2026-12-29",
      "v": 50818.34
+    },
+    {
+     "d": "2026-12-30",
+     "v": 51034.93
     }
    ]
   },
   "nse_20": {
-   "source": "Nairobi Securities Exchange (primary, market statistics summary)",
+   "source": "Trading Economics (aggregator, NSE20)",
    "points": [
     {
      "d": "2026-11-30",
@@ -1478,6 +1518,10 @@
     {
      "d": "2026-12-29",
      "v": 2.7
+    },
+    {
+     "d": "2026-12-30",
+     "v": 2.7
     }
    ]
   },
@@ -1507,6 +1551,10 @@
     {
      "d": "2026-12-29",
      "v": 2
+    },
+    {
+     "d": "2026-12-30",
+     "v": 2
     }
    ]
   },
@@ -1535,6 +1583,10 @@
     },
     {
      "d": "2026-12-29",
+     "v": 1
+    },
+    {
+     "d": "2026-12-30",
      "v": 1
     }
    ]

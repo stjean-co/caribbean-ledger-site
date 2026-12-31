@@ -160,7 +160,7 @@ archive = json.load(open(os.path.join(ROOT, "content", "archive.json"), encoding
 # Dec 8 stories are held in content/articles-dec8.json until they can be written into articles.json.
 # Their ids replace any copy in articles.json. If one of them is the Big Read, it is the only Big Read.
 _EXTRA_PATH = os.path.join(ROOT, "content", "articles-dec8.json")
-_EXTRA_PATHS = [os.path.join(ROOT, "content", "articles-dec30-capital.json"), os.path.join(ROOT, "content", "articles-dec30-edition.json"), os.path.join(ROOT, "content", "articles-dec29-edition.json"), os.path.join(ROOT, "content", "articles-dec28-followup.json"), os.path.join(ROOT, "content", "articles-dec28-breaking.json"), os.path.join(ROOT, "content", "articles-dec28-edition.json"), os.path.join(ROOT, "content", "articles-dec27-edition.json"), os.path.join(ROOT, "content", "articles-dec26-edition.json"), os.path.join(ROOT, "content", "articles-dec25-edition.json"), os.path.join(ROOT, "content", "articles-dec24-edition.json"), os.path.join(ROOT, "content", "articles-dec23-edition.json"), os.path.join(ROOT, "content", "articles-features-dec22.json"), os.path.join(ROOT, "content", "articles-dec22-edition.json"), os.path.join(ROOT, "content", "articles-dec21-edition.json"), os.path.join(ROOT, "content", "articles-dec20-edition.json"), os.path.join(ROOT, "content", "articles-dec19-edition.json"), os.path.join(ROOT, "content", "articles-dec18-edition.json"), _EXTRA_PATH, os.path.join(ROOT, "content", "articles-dec9.json"), os.path.join(ROOT, "content", "articles-barbados.json"), os.path.join(ROOT, "content", "articles-fed-caribbean.json"), os.path.join(ROOT, "content", "articles-dec10.json"), os.path.join(ROOT, "content", "articles-dec11.json"), os.path.join(ROOT, "content", "articles-dec11-edition.json"), os.path.join(ROOT, "content", "articles-dec14-edition.json"), os.path.join(ROOT, "content", "articles-dec12-edition.json"), os.path.join(ROOT, "content", "articles-dec12-joshua.json"), os.path.join(ROOT, "content", "articles-dec13-edition.json")]
+_EXTRA_PATHS = [os.path.join(ROOT, "content", "articles-dec31-edition.json"), os.path.join(ROOT, "content", "articles-dec30-capital.json"), os.path.join(ROOT, "content", "articles-dec30-edition.json"), os.path.join(ROOT, "content", "articles-dec29-edition.json"), os.path.join(ROOT, "content", "articles-dec28-followup.json"), os.path.join(ROOT, "content", "articles-dec28-breaking.json"), os.path.join(ROOT, "content", "articles-dec28-edition.json"), os.path.join(ROOT, "content", "articles-dec27-edition.json"), os.path.join(ROOT, "content", "articles-dec26-edition.json"), os.path.join(ROOT, "content", "articles-dec25-edition.json"), os.path.join(ROOT, "content", "articles-dec24-edition.json"), os.path.join(ROOT, "content", "articles-dec23-edition.json"), os.path.join(ROOT, "content", "articles-features-dec22.json"), os.path.join(ROOT, "content", "articles-dec22-edition.json"), os.path.join(ROOT, "content", "articles-dec21-edition.json"), os.path.join(ROOT, "content", "articles-dec20-edition.json"), os.path.join(ROOT, "content", "articles-dec19-edition.json"), os.path.join(ROOT, "content", "articles-dec18-edition.json"), _EXTRA_PATH, os.path.join(ROOT, "content", "articles-dec9.json"), os.path.join(ROOT, "content", "articles-barbados.json"), os.path.join(ROOT, "content", "articles-fed-caribbean.json"), os.path.join(ROOT, "content", "articles-dec10.json"), os.path.join(ROOT, "content", "articles-dec11.json"), os.path.join(ROOT, "content", "articles-dec11-edition.json"), os.path.join(ROOT, "content", "articles-dec14-edition.json"), os.path.join(ROOT, "content", "articles-dec12-edition.json"), os.path.join(ROOT, "content", "articles-dec12-joshua.json"), os.path.join(ROOT, "content", "articles-dec13-edition.json")]
 _extra = []
 for _ep_path in _EXTRA_PATHS:
     if os.path.exists(_ep_path):
@@ -585,7 +585,7 @@ def blocks(bs):
     o=[]
     for b in (bs or []):
         t=b.get("t")
-        if t=="p": o.append(f"<p>{esc(b.get('x'))}</p>")
+        if t=="p": o.append((f"<p style='text-align:justify'>{esc(b.get('x'))}</p>") if (b.get('align') or '').lower()=='justify' else f"<p>{esc(b.get('x'))}</p>")
         elif t=="h": o.append(f"<h2>{esc(b.get('x'))}</h2>")
         elif t=="table":
             _hd="".join(f"<th>{esc(c)}</th>" for c in (b.get("head") or []))
@@ -599,7 +599,7 @@ def blocks(bs):
             _src=b.get('src') or ''
             if _src and not re.match(r'^(https?:|data:|/|\.\./)', _src): _src='../'+_src
             _fl=(b.get('float') or '').strip().lower()
-            _fc=f" class='fl-{'r' if _fl=='right' else 'l'}'" if _fl in ('left','right') else ""
+            _fc=(f" class='fl-{'r' if _fl=='right' else 'l'}"+(' fl-sm' if (b.get('size') or '').lower()=='small' else '')+"'") if _fl in ('left','right') else ""
             _cap=b.get('cap') or ''
             _capx=f"<figcaption>{esc(_cap)}</figcaption>" if _cap else ""
             o.append(f"<figure{_fc}><img src='{esc(_src)}' alt='{esc(b.get('alt') or '')}'>{_capx}</figure>")
@@ -619,7 +619,7 @@ h1{font-size:34px;line-height:1.15;margin:0 0 14px;color:var(--navy)}.stand{font
 .hero{width:100%;border-radius:4px;margin-bottom:22px}article p{font-size:18px;margin:0 0 18px}article h2{font-size:23px;color:var(--navy);margin:28px 0 12px}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:22px 0;padding:18px;background:#fff;border:1px solid var(--rule);border-radius:4px}
 .stat .n{display:block;font-size:26px;font-weight:bold;color:var(--gold)}.stat .l{display:block;font-family:Arial,sans-serif;font-size:12px;color:var(--muted);line-height:1.4}
-figure{margin:20px 0}figure img{width:100%;border-radius:4px}figure figcaption{font-family:Arial,sans-serif;font-size:12px;color:var(--muted);margin-top:6px;line-height:1.4}figure.fl-r,figure.fl-l{width:44%;margin:6px 0 16px}figure.fl-r{float:right;margin-left:22px}figure.fl-l{float:left;margin-right:22px}@media (max-width:640px){figure.fl-r,figure.fl-l{float:none;width:100%;margin:20px 0}}blockquote{border-left:3px solid var(--gold);margin:20px 0;padding:4px 0 4px 18px;font-size:20px;color:var(--ink2)}
+figure{margin:20px 0}figure img{width:100%;border-radius:4px}figure figcaption{font-family:Arial,sans-serif;font-size:12px;color:var(--muted);margin-top:6px;line-height:1.4}figure.fl-r,figure.fl-l{width:44%;margin:6px 0 16px}figure.fl-r{float:right;margin-left:22px}figure.fl-l{float:left;margin-right:22px}figure.fl-sm{width:150px;margin:4px 20px 8px 0}figure.fl-sm img{border-radius:50%;aspect-ratio:1/1;object-fit:cover}@media (max-width:640px){figure.fl-r,figure.fl-l{float:none;width:100%;margin:20px 0}}blockquote{border-left:3px solid var(--gold);margin:20px 0;padding:4px 0 4px 18px;font-size:20px;color:var(--ink2)}
 footer{border-top:2px solid var(--navy);margin-top:40px;padding:22px 0 40px;font-family:Arial,sans-serif;font-size:13px;color:var(--muted)}footer a{color:var(--gold)}
 .readapp{display:inline-block;margin-top:8px;font-family:Arial,sans-serif;font-size:13px}
 article p,article h2,article blockquote{text-align:left;hyphens:manual}

@@ -1,30 +1,146 @@
 {
- "asof": "December 30, 2026",
+ "asof": "December 31, 2026",
  "scores": [
   {
-   "sport": "Basketball (NBA)",
-   "comp": "NBA",
-   "main": "Boston Celtics 134, Cleveland Cavaliers 120.",
-   "note": "NBA",
+   "sport": "American football (NFL)",
+   "comp": "NFL Week 16",
+   "main": "Houston Texans 17, Philadelphia Eagles 13.",
+   "note": "NFL",
    "cls": "result",
-   "date": "December 28, 2026",
+   "date": "December 24, 2026",
    "team": "Global",
    "g": {
     "st": "Final",
-    "when": "Dec 28",
+    "when": "Dec 24",
+    "t": [
+     {
+      "n": "Houston Texans",
+      "ab": "HT",
+      "code": "",
+      "s": 17,
+      "w": 1
+     },
+     {
+      "n": "Philadelphia Eagles",
+      "ab": "PE",
+      "code": "",
+      "s": 13,
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "American football (NFL)",
+   "comp": "NFL Week 16",
+   "main": "Buffalo Bills 24, Denver Broncos 20.",
+   "note": "NFL",
+   "cls": "result",
+   "date": "December 25, 2026",
+   "team": "Global",
+   "g": {
+    "st": "Final",
+    "when": "Dec 25",
+    "t": [
+     {
+      "n": "Buffalo Bills",
+      "ab": "BB",
+      "code": "",
+      "s": 24,
+      "w": 1
+     },
+     {
+      "n": "Denver Broncos",
+      "ab": "DB",
+      "code": "",
+      "s": 20,
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "American football (NFL)",
+   "comp": "NFL Week 16",
+   "main": "Chicago Bears 21, Green Bay Packers 19.",
+   "note": "NFL",
+   "cls": "result",
+   "date": "December 25, 2026",
+   "team": "Global",
+   "g": {
+    "st": "Final",
+    "when": "Dec 25",
+    "t": [
+     {
+      "n": "Chicago Bears",
+      "ab": "CB",
+      "code": "",
+      "s": 21,
+      "w": 1
+     },
+     {
+      "n": "Green Bay Packers",
+      "ab": "GBP",
+      "code": "",
+      "s": 19,
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "American football (NFL)",
+   "comp": "NFL Week 16",
+   "main": "Seattle Seahawks 20, Los Angeles Rams 13.",
+   "note": "NFL",
+   "cls": "result",
+   "date": "December 25, 2026",
+   "team": "Global",
+   "g": {
+    "st": "Final",
+    "when": "Dec 25",
+    "t": [
+     {
+      "n": "Seattle Seahawks",
+      "ab": "SS",
+      "code": "",
+      "s": 20,
+      "w": 1
+     },
+     {
+      "n": "Los Angeles Rams",
+      "ab": "LAR",
+      "code": "",
+      "s": 13,
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Basketball (NBA)",
+   "comp": "NBA",
+   "main": "Boston Celtics 131, Miami Heat 85.",
+   "note": "NBA",
+   "cls": "result",
+   "date": "December 25, 2026",
+   "team": "Global",
+   "g": {
+    "st": "Final",
+    "when": "Dec 25",
     "t": [
      {
       "n": "Boston Celtics",
       "ab": "BC",
       "code": "",
-      "s": 134,
+      "s": 131,
       "w": 1
      },
      {
-      "n": "Cleveland Cavaliers",
-      "ab": "CC",
+      "n": "Miami Heat",
+      "ab": "MH",
       "code": "",
-      "s": 120,
+      "s": 85,
       "w": 0
      }
     ]
@@ -33,54 +149,83 @@
   {
    "sport": "Basketball (NBA)",
    "comp": "NBA",
-   "main": "Minnesota Timberwolves 113, Denver Nuggets 101.",
+   "main": "Denver Nuggets 116, Golden State Warriors 108.",
    "note": "NBA",
    "cls": "result",
-   "date": "December 28, 2026",
+   "date": "December 25, 2026",
    "team": "Global",
    "g": {
     "st": "Final",
-    "when": "Dec 28",
+    "when": "Dec 25",
     "t": [
-     {
-      "n": "Minnesota Timberwolves",
-      "ab": "MT",
-      "code": "",
-      "s": 113,
-      "w": 1
-     },
      {
       "n": "Denver Nuggets",
       "ab": "DN",
       "code": "",
-      "s": 101,
-      "w": 0
-     }
-    ]
-   }
-  },
-  {
-   "sport": "Basketball (NBA)",
-   "comp": "NBA",
-   "main": "Phoenix Suns 110, Golden State Warriors 107.",
-   "note": "NBA",
-   "cls": "result",
-   "date": "December 28, 2026",
-   "team": "Global",
-   "g": {
-    "st": "Final",
-    "when": "Dec 28",
-    "t": [
-     {
-      "n": "Phoenix Suns",
-      "ab": "PS",
-      "code": "",
-      "s": 110,
+      "s": 116,
       "w": 1
      },
      {
       "n": "Golden State Warriors",
       "ab": "GSW",
+      "code": "",
+      "s": 108,
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Basketball (NBA)",
+   "comp": "NBA",
+   "main": "Philadelphia 76ers 126, Los Angeles Lakers 104.",
+   "note": "NBA",
+   "cls": "result",
+   "date": "December 25, 2026",
+   "team": "Global",
+   "g": {
+    "st": "Final",
+    "when": "Dec 25",
+    "t": [
+     {
+      "n": "Philadelphia 76ers",
+      "ab": "P",
+      "code": "",
+      "s": 126,
+      "w": 1
+     },
+     {
+      "n": "Los Angeles Lakers",
+      "ab": "LAL",
+      "code": "",
+      "s": 104,
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Basketball (NBA)",
+   "comp": "NBA",
+   "main": "Oklahoma City Thunder 114, Minnesota Timberwolves 107.",
+   "note": "NBA",
+   "cls": "result",
+   "date": "December 25, 2026",
+   "team": "Global",
+   "g": {
+    "st": "Final",
+    "when": "Dec 25",
+    "t": [
+     {
+      "n": "Oklahoma City Thunder",
+      "ab": "OCT",
+      "code": "",
+      "s": 114,
+      "w": 1
+     },
+     {
+      "n": "Minnesota Timberwolves",
+      "ab": "MT",
       "code": "",
       "s": 107,
       "w": 0
@@ -91,85 +236,27 @@
   {
    "sport": "Basketball (NBA)",
    "comp": "NBA",
-   "main": "Toronto Raptors 108, New Orleans Pelicans 95.",
+   "main": "San Antonio Spurs 93, New York Knicks 91.",
    "note": "NBA",
    "cls": "result",
-   "date": "December 28, 2026",
+   "date": "December 25, 2026",
    "team": "Global",
    "g": {
     "st": "Final",
-    "when": "Dec 28",
+    "when": "Dec 25",
     "t": [
      {
-      "n": "Toronto Raptors",
-      "ab": "TR",
+      "n": "San Antonio Spurs",
+      "ab": "SAS",
       "code": "",
-      "s": 108,
+      "s": 93,
       "w": 1
      },
      {
-      "n": "New Orleans Pelicans",
-      "ab": "NOP",
+      "n": "New York Knicks",
+      "ab": "NYK",
       "code": "",
-      "s": 95,
-      "w": 0
-     }
-    ]
-   }
-  },
-  {
-   "sport": "American football (NCAA bowl)",
-   "comp": "Military Bowl",
-   "main": "Army 34, Virginia Tech 18.",
-   "note": "NCAAF",
-   "cls": "result",
-   "date": "December 28, 2026",
-   "team": "Global",
-   "g": {
-    "st": "Final",
-    "when": "Dec 28",
-    "t": [
-     {
-      "n": "Army",
-      "ab": "A",
-      "code": "",
-      "s": 34,
-      "w": 1
-     },
-     {
-      "n": "Virginia Tech",
-      "ab": "VT",
-      "code": "",
-      "s": 18,
-      "w": 0
-     }
-    ]
-   }
-  },
-  {
-   "sport": "American football (NCAA bowl)",
-   "comp": "Holiday Bowl",
-   "main": "Arizona 24, Duke 14.",
-   "note": "NCAAF",
-   "cls": "result",
-   "date": "December 28, 2026",
-   "team": "Global",
-   "g": {
-    "st": "Final",
-    "when": "Dec 28",
-    "t": [
-     {
-      "n": "Arizona",
-      "ab": "A",
-      "code": "",
-      "s": 24,
-      "w": 1
-     },
-     {
-      "n": "Duke",
-      "ab": "D",
-      "code": "",
-      "s": 14,
+      "s": 91,
       "w": 0
      }
     ]
@@ -177,55 +264,113 @@
   },
   {
    "sport": "Football (Premier League)",
-   "comp": "Premier League",
-   "main": "Coventry City 1, Chelsea 3.",
+   "comp": "English Premier League",
+   "main": "Manchester City 2, Newcastle United 1.",
    "note": "Premier League",
    "cls": "result",
-   "date": "December 27, 2026",
+   "date": "December 26, 2026",
    "team": "Global",
+   "g": {
+    "st": "Final",
+    "when": "Dec 26",
+    "t": [
+     {
+      "n": "Manchester City",
+      "ab": "MC",
+      "code": "",
+      "s": 2,
+      "w": 1
+     },
+     {
+      "n": "Newcastle United",
+      "ab": "NU",
+      "code": "",
+      "s": 1,
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Football (Premier League)",
+   "comp": "English Premier League",
+   "main": "Aston Villa 2, Leeds United 0.",
+   "note": "Premier League",
+   "cls": "result",
+   "date": "December 26, 2026",
+   "team": "Global",
+   "g": {
+    "st": "Final",
+    "when": "Dec 26",
+    "t": [
+     {
+      "n": "Aston Villa",
+      "ab": "AV",
+      "code": "",
+      "s": 2,
+      "w": 1
+     },
+     {
+      "n": "Leeds United",
+      "ab": "LU",
+      "code": "",
+      "s": 0,
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "American football (NFL)",
+   "comp": "NFL Week 16",
+   "main": "Cincinnati Bengals 41, Indianapolis Colts 23.",
+   "note": "NFL",
+   "cls": "result",
+   "date": "December 26, 2026",
+   "team": "Global",
+   "g": {
+    "st": "Final",
+    "when": "Dec 26",
+    "t": [
+     {
+      "n": "Cincinnati Bengals",
+      "ab": "CB",
+      "code": "",
+      "s": 41,
+      "w": 1
+     },
+     {
+      "n": "Indianapolis Colts",
+      "ab": "IC",
+      "code": "",
+      "s": 23,
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Football (Jamaica Premier League)",
+   "comp": "Jamaica Premier League",
+   "main": "Montego Bay United 6, Racing United 1 (MBU reclaim top spot (Ledger confirmed)).",
+   "note": "JPL",
+   "cls": "result",
+   "date": "December 27, 2026",
+   "team": "Caribbean",
    "g": {
     "st": "Final",
     "when": "Dec 27",
     "t": [
      {
-      "n": "Coventry City",
-      "ab": "CC",
+      "n": "Montego Bay United",
+      "ab": "MBU",
       "code": "",
-      "s": 1,
-      "w": 0
-     },
-     {
-      "n": "Chelsea",
-      "ab": "C",
-      "code": "",
-      "s": 3,
+      "s": 6,
       "w": 1
-     }
-    ]
-   }
-  },
-  {
-   "sport": "Football (Premier League)",
-   "comp": "Premier League",
-   "main": "Crystal Palace 1, Arsenal 1.",
-   "note": "Premier League",
-   "cls": "result",
-   "date": "December 27, 2026",
-   "team": "Global",
-   "g": {
-    "st": "Final",
-    "when": "Dec 27",
-    "t": [
-     {
-      "n": "Crystal Palace",
-      "ab": "CP",
-      "code": "",
-      "s": 1,
-      "w": 0
      },
      {
-      "n": "Arsenal",
-      "ab": "A",
+      "n": "Racing United",
+      "ab": "RU",
       "code": "",
       "s": 1,
       "w": 0
@@ -235,7 +380,7 @@
   },
   {
    "sport": "Football (Premier League)",
-   "comp": "Premier League",
+   "comp": "English Premier League",
    "main": "Manchester United 2, Nottingham Forest 0.",
    "note": "Premier League",
    "cls": "result",
@@ -264,57 +409,28 @@
   },
   {
    "sport": "Football (Premier League)",
-   "comp": "Premier League",
-   "main": "Newcastle United 1, Manchester City 2.",
+   "comp": "English Premier League",
+   "main": "Arsenal 1, Crystal Palace 1 (Draw).",
    "note": "Premier League",
    "cls": "result",
-   "date": "December 26, 2026",
+   "date": "December 27, 2026",
    "team": "Global",
    "g": {
     "st": "Final",
-    "when": "Dec 26",
+    "when": "Dec 27",
     "t": [
      {
-      "n": "Newcastle United",
-      "ab": "NU",
+      "n": "Arsenal",
+      "ab": "A",
       "code": "",
       "s": 1,
       "w": 0
      },
      {
-      "n": "Manchester City",
-      "ab": "MC",
-      "code": "",
-      "s": 2,
-      "w": 1
-     }
-    ]
-   }
-  },
-  {
-   "sport": "Football (Premier League)",
-   "comp": "Premier League",
-   "main": "Tottenham Hotspur 1, AFC Bournemouth 0.",
-   "note": "Premier League",
-   "cls": "result",
-   "date": "December 26, 2026",
-   "team": "Global",
-   "g": {
-    "st": "Final",
-    "when": "Dec 26",
-    "t": [
-     {
-      "n": "Tottenham Hotspur",
-      "ab": "TH",
+      "n": "Crystal Palace",
+      "ab": "CP",
       "code": "",
       "s": 1,
-      "w": 1
-     },
-     {
-      "n": "AFC Bournemouth",
-      "ab": "AB",
-      "code": "",
-      "s": 0,
       "w": 0
      }
     ]
@@ -322,55 +438,26 @@
   },
   {
    "sport": "Football (Premier League)",
-   "comp": "Premier League",
-   "main": "Fulham 0, Brighton & Hove Albion 4.",
+   "comp": "English Premier League",
+   "main": "Brighton & Hove Albion 4, Fulham 0.",
    "note": "Premier League",
    "cls": "result",
-   "date": "December 26, 2026",
+   "date": "December 27, 2026",
    "team": "Global",
    "g": {
     "st": "Final",
-    "when": "Dec 26",
+    "when": "Dec 27",
     "t": [
-     {
-      "n": "Fulham",
-      "ab": "F",
-      "code": "",
-      "s": 0,
-      "w": 0
-     },
      {
       "n": "Brighton & Hove Albion",
       "ab": "BHA",
       "code": "",
       "s": 4,
       "w": 1
-     }
-    ]
-   }
-  },
-  {
-   "sport": "Football (Premier League)",
-   "comp": "Premier League",
-   "main": "Aston Villa 2, Leeds United 0.",
-   "note": "Premier League",
-   "cls": "result",
-   "date": "December 26, 2026",
-   "team": "Global",
-   "g": {
-    "st": "Final",
-    "when": "Dec 26",
-    "t": [
-     {
-      "n": "Aston Villa",
-      "ab": "AV",
-      "code": "",
-      "s": 2,
-      "w": 1
      },
      {
-      "n": "Leeds United",
-      "ab": "LU",
+      "n": "Fulham",
+      "ab": "F",
       "code": "",
       "s": 0,
       "w": 0
@@ -380,231 +467,434 @@
   },
   {
    "sport": "Football (Premier League)",
-   "comp": "Premier League",
-   "main": "Everton 0, Sunderland 2.",
+   "comp": "English Premier League",
+   "main": "Chelsea 3, Coventry City 1.",
    "note": "Premier League",
    "cls": "result",
-   "date": "December 26, 2026",
+   "date": "December 27, 2026",
    "team": "Global",
    "g": {
     "st": "Final",
-    "when": "Dec 26",
+    "when": "Dec 27",
     "t": [
      {
-      "n": "Everton",
-      "ab": "E",
+      "n": "Chelsea",
+      "ab": "C",
       "code": "",
-      "s": 0,
-      "w": 0
+      "s": 3,
+      "w": 1
      },
      {
-      "n": "Sunderland",
-      "ab": "S",
-      "code": "",
-      "s": 2,
-      "w": 1
-     }
-    ]
-   }
-  },
-  {
-   "sport": "Football (Premier League)",
-   "comp": "Premier League",
-   "main": "Hull City 1, Liverpool 1.",
-   "note": "Premier League",
-   "cls": "result",
-   "date": "December 26, 2026",
-   "team": "Global",
-   "g": {
-    "st": "Final",
-    "when": "Dec 26",
-    "t": [
-     {
-      "n": "Hull City",
-      "ab": "HC",
+      "n": "Coventry City",
+      "ab": "CC",
       "code": "",
       "s": 1,
       "w": 0
-     },
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Football (Premier League)",
+   "comp": "English Premier League",
+   "main": "Liverpool 1, Hull City 1 (Draw).",
+   "note": "Premier League",
+   "cls": "result",
+   "date": "December 27, 2026",
+   "team": "Global",
+   "g": {
+    "st": "Final",
+    "when": "Dec 27",
+    "t": [
      {
       "n": "Liverpool",
       "ab": "L",
       "code": "",
       "s": 1,
       "w": 0
-     }
-    ]
-   }
-  },
-  {
-   "sport": "Football (Premier League)",
-   "comp": "Premier League",
-   "main": "Ipswich Town 0, Brentford 0.",
-   "note": "Premier League",
-   "cls": "result",
-   "date": "December 26, 2026",
-   "team": "Global",
-   "g": {
-    "st": "Final",
-    "when": "Dec 26",
-    "t": [
-     {
-      "n": "Ipswich Town",
-      "ab": "IT",
-      "code": "",
-      "s": 0,
-      "w": 0
      },
      {
-      "n": "Brentford",
-      "ab": "B",
+      "n": "Hull City",
+      "ab": "HC",
       "code": "",
-      "s": 0,
+      "s": 1,
       "w": 0
      }
     ]
    }
   },
   {
-   "sport": "American football (NCAA bowl)",
-   "comp": "Pinstripe Bowl",
-   "main": "Northwestern 20, Virginia 14.",
-   "note": "NCAAF",
+   "sport": "American football (NFL)",
+   "comp": "NFL Week 16",
+   "main": "Kansas City Chiefs 20, San Francisco 49ers 9.",
+   "note": "NFL",
    "cls": "result",
-   "date": "December 26, 2026",
+   "date": "December 27, 2026",
    "team": "Global",
    "g": {
     "st": "Final",
-    "when": "Dec 26",
+    "when": "Dec 27",
     "t": [
      {
-      "n": "Northwestern",
-      "ab": "N",
+      "n": "Kansas City Chiefs",
+      "ab": "KCC",
       "code": "",
       "s": 20,
       "w": 1
      },
      {
-      "n": "Virginia",
-      "ab": "V",
+      "n": "San Francisco 49ers",
+      "ab": "SF",
       "code": "",
-      "s": 14,
+      "s": 9,
       "w": 0
      }
     ]
    }
   },
   {
-   "sport": "American football (NCAA bowl)",
-   "comp": "Fenway Bowl",
-   "main": "James Madison 31, Pittsburgh 17.",
-   "note": "NCAAF",
+   "sport": "American football (NFL)",
+   "comp": "NFL Week 16",
+   "main": "Jacksonville Jaguars 30, Dallas Cowboys 24.",
+   "note": "NFL",
    "cls": "result",
-   "date": "December 26, 2026",
+   "date": "December 27, 2026",
    "team": "Global",
    "g": {
     "st": "Final",
-    "when": "Dec 26",
+    "when": "Dec 27",
     "t": [
      {
-      "n": "James Madison",
-      "ab": "JM",
+      "n": "Jacksonville Jaguars",
+      "ab": "JJ",
       "code": "",
-      "s": 31,
+      "s": 30,
       "w": 1
      },
      {
-      "n": "Pittsburgh",
-      "ab": "P",
+      "n": "Dallas Cowboys",
+      "ab": "DC",
       "code": "",
-      "s": 17,
+      "s": 24,
       "w": 0
      }
     ]
    }
   },
   {
-   "sport": "American football (NCAA bowl)",
-   "comp": "Duke's Mayo Bowl",
-   "main": "Illinois 35, North Carolina 14.",
-   "note": "NCAAF",
+   "sport": "American football (NFL)",
+   "comp": "NFL Week 16",
+   "main": "New York Jets 34, New England Patriots 0.",
+   "note": "NFL",
    "cls": "result",
-   "date": "December 26, 2026",
+   "date": "December 27, 2026",
    "team": "Global",
    "g": {
     "st": "Final",
-    "when": "Dec 26",
+    "when": "Dec 27",
     "t": [
      {
-      "n": "Illinois",
-      "ab": "I",
+      "n": "New York Jets",
+      "ab": "NYJ",
+      "code": "",
+      "s": 34,
+      "w": 1
+     },
+     {
+      "n": "New England Patriots",
+      "ab": "NEP",
+      "code": "",
+      "s": 0,
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "American football (NFL)",
+   "comp": "NFL Week 16",
+   "main": "Baltimore Ravens 23, Cleveland Browns 20 (OT).",
+   "note": "NFL",
+   "cls": "result",
+   "date": "December 27, 2026",
+   "team": "Global",
+   "g": {
+    "st": "Final",
+    "when": "Dec 27",
+    "t": [
+     {
+      "n": "Baltimore Ravens",
+      "ab": "BR",
+      "code": "",
+      "s": 23,
+      "w": 1
+     },
+     {
+      "n": "Cleveland Browns",
+      "ab": "CB",
+      "code": "",
+      "s": 20,
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "American football (NFL)",
+   "comp": "NFL Week 16",
+   "main": "Detroit Lions 17, New York Giants 10.",
+   "note": "NFL",
+   "cls": "result",
+   "date": "December 28, 2026",
+   "team": "Global",
+   "g": {
+    "st": "Final",
+    "when": "Dec 28",
+    "t": [
+     {
+      "n": "Detroit Lions",
+      "ab": "DL",
+      "code": "",
+      "s": 17,
+      "w": 1
+     },
+     {
+      "n": "New York Giants",
+      "ab": "NYG",
+      "code": "",
+      "s": 10,
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Basketball (NBA)",
+   "comp": "NBA",
+   "main": "Los Angeles Lakers 131, Houston Rockets 113.",
+   "note": "NBA",
+   "cls": "result",
+   "date": "December 29, 2026",
+   "team": "Global",
+   "g": {
+    "st": "Final",
+    "when": "Dec 29",
+    "t": [
+     {
+      "n": "Los Angeles Lakers",
+      "ab": "LAL",
+      "code": "",
+      "s": 131,
+      "w": 1
+     },
+     {
+      "n": "Houston Rockets",
+      "ab": "HR",
+      "code": "",
+      "s": 113,
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Basketball (NBA)",
+   "comp": "NBA",
+   "main": "Oklahoma City Thunder 116, Milwaukee Bucks 104.",
+   "note": "NBA",
+   "cls": "result",
+   "date": "December 29, 2026",
+   "team": "Global",
+   "g": {
+    "st": "Final",
+    "when": "Dec 29",
+    "t": [
+     {
+      "n": "Oklahoma City Thunder",
+      "ab": "OCT",
+      "code": "",
+      "s": 116,
+      "w": 1
+     },
+     {
+      "n": "Milwaukee Bucks",
+      "ab": "MB",
+      "code": "",
+      "s": 104,
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Basketball (NBA)",
+   "comp": "NBA",
+   "main": "Indiana Pacers 120, LA Clippers 118.",
+   "note": "NBA",
+   "cls": "result",
+   "date": "December 29, 2026",
+   "team": "Global",
+   "g": {
+    "st": "Final",
+    "when": "Dec 29",
+    "t": [
+     {
+      "n": "Indiana Pacers",
+      "ab": "IP",
+      "code": "",
+      "s": 120,
+      "w": 1
+     },
+     {
+      "n": "LA Clippers",
+      "ab": "LC",
+      "code": "",
+      "s": 118,
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Ice hockey (NHL)",
+   "comp": "NHL",
+   "main": "Carolina Hurricanes 7, Pittsburgh Penguins 4.",
+   "note": "NHL",
+   "cls": "result",
+   "date": "December 29, 2026",
+   "team": "Global",
+   "g": {
+    "st": "Final",
+    "when": "Dec 29",
+    "t": [
+     {
+      "n": "Carolina Hurricanes",
+      "ab": "CH",
+      "code": "",
+      "s": 7,
+      "w": 1
+     },
+     {
+      "n": "Pittsburgh Penguins",
+      "ab": "PP",
+      "code": "",
+      "s": 4,
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Ice hockey (NHL)",
+   "comp": "NHL",
+   "main": "Toronto Maple Leafs 5, Anaheim Ducks 2.",
+   "note": "NHL",
+   "cls": "result",
+   "date": "December 29, 2026",
+   "team": "Global",
+   "g": {
+    "st": "Final",
+    "when": "Dec 29",
+    "t": [
+     {
+      "n": "Toronto Maple Leafs",
+      "ab": "TML",
+      "code": "",
+      "s": 5,
+      "w": 1
+     },
+     {
+      "n": "Anaheim Ducks",
+      "ab": "AD",
+      "code": "",
+      "s": 2,
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Ice hockey (NHL)",
+   "comp": "NHL",
+   "main": "Vegas Golden Knights 5, Chicago Blackhawks 2.",
+   "note": "NHL",
+   "cls": "result",
+   "date": "December 29, 2026",
+   "team": "Global",
+   "g": {
+    "st": "Final",
+    "when": "Dec 29",
+    "t": [
+     {
+      "n": "Vegas Golden Knights",
+      "ab": "VGK",
+      "code": "",
+      "s": 5,
+      "w": 1
+     },
+     {
+      "n": "Chicago Blackhawks",
+      "ab": "CB",
+      "code": "",
+      "s": 2,
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "Ice hockey (NHL)",
+   "comp": "NHL",
+   "main": "New York Rangers 5, Detroit Red Wings 4.",
+   "note": "NHL",
+   "cls": "result",
+   "date": "December 29, 2026",
+   "team": "Global",
+   "g": {
+    "st": "Final",
+    "when": "Dec 29",
+    "t": [
+     {
+      "n": "New York Rangers",
+      "ab": "NYR",
+      "code": "",
+      "s": 5,
+      "w": 1
+     },
+     {
+      "n": "Detroit Red Wings",
+      "ab": "DRW",
+      "code": "",
+      "s": 4,
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "sport": "American football (NCAA)",
+   "comp": "College Football Playoff Quarterfinal (Fiesta Bowl)",
+   "main": "No. 2 Utah 35, No. 7 Miami (FL) 18 (Utah advances to the Sugar Bowl semifinal).",
+   "note": "NCAAF",
+   "cls": "result",
+   "date": "December 30, 2026",
+   "team": "Global",
+   "g": {
+    "st": "Final",
+    "when": "Dec 30",
+    "t": [
+     {
+      "n": "No. 2 Utah",
+      "ab": "U",
       "code": "",
       "s": 35,
       "w": 1
      },
      {
-      "n": "North Carolina",
-      "ab": "NC",
-      "code": "",
-      "s": 14,
-      "w": 0
-     }
-    ]
-   }
-  },
-  {
-   "sport": "American football (NCAA bowl)",
-   "comp": "68 Ventures Bowl",
-   "main": "Marshall 41, Central Michigan 24.",
-   "note": "NCAAF",
-   "cls": "result",
-   "date": "December 26, 2026",
-   "team": "Global",
-   "g": {
-    "st": "Final",
-    "when": "Dec 26",
-    "t": [
-     {
-      "n": "Marshall",
+      "n": "No. 7 Miami (FL)",
       "ab": "M",
       "code": "",
-      "s": 41,
-      "w": 1
-     },
-     {
-      "n": "Central Michigan",
-      "ab": "CM",
-      "code": "",
-      "s": 24,
-      "w": 0
-     }
-    ]
-   }
-  },
-  {
-   "sport": "American football (NCAA bowl)",
-   "comp": "Cactus Bowl",
-   "main": "UCF 24, Minnesota 3.",
-   "note": "NCAAF",
-   "cls": "result",
-   "date": "December 26, 2026",
-   "team": "Global",
-   "g": {
-    "st": "Final",
-    "when": "Dec 26",
-    "t": [
-     {
-      "n": "UCF",
-      "ab": "U",
-      "code": "",
-      "s": 24,
-      "w": 1
-     },
-     {
-      "n": "Minnesota",
-      "ab": "M",
-      "code": "",
-      "s": 3,
+      "s": 18,
       "w": 0
      }
     ]
