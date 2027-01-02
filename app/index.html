@@ -3968,7 +3968,7 @@ function photoCover(spec,a,full,accent,eyebrow){
   // which is what the older baked covers printed in that corner anyway.
   var _plate=spec.credit||a.eyebrow||eyebrow||a.sec||'';
   var credit=_plate?'<span class="cov-cr">'+esc(_plate)+'</span>':'';
-  var img='<img class="cov-img'+(spec.baked?' cov-baked':'')+'" src="'+spec.img+'" alt="'+esc(a.headline)+'" loading="lazy"'+(spec.pos?' style="object-position:'+spec.pos+'"':'')+'>';
+  var img=spec.video?'<video class="cov-img" src="'+spec.video+'" poster="'+spec.img+'" autoplay muted loop playsinline preload="metadata" aria-label="'+esc(a.headline)+'" style="object-fit:cover;width:100%;height:100%;display:block"></video>':'<img class="cov-img'+(spec.baked?' cov-baked':'')+'" src="'+spec.img+'" alt="'+esc(a.headline)+'" loading="lazy"'+(spec.pos?' style="object-position:'+spec.pos+'"':'')+'>';
   // The hero used to carry the kicker, headline, standfirst and byline laid
   // over the photograph, which made both hard to read - and the article page
   // prints the same headline again immediately underneath, so it was doubled.
@@ -3997,6 +3997,7 @@ function coverArt(a,mode){
   var secName=(a.sec||((a.eyebrow||"").split("·")[0]||"")).trim();
   var accent=spec.accent||SECAX[a.sec]||SECAX[secName]||"#C9BFA6";
   var eyebrow=spec.eyebrow||("THE CARIBBEAN LEDGER  "+((a.sec||secName||"").toUpperCase()));
+  if(a.coverVideo&&a.coverVideo.src){spec=Object.assign({},spec,{video:a.coverVideo.src,img:a.img||a.coverVideo.poster});}
   if(spec.img||a.img){if(a.img)spec=Object.assign({},spec,{img:a.img,credit:(a.credit!==undefined?a.credit:spec.credit)});return photoCover(spec,a,full,accent,eyebrow);}
   var W=1200,H=630;
   var bg='#f4eede', ink='#1b1a17', mut='#6b6459', gold='#b89849', tint='#d9cfb8';
